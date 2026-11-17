@@ -231,21 +231,27 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        {/* Required attribution for the CC BY 3.0 models in the home page scene (public/models/LICENSE.md). */}
+        {/* /credits carries the attribution the CC BY 3.0 models in the home scene require (public/models/LICENSE.md). */}
         <p className="meta w-full text-ink-3">
-          Home scene 3D models:{" "}
-          <a href="https://poly.pizza/m/4qjS9tFhsJg" target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
-            Mitsubishi L200
-          </a>{" "}
-          by Muhammad Reyhan and{" "}
-          <a href="https://poly.pizza/m/Fy3WI3uXNQ" target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
-            Cargo Truck
-          </a>{" "}
-          by J-Toastie, both{" "}
-          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
-            CC BY 3.0
+          Designed and built by{" "}
+          <a
+            href="https://gaurabchhetri.com.np"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap underline decoration-line-strong underline-offset-2 transition-colors duration-150 ease-road hover:text-ink hover:decoration-paint-ink"
+          >
+            Gaurab Chhetri
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          ; other models by Quaternius (CC0).
+          <span aria-hidden="true" className="mx-2">
+            ·
+          </span>
+          <Link
+            href="/credits"
+            className="whitespace-nowrap underline decoration-line-strong underline-offset-2 transition-colors duration-150 ease-road hover:text-ink hover:decoration-paint-ink"
+          >
+            3D credits
+          </Link>
         </p>
       </div>
     </footer>

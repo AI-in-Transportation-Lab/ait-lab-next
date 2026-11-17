@@ -20,6 +20,7 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/news", priority: 0.7 },
   { path: "/reports", priority: 0.5 },
   { path: "/trbam2026", priority: 0.5 },
+  { path: "/credits", priority: 0.2 },
 ];
 
 // No lastModified: reading the clock in a server module is not allowed under Cache Components.

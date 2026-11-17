@@ -23,7 +23,8 @@ export type SectionKey =
   | "courses"
   | "news"
   | "trbam2026"
-  | "reports";
+  | "reports"
+  | "credits";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
@@ -86,6 +87,8 @@ export async function getSectionCard(key: SectionKey): Promise<SectionCardInput>
       const line = years.length > 1 ? `Annual reports ${range}, and conference schedules` : `Annual report ${range} and conference schedules`;
       return { title: "Reports", line, path };
     }
+    case "credits":
+      return { title: "Credits", line: "Who built the site, and the models, type and icons it uses", path };
   }
 }
 
@@ -104,6 +107,7 @@ export function sectionAlt(key: SectionKey): string {
     news: "News",
     trbam2026: "TRBAM 2026",
     reports: "Reports",
+    credits: "Credits",
   };
   return `${names[key]}, AIT Lab at Texas State University`;
 }
