@@ -44,7 +44,10 @@ export default function HeroWorld({
   // each file is fetched and parsed once. The parts suspend inside the scene's Suspense boundary, so nothing
   // is shown until all of them are in. (Do not also load MODEL_URLS as one array: that is a second cache key,
   // and it downloads and parses every model twice.)
-  useEffect(() => () => MODEL_URLS.forEach((u) => useGLTF.clear(u)), []);
+  // Do not clear the model cache when this unmounts. Next keeps the home page alive (hidden) after you leave
+  // it, and hiding runs effect cleanups: clearing here made the scene suspend and re-download and re-parse
+  // every model on the way back, which showed as a stuck, laggy scene. The models are about 0.8 MB, so they
+  // stay in memory for the life of the tab and returning to the home page is instant.
   const frames = useRef(0);
   const [signsReady, setSignsReady] = useState(false);
   const signsRef = useRef(false);
