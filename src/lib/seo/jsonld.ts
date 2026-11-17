@@ -1,4 +1,4 @@
-import { absoluteUrl, address, contactEmail, orgName, siteUrl, socialLinks, universityName } from "./site";
+import { absoluteUrl, address, contactEmail, orgName, siteUrl, socialLinks, universityName, universityUrl } from "./site";
 
 /** Plain JSON-LD node. Render with <JsonLd data={...} />. */
 export type JsonLdNode = Record<string, unknown>;
@@ -23,7 +23,7 @@ export function organization(): JsonLdNode {
     alternateName: "AIT Lab",
     url: siteUrl,
     email: contactEmail,
-    parentOrganization: { "@type": "CollegeOrUniversity", name: universityName },
+    parentOrganization: { "@type": "CollegeOrUniversity", name: universityName, url: universityUrl },
     address: {
       "@type": "PostalAddress",
       streetAddress: address.street,

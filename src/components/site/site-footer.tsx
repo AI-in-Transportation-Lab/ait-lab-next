@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Logo } from "./logo";
 import { cn } from "@/lib/cn";
 import { isFileHref } from "@/lib/links";
-import { address, contactEmail, copyrightYear, socialLinks, universityName } from "@/lib/seo/site";
+import { address, contactEmail, copyrightYear, socialLinks, universityName, universityUrl } from "@/lib/seo/site";
 import { getAnnualReports, getEventSchedules } from "@/lib/data/resources";
 import { researchMenu, primaryLinks } from "./nav-data";
 
@@ -215,7 +215,16 @@ export function SiteFooter() {
             <Logo className="text-[18px]" />
           </Link>
           <p className="meta">
-            &copy; {copyrightYear} AIT Lab, {universityName}
+            &copy; {copyrightYear} AIT Lab,{" "}
+            <a
+              href={universityUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap underline decoration-line-strong underline-offset-2 transition-colors duration-150 ease-road hover:text-ink hover:decoration-paint-ink"
+            >
+              {universityName}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </p>
         </div>
         <nav aria-label="Social">

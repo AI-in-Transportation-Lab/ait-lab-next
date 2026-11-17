@@ -23,6 +23,7 @@ export const orgName =
   "Artificial Intelligence in Transportation Lab, Texas State University";
 
 export const universityName = "Texas State University";
+export const universityUrl = "https://www.txstate.edu";
 
 export const contactEmail = "subasish@txstate.edu";
 
