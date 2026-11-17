@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { TextLink } from "@/components/ui/text-link";
 import type { NewsItem } from "@/lib/data/news";
 
 export type TimelineEntry = Pick<
@@ -17,14 +16,12 @@ function hostOf(url: string) {
   }
 }
 
-const linkClass =
-  "inline-flex min-h-11 items-center gap-1 text-small font-semibold text-ink underline decoration-paint-ink/60 decoration-2 underline-offset-4 " +
-  "transition-[text-decoration-color] duration-150 ease-road hover:decoration-paint-ink hover:[text-decoration-style:dashed]";
+const linkClass = "inline-flex min-h-11 items-center";
 
 /** One dated row: mono date, item type, description, then the links. Columns are fixed so rows align. */
 function Entry({ item }: { item: TimelineEntry }) {
   return (
-    <li className="grid gap-x-8 gap-y-1 border-b border-line px-0 py-5 transition-colors duration-150 ease-road hover:bg-surface md:grid-cols-[7.5rem_minmax(0,1fr)] md:px-3">
+    <li className="grid gap-x-8 gap-y-1 border-b border-line px-0 py-5 transition-colors duration-150 ease-road hover:bg-raised md:grid-cols-[7.5rem_minmax(0,1fr)] md:px-3">
       <time dateTime={item.date} className="meta md:pt-1">
         {item.dateLabel}
       </time>
@@ -34,16 +31,14 @@ function Entry({ item }: { item: TimelineEntry }) {
         {item.hasArticle || item.link ? (
           <div className="mt-1 flex flex-wrap gap-x-6">
             {item.hasArticle ? (
-              <Link href={`/news/${item.slug}`} className={linkClass}>
+              <TextLink href={`/news/${item.slug}`} className={linkClass}>
                 Read the full article
-              </Link>
+              </TextLink>
             ) : null}
             {item.link ? (
-              <a href={item.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <TextLink href={item.link} className={linkClass}>
                 Open the linked page{hostOf(item.link) ? ` on ${hostOf(item.link)}` : ""}
-                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+              </TextLink>
             ) : null}
           </div>
         ) : null}

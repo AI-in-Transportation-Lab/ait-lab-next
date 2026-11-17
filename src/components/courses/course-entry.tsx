@@ -37,7 +37,7 @@ export function CourseEntry({ course, index, priority }: { course: Course; index
     <article
       id={course.slug}
       aria-labelledby={`course-${course.slug}`}
-      className="grid scroll-mt-20 gap-x-14 gap-y-8 border-b border-line py-14 first:pt-0 last:border-b-0 last:pb-0 md:py-20 md:first:pt-0 lg:grid-cols-12 lg:items-center"
+      className="grid scroll-mt-20 gap-x-12 gap-y-8 border-t border-line py-12 first:border-t-0 first:pt-0 last:pb-0 md:py-16 md:first:pt-0 md:last:pb-0 lg:grid-cols-12 lg:items-center"
     >
       <Reveal className={cn("lg:col-span-6", flip && "lg:order-2")}>
         {hasSize ? (

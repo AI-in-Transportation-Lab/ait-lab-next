@@ -69,7 +69,7 @@ export default function Trbam2026Page() {
           <Suspense
             fallback={
               <>
-                <FilterBar className="mb-10" {...scheduleFilters(days)} summary={`${total} papers`} />
+                <FilterBar className="mb-6" {...scheduleFilters(days)} summary={`${total} papers`} />
                 <ScheduleView days={days} />
               </>
             }

@@ -70,7 +70,7 @@ export function WorkWithLab({
                       <li key={d.href} className="block border-b border-sign-ink/40">
                         <a
                           href={d.href}
-                          className="group/doc -mx-3 flex min-h-16 items-center justify-between gap-4 rounded px-3 py-3 transition-colors duration-150 ease-road hover:bg-sign-hover"
+                          className="group/doc -mx-3 flex min-h-16 items-center justify-between gap-4 rounded px-3 py-3 transition-colors duration-150 ease-road hover:bg-sign-hover focus-visible:[outline-offset:-2px] focus-visible:shadow-[inset_0_0_0_4px_var(--paint)]"
                         >
                           <span className="min-w-0">
                             <span className="block text-body font-bold text-sign-ink underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] duration-150 ease-road group-hover/doc:decoration-sign-ink">
@@ -81,7 +81,7 @@ export function WorkWithLab({
                             </span>
                           </span>
                           <DownloadSimple
-                            size={26}
+                            size={28}
                             weight="bold"
                             aria-hidden="true"
                             className="shrink-0 transition-transform duration-150 ease-road group-hover/doc:translate-y-0.5 motion-reduce:transition-none"

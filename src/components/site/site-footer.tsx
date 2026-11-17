@@ -164,7 +164,7 @@ export function SiteFooter() {
         {/* Lane line: the dashes slide one stretch when the road is hovered or focused. */}
         <div
           aria-hidden="true"
-          className="h-1 w-full transition-[background-position] duration-1000 ease-out [background-image:linear-gradient(90deg,#ffc72c_0_36px,transparent_36px_68px)] [background-size:68px_4px] group-focus-within/road:[background-position:136px_0] group-hover/road:[background-position:136px_0] motion-reduce:transition-none"
+          className="h-1 w-full transition-[background-position] duration-1000 ease-out [background-image:linear-gradient(90deg,var(--paint)_0_36px,transparent_36px_68px)] [background-size:68px_4px] group-focus-within/road:[background-position:136px_0] group-hover/road:[background-position:136px_0] motion-reduce:transition-none"
         />
         <div className="mx-auto grid w-full max-w-[1440px] gap-x-10 gap-y-8 px-4 pb-16 pt-10 sm:px-6 md:pb-20 lg:grid-cols-12 lg:items-center lg:px-8">
           <a

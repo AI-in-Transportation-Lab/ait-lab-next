@@ -29,14 +29,14 @@ export function NavBlend({ children }: { children: ReactNode }) {
     <header
       data-blend={blend ? "on" : "off"}
       className={cn(
-        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-150 ease-linear",
+        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-150 ease-road",
         blend ? "border-transparent bg-transparent" : "border-line bg-bg",
       )}
     >
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-b from-bg/85 to-bg/0 transition-opacity duration-150 ease-linear",
+          "pointer-events-none absolute inset-x-0 top-0 h-28 bg-linear-to-b from-bg/85 to-bg/0 transition-opacity duration-150 ease-road",
           blend ? "opacity-100" : "opacity-0",
         )}
       />

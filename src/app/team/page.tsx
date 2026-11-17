@@ -134,7 +134,7 @@ export default function TeamPage() {
             <h2 id="members-h2" className="type-h2 text-ink">
               Current members
             </h2>
-            <span className="font-mono text-body tabular text-ink-3">{memberCount}</span>
+            <span className="meta">{memberCount}</span>
           </div>
           <Groups groups={team} size="md" priorityFirst />
         </Container>
@@ -148,7 +148,7 @@ export default function TeamPage() {
             <h2 id="fellows-h2" className="type-h2 text-ink">
               Fellows
             </h2>
-            <span className="font-mono text-body tabular text-ink-3">{fellowCount}</span>
+            <span className="meta">{fellowCount}</span>
           </div>
           <Groups groups={fellows} size="sm" />
         </Container>
@@ -160,7 +160,7 @@ export default function TeamPage() {
             <h2 id="alumni-h2" className="type-h2 text-ink">
               The alumni who helped us get where we are
             </h2>
-            <span className="font-mono text-body tabular text-ink-3">{alumniCount}</span>
+            <span className="meta">{alumniCount}</span>
           </div>
           <AlumniList groups={alumni} />
         </Container>

@@ -20,7 +20,7 @@ function authorNames(story: Story): string {
 export function StoryRow({ story }: { story: Story }) {
   const venue = [story.category, story.year].filter(Boolean).join(", ");
   return (
-    <li className="group relative grid gap-x-10 gap-y-5 border-b border-line py-8 transition-colors duration-150 ease-road hover:bg-surface md:grid-cols-[15rem_minmax(0,1fr)] md:py-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-x-14 xl:grid-cols-[24rem_minmax(0,1fr)]">
+    <li className="group relative grid gap-x-10 gap-y-5 border-b border-line px-4 py-8 transition-colors duration-150 ease-road hover:bg-surface md:grid-cols-[15rem_minmax(0,1fr)] sm:px-5 md:py-10 lg:px-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-x-14 xl:grid-cols-[24rem_minmax(0,1fr)]">
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded border border-line bg-bg">
         {story.featured_image ? (
           <Image
@@ -39,21 +39,21 @@ export function StoryRow({ story }: { story: Story }) {
       </div>
       <div className="flex min-w-0 flex-col">
         <p className="meta [overflow-wrap:anywhere]">{venue}</p>
-        <h2 className="type-h3 mt-3 clamp-fit-3 text-ink">
+        <h3 className="type-h3 mt-3 clamp-fit-3 text-ink">
           <Link
             href={`/story/${story.slug}`}
-            className="after:absolute after:inset-0 focus-visible:shadow-none focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_2px_var(--paint)]"
+            className="after:absolute after:inset-0 focus-visible:shadow-none focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]"
           >
             <span title={story.title}>{story.title}</span>
           </Link>
-        </h2>
+        </h3>
         <p className="clamp-fit-2 mt-3 text-small font-medium text-ink-2" title={authorNames(story)}>
           {authorNames(story)}
         </p>
         <p className="clamp-fit-3 mt-3 max-w-[70ch] text-body text-ink-2">{story.abstract}</p>
         <p className="mt-auto inline-flex items-center gap-2 pt-5 text-small font-semibold text-ink">
           Read the story
-          <ArrowRight size={16} weight="bold" aria-hidden="true" className="transition-transform duration-150 ease-road group-hover:translate-x-1" />
+          <ArrowRight size={18} weight="bold" aria-hidden="true" className="transition-transform duration-150 ease-road group-hover:translate-x-0.5" />
         </p>
       </div>
     </li>

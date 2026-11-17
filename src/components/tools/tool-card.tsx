@@ -2,6 +2,8 @@ import { ArrowUpRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardMedia } from "@/components/ui/card";
+import { textLinkClass } from "@/components/ui/text-link";
+import { cn } from "@/lib/cn";
 import { RouteShield } from "@/components/ui/route-shield";
 import type { Tool } from "@/lib/data/tools";
 
@@ -139,12 +141,10 @@ export function ToolCard({
       {project ? (
         <Link
           href={`/projects/${project.slug}`}
-          className="group/proj relative z-10 -mx-4 mt-4 flex min-h-14 items-center gap-3 border-t border-line px-4 text-small text-ink-2 hover:text-ink sm:-mx-5 sm:px-5"
+          className={cn(textLinkClass, "relative z-10 -mx-4 mt-4 flex min-h-14 items-center gap-3 border-t border-line px-4 text-small text-ink-2 hover:text-ink sm:-mx-5 sm:px-5")}
         >
           <RouteShield number={project.number} initials={project.initials} band={project.band} size="sm" />
-          <span className="underline decoration-line-strong underline-offset-4 group-hover/proj:decoration-paint-ink group-hover/proj:[text-decoration-style:dashed]">
-            {project.label}
-          </span>
+          <span>{project.label}</span>
         </Link>
       ) : showProject ? (
         <div aria-hidden="true" className="-mx-4 mt-4 min-h-14 border-t border-transparent px-4 sm:-mx-5 sm:px-5" />

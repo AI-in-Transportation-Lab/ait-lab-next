@@ -199,7 +199,7 @@ async function StoryContent({ params }: Pick<PageProps<"/story/[slug]">, "params
                   key={b.url}
                   href={b.url}
                   variant={i === 0 ? "primary" : "secondary"}
-                  iconStart={ICONS[b.icon] ?? <ArrowUpRight size={18} aria-hidden="true" />}
+                  iconStart={ICONS[b.icon] ?? <ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
                 >
                   {b.text}
                 </Button>

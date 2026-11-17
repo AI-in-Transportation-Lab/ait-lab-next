@@ -9,6 +9,7 @@ import { SiteSearch } from "@/components/search/site-search";
 import { isActive, primaryLinks, researchMenu, resourcesMenu } from "./nav-data";
 import { contactEmail } from "@/lib/seo/site";
 import { cn } from "@/lib/cn";
+import { TextLink } from "@/components/ui/text-link";
 
 /**
  * Full-screen dark menu for screens below 1024px, with big display-type links. Built on <dialog> opened
@@ -110,9 +111,9 @@ export function MobileMenu({ pathname }: { pathname: string | null }) {
             </ul>
           </nav>
           <div className="flex items-center justify-between gap-4 border-t border-line py-4">
-            <a href={`mailto:${contactEmail}`} className="min-h-11 content-center text-small text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink">
+            <TextLink href={`mailto:${contactEmail}`} className="min-h-11 content-center text-small">
               {contactEmail}
-            </a>
+            </TextLink>
             <ThemeToggle />
           </div>
         </div>

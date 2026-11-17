@@ -34,7 +34,7 @@ export function ScheduleList({ days }: { days: TrbamDay[] }) {
   return (
     <>
       <FilterBar
-        className="mb-10"
+        className="mb-6"
         {...scheduleFilters(days)}
         summary={shown === total ? `${total} papers` : `${shown} of ${total} papers`}
       />

@@ -63,7 +63,7 @@ export function ScheduleView({ days }: { days: TrbamDay[] }) {
     return (
       <EmptyState
         title="No papers match these filters"
-        description="Clear the day or the search to see all papers."
+        description="Clear a filter or shorten the search to see more."
         action={
           <Button href="/trbam2026" variant="secondary">
             Clear filters

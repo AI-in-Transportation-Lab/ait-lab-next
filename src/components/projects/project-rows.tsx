@@ -74,7 +74,7 @@ export function ProjectRowsHeader({ sort, onSort }: { sort?: string; onSort?: (v
                     type="button"
                     onClick={() => onSort(dir ? (dir === "asc" ? c.desc : c.asc) : c.first === "asc" ? c.asc : c.desc)}
                     className={cn(
-                      "-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded px-2 text-meta font-medium transition-colors duration-150 ease-road hover:bg-surface hover:text-ink active:translate-y-px",
+                      "-ml-2 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded px-2 text-meta font-medium transition-colors duration-150 ease-road hover:bg-surface hover:text-ink active:translate-y-px",
                       dir ? "text-ink" : "text-ink-3",
                     )}
                   >

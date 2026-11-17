@@ -22,7 +22,7 @@ export function ThesisEntry({ thesis, priority }: { thesis: Thesis; priority?: b
   return (
     <article
       aria-labelledby={`thesis-${thesis.slug}`}
-      className="grid gap-x-12 gap-y-8 border-t border-line py-12 first:border-t-0 first:pt-0 md:py-16 lg:grid-cols-12 lg:items-center"
+      className="grid gap-x-12 gap-y-8 border-t border-line py-12 first:border-t-0 first:pt-0 md:py-16 md:first:pt-0 lg:grid-cols-12 lg:items-center"
     >
       <div className="lg:col-span-5">
         <Figure

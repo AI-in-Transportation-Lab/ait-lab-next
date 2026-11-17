@@ -52,10 +52,10 @@ export function ToolsExplorer({ tools, config }: { tools: ToolItem[]; config: To
       ) : (
         <EmptyState
           title="No tools match these filters"
-          description="Try fewer words in the search, or clear a filter."
+          description="Clear a filter or shorten the search to see more."
           action={
             <Button variant="secondary" href="/tools">
-              Reset filters
+              Clear filters
             </Button>
           }
         />

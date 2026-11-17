@@ -19,7 +19,7 @@ const VISIBLE_PROJECTS = 6;
 export type AreaPaper = Pick<Publication, "id" | "title" | "url" | "venue" | "year">;
 
 /** Whole-card link. The ring sits inside the card edge because Card clips overflow. */
-const CARD_LINK = "focus-visible:shadow-none focus-visible:outline-none after:absolute after:inset-0 after:rounded focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_2px_var(--paint)]";
+const CARD_LINK = "focus-visible:shadow-none focus-visible:outline-none after:absolute after:inset-0 after:rounded focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]";
 
 function ProjectTile({ project }: { project: Project }) {
   return (

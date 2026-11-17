@@ -11,10 +11,11 @@ import { TextLink } from "@/components/ui/text-link";
 import { PersonLinkIcons, getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
 import { WorkWithLab } from "@/components/about/work-with-lab";
 import { books, interview, ownWords, pullQuote } from "@/components/about/content";
+import { publicFileSize } from "@/components/theses/file-size";
 import { getDirector } from "@/lib/data/team";
 import { breadcrumbList, person } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { ArrowUpRight, FilePdf } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Dr. Das",
@@ -25,6 +26,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function AboutPage() {
   const d = getDirector();
+  const cvSize = publicFileSize("/DasCV.pdf");
   const links = getPersonLinks(d);
   const sameAs = [...links.filter((l) => l.external).map((l) => l.href), ...getPersonWebsites(d)];
   const crumbs = [{ name: "About", path: "/about" }];
@@ -65,9 +67,9 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button
                   href="/DasCV.pdf"
-                  iconStart={<FilePdf size={18} weight="bold" aria-hidden="true" />}
+                  iconStart={<DownloadSimple size={20} weight="bold" aria-hidden="true" />}
                 >
-                  Curriculum vitae
+                  Curriculum vitae (PDF{cvSize ? `, ${cvSize}` : ""})
                 </Button>
                 <PersonLinkIcons person={d} />
               </div>

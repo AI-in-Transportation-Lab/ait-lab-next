@@ -67,11 +67,12 @@ export default function CreditsPage() {
       <PageHeader title="Credits" />
 
       <Block id="website" title="The website">
+        <div className="border-t-2 border-line-strong">
         <a
           href="https://gaurabchhetri.com.np"
           target="_blank"
           rel="noopener noreferrer"
-          className="group/dev -mx-3 flex min-h-20 items-center justify-between gap-6 rounded border-y border-line px-3 py-4 transition-colors duration-150 ease-road hover:bg-surface"
+          className="group/dev flex min-h-20 items-center justify-between gap-6 rounded border-b border-line px-0 py-4 transition-colors duration-150 ease-road hover:bg-surface md:px-3 focus-visible:[outline-offset:-2px] focus-visible:shadow-[inset_0_0_0_4px_var(--paint)]"
         >
           <span className="min-w-0">
             <span className="block type-h2-md text-ink">Gaurab Chhetri</span>
@@ -85,6 +86,7 @@ export default function CreditsPage() {
           />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
+        </div>
       </Block>
 
       <Block id="models" title="3D models" tone="surface">
@@ -94,7 +96,7 @@ export default function CreditsPage() {
           nothing else was changed. The road, signs, terrain and buildings are drawn in code, and the Interstate shield
           follows the public-domain federal design.
         </p>
-        <ul className="mt-8 border-t border-line">
+        <ul className="mt-8 border-t-2 border-line-strong">
           {models.map((m) => (
             <li
               key={m.href}
@@ -113,7 +115,7 @@ export default function CreditsPage() {
       </Block>
 
       <Block id="type" title="Type and icons">
-        <ul className="border-t border-line">
+        <ul className="border-t-2 border-line-strong">
           {assets.map((a) => (
             <li
               key={a.name}

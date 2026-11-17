@@ -67,10 +67,10 @@ export function ProjectsExplorer({ projects, config }: { projects: ProjectListIt
       ) : (
         <EmptyState
           title="No projects match these filters"
-          description="Try fewer words in the search, or clear a filter."
+          description="Clear a filter or shorten the search to see more."
           action={
             <Button variant="secondary" href="/projects">
-              Reset filters
+              Clear filters
             </Button>
           }
         />

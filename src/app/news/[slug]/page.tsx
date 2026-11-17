@@ -146,7 +146,7 @@ async function Article({ params }: Pick<PageProps<"/news/[slug]">, "params">) {
                       key={a.url}
                       href={a.url}
                       variant="secondary"
-                      iconStart={<DownloadSimple size={18} weight="bold" aria-hidden="true" />}
+                      iconStart={<DownloadSimple size={20} weight="bold" aria-hidden="true" />}
                     >
                       {a.label} ({ext}
                       {size ? `, ${size}` : ""})

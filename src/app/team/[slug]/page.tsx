@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Globe } from "@phosphor-icons/react/dist/ssr";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -188,13 +187,10 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
             <h2 id="others-h2" className="type-h3 text-ink">
               {p.kind === "fellow" ? "Other fellows" : "Other members"}
             </h2>
-            <Link
-              href="/team"
-              className="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-ink underline decoration-paint-ink/60 decoration-2 underline-offset-4 hover:[text-decoration-style:dashed]"
-            >
+            <TextLink href="/team" className="inline-flex min-h-11 items-center gap-2">
               <ArrowLeft size={16} weight="bold" aria-hidden="true" />
               Back to the team
-            </Link>
+            </TextLink>
           </div>
           <OtherPeople person={p} />
         </Container>

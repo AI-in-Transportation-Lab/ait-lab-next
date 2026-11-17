@@ -18,7 +18,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const rowClass =
-  "group/row flex min-h-20 items-center justify-between gap-6 rounded border-b border-line px-3 py-4 transition-colors duration-150 ease-road hover:bg-surface";
+  "group/row flex min-h-20 items-center justify-between gap-6 rounded border-b border-line px-0 py-4 transition-colors duration-150 ease-road hover:bg-surface md:px-3 " +
+  "focus-visible:[outline-offset:-2px] focus-visible:shadow-[inset_0_0_0_4px_var(--paint)]";
 
 export default function ReportsPage() {
   const reports = getAnnualReports();
@@ -35,7 +36,7 @@ export default function ReportsPage() {
             <h2 id="reports-h2" className="type-h2 text-ink lg:col-span-4">
               Annual reports
             </h2>
-            <ul className="border-t border-line lg:col-span-8">
+            <ul className="border-t-2 border-line-strong lg:col-span-8">
               {reports.map((r) => (
                 <li key={r.year}>
                   <a href={r.href} className={rowClass}>
@@ -66,7 +67,7 @@ export default function ReportsPage() {
             <h2 id="schedules-h2" className="type-h2 text-ink lg:col-span-4">
               Conference schedules
             </h2>
-            <ul className="border-t border-line lg:col-span-8">
+            <ul className="border-t-2 border-line-strong lg:col-span-8">
               {schedules.map((s) => (
                 <li key={s.href}>
                   <Link href={s.href} className={cn(rowClass, "hover:bg-raised")}>
@@ -78,7 +79,7 @@ export default function ReportsPage() {
                       size={28}
                       weight="bold"
                       aria-hidden="true"
-                      className="shrink-0 text-ink transition-transform duration-150 ease-road group-hover/row:translate-x-1 motion-reduce:transition-none"
+                      className="shrink-0 text-ink transition-transform duration-150 ease-road group-hover/row:translate-x-0.5 motion-reduce:transition-none"
                     />
                   </Link>
                 </li>

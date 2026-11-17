@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, type MouseEvent, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -20,6 +20,7 @@ import {
   X,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
+import { Button } from "@/components/ui/button";
 import { RouteShield } from "@/components/ui/route-shield";
 import { cn } from "@/lib/cn";
 import { loadIndex } from "@/lib/search/client";
@@ -358,13 +359,9 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
           {error ? (
             <div className="px-4 py-10 text-center">
               <p className="text-ink">The search index did not load.</p>
-              <button
-                type="button"
-                onClick={load}
-                className="mt-4 inline-flex h-10 items-center rounded border border-line-strong px-4 text-[15px] text-ink hover:border-ink"
-              >
+              <Button variant="secondary" onClick={load} className="mt-4">
                 Try again
-              </button>
+              </Button>
             </div>
           ) : null}
 
@@ -377,20 +374,20 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                   ["Projects", "/projects"],
                   ["Publications", "/publications"],
                 ].map(([label, href]) => (
-                  <a
+                  <Button
                     key={href}
-                    href={href}
-                    onClick={(e) => {
+                    variant="secondary"
+                    href={href!}
+                    iconEnd={<ArrowRight size={18} weight="bold" aria-hidden="true" />}
+                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
                       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                       e.preventDefault();
                       router.push(href!);
                       onClose();
                     }}
-                    className="inline-flex h-10 items-center gap-1.5 rounded border border-line-strong px-4 text-[15px] text-ink hover:border-ink"
                   >
                     {label}
-                    <ArrowRight size={14} weight="bold" aria-hidden="true" />
-                  </a>
+                  </Button>
                 ))}
               </div>
             </div>
