@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, siteName } from "./site";
+import { absoluteUrl, siteName, siteNoindex } from "./site";
 
 export type BuildMetadataInput = {
   /** Page title. The root layout template adds " · AIT Lab". */
@@ -64,7 +64,7 @@ export function buildMetadata({
     title: shortTitle,
     description,
     alternates: { canonical: url },
-    robots: noindex ? { index: false, follow: false } : undefined,
+    robots: noindex || siteNoindex ? { index: false, follow: false } : undefined,
     openGraph: {
       title,
       description,

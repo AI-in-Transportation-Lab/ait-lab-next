@@ -10,7 +10,7 @@ import { INTRO_GATE_SCRIPT } from "@/components/home/intro-gate";
 import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/ui/json-ld";
 import { organization } from "@/lib/seo/jsonld";
-import { siteDescription, siteName, siteUrl } from "@/lib/seo/site";
+import { siteDescription, siteName, siteUrl, siteNoindex } from "@/lib/seo/site";
 
 const overpass = Overpass({
   variable: "--font-overpass",
@@ -40,6 +40,7 @@ export const metadata: Metadata = {
   applicationName: siteName,
   openGraph: { siteName, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
+  ...(siteNoindex ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = {

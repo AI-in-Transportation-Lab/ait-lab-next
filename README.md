@@ -22,7 +22,16 @@ Set the production address with one environment variable. It is used for canonic
 NEXT_PUBLIC_SITE_URL=https://your-domain.example
 ```
 
-Without it the site uses `https://ait-lab.vercel.app`.
+Without it, a Vercel deployment uses its own Vercel address, and anywhere else the site uses `https://ait-lab.vercel.app`.
+
+## Deploy
+
+The site deploys to Vercel as a standard Next.js project: import the repository (or run `vercel` in this folder), keep the detected framework settings, and deploy. No other configuration is needed.
+
+| Environment variable | When to set it |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Once the real domain is ready, for example `https://aitlab.txstate.edu`. |
+| `SITE_NOINDEX=1` | On trial or preview deployments you share for feedback. It tells search engines to skip the whole site, so a trial never competes with the live one. Remove it for the real launch. |
 
 ## Update content
 

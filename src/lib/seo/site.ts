@@ -1,6 +1,18 @@
 /** Site-wide constants. One place to change the domain, name and contact. */
 
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ait-lab.vercel.app";
+// The site's own address, for canonical URLs, the sitemap, social cards and structured data.
+// 1. NEXT_PUBLIC_SITE_URL when set (the real domain).
+// 2. On Vercel, the project's production domain, or else this deployment's own URL (both set by Vercel).
+// 3. Otherwise the current public site.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const rawUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "https://ait-lab.vercel.app");
+
+/**
+ * Keep the whole site out of search engines (robots.txt disallows everything and every page says noindex).
+ * Set SITE_NOINDEX=1 on trial or preview deployments so they never compete with the live site.
+ */
+export const siteNoindex = process.env.SITE_NOINDEX === "1";
 
 /** Production origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL to change it. */
 export const siteUrl = rawUrl.replace(/\/+$/, "");
