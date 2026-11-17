@@ -1,0 +1,132 @@
+/*
+ * Design tokens for the AIT Lab site, v2 "Highway at night".
+ * Raw values live on :root (light, "daylight concrete") and .dark (night, the default).
+ * Tailwind reads them through `@theme inline`, so bg-bg, text-ink, bg-sign etc. follow the theme.
+ * Contrast ratios for every pair are in DESIGN.md.
+ */
+
+:root {
+  color-scheme: light;
+  --bg: #efeeea;
+  --surface: #f8f7f4;
+  --raised: #ffffff;
+  --ink: #101113;
+  --ink-2: #43474d;
+  --ink-3: #5a5f67;
+  --line: rgb(16 17 19 / 0.12);
+  /* Control borders: 3:1 against every surface. */
+  --line-strong: #80858c;
+  --paint: #ffc72c;
+  --paint-hover: #ffd75e;
+  --on-paint: #101113;
+  --paint-ink: #7a5b00;
+  --sign: #006b4c;
+  --sign-hover: #007a56;
+  --sign-ink: #ffffff;
+  --ongoing: #1f6b3a;
+  --completed: #43474d;
+  --menu-shadow: 0 8px 24px rgb(16 17 19 / 0.14);
+  --selection: #ffc72c;
+  --selection-ink: #101113;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0c0d0f;
+  --surface: #15171a;
+  --raised: #1e2024;
+  --ink: #f3f2ed;
+  --ink-2: #b3b6bb;
+  --ink-3: #868b93;
+  --line: rgb(243 242 237 / 0.09);
+  --line-strong: #6b7078;
+  --paint: #ffc72c;
+  --paint-hover: #ffd75e;
+  --on-paint: #101113;
+  --paint-ink: #ffc72c;
+  --sign: #00694a;
+  --sign-hover: #00785a;
+  --sign-ink: #ffffff;
+  --ongoing: #6fcf8f;
+  --completed: #b3b6bb;
+  --menu-shadow: none;
+  --selection: #ffc72c;
+  --selection-ink: #101113;
+}
+
+/* Inside a green band (Section tone="sign") every text role is re-pointed at the sign. */
+.sign-scope {
+  --bg: #006b4c;
+  --surface: #005c41;
+  --raised: #004d36;
+  --ink: #ffffff;
+  --ink-2: #e2f0ea;
+  --ink-3: #cfe4da;
+  --line: rgb(255 255 255 / 0.28);
+  --line-strong: rgb(255 255 255 / 0.7);
+  --paint-ink: #ffc72c;
+  background-color: var(--sign);
+  color: var(--sign-ink);
+}
+
+@theme inline {
+  /* Only our palette exists. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-paint: var(--paint);
+  --color-paint-hover: var(--paint-hover);
+  --color-on-paint: var(--on-paint);
+  --color-paint-ink: var(--paint-ink);
+  --color-sign: var(--sign);
+  --color-sign-hover: var(--sign-hover);
+  --color-sign-ink: var(--sign-ink);
+  --color-ongoing: var(--ongoing);
+  --color-completed: var(--completed);
+
+  --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Chrome radius is 4px. Guide signs use rounded-sign (14px). Pills use rounded-full. */
+  --radius-xs: 4px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+  --radius-4xl: 4px;
+  --radius-sign: 14px;
+
+  --shadow-*: initial;
+  --shadow-menu: var(--menu-shadow);
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-road: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 150ms;
+
+  /* Body-side scale. Display type is in the type-* utilities in globals.css. */
+  --text-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-meta: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
+  --text-meta--line-height: 1.5;
+
+  --breakpoint-xs: 30rem;
+  --container-page: 1360px;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
