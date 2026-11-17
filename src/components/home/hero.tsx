@@ -1,9 +1,8 @@
 import { ArrowDown, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import Link from "next/link";
+import { TextLink } from "@/components/ui/text-link";
 import { getSponsors } from "@/lib/data/projects";
-import { getResearchAreas } from "@/lib/research-areas";
 import { HeroSequence } from "./hero-sequence";
 
 /** Lines rise out of a mask. Transform only, so the text is in the HTML and visible without JS. */
@@ -58,54 +57,39 @@ function Welcome() {
 }
 
 function Study() {
-  const areas = getResearchAreas();
   return (
     <Container className="w-full">
       <div className="max-w-[44rem]">
         <h2 className="type-h1 text-ink">The whole system, not just the crash</h2>
         <p className="type-lead mt-5 max-w-[42ch] text-ink-2">
-          Safety lives in every part of transportation: how people travel, how networks are designed, how vehicles
-          are changing. Our research follows it there.
+          Safety lives in every part of transportation: how people walk and bike, how networks are designed, where
+          rail meets the road, how vehicles are changing. Our research follows it there.
         </p>
-        <ul className="mt-6 flex max-w-[40rem] flex-wrap gap-2">
-          {areas.map((a) => (
-            <li key={a.slug}>
-              <Link
-                href={`/research#${a.slug}`}
-                className="inline-flex min-h-10 items-center rounded border-2 border-line-strong px-3.5 text-[15px] font-semibold leading-none text-ink transition-colors duration-150 hover:border-ink hover:bg-line"
-              >
-                {a.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <TextLink href="/research" className="mt-6 inline-flex text-body">
+          Explore the research
+        </TextLink>
       </div>
     </Container>
   );
 }
 
 function Partners() {
-  const sponsors = getSponsors()
+  // The three largest sponsors by number of funded projects, from the data (today TxDOT, FHWA and NCHRP).
+  const [first, second, third] = getSponsors()
     .filter((s) => s.key !== "other")
-    .slice(0, 6);
+    .slice(0, 3)
+    .map((s) => s.name);
   return (
     <Container className="w-full">
       <div className="max-w-[40rem]">
         <h2 className="type-h1 text-ink">Funded by the agencies that run the network</h2>
-        <p className="type-lead mt-5 max-w-[40ch] text-ink-2">
-          From Texas corridors to national research programs, the people responsible for how we travel bring us
-          their questions.
+        <p className="type-lead mt-5 max-w-[42ch] text-ink-2">
+          From {first} and {second} to {third} and national research programs, the people responsible for how we
+          travel bring us their questions.
         </p>
-        <ul className="mt-6 flex flex-wrap gap-2">
-          {sponsors.map((s) => (
-            <li
-              key={s.key}
-              className="rounded border-2 border-line-strong px-3.5 py-2 text-[15px] font-semibold leading-none text-ink"
-            >
-              {s.name}
-            </li>
-          ))}
-        </ul>
+        <TextLink href="/projects" className="mt-6 inline-flex text-body">
+          See the funded projects
+        </TextLink>
       </div>
     </Container>
   );
