@@ -4,6 +4,19 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: false,
+  // The social card renderer reads public/images at runtime, and that dynamic path makes the tracer copy all of
+  // public/ into every server function. The downloads (theses, reports, 200+ MB) and 3D models are never read on
+  // the server, so keep them out: otherwise each function is too large to share, Vercel deploys one per route,
+  // and a Hobby deployment fails its 12-function limit. File sizes come from src/data/public-file-sizes.json.
+  outputFileTracingExcludes: {
+    "*": [
+      "public/theses/**",
+      "public/annual_report/**",
+      "public/models/**",
+      "public/brand/**",
+      "public/**/*.{pdf,doc,docx,ppt,pptx,xls,xlsx,zip}",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
