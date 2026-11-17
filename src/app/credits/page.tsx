@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
+import { TextLink } from "@/components/ui/text-link";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbList } from "@/lib/seo/jsonld";
 
@@ -43,18 +44,6 @@ const assets: { name: string; by: string; href: string; license: string; license
   { name: "Phosphor Icons", by: "Helena Zhang and Tobias Fried", href: "https://phosphoricons.com/", license: "MIT", licenseHref: "https://github.com/phosphor-icons/homepage/blob/master/LICENSE" },
   { name: "Simple Icons (ORCID, ResearchGate, Google Scholar marks)", by: "Simple Icons contributors", href: "https://simpleicons.org/", license: "CC0", licenseHref: CC0 },
 ];
-
-const link =
-  "underline decoration-line-strong decoration-2 underline-offset-4 transition-colors duration-150 ease-road hover:text-ink hover:decoration-paint-ink";
-
-function Ext({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
 
 function Block({ id, title, children, tone }: { id: string; title: string; children: ReactNode; tone?: "surface" }) {
   return (
@@ -101,7 +90,7 @@ export default function CreditsPage() {
       <Block id="models" title="3D models" tone="surface">
         <p className="max-w-[65ch] text-body text-ink-2">
           The vehicles, streetlights, trees and rocks on the home page come from{" "}
-          <Ext href="https://poly.pizza">Poly Pizza</Ext>. They were resized, recolored for Central Texas and compressed;
+          <TextLink href="https://poly.pizza">Poly Pizza</TextLink>. They were resized, recolored for Central Texas and compressed;
           nothing else was changed. The road, signs, terrain and buildings are drawn in code, and the Interstate shield
           follows the public-domain federal design.
         </p>
@@ -112,11 +101,11 @@ export default function CreditsPage() {
               className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem]"
             >
               <span className="min-w-0 font-semibold text-ink">
-                <Ext href={m.href}>{m.title}</Ext>
+                <TextLink href={m.href}>{m.title}</TextLink>
               </span>
               <span className="meta col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">by {m.author}</span>
               <span className="meta row-span-2 text-right sm:row-span-1">
-                <Ext href={m.license === "CC0" ? CC0 : CC_BY}>{m.license}</Ext>
+                <TextLink href={m.license === "CC0" ? CC0 : CC_BY}>{m.license}</TextLink>
               </span>
             </li>
           ))}
@@ -132,12 +121,12 @@ export default function CreditsPage() {
             >
               <span className="min-w-0">
                 <span className="block font-semibold text-ink">
-                  <Ext href={a.href}>{a.name}</Ext>
+                  <TextLink href={a.href}>{a.name}</TextLink>
                 </span>
                 <span className="meta block">by {a.by}</span>
               </span>
               <span className="meta text-right">
-                <Ext href={a.licenseHref}>{a.license}</Ext>
+                <TextLink href={a.licenseHref}>{a.license}</TextLink>
               </span>
             </li>
           ))}

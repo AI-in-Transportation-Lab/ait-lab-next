@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Logo } from "./logo";
+import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { isFileHref } from "@/lib/links";
 import { address, contactEmail, copyrightYear, socialLinks, universityName, universityUrl } from "@/lib/seo/site";
@@ -216,15 +217,9 @@ export function SiteFooter() {
           </Link>
           <p className="meta">
             &copy; {copyrightYear} AIT Lab,{" "}
-            <a
-              href={universityUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whitespace-nowrap underline decoration-line-strong underline-offset-2 transition-colors duration-150 ease-road hover:text-ink hover:decoration-paint-ink"
-            >
+            <TextLink href={universityUrl} className="whitespace-nowrap">
               {universityName}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </TextLink>
           </p>
         </div>
         <nav aria-label="Social">
@@ -243,24 +238,15 @@ export function SiteFooter() {
         {/* /credits carries the attribution the CC BY 3.0 models in the home scene require (public/models/LICENSE.md). */}
         <p className="meta w-full text-ink-3">
           Designed and built by{" "}
-          <a
-            href="https://gaurabchhetri.com.np"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap underline decoration-line-strong underline-offset-2 transition-colors duration-150 ease-road hover:text-ink hover:decoration-paint-ink"
-          >
+          <TextLink href="https://gaurabchhetri.com.np" className="whitespace-nowrap">
             Gaurab Chhetri
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          </TextLink>
           <span aria-hidden="true" className="mx-2">
             ·
           </span>
-          <Link
-            href="/credits"
-            className="whitespace-nowrap underline decoration-line-strong underline-offset-2 transition-colors duration-150 ease-road hover:text-ink hover:decoration-paint-ink"
-          >
+          <TextLink href="/credits" className="whitespace-nowrap">
             3D credits
-          </Link>
+          </TextLink>
         </p>
       </div>
     </footer>
