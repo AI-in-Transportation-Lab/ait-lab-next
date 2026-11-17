@@ -25,18 +25,18 @@ function Welcome() {
         <h1
           id="hero-title"
           style={{ fontSize: "clamp(52px, min(7.6vw, 14dvh), 136px)" }}
-          className="type-hero max-w-[9ch] text-ink sm:max-w-[12ch] md:max-w-none"
+          className="type-hero text-ink"
         >
           <span className="hero-line block overflow-hidden pb-[0.06em]">
-            <span style={{ animationDelay: "60ms" }}>AI for every mile</span>
+            <span style={{ animationDelay: "60ms" }}>AI for every</span>
           </span>
           <span className="hero-line block overflow-hidden pb-[0.06em]">
-            <span style={{ animationDelay: "160ms" }}>of the road</span>
+            <span style={{ animationDelay: "160ms" }}>way we move</span>
           </span>
         </h1>
         <p className="hero-up type-lead mt-5 max-w-[40ch] text-ink-2" style={{ animationDelay: "380ms" }}>
-          At Texas State University, we turn transportation data into evidence that helps agencies build safer,
-          smarter roads.
+          At Texas State University, we turn data into evidence that helps agencies make the whole transportation
+          system safer.
         </p>
         <div className="hero-up mt-6 flex flex-wrap gap-3" style={{ animationDelay: "480ms" }}>
           <Button href="/projects" size="lg" iconEnd={<ArrowRight size={20} weight="bold" aria-hidden="true" />}>
@@ -62,10 +62,10 @@ function Study() {
   return (
     <Container className="w-full">
       <div className="max-w-[44rem]">
-        <h2 className="type-h1 text-ink">The whole road, not just the crash</h2>
+        <h2 className="type-h1 text-ink">The whole system, not just the crash</h2>
         <p className="type-lead mt-5 max-w-[42ch] text-ink-2">
-          Safety lives in every part of the system: how people travel, how roads are designed, how vehicles are
-          changing. Our research follows it there.
+          Safety lives in every part of transportation: how people travel, how networks are designed, how vehicles
+          are changing. Our research follows it there.
         </p>
         <ul className="mt-6 flex max-w-[40rem] flex-wrap gap-2">
           {areas.map((a) => (
@@ -91,9 +91,9 @@ function Partners() {
   return (
     <Container className="w-full">
       <div className="max-w-[40rem]">
-        <h2 className="type-h1 text-ink">Funded by the agencies that run the roads</h2>
+        <h2 className="type-h1 text-ink">Funded by the agencies that run the network</h2>
         <p className="type-lead mt-5 max-w-[40ch] text-ink-2">
-          From Texas corridors to national research programs, the people responsible for the network bring us
+          From Texas corridors to national research programs, the people responsible for how we travel bring us
           their questions.
         </p>
         <ul className="mt-6 flex flex-wrap gap-2">
@@ -118,7 +118,7 @@ function Invite() {
         <h2 className="type-h1 text-ink">Built to leave the lab</h2>
         <p className="type-lead mt-5 max-w-[40ch] text-ink-2">
           Every project ends in something people can use: tools, guidance and published research. Start with the
-          work on the road now.
+          work under way now.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button href="/projects" size="lg" iconEnd={<ArrowRight size={20} weight="bold" aria-hidden="true" />}>

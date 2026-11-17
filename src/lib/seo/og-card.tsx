@@ -470,8 +470,8 @@ export async function renderHomeCard() {
           color: INK,
         }}
       >
-        <div style={{ display: "flex" }}>AI for every mile</div>
-        <div style={{ display: "flex" }}>of the road</div>
+        <div style={{ display: "flex" }}>AI for every</div>
+        <div style={{ display: "flex" }}>way we move</div>
       </div>
       <div style={{ position: "absolute", left: PAD, bottom: 56, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", marginBottom: 26 }}>

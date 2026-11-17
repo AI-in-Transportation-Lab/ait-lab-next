@@ -15,7 +15,7 @@ export const universityName = "Texas State University";
 export const contactEmail = "subasish@txstate.edu";
 
 export const siteDescription =
-  "The Artificial Intelligence in Transportation Lab at Texas State University uses AI and statistics on transportation data to make roads safer and travel better.";
+  "The Artificial Intelligence in Transportation Lab at Texas State University uses AI and statistics on transportation data to make the whole transportation system safer.";
 
 export const address = {
   lines: [
