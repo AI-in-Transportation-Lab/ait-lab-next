@@ -1,0 +1,14 @@
+{
+  "annualReports": [
+    { "year": 2025, "pdf": "/annual_report/2025.pdf" }
+  ],
+  "eventSchedules": [
+    {
+      "name": "Transportation Research Board Annual Meeting 2026",
+      "shortName": "TRBAM 2026",
+      "year": 2026,
+      "page": "/trbam2026",
+      "pdf": "/trbam2026schedule.pdf"
+    }
+  ]
+}
