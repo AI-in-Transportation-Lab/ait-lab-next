@@ -9,9 +9,9 @@ import { ToolsSection } from "@/components/home/tools-section";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Crash research at Texas State University",
+  title: "AI in Transportation Lab at Texas State University",
   description:
-    "The AIT Lab at Texas State University applies AI and statistics to crash data for transportation agencies. Browse our projects, tools, research areas, people and news.",
+    "The AIT Lab at Texas State University uses AI and statistics to make transportation safer, from roadway design and speed to pedestrians and automated vehicles.",
   path: "/",
 });
 

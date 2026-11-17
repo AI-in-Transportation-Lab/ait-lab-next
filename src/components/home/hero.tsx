@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { TextLink } from "@/components/ui/text-link";
+import Link from "next/link";
 import { getSponsors } from "@/lib/data/projects";
 import { getResearchAreas } from "@/lib/research-areas";
 import { HeroSequence } from "./hero-sequence";
@@ -17,13 +17,6 @@ const RISE = `
 @media (prefers-reduced-motion: reduce) { .hero-line > span, .hero-up, .hero-nudge { animation: none; } }
 `;
 
-const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-
-function andList(items: string[]) {
-  if (items.length < 2) return items.join("");
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
-
 /** Chapter 1. The H1 is first in the HTML and needs no JavaScript. */
 function Welcome() {
   return (
@@ -31,19 +24,19 @@ function Welcome() {
       <div className="max-w-[64rem]">
         <h1
           id="hero-title"
-          style={{ fontSize: "clamp(56px, min(9vw, 15dvh), 148px)" }}
+          style={{ fontSize: "clamp(52px, min(7.6vw, 14dvh), 136px)" }}
           className="type-hero max-w-[9ch] text-ink sm:max-w-[12ch] md:max-w-none"
         >
           <span className="hero-line block overflow-hidden pb-[0.06em]">
-            <span style={{ animationDelay: "60ms" }}>We study why</span>
+            <span style={{ animationDelay: "60ms" }}>AI for every mile</span>
           </span>
           <span className="hero-line block overflow-hidden pb-[0.06em]">
-            <span style={{ animationDelay: "160ms" }}>crashes happen</span>
+            <span style={{ animationDelay: "160ms" }}>of the road</span>
           </span>
         </h1>
         <p className="hero-up type-lead mt-5 max-w-[40ch] text-ink-2" style={{ animationDelay: "380ms" }}>
-          We are a Texas State University lab that applies AI and statistics to crash data, mostly for
-          transportation agencies.
+          At Texas State University, we turn transportation data into evidence that helps agencies build safer,
+          smarter roads.
         </p>
         <div className="hero-up mt-6 flex flex-wrap gap-3" style={{ animationDelay: "480ms" }}>
           <Button href="/projects" size="lg" iconEnd={<ArrowRight size={20} weight="bold" aria-hidden="true" />}>
@@ -65,17 +58,27 @@ function Welcome() {
 }
 
 function Study() {
-  const areas = getResearchAreas().slice(0, 4).map((a) => lowerFirst(a.name));
+  const areas = getResearchAreas();
   return (
     <Container className="w-full">
-      <div className="max-w-[40rem]">
-        <h2 className="type-h1 text-ink">What we study</h2>
-        <p className="type-lead mt-5 max-w-[46ch] text-ink-2">
-          We work on {andList(areas)}.
+      <div className="max-w-[44rem]">
+        <h2 className="type-h1 text-ink">The whole road, not just the crash</h2>
+        <p className="type-lead mt-5 max-w-[42ch] text-ink-2">
+          Safety lives in every part of the system: how people travel, how roads are designed, how vehicles are
+          changing. Our research follows it there.
         </p>
-        <TextLink href="/research" className="mt-6 inline-flex text-body">
-          Explore the research
-        </TextLink>
+        <ul className="mt-6 flex max-w-[40rem] flex-wrap gap-2">
+          {areas.map((a) => (
+            <li key={a.slug}>
+              <Link
+                href={`/research#${a.slug}`}
+                className="inline-flex min-h-10 items-center rounded border-2 border-line-strong px-3.5 text-[15px] font-semibold leading-none text-ink transition-colors duration-150 hover:border-ink hover:bg-line"
+              >
+                {a.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </Container>
   );
@@ -88,9 +91,10 @@ function Partners() {
   return (
     <Container className="w-full">
       <div className="max-w-[40rem]">
-        <h2 className="type-h1 text-ink">Who we work with</h2>
+        <h2 className="type-h1 text-ink">Funded by the agencies that run the roads</h2>
         <p className="type-lead mt-5 max-w-[40ch] text-ink-2">
-          Transportation agencies and national programs fund our projects.
+          From Texas corridors to national research programs, the people responsible for the network bring us
+          their questions.
         </p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {sponsors.map((s) => (
@@ -111,9 +115,10 @@ function Invite() {
   return (
     <Container className="w-full">
       <div className="max-w-[40rem]">
-        <h2 className="type-h1 text-ink">Start with the projects</h2>
+        <h2 className="type-h1 text-ink">Built to leave the lab</h2>
         <p className="type-lead mt-5 max-w-[40ch] text-ink-2">
-          See what is on the road now, and open the tools that came out of the work.
+          Every project ends in something people can use: tools, guidance and published research. Start with the
+          work on the road now.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button href="/projects" size="lg" iconEnd={<ArrowRight size={20} weight="bold" aria-hidden="true" />}>

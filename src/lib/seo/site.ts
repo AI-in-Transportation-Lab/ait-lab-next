@@ -15,7 +15,7 @@ export const universityName = "Texas State University";
 export const contactEmail = "subasish@txstate.edu";
 
 export const siteDescription =
-  "The AIT Lab at Texas State University studies why crashes happen and how roads can be made safer, using AI and statistics on transportation data.";
+  "The Artificial Intelligence in Transportation Lab at Texas State University uses AI and statistics on transportation data to make roads safer and travel better.";
 
 export const address = {
   lines: [
