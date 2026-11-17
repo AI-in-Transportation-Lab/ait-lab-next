@@ -1,5 +1,6 @@
 import { ArrowUpRight, PlayCircle } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
+import { signFrameShapeClass } from "@/components/ui/guide-sign";
 import { Figure } from "@/components/ui/figure";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/cn";
@@ -20,7 +21,8 @@ function CodeBadge({ code }: { code: string }) {
     <p
       className={cn(
         "relative inline-flex self-start rounded-sign bg-paint px-8 py-4 font-display text-[clamp(2.25rem,1.6rem+2.8vw,4rem)] font-bold leading-none text-on-paint",
-        "before:pointer-events-none before:absolute before:inset-1.5 before:rounded-[9px] before:border-2 before:border-on-paint before:content-['']",
+        signFrameShapeClass,
+        "before:border-on-paint",
       )}
     >
       <span className="sr-only">Course code </span>

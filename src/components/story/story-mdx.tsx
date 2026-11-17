@@ -8,6 +8,7 @@ import { Figure } from "@/components/ui/figure";
 import { isExternalHref } from "@/lib/links";
 import { YouTube } from "./youtube";
 import { headingId } from "./story-utils";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 
 function StoryImage({ src, alt }: ComponentProps<"img">) {
   if (typeof src !== "string") return null;
@@ -19,7 +20,7 @@ function StoryLink({ href = "", children }: ComponentProps<"a">) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer">
         {children}
-        <span className="sr-only"> (opens in a new tab)</span>
+        <NewTabNote />
       </a>
     );
   }

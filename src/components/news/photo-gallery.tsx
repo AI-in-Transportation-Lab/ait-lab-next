@@ -127,11 +127,11 @@ export function PhotoGallery({ photos, labelledBy }: { photos: GalleryPhoto[]; l
             </div>
             <div className="flex items-center justify-between gap-4 rounded bg-raised px-4 py-2">
               <button type="button" className={iconBtn} onClick={() => step(-1)} aria-label="Previous photo">
-                <ArrowLeft size={18} aria-hidden="true" />
+                <ArrowLeft size={20} weight="bold" aria-hidden="true" />
               </button>
               <p className="min-w-0 flex-1 text-center text-small text-ink-2">{current.alt}</p>
               <button type="button" className={iconBtn} onClick={() => step(1)} aria-label="Next photo">
-                <ArrowRight size={18} aria-hidden="true" />
+                <ArrowRight size={20} weight="bold" aria-hidden="true" />
               </button>
             </div>
           </div>

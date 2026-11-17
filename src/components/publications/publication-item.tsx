@@ -1,6 +1,8 @@
 import { textLinkClass } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
-import { ArrowDown, ArrowUp, ArrowsDownUp } from "@phosphor-icons/react/dist/ssr";
+import { stretchedRowLinkClass } from "@/components/ui/card";
+import { NewTabNote } from "@/components/ui/new-tab-note";
+import { SortHead } from "@/components/ui/sort-head";
 import { COLUMN_SORTS, TYPE_LABEL, type PublicationRow, type SortColumn } from "./filters";
 
 /** One shared column template: year, paper, impact factor, citations. */
@@ -43,14 +45,10 @@ export function PublicationItem({ pub }: { pub: PublicationRow }) {
               href={pub.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(
-                textLinkClass,
-                "after:absolute after:inset-0 after:content-['']",
-                "focus-visible:shadow-none focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]",
-              )}
+              className={cn(textLinkClass, stretchedRowLinkClass)}
             >
               {pub.title}
-              <span className="sr-only"> (opens in a new tab)</span>
+              <NewTabNote />
             </a>
           ) : (
             pub.title
@@ -71,46 +69,6 @@ export function PublicationItem({ pub }: { pub: PublicationRow }) {
         <Num value={pub.citations} label="citations" />
       </p>
     </li>
-  );
-}
-
-function SortButton({
-  col,
-  sort,
-  onSort,
-  align = "left",
-}: {
-  col: SortColumn;
-  sort?: string;
-  onSort: (value: string) => void;
-  align?: "left" | "right";
-}) {
-  const c = COLUMN_SORTS[col];
-  const dir = sort === c.asc ? "asc" : sort === c.desc ? "desc" : null;
-  return (
-    <button
-      type="button"
-      onClick={() => onSort(dir ? (dir === "asc" ? c.desc : c.asc) : c.first === "asc" ? c.asc : c.desc)}
-      className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded px-2 text-meta font-medium transition-colors duration-150 ease-road hover:bg-surface hover:text-ink active:translate-y-px",
-        align === "right" ? "-mr-2" : "-ml-2",
-        dir ? "text-ink" : "text-ink-3",
-      )}
-    >
-      {c.label}
-      <span aria-hidden="true" className="inline-flex size-4 items-center justify-center">
-        {dir === "asc" ? (
-          <ArrowUp size={14} weight="bold" className="text-paint-ink" />
-        ) : dir === "desc" ? (
-          <ArrowDown size={14} weight="bold" className="text-paint-ink" />
-        ) : (
-          <ArrowsDownUp size={14} className="opacity-60" />
-        )}
-      </span>
-      <span className="sr-only">
-        {dir ? `, sorted ${dir === "asc" ? "ascending" : "descending"}. Activate to reverse.` : ". Activate to sort."}
-      </span>
-    </button>
   );
 }
 
@@ -136,7 +94,17 @@ function ListHead({ sort, onSort }: { sort?: string; onSort?: (value: string) =>
     >
       {cols.map((col) =>
         onSort ? (
-          <SortButton key={col} col={col} sort={sort} onSort={onSort} align={align} />
+          <SortHead
+            key={col}
+            label={COLUMN_SORTS[col].label}
+            dir={sort === COLUMN_SORTS[col].asc ? "asc" : sort === COLUMN_SORTS[col].desc ? "desc" : null}
+            align={align === "right" ? "end" : "start"}
+            onToggle={() => {
+              const c = COLUMN_SORTS[col];
+              const dir = sort === c.asc ? "asc" : sort === c.desc ? "desc" : null;
+              onSort(dir ? (dir === "asc" ? c.desc : c.asc) : c.first === "asc" ? c.asc : c.desc);
+            }}
+          />
         ) : (
           <span key={col} className="meta inline-flex min-h-11 items-center">
             {COLUMN_SORTS[col].label}

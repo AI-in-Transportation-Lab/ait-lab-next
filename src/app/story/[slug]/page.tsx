@@ -20,6 +20,7 @@ import { abstractDescription, apaCitation, authorsWithAffiliations, storyDoi, st
 import { getStories, getStory, getStorySlugs } from "@/lib/data/stories";
 import { breadcrumbList, scholarlyArticle } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 
 
 export function generateStaticParams() {
@@ -146,7 +147,7 @@ async function StoryContent({ params }: Pick<PageProps<"/story/[slug]">, "params
                     {a.profile ? (
                       <a href={a.profile} target="_blank" rel="noopener noreferrer" className={textLinkClass}>
                         {a.name}
-                        <span className="sr-only"> (profile, opens in a new tab)</span>
+                        <NewTabNote />
                       </a>
                     ) : (
                       a.name

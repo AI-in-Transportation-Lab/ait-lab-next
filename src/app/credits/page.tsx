@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
+import { RowLink } from "@/components/ui/row-link";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -67,26 +67,16 @@ export default function CreditsPage() {
       <PageHeader title="Credits" />
 
       <Block id="website" title="The website">
-        <div className="border-t-2 border-line-strong">
-        <a
-          href="https://gaurabchhetri.com.np"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/dev flex min-h-20 items-center justify-between gap-6 rounded border-b border-line px-0 py-4 transition-colors duration-150 ease-road hover:bg-surface md:px-3 focus-visible:[outline-offset:-2px] focus-visible:shadow-[inset_0_0_0_4px_var(--paint)]"
-        >
-          <span className="min-w-0">
-            <span className="block type-h2-md text-ink">Gaurab Chhetri</span>
-            <span className="block text-body text-ink-2">Designed and built the site</span>
-          </span>
-          <ArrowUpRight
-            size={28}
-            weight="bold"
-            aria-hidden="true"
-            className="shrink-0 text-ink transition-transform duration-150 ease-road group-hover/dev:-translate-y-0.5 group-hover/dev:translate-x-0.5 motion-reduce:transition-none"
-          />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        </div>
+        <ul className="border-t-2 border-line-strong">
+          <li>
+            <RowLink
+              href="https://gaurabchhetri.com.np"
+              icon="up-right"
+              title="Gaurab Chhetri"
+              meta={<span className="text-body text-ink-2">Designed and built the site</span>}
+            />
+          </li>
+        </ul>
       </Block>
 
       <Block id="models" title="3D models" tone="surface">

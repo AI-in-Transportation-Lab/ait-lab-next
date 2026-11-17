@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 import { BigStat } from "@/components/ui/big-stat";
-import { Card, CardFooter, CardMedia } from "@/components/ui/card";
+import { Card, CardFooter, CardMedia, stretchedLinkClass } from "@/components/ui/card";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Container } from "@/components/ui/container";
 import { RouteShield } from "@/components/ui/route-shield";
 import { Section } from "@/components/ui/section";
@@ -18,9 +19,6 @@ const VISIBLE_PROJECTS = 6;
 
 export type AreaPaper = Pick<Publication, "id" | "title" | "url" | "venue" | "year">;
 
-/** Whole-card link. The ring sits inside the card edge because Card clips overflow. */
-const CARD_LINK = "focus-visible:shadow-none focus-visible:outline-none after:absolute after:inset-0 after:rounded focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]";
-
 function ProjectTile({ project }: { project: Project }) {
   return (
     <Card as="li" interactive>
@@ -34,7 +32,7 @@ function ProjectTile({ project }: { project: Project }) {
           />
         </div>
         <h4 className="clamp-3 min-w-0 text-body font-semibold leading-snug text-ink">
-          <Link href={`/projects/${project.slug}`} className={CARD_LINK}>
+          <Link href={`/projects/${project.slug}`} className={stretchedLinkClass}>
             <span title={project.title}>{project.title}</span>
           </Link>
         </h4>
@@ -55,10 +53,10 @@ function ToolTile({ tool }: { tool: Tool }) {
           target="_blank"
           rel="noopener noreferrer"
           title={tool.title}
-          className={CARD_LINK}
+          className={stretchedLinkClass}
         >
           {tool.title}
-          <span className="sr-only"> (opens in a new tab)</span>
+          <NewTabNote />
         </a>
       </h4>
       <p className="meta mt-auto pt-2">{tool.kindLabel}</p>

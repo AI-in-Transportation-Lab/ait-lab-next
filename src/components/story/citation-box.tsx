@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { Check, Copy } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
+import { signFrameClass } from "@/components/ui/guide-sign";
+import { cn } from "@/lib/cn";
 
 type Kind = "bibtex" | "apa";
 
@@ -84,7 +86,7 @@ export function CitationBox({ bibtex, apa }: { bibtex?: string; apa: string }) {
     <section
       id="cite"
       aria-labelledby="cite-heading"
-      className="sign-scope relative scroll-mt-4 rounded-sign bg-sign px-6 py-8 text-sign-ink before:pointer-events-none before:absolute before:inset-2 before:rounded-[8px] before:border-2 before:border-sign-ink before:content-[''] sm:px-12 sm:py-12"
+      className={cn("sign-scope relative scroll-mt-4 rounded-sign bg-sign px-6 py-8 text-sign-ink sm:px-12 sm:py-12", signFrameClass)}
     >
       <div className="relative">
         <h2 id="cite-heading" className="type-h2-md text-sign-ink">

@@ -4,6 +4,8 @@ import Link from "next/link";
 import type { ElementType, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { LogoMark } from "@/components/site/logo";
+import { NewTabNote } from "@/components/ui/new-tab-note";
+import { isExternalHref } from "@/lib/links";
 
 type Aspect = "16/10" | "4/3" | "4/5" | "1/1";
 
@@ -119,26 +121,42 @@ export function CardFooter({ children, className }: { children: ReactNode; class
   return <div className={cn("mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-4", className)}>{children}</div>;
 }
 
+/**
+ * Classes that stretch a link's ::after over its positioned parent (a Card, a list row) so the whole parent is
+ * the click target, with the focus ring drawn inside the edge (the Card clips overflow, so an outside ring is cut).
+ * Rows with square corners use `stretchedRowLinkClass`; the parent must be `relative`.
+ */
+export const stretchedRowLinkClass =
+  "after:absolute after:inset-0 after:content-[''] " +
+  "focus-visible:shadow-none focus-visible:outline-none " +
+  "focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink " +
+  "focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]";
+
+/** `stretchedRowLinkClass` with the 4px card radius on the overlay. */
+export const stretchedLinkClass = stretchedRowLinkClass + " after:rounded";
+
 type CardLinkProps = {
   href: string;
   children: ReactNode;
   className?: string;
+  title?: string;
 };
 
-/** The one link of a clickable Card. Its ::after covers the card, so the whole card is the target. */
-export function CardLink({ href, children, className }: CardLinkProps) {
+/**
+ * The one link of a clickable Card. Its ::after covers the card, so the whole card is the target.
+ * External http(s) hrefs open in a new tab with a screen-reader note.
+ */
+export function CardLink({ href, children, className, title }: CardLinkProps) {
+  if (isExternalHref(href)) {
+    return (
+      <a href={href} title={title} target="_blank" rel="noopener noreferrer" className={cn(stretchedLinkClass, className)}>
+        {children}
+        <NewTabNote />
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className={cn(
-        "after:absolute after:inset-0 after:rounded",
-        "focus-visible:shadow-none focus-visible:outline-none",
-        // Drawn inside the card edge: the Card clips overflow, so an outside ring would be cut off.
-        "focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink",
-        "focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]",
-        className,
-      )}
-    >
+    <Link href={href} title={title} className={cn(stretchedLinkClass, className)}>
       {children}
     </Link>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { stretchedRowLinkClass } from "@/components/ui/card";
 import Image from "next/image";
 import { LogoMark } from "@/components/site/logo";
 import type { Story } from "@/lib/data/stories";
@@ -42,7 +43,7 @@ export function StoryRow({ story }: { story: Story }) {
         <h3 className="type-h3 mt-3 clamp-fit-3 text-ink">
           <Link
             href={`/story/${story.slug}`}
-            className="after:absolute after:inset-0 focus-visible:shadow-none focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]"
+            className={stretchedRowLinkClass}
           >
             <span title={story.title}>{story.title}</span>
           </Link>
@@ -53,7 +54,7 @@ export function StoryRow({ story }: { story: Story }) {
         <p className="clamp-fit-3 mt-3 max-w-[70ch] text-body text-ink-2">{story.abstract}</p>
         <p className="mt-auto inline-flex items-center gap-2 pt-5 text-small font-semibold text-ink">
           Read the story
-          <ArrowRight size={18} weight="bold" aria-hidden="true" className="transition-transform duration-150 ease-road group-hover:translate-x-0.5" />
+          <ArrowRight size={16} weight="bold" aria-hidden="true" className="transition-transform duration-150 ease-road group-hover:translate-x-0.5" />
         </p>
       </div>
     </li>

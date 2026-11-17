@@ -8,6 +8,8 @@ import { isFileHref } from "@/lib/links";
 import { address, contactEmail, copyrightYear, socialLinks, universityName, universityUrl } from "@/lib/seo/site";
 import { getAnnualReports, getEventSchedules } from "@/lib/data/resources";
 import { researchMenu, primaryLinks } from "./nav-data";
+import { signFrameClass } from "@/components/ui/guide-sign";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 
 /** How many reports and schedules the footer sign lists before pointing at /reports for the rest. */
 const SHOWN = 3;
@@ -43,7 +45,7 @@ function Sign({ title, label, children, last }: { title: string; label: string; 
       <div
         className={cn(
           "relative h-full rounded-sign bg-sign px-6 py-6 text-sign-ink md:px-7 md:py-7",
-          "before:pointer-events-none before:absolute before:inset-2 before:rounded-[8px] before:border-2 before:border-sign-ink before:content-['']",
+          signFrameClass,
         )}
       >
         <div className="relative flex h-full flex-col">
@@ -180,7 +182,7 @@ export function SiteFooter() {
             rel="noopener noreferrer"
             className={cn(
               "group/map relative block rounded-sign bg-sign px-6 py-6 text-sign-ink transition-colors duration-150 ease-road hover:bg-sign-hover sm:px-8 lg:col-span-6 lg:col-start-7 xl:col-span-5 xl:col-start-8",
-              "before:pointer-events-none before:absolute before:inset-2 before:rounded-[8px] before:border-2 before:border-sign-ink before:content-['']",
+              signFrameClass,
               "focus-visible:outline-[#f3f2ed]",
             )}
           >
@@ -203,8 +205,9 @@ export function SiteFooter() {
               />
             </span>
             <span className="sr-only">
-              {address.lines[0]}, on the map (opens in a new tab)
+              {address.lines[0]}, on the map
             </span>
+            <NewTabNote />
           </a>
         </div>
       </div>
@@ -229,7 +232,7 @@ export function SiteFooter() {
                 <a href={s.href} target="_blank" rel="noopener noreferrer" className={cn(edgeLink, "font-mono text-meta")}>
                   {s.name}
                   <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <NewTabNote />
                 </a>
               </li>
             ))}

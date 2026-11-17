@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { stretchedRowLinkClass } from "@/components/ui/card";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
@@ -64,7 +66,7 @@ export function NewsSection() {
                 <h3 id="news-lead" className="type-h2-md mt-3 text-ink">
                   <Link
                     href={`/news/${lead.slug}`}
-                    className="after:absolute after:inset-0 focus-visible:shadow-none focus-visible:outline-none focus-visible:after:shadow-[0_0_0_2px_var(--paint)] focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ink"
+                    className={stretchedRowLinkClass}
                   >
                     {lead.headline ?? lead.description}
                   </Link>
@@ -104,7 +106,7 @@ export function NewsSection() {
                       className={`group/item block rounded transition-colors duration-150 ease-road hover:bg-surface ${ROW} lg:-mx-3 lg:px-3`}
                     >
                       {inner}
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      <NewTabNote />
                     </a>
                   ) : (
                     <div className={ROW}>{inner}</div>

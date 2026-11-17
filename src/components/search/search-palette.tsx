@@ -459,7 +459,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                               ) : null}
                             </span>
                             {e.external ? (
-                              <ArrowUpRight size={16} weight="bold" aria-hidden="true" className="shrink-0 text-ink-3" />
+                              <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="shrink-0 text-ink-3" />
                             ) : isActive ? (
                               <span aria-hidden="true" className="hidden shrink-0 sm:block">
                                 <Keycap>{"↵"}</Keycap>

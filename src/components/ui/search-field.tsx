@@ -46,6 +46,7 @@ export function SearchField({ label, value, onChange, placeholder, name, shortcu
         className={cn(
           "h-12 w-full rounded border-2 border-line-strong bg-surface pl-12 pr-12 text-[15px] text-ink",
           "placeholder:text-ink-3 hover:border-ink focus:border-ink",
+          "transition-[border-color,color] duration-150 ease-road",
           "[&::-webkit-search-cancel-button]:hidden",
         )}
       />
@@ -57,7 +58,7 @@ export function SearchField({ label, value, onChange, placeholder, name, shortcu
             ref.current?.focus();
           }}
           aria-label="Clear search"
-          className="absolute right-1 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded text-ink-2 hover:text-ink"
+          className="absolute right-1 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded text-ink-2 transition-[border-color,color] duration-150 ease-road hover:text-ink"
         >
           <X size={18} weight="bold" aria-hidden="true" />
         </button>

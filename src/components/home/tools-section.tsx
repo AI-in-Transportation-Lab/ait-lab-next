@@ -6,6 +6,7 @@ import { GuideSign } from "@/components/ui/guide-sign";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { getTools, type Tool } from "@/lib/data/tools";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 
 const SCALE_LABEL: Record<Tool["scale"], string> = {
   point: "point scale",
@@ -90,8 +91,9 @@ function ToolTile({ tool, index }: { tool: Tool; index: number }) {
           className="inline-flex min-h-11 items-center gap-1.5 rounded text-small font-semibold text-ink underline decoration-paint-ink decoration-2 underline-offset-4 transition-[text-decoration-color] duration-150 ease-road hover:[text-decoration-style:dashed] focus-visible:shadow-none focus-visible:outline-none after:absolute after:inset-0 after:rounded focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_2px_var(--paint)]"
         >
           Open tool
-          <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-          <span className="sr-only">: {tool.title} (opens in a new tab)</span>
+          <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+          <span className="sr-only">: {tool.title}</span>
+          <NewTabNote />
         </a>
       </div>
     </Card>

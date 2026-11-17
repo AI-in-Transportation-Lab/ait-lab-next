@@ -1,7 +1,8 @@
 import { ArrowUpRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardMedia } from "@/components/ui/card";
+import { Card, CardMedia, stretchedLinkClass } from "@/components/ui/card";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { textLinkClass } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { RouteShield } from "@/components/ui/route-shield";
@@ -86,15 +87,10 @@ export function ToolCard({
           href={tool.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={[
-            "after:absolute after:inset-0 after:rounded after:content-['']",
-            "focus-visible:shadow-none focus-visible:outline-none",
-            "focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink",
-            "focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]",
-          ].join(" ")}
+          className={stretchedLinkClass}
         >
           {tool.title}
-          <span className="sr-only"> (opens in a new tab)</span>
+          <NewTabNote />
         </a>
       </h3>
       {tool.description ? <p className="clamp-fit-3 mt-3 text-small text-ink-2">{tool.description}</p> : null}
@@ -117,9 +113,8 @@ export function ToolCard({
                   >
                     <span className="min-w-0 [overflow-wrap:anywhere]">{v.label || "Version"}</span>
                     <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="shrink-0" />
-                    <span className="sr-only">
-                      , {tool.title} (opens in a new tab)
-                    </span>
+                    <span className="sr-only">, {tool.title}</span>
+                    <NewTabNote />
                   </a>
                 </li>
               ))}

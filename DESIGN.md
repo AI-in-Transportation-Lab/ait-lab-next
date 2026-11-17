@@ -42,6 +42,7 @@ Rules:
 - Sign green is a surface for guide signs and `Section tone="sign"` bands only. Never for buttons or small chrome. Inside a sign band, text tokens are re-pointed (`.sign-scope`), so `text-ink`, `border-line` and `Button` all stay legible.
 - No gradients between hues, no glows, no colored shadows, no blur, no glass. Depth comes from surface steps and hairlines. The one shadow, `shadow-menu`, is empty in dark.
 - Sponsor colors appear only in charts and `SponsorTag`, next to a text label.
+- The site footer's asphalt and chalk colors are fixed hex values by design: the footer looks the same in both themes, so it does not use theme tokens.
 
 ### Contrast (WCAG AA, computed with a node script; text needs 4.5, UI parts 3)
 
@@ -92,7 +93,7 @@ Legacy aliases `text-display`, `text-h1`, `text-h2`, `text-h3` still work and re
 
 - 4px grid for all spacing. Section spacing: `Section spacing="page"` is 56 to 80px, `"home"` is 80 to 128px.
 - `Container`: max 1440px (`wide`: 1920px for media rows, `narrow`: reading width). Gutters 16px, 24px from `sm`, 32px from `lg`. Nav, footer and every page share it, so left edges align.
-- Radius: chrome is 4px (buttons, inputs, cards, `rounded`). Chips are pills (`rounded-full`). Guide signs are 14px (`rounded-sign`). Route shields have their own shape.
+- Radius: chrome is 4px (buttons, inputs, cards, `rounded`). Chips are pills (`rounded-full`). Guide signs are 14px (`rounded-sign`). Route shields have their own shape. Status and sponsor swatches are the one exception: 2px or 3px radius, matching their 12px square size.
 - Breakpoints: nav switches at `lg` (1024px); filter bar groups collapse into a "Filters (n)" button and bottom sheet below `lg` (1024px).
 
 ### Layout families (mix them; vary rhythm down a page)
@@ -106,7 +107,7 @@ Legacy aliases `text-display`, `text-h1`, `text-h2`, `text-h3` still work and re
 
 ## 5. Icons
 
-Phosphor, bold weight for arrows and controls (signs use bold arrows), regular elsewhere, 18 to 20px, in the text role color. Import from `@phosphor-icons/react/dist/ssr`. `aria-hidden="true"` on decorative icons. No emoji, no lucide.
+Phosphor, bold weight for every arrow and control (signs use bold arrows), regular elsewhere, 18 to 20px, in the text role color. Arrow sizes by role: 14px for the external-link marker in text and meta (`TextLink`, version chips), 16px for inline "Read the story" style arrows, 18px in buttons, 20px for carousel controls, 28px trailing a `RowLink`. The footer's display-sized arrows are deliberate. Import from `@phosphor-icons/react/dist/ssr`. `aria-hidden="true"` on decorative icons. No emoji, no lucide.
 
 ## 6. Motion
 
@@ -187,6 +188,25 @@ Green panel, 14px radius, 2px white border inset 8px, white text, bold Phosphor 
 ```
 `Card` is a full-height flex column (`h-full`), surface with hairline, 4px radius; `media` is an optional edge-to-edge image area; `interactive` adds hover (raised surface, stronger border). `CardMedia` props: `src?`, `alt?`, `width?`, `height?`, `aspect?: "16/10" | "4/3" | "4/5" | "1/1"` (default 16/10), `sizes?`, `priority?`, `fallback?`, `objectPosition?` (CSS object-position for crops, for example `"50% 20%"`), `fit?: "cover" | "contain"` (default cover; contain shows the whole image with 12px padding for diagrams and does not zoom on hover). Without `src` it shows the fallback (a shield, initials) or the logo mark on asphalt, at the same aspect ratio. `CardFooter` pins to the bottom (`mt-auto`). `CardLink` stretches over the card; one per card; other links in the card need `relative z-10`.
 
+### Stretched links, RowLink, SortHead, NewTabNote, signFrameClass
+```tsx
+import { stretchedLinkClass, stretchedRowLinkClass } from "@/components/ui/card";
+<Link href={url} className={stretchedLinkClass}>Title</Link>      // inside any `relative` Card
+<Link href={url} className={stretchedRowLinkClass}>Title</Link>   // inside a `relative` row with square corners
+<ul className="border-t-2 border-line-strong">
+  <li><RowLink href="/a.pdf" icon="download" title="2025" meta={<span className="meta">PDF, 1 MB</span>} /></li>
+  <li><RowLink href="/x" icon="right" band="surface" title="TRB" meta={<span className="text-body text-ink-2">Schedule</span>} /></li>
+</ul>
+<SortHead label="Year" dir="asc" onToggle={...} align="end" />
+<a href={url} target="_blank" rel="noopener noreferrer">Name<NewTabNote /></a>
+<div className={cn("relative rounded-sign bg-sign", signFrameClass)} />
+```
+- `stretchedLinkClass` / `stretchedRowLinkClass` (in `card.tsx`) stretch a link's `::after` over its positioned parent and draw the focus ring inside the edge (2px ink outline at -2px offset plus a 4px yellow inset). The row variant has no corner radius. `CardLink` is `stretchedLinkClass` on a link, and also accepts external hrefs (new tab plus `NewTabNote`). Never hand-write these classes.
+- `RowLink` (`row-link.tsx`): a full-width list row with a title, optional meta line and a 28px bold trailing icon (`"right"` internal, `"up-right"` external, `"download"` files) that nudges 2px on hover. The list wrapper is a `ul` with `border-t-2 border-line-strong`. `band` says which band the list sits on (`"bg"` default, `"surface"`) so the hover is one step above it. Internal hrefs use `next/link`, external open in a new tab with `NewTabNote`, files and `mailto:` use a plain anchor.
+- `SortHead` (`sort-head.tsx`): the sortable column head button (label, 14px direction arrow, sr-only "sorted ascending" copy, presses 1px). `dir` is `"asc" | "desc" | null`; put `aria-sort` on the header cell and keep the column-to-sort mapping in the list.
+- `NewTabNote` (`new-tab-note.tsx`): the one sr-only " (opens in a new tab)" span. Button, TextLink and GuideSign add it themselves; add it by hand only inside a custom external link. Never write the phrase out.
+- `signFrameClass` (`guide-sign.tsx`): the white inset border of a guide sign (inset 8px, 2px, 8px radius). Use it on any green panel (footer signs, citation box); `signFrameShapeClass` is the same geometry without a color, for the yellow course badge.
+
 ### Chip, FilterBar, SearchField (client)
 ```tsx
 <FilterBar
@@ -233,7 +253,8 @@ See Motion. In grids give `itemClassName="h-full"` so cards stay equal height.
 
 - **Hover**: change color, fill or surface only. Never change border width (borders are already 2px on buttons and chips) or size. Links: underline goes from solid to dashed. Cards: surface goes to `raised`, border to `line-strong`; the card never moves or scales.
 - **Focus-visible**: the global ring (2px ink outline, 2px yellow ring outside) is applied to everything. Do not remove it. A card's focus ring is drawn on its `CardLink`.
-- **Active (pressed)**: buttons, chips, dropdown triggers and nav links move 1px down (`active:translate-y-px`).
+- **Row hover**: one surface step above its band: `surface` on a `bg` band, `raised` on a `surface` band (`RowLink` `band` prop).
+- **Active (pressed)**: buttons, chips, dropdown triggers, sort heads and nav links move 1px down (`active:translate-y-px`).
 - **Disabled**: 50% opacity, `pointer-events-none`; use the real `disabled` attribute.
 - **Selected**: chips and segmented options are yellow with dark text, plus `aria-pressed` or `aria-selected` so color is never the only cue. Nav: `aria-current="page"` shows the dashed yellow underline.
 - Touch targets are at least 44px (buttons 48px, chips 44px, inputs 48px, active-filter chips 36px).
@@ -302,7 +323,7 @@ No spinners, progress bars, percentages or shimmer. Loading is shown in the road
 - **Image placeholders**. `scripts/image-colors.mjs` (idempotent, `--force` to redo) stores each image's average colour in `src/data/image-manifest.json`; `getImageMeta(src)` returns it. `Figure` and `CardMedia` paint it as the reserved box background and `FadeImage` fades the image in over 300ms on load. The server HTML is fully visible (no opacity 0); after hydration only an image that has not finished loading is held at 0. Already-loaded images never flicker. Run the colour script after `optimize-images.mjs` when adding images.
 - **`loading.tsx`**: none. Every route is prerendered, so a Suspense fallback would only add a flash on instant navigations. Add one only to a route with real dynamic or streamed work, and then use the sign language (a green panel with the page name), not a skeleton.
 
-## 12. QA notes (shared system)
+## 19. QA notes (shared system)
 
 - FilterBar: filter changes use `router.replace`, so Back leaves the page rather than stepping through filters. The search box re-syncs when the URL changes from outside. The phone sheet locks page scroll and closes if the viewport grows to lg.
 - Search palette: the placeholder is "Search the site" so it fits at 320px. A trigger inside the mobile menu closes the menu first (the page behind a modal dialog is inert), then opens the palette.

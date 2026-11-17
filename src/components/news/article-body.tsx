@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { Prose } from "@/components/ui/prose";
 import { getImageSize } from "@/lib/data/images";
 import { altOrFallback } from "./excerpt";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 
 /** Renders an article's Markdown with next/image for pictures and next/link for site links. */
 export function ArticleBody({ markdown, headline, skipSrc }: { markdown: string; headline: string; skipSrc?: string }) {
@@ -37,7 +38,7 @@ export function ArticleBody({ markdown, headline, skipSrc }: { markdown: string;
         return (
           <a href={href} target="_blank" rel="noopener noreferrer">
             {children}
-            <span className="sr-only"> (opens in a new tab)</span>
+            <NewTabNote />
           </a>
         );
       }

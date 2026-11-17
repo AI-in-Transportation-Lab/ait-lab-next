@@ -2,7 +2,16 @@ import Link from "next/link";
 import type { ElementType, ReactNode } from "react";
 import { ArrowRight, ArrowUp, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/cn";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { isExternalHref, isFileHref } from "@/lib/links";
+
+/** The white inset border of a guide sign (2px, inset 8px, 8px radius). Add to any `relative` green panel. */
+export const signFrameClass =
+  "before:pointer-events-none before:absolute before:inset-2 before:rounded-[8px] before:border-2 before:content-[''] before:border-sign-ink";
+
+/** The same frame geometry with no border color, for a panel that is not green (the yellow course badge). */
+export const signFrameShapeClass =
+  "before:pointer-events-none before:absolute before:inset-2 before:rounded-[8px] before:border-2 before:content-['']";
 
 type Size = "sm" | "md" | "lg";
 type Arrow = "up-right" | "right" | "up";
@@ -50,7 +59,7 @@ export function GuideSign({ title, children, href, arrow, size = "md", titleAs =
 
   const classes = cn(
     "group/sign relative block rounded-sign bg-sign text-sign-ink",
-    "before:pointer-events-none before:absolute before:inset-2 before:rounded-[8px] before:border-2 before:border-sign-ink before:content-['']",
+    signFrameClass,
     "transition-colors duration-150 ease-road",
     href && "hover:bg-sign-hover",
     PAD[size],
@@ -83,9 +92,9 @@ export function GuideSign({ title, children, href, arrow, size = "md", titleAs =
   const external = isExternalHref(href);
   if (external || href.startsWith("mailto:") || isFileHref(href)) {
     return (
-      <a href={href} className={cn(classes, "rounded-sign")} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <a href={href} className={classes} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {body}
-        {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+        {external ? <NewTabNote /> : null}
       </a>
     );
   }

@@ -182,7 +182,6 @@ async function ProjectView({ params }: Pick<PageProps<"/projects/[slug]">, "para
                             className="h-auto max-w-full py-3 text-left [overflow-wrap:anywhere]"
                           >
                             {l.label}
-                            <span className="sr-only"> (opens in a new tab)</span>
                             {l.label !== hostOf(l.url) ? (
                               <span className="ml-2 hidden font-mono text-meta font-normal opacity-70 sm:inline">
                                 {hostOf(l.url)}

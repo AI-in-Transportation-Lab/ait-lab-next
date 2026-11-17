@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/cn";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { isExternalHref, isFileHref } from "@/lib/links";
 
 type TextLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
@@ -32,8 +33,8 @@ export function TextLink({ href, external, className, children, ...rest }: TextL
         {...rest}
       >
         {children}
-        <ArrowUpRight size={14} aria-hidden="true" className="self-center" />
-        <span className="sr-only"> (opens in a new tab)</span>
+        <ArrowUpRight size={14} weight="bold" aria-hidden="true" className="self-center" />
+        <NewTabNote />
       </a>
     );
   }

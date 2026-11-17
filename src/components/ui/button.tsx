@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { isExternalHref, isFileHref } from "@/lib/links";
 
 type Variant = "primary" | "secondary" | "ghost" | "on-sign";
@@ -75,7 +76,7 @@ export function Button({
           {...anchor}
         >
           {content}
-          {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+          {external ? <NewTabNote /> : null}
         </a>
       );
     }

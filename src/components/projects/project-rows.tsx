@@ -2,8 +2,9 @@ import Link from "next/link";
 import { RouteShield } from "@/components/ui/route-shield";
 import { SponsorTag } from "@/components/ui/sponsor-tag";
 import { StatusTag } from "@/components/ui/status-tag";
+import { stretchedRowLinkClass } from "@/components/ui/card";
+import { SortHead } from "@/components/ui/sort-head";
 import { cn } from "@/lib/cn";
-import { ArrowDown, ArrowUp, ArrowsDownUp } from "@phosphor-icons/react/dist/ssr";
 import type { ProjectListItem } from "./project-meta";
 import { COLUMN_SORTS, type SortColumn } from "./project-sorts";
 
@@ -30,7 +31,7 @@ export function ProjectRow({ project }: { project: ProjectListItem }) {
         <Link
           href={`/projects/${project.slug}`}
           title={project.title}
-          className="clamp-fit-2 after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]"
+          className={cn("clamp-fit-2", stretchedRowLinkClass)}
         >
           {project.title}
         </Link>
@@ -70,28 +71,11 @@ export function ProjectRowsHeader({ sort, onSort }: { sort?: string; onSort?: (v
                 className="min-w-0"
               >
                 {onSort ? (
-                  <button
-                    type="button"
-                    onClick={() => onSort(dir ? (dir === "asc" ? c.desc : c.asc) : c.first === "asc" ? c.asc : c.desc)}
-                    className={cn(
-                      "-ml-2 inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded px-2 text-meta font-medium transition-colors duration-150 ease-road hover:bg-surface hover:text-ink active:translate-y-px",
-                      dir ? "text-ink" : "text-ink-3",
-                    )}
-                  >
-                    {c.label}
-                    <span aria-hidden="true" className="inline-flex size-4 items-center justify-center">
-                      {dir === "asc" ? (
-                        <ArrowUp size={14} weight="bold" className="text-paint-ink" />
-                      ) : dir === "desc" ? (
-                        <ArrowDown size={14} weight="bold" className="text-paint-ink" />
-                      ) : (
-                        <ArrowsDownUp size={14} className="opacity-60" />
-                      )}
-                    </span>
-                    <span className="sr-only">
-                      {dir ? `, sorted ${dir === "asc" ? "ascending" : "descending"}. Activate to reverse.` : ". Activate to sort."}
-                    </span>
-                  </button>
+                  <SortHead
+                    label={c.label}
+                    dir={dir}
+                    onToggle={() => onSort(dir ? (dir === "asc" ? c.desc : c.asc) : c.first === "asc" ? c.asc : c.desc)}
+                  />
                 ) : (
                   <span className="meta inline-flex min-h-11 items-center">{c.label}</span>
                 )}
