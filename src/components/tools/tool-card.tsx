@@ -37,7 +37,8 @@ export function hostOf(url: string): string {
  * One tool: a real screenshot at a fixed aspect (or the designed fallback), kind and scale as quiet meta,
  * a clamped title and description, then explicit buttons pinned to the bottom: "Open tool" (the latest
  * version), an "Other versions" disclosure when the tool has more links, and the project link with its shield.
- * The card itself is not a link; it only changes surface on hover.
+ * The whole card opens the tool (its title link is stretched over the card, as on the project rows); the buttons
+ * and links inside sit above it and keep their own targets.
  */
 export function ToolCard({
   tool,
@@ -79,10 +80,23 @@ export function ToolCard({
         {tool.kindLabel}, {SCALE_LABEL[tool.scale].toLowerCase()} scale
       </p>
       <h3 className="type-card clamp-2 mt-2" title={tool.title}>
-        {tool.title}
+        <a
+          href={tool.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={[
+            "after:absolute after:inset-0 after:rounded after:content-['']",
+            "focus-visible:shadow-none focus-visible:outline-none",
+            "focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink",
+            "focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]",
+          ].join(" ")}
+        >
+          {tool.title}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </h3>
       {tool.description ? <p className="clamp-fit-3 mt-3 text-small text-ink-2">{tool.description}</p> : null}
-      <div className="mt-auto flex flex-col gap-3 pt-5">
+      <div className="relative z-10 mt-auto flex flex-col gap-3 pt-5">
         {versions.length ? (
           <details className="group/ver">
             <summary className="-mx-2 inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded px-2 text-small font-medium text-ink-2 transition-colors duration-150 ease-road hover:bg-line hover:text-ink [&::-webkit-details-marker]:hidden">
@@ -125,7 +139,7 @@ export function ToolCard({
       {project ? (
         <Link
           href={`/projects/${project.slug}`}
-          className="group/proj -mx-4 mt-4 flex min-h-14 items-center gap-3 border-t border-line px-4 text-small text-ink-2 hover:text-ink sm:-mx-5 sm:px-5"
+          className="group/proj relative z-10 -mx-4 mt-4 flex min-h-14 items-center gap-3 border-t border-line px-4 text-small text-ink-2 hover:text-ink sm:-mx-5 sm:px-5"
         >
           <RouteShield number={project.number} initials={project.initials} band={project.band} size="sm" />
           <span className="underline decoration-line-strong underline-offset-4 group-hover/proj:decoration-paint-ink group-hover/proj:[text-decoration-style:dashed]">

@@ -25,14 +25,30 @@ export function PublicationItem({ pub }: { pub: PublicationRow }) {
   if (pub.impactFactor !== undefined) mobileFacts.push(`Impact factor ${pub.impactFactor}`);
   if (pub.citations !== undefined) mobileFacts.push(`${pub.citations} ${pub.citations === 1 ? "citation" : "citations"}`);
   return (
-    <li className={cn("grid items-center gap-y-2 border-b border-line px-4 py-6 transition-colors duration-150 ease-road hover:bg-surface sm:px-5 lg:px-6", COLS)}>
+    <li
+      className={cn(
+        "relative grid items-center gap-y-2 border-b border-line px-4 py-6 transition-colors duration-150 ease-road hover:bg-surface sm:px-5 lg:px-6",
+        pub.url && "cursor-pointer",
+        COLS,
+      )}
+    >
       <p className="font-display text-[2rem] font-semibold leading-none tabular text-ink-2 lg:text-[2.5rem]">
         {pub.year ? pub.year : <span className="text-ink-3 text-body font-sans">No year</span>}
       </p>
       <div className="min-w-0">
         <h3 className="text-body font-semibold leading-snug text-ink [overflow-wrap:anywhere]">
           {pub.url ? (
-            <a href={pub.url} target="_blank" rel="noopener noreferrer" className={cn(textLinkClass)}>
+            // Stretched over the whole row, so the row is the click target (as on the project rows).
+            <a
+              href={pub.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                textLinkClass,
+                "after:absolute after:inset-0 after:content-['']",
+                "focus-visible:shadow-none focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-ink focus-visible:after:shadow-[inset_0_0_0_4px_var(--paint)]",
+              )}
+            >
               {pub.title}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
