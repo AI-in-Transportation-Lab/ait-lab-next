@@ -10,3 +10,5 @@ export const NeuralSceneLazy = dynamic(() => import("./neural-scene"), { ssr: fa
 export const NetworkSceneLazy = dynamic(() => import("./network-scene"), { ssr: false });
 export const FieldSceneLazy = dynamic(() => import("./field-scene"), { ssr: false });
 export const MessageBoardLazy = dynamic(() => import("./message-board"), { ssr: false });
+export const DitherSceneLazy = dynamic(() => import("./dither-scene"), { ssr: false });
+export const PointsSceneLazy = dynamic(() => import("./points-scene"), { ssr: false });

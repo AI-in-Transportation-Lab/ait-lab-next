@@ -49,6 +49,16 @@
     "height": 1600,
     "color": "#59564d"
   },
+  "/images/hero/dither-intersection-sm.webp": {
+    "width": 960,
+    "height": 540,
+    "color": "#6c6c6c"
+  },
+  "/images/hero/dither-intersection.webp": {
+    "width": 1600,
+    "height": 900,
+    "color": "#6c6c6c"
+  },
   "/images/lab_tools/0-7144.webp": {
     "width": 1600,
     "height": 770,

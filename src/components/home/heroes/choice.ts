@@ -1,5 +1,5 @@
 /** Every home hero that can be shown. "3d" is the original night-highway scene in `../hero.tsx`. */
-export const HERO_KEYS = ["neural", "network", "signal", "field", "3d"] as const;
+export const HERO_KEYS = ["neural", "network", "signal", "field", "dither", "points", "3d"] as const;
 export type HeroKey = (typeof HERO_KEYS)[number];
 
 /**
