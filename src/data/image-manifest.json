@@ -59,6 +59,26 @@
     "height": 900,
     "color": "#6c6c6c"
   },
+  "/images/hero/survey-depth-sm.webp": {
+    "width": 960,
+    "height": 540,
+    "color": "#584000"
+  },
+  "/images/hero/survey-depth.webp": {
+    "width": 1672,
+    "height": 941,
+    "color": "#584000"
+  },
+  "/images/hero/survey-photo-sm.webp": {
+    "width": 960,
+    "height": 540,
+    "color": "#2a2a2a"
+  },
+  "/images/hero/survey-photo.webp": {
+    "width": 1672,
+    "height": 941,
+    "color": "#2a2a2a"
+  },
   "/images/lab_tools/0-7144.webp": {
     "width": 1600,
     "height": 770,
