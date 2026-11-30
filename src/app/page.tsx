@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { HEROES, HOME_HERO } from "@/components/home/heroes";
+import { DEFAULT_HERO, HERO_NAMES, HEROES, SWITCHABLE_HEROES } from "@/components/home/heroes";
+import { HeroPicker } from "@/components/home/heroes/hero-picker";
 import { HomeSections } from "@/components/home/home-sections";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -11,12 +12,15 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function Home() {
-  // The hero is picked in src/components/home/heroes/choice.ts. To roll back to the original 3D highway,
-  // set HOME_HERO = "3d" there. Every variant can be compared at /hero-preview.
-  const Hero = HEROES[HOME_HERO];
+  // Visitors switch between the heroes in SWITCHABLE_HEROES (src/components/home/heroes/choice.ts); the page
+  // opens on DEFAULT_HERO. The original 3D highway stays in the code but is not offered.
+  const heroes = SWITCHABLE_HEROES.map((key) => {
+    const Hero = HEROES[key];
+    return { key, ...HERO_NAMES[key], node: <Hero /> };
+  });
   return (
     <>
-      <Hero />
+      <HeroPicker heroes={heroes} initial={DEFAULT_HERO} />
       <HomeSections />
     </>
   );

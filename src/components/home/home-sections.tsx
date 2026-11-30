@@ -3,7 +3,7 @@ import { OngoingSection } from "./ongoing-section";
 import { PeopleSection } from "./people-section";
 import { ThrustsSection } from "./thrusts-section";
 
-/** Everything on the home page below the hero. Shared by the home page and /hero-preview/[variant]. */
+/** Everything on the home page below the hero. */
 export function HomeSections() {
   return (
     <>

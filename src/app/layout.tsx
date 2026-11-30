@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { RouteSign } from "@/components/site/route-sign";
 import { ArrivalSign } from "@/components/site/arrival-sign";
 import { INTRO_GATE_SCRIPT } from "@/components/home/intro-gate";
-import { HOME_HERO } from "@/components/home/heroes/choice";
+import { DEFAULT_HERO } from "@/components/home/heroes/choice";
 import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/ui/json-ld";
 import { organization } from "@/lib/seo/jsonld";
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Client navigation to the home page is handled inside HeroIntro. See hero-intro.tsx.
         */}
         {/* Only the 3D hero has an intro overlay; the canvas heroes need no gate. */}
-        {HOME_HERO === "3d" ? (
+        {DEFAULT_HERO === "3d" ? (
           <script dangerouslySetInnerHTML={{ __html: `if(location.pathname==="/"){${INTRO_GATE_SCRIPT}}` }} />
         ) : null}
         <ThemeProvider>

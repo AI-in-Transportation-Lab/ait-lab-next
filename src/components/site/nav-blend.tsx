@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { HERO_CHANGE_EVENT } from "@/components/home/heroes/choice";
 import { cn } from "@/lib/cn";
 
 /**
@@ -16,12 +17,20 @@ export function NavBlend({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!home) return;
-    const hero = document.getElementById("hero-sequence");
-    if (!hero) return;
     // The bar is 65px tall; the hero counts as under it until its bottom edge reaches the bar's bottom edge.
     const io = new IntersectionObserver(([e]) => setOver(e.isIntersecting), { rootMargin: "-65px 0px 0px 0px", threshold: 0 });
-    io.observe(hero);
-    return () => io.disconnect();
+    const watch = () => {
+      io.disconnect();
+      const hero = document.getElementById("hero-sequence");
+      if (hero) io.observe(hero);
+    };
+    watch();
+    // The home page can swap its hero; watch the new one.
+    window.addEventListener(HERO_CHANGE_EVENT, watch);
+    return () => {
+      window.removeEventListener(HERO_CHANGE_EVENT, watch);
+      io.disconnect();
+    };
   }, [home]);
 
   const blend = home && over;

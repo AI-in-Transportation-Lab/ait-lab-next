@@ -6,7 +6,7 @@ import { AsciiHero } from "./ascii-hero";
 import { PointsHero } from "./points-hero";
 import { SurveyHero } from "./survey-hero";
 
-export { HERO_KEYS, HOME_HERO, type HeroKey } from "./choice";
+export { DEFAULT_HERO, HERO_KEYS, SWITCHABLE_HEROES, type HeroKey } from "./choice";
 
 /** Variant key to hero component. Each renders the page's one H1. */
 export const HEROES: Record<HeroKey, ComponentType> = {
@@ -17,11 +17,34 @@ export const HEROES: Record<HeroKey, ComponentType> = {
   "3d": Hero3D,
 };
 
-/** Names for the preview index and switcher. Each hero's author keeps its own entry current. */
-export const HERO_NAMES: Record<HeroKey, { name: string; about: string }> = {
-  points: { name: "Point field", about: "The road ahead: a stack interchange in points that thins into the page; the pointer pushes points aside." },
-  dither: { name: "Dithered intersection", about: "A poster: an aerial plan in two-tone dither over a giant title; the road runs on into the page." },
-  survey: { name: "Survey pass", about: "An interchange at blue hour and its depth map; a scan plane sweeps near to far in contour lines and leaves a halftone." },
-  ascii: { name: "ASCII camera", about: "A simulated traffic camera drawn in mono characters; the pointer is a lens that shows detections with track ids and speeds." },
-  "3d": { name: "3D highway", about: "The original scroll story down a night highway, in WebGL." },
+/**
+ * What the switcher shows for each hero: a short name, and how to play with it with a mouse (`hint`) and
+ * on a touch screen (`tapHint`).
+ */
+export const HERO_NAMES: Record<HeroKey, { name: string; hint: string; tapHint: string }> = {
+  dither: {
+    name: "Intersection",
+    hint: "Move your pointer over the image to sharpen it.",
+    tapHint: "Tap the image to sharpen it.",
+  },
+  points: {
+    name: "Interchange",
+    hint: "Push the points with your pointer. Click to send a ripple.",
+    tapHint: "Tap the points to send a ripple.",
+  },
+  survey: {
+    name: "Survey",
+    hint: "Point at the road to read its distance. Click to start a scan.",
+    tapHint: "Tap the road to start a scan.",
+  },
+  ascii: {
+    name: "Camera",
+    hint: "Point at a car to see what the model detects. Click to pause.",
+    tapHint: "Tap a car to see what the model detects.",
+  },
+  "3d": {
+    name: "Highway",
+    hint: "Scroll to drive down the highway.",
+    tapHint: "Scroll to drive down the highway.",
+  },
 };
