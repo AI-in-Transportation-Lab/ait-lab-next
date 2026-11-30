@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/home/hero";
+import { HEROES, HOME_HERO } from "@/components/home/heroes";
 import { NewsSection } from "@/components/home/news-section";
 import { OngoingSection } from "@/components/home/ongoing-section";
 import { PeopleSection } from "@/components/home/people-section";
@@ -16,6 +16,9 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function Home() {
+  // The hero is picked in src/components/home/heroes/choice.ts. To roll back to the original 3D highway,
+  // set HOME_HERO = "3d" there. Every variant can be compared at /hero-preview.
+  const Hero = HEROES[HOME_HERO];
   return (
     <>
       <Hero />
