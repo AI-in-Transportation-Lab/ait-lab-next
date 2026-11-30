@@ -133,6 +133,7 @@ export function scheduleFilters(days: TrbamDay[]) {
         key: "day",
         label: "Day",
         allLabel: "All days",
+        segmented: true,
         options: days.map((d) => ({ value: d.date, label: shortDay(d), count: d.papers.length })),
       },
     ],

@@ -18,6 +18,8 @@ export type FilterGroup = {
   mode?: "single" | "multi";
   /** Adds a first "All" option (label given here, for example "All years") that clears the group. */
   allLabel?: string;
+  /** Keep the inline segmented control even with more than 3 options (short labels only, like days). */
+  segmented?: boolean;
 };
 
 export type FilterSearch = {
@@ -354,7 +356,7 @@ function FilterBarInner({ groups = [], search, sort, summary, sticky = true, cla
   const sortValue = sort ? (params.get(sort.key) ?? sortDefault) : "";
   const sortLabel = sort?.options.find((o) => o.value === sortValue)?.label ?? "";
 
-  const inlineGroups = groups.filter((g) => g.options.length > SEGMENTED_MAX || (g.options.length === 0));
+  const inlineGroups = groups.filter((g) => (g.options.length > SEGMENTED_MAX && !g.segmented) || g.options.length === 0);
   const results = summary?.match(/^\s*([\d,]+)/)?.[1];
 
   function dropdownFor(g: FilterGroup, align: "left" | "right" = "left") {
