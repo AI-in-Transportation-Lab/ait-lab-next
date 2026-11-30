@@ -14,6 +14,9 @@ export const DEFAULT_HERO: HeroKey = "dither";
 /** localStorage key that remembers the hero a visitor picked, so their next visit opens on it. */
 export const HERO_STORAGE_KEY = "ait-hero";
 
+/** localStorage key set once the visitor has seen the "Change the view" tip, so it shows on the first visit only. */
+export const HERO_TOUR_KEY = "ait-hero-tour";
+
 /**
  * Runs before the hero's HTML is parsed. If the visitor saved a hero other than the default, it marks <html> so
  * the static default stays hidden until the picker shows the saved one, instead of flashing first.
