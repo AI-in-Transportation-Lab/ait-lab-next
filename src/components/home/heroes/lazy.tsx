@@ -8,3 +8,7 @@ import dynamic from "next/dynamic";
  */
 export const DitherSceneLazy = dynamic(() => import("./dither-scene"), { ssr: false });
 export const PointsSceneLazy = dynamic(() => import("./points-scene"), { ssr: false });
+export const SurveySceneLazy = dynamic(() => import("./survey-scene"), { ssr: false });
+export const TerrainSceneLazy = dynamic(() => import("./terrain-scene"), { ssr: false });
+export const SpacetimeSceneLazy = dynamic(() => import("./spacetime-scene"), { ssr: false });
+export const AsciiSceneLazy = dynamic(() => import("./ascii-scene"), { ssr: false });
