@@ -9,7 +9,7 @@ import { getAlumni, getDirector, getTeam } from "@/lib/data/team";
 
 const GROUP_PHOTO = "/images/news/trbam2026/01.webp";
 
-/** Section 6. The TRB group photo edge to edge, with a caption panel that overlaps its lower edge. */
+/** Section 5. The TRB group photo edge to edge, with a caption panel that overlaps its lower edge. */
 export function PeopleSection() {
   const director = getDirector();
   const members = getTeam().reduce((n, g) => n + g.people.length, 0);

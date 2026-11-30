@@ -31,7 +31,7 @@ export function OngoingSection() {
         </Reveal>
       </Container>
       <Reveal delay={0.1} className="mt-6">
-        <GantryRow label="Ongoing projects" count={projects.length} skipTo="#tools-title">
+        <GantryRow label="Ongoing projects" count={projects.length} skipTo="#news-title">
           {projects.map((p) => (
             <li
               key={p.slug}
