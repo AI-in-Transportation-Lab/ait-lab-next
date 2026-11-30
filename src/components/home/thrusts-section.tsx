@@ -65,15 +65,9 @@ export function ThrustsSection() {
     <Section spacing="home" labelledBy="thrusts-title" className="pb-0! md:pb-0!">
       <Container>
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 id="thrusts-title" className="type-h1 max-w-[12ch] text-ink">
-              Four research thrusts
-            </h2>
-            <p className="type-lead max-w-[42ch]">
-              The data to prevent serious crashes already exist. We build the methods to read them and the tools
-              agencies use to act on them.
-            </p>
-          </div>
+          <h2 id="thrusts-title" className="type-h1 max-w-[12ch] text-ink">
+            Four research thrusts
+          </h2>
         </Reveal>
       </Container>
       <ThrustsStage steps={steps} />
