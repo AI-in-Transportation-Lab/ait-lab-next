@@ -66,7 +66,7 @@ export function ThrustsSection() {
       <Container>
         <Reveal>
           <h2 id="thrusts-title" className="type-h1 max-w-[12ch] text-ink">
-            Four research thrusts
+            Research thrusts
           </h2>
         </Reveal>
       </Container>
