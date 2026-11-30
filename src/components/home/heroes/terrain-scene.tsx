@@ -32,8 +32,8 @@ const TILT_MAX_SM = (48 * Math.PI) / 180;
 /** Tilt (share of the maximum) the camera settles at after the intro, and the still frame's tilt. */
 const TILT_REST = 0.34;
 const TILT_STILL = 0.75;
-/** World units of lift at height 1. */
-const RELIEF = 0.38;
+/** World units of lift at height 1: enough to read the hotspots as spikes on a flat map, no more. */
+const RELIEF = 0.17;
 /** Base heading of the view, and its slow idle sway. */
 const YAW = -0.1;
 const SWAY = 0.018;
@@ -69,8 +69,9 @@ function readColors(): Colors {
   const paint = toRgb(v("--paint"), [1, 0.78, 0.17]);
   const paintInk = toRgb(v("--paint-ink"), paint);
   // By day the yellow fill is too pale for hairlines on the light page, and the accent ink alone reads
-  // brown, so lines take the midpoint: a deep sign yellow that still holds contrast.
-  const accent: Rgb = light ? [(paint[0] + paintInk[0]) / 2, (paint[1] + paintInk[1]) / 2, (paint[2] + paintInk[2]) / 2] : paint;
+  // brown, so rings take a deep sign yellow between the two that still holds contrast.
+  const mix = (t: number): Rgb => [paint[0] + (paintInk[0] - paint[0]) * t, paint[1] + (paintInk[1] - paint[1]) * t, paint[2] + (paintInk[2] - paint[2]) * t];
+  const accent: Rgb = light ? mix(0.62) : paint;
   return { ink, accent, light };
 }
 
@@ -120,18 +121,19 @@ const NAMES = [
   "uPointer",
   "uInk",
   "uAccent",
-  "uProbe",
   "uLevels",
   "uLift",
 ] as const;
 
 /**
- * The terrain hero's scene: a road network seen from above, over a surface drawn only as contour lines.
- * The camera starts in plan view and leans back into an oblique view as the intro plays and as the hero
- * scrolls, so the contours rise into relief; as the hero leaves, it settles back to plan view and the
- * contours flatten and thin out, level by level, into the page. The pointer is a probe: contours near it
- * brighten, the contour level under it lights up across the whole map, and a crosshair names the nearest
- * spot. A click drops a bump into the surface that runs outward as a ring and settles.
+ * The terrain hero's scene: a road network seen from above, in ink, with a hierarchy you read at a glance
+ * (freeway heaviest, then arterials and highways, then local streets and farm roads). Over it lies an
+ * illustrative surface that is flat everywhere except at six hotspots, drawn only as contour lines: each
+ * hotspot is a small target of yellow rings, heaviest at the centre, with a pinned label naming the kind
+ * of place. The camera starts near plan view and leans back as the intro plays and as the hero scrolls, so
+ * the hotspots rise as spikes; as the hero leaves, it settles back to plan view and the rings thin out
+ * from the outside in. The pointer is a probe: rings near it brighten and a crosshair names the nearest
+ * hotspot or road. A click drops a bump that runs outward as one ring and settles.
  *
  * The stage is sticky for the hero's run-out, so the terrain holds still while the words scroll away.
  * Same discipline as the other canvas heroes: ResizeObserver sizing, pixel ratio capped at 2, runs only
@@ -159,7 +161,6 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
     const copy = section.querySelector("[data-terrain-copy]");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pinEls = Array.from(layer.querySelectorAll<HTMLElement>("[data-pin]"));
-    const markEls = Array.from(layer.querySelectorAll<SVGElement>("[data-mark]"));
 
     let disposed = false;
     let terrain: Terrain | null = null;
@@ -176,11 +177,17 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
     const inv = new Float32Array(16);
     const v4 = new Float32Array(4);
     let dist = 4;
+    // Camera target (world) and where it sits on screen (0 to 1), fitted to the hotspots and the words.
+    let camX = 0;
+    let camY = 0;
+    let aimX = 0.5;
+    let aimY = 0.35;
     let tilt = 0;
     let tiltMax = TILT_MAX;
     let yaw = YAW;
     let amp = 0;
     const shift = new Float32Array(2);
+    const targets = new Float32Array(8 * 3);
     // Words: boxes relative to the section, and per frame relative to the stage.
     const boxes = new Float32Array(MAX_RECTS * 4);
     const rects = new Float32Array(MAX_RECTS * 4);
@@ -199,8 +206,6 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
     const pointer = new Float32Array(3);
     let parX = 0;
     let parY = 0;
-    const probe = new Float32Array([0, 0]);
-    let probeLevel = 0;
     const world = new Float32Array(3); // picked x, y, hit
     let lastPickX = 1e5;
     let lastPickY = 1e5;
@@ -222,9 +227,37 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
       for (const el of pinEls) el.dataset.w = String(el.offsetWidth);
     };
 
+    /**
+     * Scale and aim: the hotspots (with their rings) fill the open ground above the words, so every target
+     * is in view and clear of the type on wide screens. On phones the scale holds a floor, so the core
+     * hotspots fit and the far ones fall off the sides.
+     */
     const fit = () => {
       const aspect = width / Math.max(1, height);
-      const pxPerUnit = Math.min(470, Math.max(250, Math.min(width, height * 1.6) / 3.3));
+      let x0 = -1;
+      let x1 = 1;
+      let y0 = -0.6;
+      let y1 = 0.6;
+      if (terrain?.hotspots.length) {
+        x0 = y0 = Infinity;
+        x1 = y1 = -Infinity;
+        for (const h of terrain.hotspots) {
+          // Phones frame the city core; the far rural hotspots fall off the sides.
+          if (!wide && Math.hypot(h.x, h.y) > 1.3) continue;
+          x0 = Math.min(x0, h.x - h.radius);
+          x1 = Math.max(x1, h.x + h.radius);
+          y0 = Math.min(y0, h.y - h.radius);
+          y1 = Math.max(y1, h.y + h.radius);
+        }
+      }
+      const top = 65 + (wide ? 72 : 56);
+      const bottom = Math.max(top + 160, Math.min(height, copyTop) - (wide ? 24 : 16));
+      const fitW = (width * (wide ? 0.86 : 0.96)) / (x1 - x0);
+      const pxPerUnit = Math.min(470, Math.max(wide ? 250 : 190, Math.min(fitW, (bottom - top) / (y1 - y0))));
+      camX = (x0 + x1) / 2;
+      camY = (y0 + y1) / 2;
+      aimX = 0.5;
+      aimY = (top + bottom) / 2 / height;
       const viewH = height / pxPerUnit;
       dist = viewH / 2 / Math.tan(FOV / 2);
       perspective(proj, FOV, aspect, dist * 0.2, dist * 4);
@@ -256,16 +289,15 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
     const sc = { rise: 0, settle: 0, band: 0, dy: 0 };
 
     const camera = () => {
-      orbit(view, 0, 0, dist, tilt, yaw);
+      orbit(view, camX, camY, dist, tilt, yaw);
       multiply(mvp, proj, view);
     };
 
-    /** Where the city's centre sits on screen: in the open ground above the words, centring as they leave. */
+    /** Where the hotspots sit on screen: in the open ground above the words, centring as the words leave. */
     const placeShift = (rise: number) => {
-      const fx = wide ? 0.62 : 0.5;
-      const fy = wide ? Math.min(0.4, Math.max(0.28, (copyTop + sc.dy) / height / 2 + 0.05)) : 0.3;
-      const x = fx + (0.54 - fx) * rise;
-      const y = fy + (0.5 - fy) * rise;
+      const x = aimX;
+      // As the words leave, the targets move to the middle (lower on phones, where the words were last).
+      const y = aimY + ((wide ? 0.5 : 0.64) - aimY) * rise;
       shift[0] = x * 2 - 1;
       shift[1] = 1 - y * 2;
     };
@@ -301,16 +333,16 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
       return true;
     };
 
-    /** The name of the spot nearest a world point: a named spot if one is close, else the road. */
+    /** What the probe names: the hotspot under or near the pointer, else the road it is on. */
     const nameAt = (x: number, y: number) => {
       if (!terrain) return "";
-      let best = 0.13;
+      let best = Infinity;
       let name = "";
-      for (const f of terrain.features) {
-        const d = Math.hypot(f.x - x, f.y - y);
-        if (d < best) {
+      for (const h of terrain.hotspots) {
+        const d = Math.hypot(h.x - x, h.y - y) / (h.radius * 1.4);
+        if (d < 1 && d < best) {
           best = d;
-          name = f.name;
+          name = h.name;
         }
       }
       if (name) return name;
@@ -478,7 +510,6 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
       gl.depthMask(true);
       gl.useProgram(g.surf);
       shared(gl, g.us);
-      gl.uniform2fv(g.us.uProbe, probe);
       gl.uniform1f(g.us.uLevels, LEVELS);
       gl.bindVertexArray(g.vaoS);
       gl.drawElements(gl.TRIANGLES, g.indices, gl.UNSIGNED_INT, 0);
@@ -552,25 +583,24 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
         }
       };
       stroke(iso, 5, (o) => {
-        const l = iso![o + 4];
-        const major = l % 5 === 0;
-        return major ? [0.5, 1.1, ink] : [0.24, 0.6, ink];
+        const k = Math.min(1, Math.max(0, (iso![o + 4] - 1) / 4));
+        return [0.38 + 0.62 * k, 0.8 + 1.3 * k, acc];
       });
       const segs = Array.from(terrain.segs);
       const ROAD: Record<number, [number, number]> = {
-        [KIND.local]: [0.46, 0.6],
-        [KIND.arterial]: [0.78, 1],
-        [KIND.freeway]: [0.95, 1.05],
-        [KIND.ramp]: [0.8, 0.85],
-        [KIND.highway]: [0.66, 0.9],
-        [KIND.farm]: [0.26, 0.6],
-        [KIND.river]: [0.34, 0.6],
-        [KIND.rail]: [0.55, 0.75],
+        [KIND.local]: [0.34, 0.7],
+        [KIND.arterial]: [0.9, 1.3],
+        [KIND.freeway]: [1, 2],
+        [KIND.ramp]: [0.8, 1.1],
+        [KIND.highway]: [0.78, 1.2],
+        [KIND.farm]: [0.26, 0.7],
+        [KIND.river]: [0.3, 0.7],
+        [KIND.rail]: [0.6, 0.9],
       };
       stroke(segs, 6, (o) => {
         const k = segs[o + 4];
         const [a, w] = ROAD[k];
-        return [a * segs[o + 5], w, k === KIND.freeway || k === KIND.ramp ? acc : ink];
+        return [a * segs[o + 5], w, ink];
       });
       c.globalAlpha = 1;
     };
@@ -581,43 +611,66 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
       layer.style.opacity = String(alpha);
       layer.dataset.on = alpha > 0.05 ? "1" : "0";
       if (!terrain) return;
+      // Every target on screen (centre and ring radius), so no tag covers another hotspot's rings.
+      const hs = terrain.hotspots;
+      for (let k = 0; k < hs.length && k < 8; k++) {
+        transform(v4, mvp, hs[k].x, hs[k].y, 0);
+        const cx = ((v4[0] / v4[3] + shift[0]) * 0.5 + 0.5) * width;
+        targets[k * 3] = cx;
+        targets[k * 3 + 1] = (0.5 - (v4[1] / v4[3] + shift[1]) * 0.5) * height;
+        transform(v4, mvp, hs[k].x + hs[k].radius * 0.8, hs[k].y, 0);
+        targets[k * 3 + 2] = Math.abs(((v4[0] / v4[3] + shift[0]) * 0.5 + 0.5) * width - cx);
+      }
       const placed: number[] = [];
       const max = width < 640 ? 3 : pins.length;
       let shown = 0;
       pins.forEach((p, i) => {
         const el = pinEls[i];
-        const mark = markEls[i];
-        const spot = terrain!.pins[p.key];
+        const spot = terrain!.hotspots.find((h) => h.key === p.key);
         let ok = !!spot && alpha > 0.3 && shown < max;
         let x = 0;
         let y = 0;
         if (ok && spot) {
+          // The tag sits just outside the outer ring, to its right, so it never covers a target.
+          transform(v4, mvp, spot.x + spot.radius * 0.8, spot.y, 0);
+          const ex = ((v4[0] / v4[3] + shift[0]) * 0.5 + 0.5) * width;
           const h = sampleField(terrain!.field, spot.x, spot.y) * amp;
           transform(v4, mvp, spot.x, spot.y, h);
           x = ((v4[0] / v4[3] + shift[0]) * 0.5 + 0.5) * width;
           y = (0.5 - (v4[1] / v4[3] + shift[1]) * 0.5) * height;
           const w = +(el.dataset.w ?? 160);
-          const x0 = x + 10;
-          const y0 = y - 30;
-          const x1 = x0 + w;
-          const y1 = y + 2;
-          ok = x > 12 && x1 < width - 12 && y0 > 80 && y1 < height * 0.9;
-          // Clear of the words and of the other labels.
-          for (let r = 0; ok && r < boxCount; r++)
-            if (x1 + 16 > rects[r * 4] && x0 - 16 < rects[r * 4 + 2] && y1 + 16 > rects[r * 4 + 1] && y0 - 16 < rects[r * 4 + 3]) ok = false;
-          for (let k = 0; ok && k < placed.length; k += 4)
-            if (x1 + 8 > placed[k] && x0 - 8 < placed[k + 2] && y1 + 8 > placed[k + 1] && y0 - 8 < placed[k + 3]) ok = false;
-          if (ok) placed.push(x0, y0, x1, y1);
+          // Right of the rings, else left of them: the first side that is clear of everything.
+          const fits = (x0: number, y0: number, x1: number, y1: number) => {
+            // Clear of the bar and the caption under it, and of the bottom of the frame.
+            if (x0 < 8 || x1 > width - 8 || y0 < 116 || y1 > height * 0.9) return false;
+            // Clear of the words, of the other targets' rings and of the other labels.
+            for (let r = 0; r < boxCount; r++)
+              if (x1 + 16 > rects[r * 4] && x0 - 16 < rects[r * 4 + 2] && y1 + 16 > rects[r * 4 + 1] && y0 - 16 < rects[r * 4 + 3]) return false;
+            for (let k = 0; k < hs.length && k < 8; k++) {
+              const qx = Math.max(x0 - targets[k * 3], 0, targets[k * 3] - x1);
+              const qy = Math.max(y0 - targets[k * 3 + 1], 0, targets[k * 3 + 1] - y1);
+              if (hs[k].key !== p.key && Math.hypot(qx, qy) < targets[k * 3 + 2]) return false;
+            }
+            for (let k = 0; k < placed.length; k += 4)
+              if (x1 + 8 > placed[k] && x0 - 8 < placed[k + 2] && y1 + 8 > placed[k + 1] && y0 - 8 < placed[k + 3]) return false;
+            return true;
+          };
+          const right = Math.max(x + 14, ex + 4);
+          const left = Math.min(x - 14, 2 * x - ex - 4) - w;
+          const y0 = y - 22;
+          const y1 = y + 22;
+          const x0 = fits(right, y0, right + w, y1) ? right : fits(left, y0, left + w, y1) ? left : NaN;
+          ok = !Number.isNaN(x0);
+          x = x0;
+          y = y0;
+          if (ok) placed.push(x0, y0, x0 + w, y1);
         }
         el.dataset.shown = ok ? "true" : "false";
-        mark.dataset.shown = ok ? "true" : "false";
         if (ok) {
           shown++;
-          el.style.transform = `translate(${(x + 10).toFixed(1)}px, ${(y - 30).toFixed(1)}px)`;
-          mark.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-          const near = presence > 0.3 && Math.hypot(pointer[0] - x, pointer[1] - y) < 70;
+          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          const near = presence > 0.3 && world[2] > 0 && Math.hypot(world[0] - spot!.x, world[1] - spot!.y) < spot!.radius * 1.4;
           el.dataset.lit = near ? "true" : "false";
-          mark.dataset.lit = near ? "true" : "false";
         }
       });
     };
@@ -644,6 +697,8 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
       }
       // Keep the readout on screen: flip it to the left near the right edge.
       cross.dataset.flip = x > width - 220 ? "true" : "false";
+      // On a labelled hotspot its own tag lights up instead, so the readout steps aside.
+      cross.dataset.quiet = pinEls.some((el) => el.dataset.lit === "true") ? "true" : "false";
     };
 
     /* ---- Frame --------------------------------------------------------------------------- */
@@ -690,14 +745,8 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
       fade[2] = 1 - smooth((sc.settle - 0.75) / 0.25);
       fade[3] = intro;
 
-      // The probe: the level under the pointer.
-      if (presence > 0.01 && pick(pointer[0], pointer[1]) && terrain) {
-        const h = sampleField(terrain.field, world[0], world[1]);
-        probeLevel = Math.round(h * LEVELS);
-      }
-      const want = presence > 0.01 && world[2] > 0 && probeLevel >= 1 ? presence : 0;
-      probe[0] = probeLevel;
-      probe[1] += (want * 0.75 - probe[1]) * (1 - Math.exp(-dt * 8));
+      // The probe: where the pointer is on the ground.
+      if (presence > 0.01) pick(pointer[0], pointer[1]);
 
       setLabels(Math.min(1, fade[2] * smooth((intro - 0.35) / 0.4)) * (1 - smooth((sc.rise - 0.2) / 0.5)));
       setCross();
@@ -719,7 +768,6 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
       if (!terrain || width < 1) return;
       intro = 1;
       presence = 0;
-      probe[1] = 0;
       scrollState(sc);
       for (let i = 0; i < boxCount * 4; i++) rects[i] = boxes[i];
       tilt = (g ? TILT_STILL : 0) * tiltMax;
@@ -763,8 +811,8 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
         c.width = Math.max(1, Math.round(width * dpr));
         c.height = Math.max(1, Math.round(height * dpr));
       }
-      fit();
       measure();
+      fit();
       sync();
     };
 
@@ -838,6 +886,7 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
     });
     const onAnim = () => {
       measure();
+      fit();
       if (!raf) sync();
     };
 
@@ -916,18 +965,6 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
           data-on="0"
           className="sticky top-0 h-svh w-full overflow-hidden opacity-0 data-[still=true]:relative"
         >
-          <svg aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
-            {pins.map((p) => (
-              <g key={p.key} data-mark="" data-shown="false" className="data-[shown=false]:hidden">
-                <line x1={0} y1={0} x2={10} y2={-8} className="stroke-ink-3" strokeWidth={1} />
-                <circle
-                  r={3.5}
-                  className="fill-bg stroke-ink transition-[fill,stroke] duration-300 ease-road [[data-lit=true]>&]:fill-paint"
-                  strokeWidth={1.25}
-                />
-              </g>
-            ))}
-          </svg>
           {pins.map((p) => (
             <Link
               key={p.key}
@@ -970,7 +1007,7 @@ export default function TerrainScene({ pins }: { pins: TerrainPin[] }) {
             <span
               ref={crossLabelRef}
               data-empty="true"
-              className="absolute top-2.5 left-5 bg-bg px-1 font-mono text-meta whitespace-nowrap text-ink group-data-[flip=true]/x:right-5 group-data-[flip=true]/x:left-auto data-[empty=true]:hidden"
+              className="absolute top-2.5 left-5 bg-bg px-1 font-mono text-meta whitespace-nowrap text-ink group-data-[flip=true]/x:right-5 group-data-[flip=true]/x:left-auto group-data-[quiet=true]/x:hidden data-[empty=true]:hidden"
             />
           </div>
           <div className="mx-auto w-full max-w-[1440px] px-4 pt-[calc(65px+1rem)] sm:px-6 lg:px-8">

@@ -1,9 +1,10 @@
 /*
  * The terrain hero's ground: a procedural road network (a city grid that thins out into farm roads, a
  * diagonal avenue, a freeway with interchanges, wandering rural highways, a railway and a river) and the
- * illustrative surface drawn over it. The surface is built from the network alone: mass at junctions,
- * along the busy roads, at sharp curves and at crossings, blurred at two scales. It is an illustration of
- * where crash risk tends to concentrate, not a measurement of anything, and the hero says so.
+ * illustrative surface drawn over it. The surface is flat everywhere except at six hotspots, each a kind
+ * of place where crash risk is known to concentrate (a signalized intersection, a pedestrian crossing, a
+ * skewed intersection, a freeway interchange, a rail crossing, a sharp rural curve), picked from the
+ * generated network. It is an illustration, not a measurement of anything, and the hero says so.
  *
  * Everything is seeded (rng.ts), so every visit draws the same place.
  */
@@ -39,9 +40,10 @@ export const KIND_NAME: Record<number, string> = {
 };
 
 /** Spots the hero pins a label to. */
-export type PinKey = "intersection" | "crossing" | "interchange" | "curve" | "twolane" | "rail";
+export type PinKey = "intersection" | "crossing" | "interchange" | "curve" | "skew" | "rail";
 
-export type Feature = { x: number; y: number; name: string };
+/** A hotspot: where the illustrative surface rises, as a cone of `peak` height and `radius` world units. */
+export type Hotspot = { key: PinKey; x: number; y: number; name: string; peak: number; radius: number };
 
 export type Terrain = {
   /** Segments, 6 floats each: ax, ay, bx, by, kind, alpha. */
@@ -49,9 +51,8 @@ export type Terrain = {
   count: number;
   /** GRID by GRID heights, 0 to 1, row-major from (-HALF, -HALF). */
   field: Float32Array;
-  /** Named spots, for the probe's readout. */
-  features: Feature[];
-  pins: Partial<Record<PinKey, { x: number; y: number }>>;
+  /** The few places the surface rises; flat zero everywhere else. */
+  hotspots: Hotspot[];
 };
 
 type P = [number, number];
@@ -194,14 +195,26 @@ function crossings(a: Poly, b: Poly, out: P[]) {
 /* Build                                                                                          */
 /* ---------------------------------------------------------------------------------------------- */
 
+/** The six hotspots: their names, and how tall and wide each cone of rings is. */
+const HOTSPOTS: Omit<Hotspot, "x" | "y">[] = [
+  { key: "interchange", name: "freeway interchange", peak: 0.98, radius: 0.24 },
+  { key: "intersection", name: "signalized intersection", peak: 0.95, radius: 0.21 },
+  { key: "skew", name: "skewed intersection", peak: 0.85, radius: 0.19 },
+  { key: "curve", name: "horizontal curve", peak: 0.85, radius: 0.19 },
+  { key: "crossing", name: "pedestrian crossing", peak: 0.8, radius: 0.17 },
+  { key: "rail", name: "rail crossing", peak: 0.8, radius: 0.17 },
+];
+
 export function buildTerrain(seed = 20261129): Terrain {
   const rand = rng(seed);
   const segs: number[] = [];
-  const features: Feature[] = [];
-  const pins: Terrain["pins"] = {};
-  /** Risk mass: point impulses (x, y, w) for the tight and the broad blur. */
-  const tight: number[] = [];
-  const broad: number[] = [];
+  /** Best candidate spot per hotspot kind: the one nearest a preferred place (minus a bonus). */
+  const best: Partial<Record<PinKey, { x: number; y: number; score: number }>> = {};
+  const consider = (key: PinKey, p: P, tx: number, ty: number, bonus = 0) => {
+    const score = Math.hypot(p[0] - tx, p[1] - ty) - bonus;
+    const b = best[key];
+    if (!b || score < b.score) best[key] = { x: p[0], y: p[1], score };
+  };
   const inside = (p: P) => Math.abs(p[0]) <= HALF && Math.abs(p[1]) <= HALF;
 
   const draw = (poly: Poly, kind: Kind, alpha = 1) => {
@@ -211,20 +224,6 @@ export function buildTerrain(seed = 20261129): Terrain {
       if (!inside(a) && !inside(b)) continue;
       segs.push(a[0], a[1], b[0], b[1], kind, alpha);
     }
-  };
-  /** Mass along a road: busy roads carry risk along their length, not only at their junctions. */
-  const along = (poly: Poly, w: number, wb = w) => {
-    for (let i = 0; i < poly.length; i += 2) {
-      const p = poly[i];
-      if (!inside(p)) continue;
-      tight.push(p[0], p[1], w);
-      broad.push(p[0], p[1], wb);
-    }
-  };
-  const spot = (p: P, w: number, name?: string, wb = w * 0.6) => {
-    tight.push(p[0], p[1], w);
-    broad.push(p[0], p[1], wb);
-    if (name) features.push({ x: p[0], y: p[1], name });
   };
 
   // The city's edge wanders, so the grid does not end in a circle.
@@ -285,14 +284,11 @@ export function buildTerrain(seed = 20261129): Terrain {
         const poly = straight(a, b, warp);
         gridLines.push({ poly, art });
         draw(poly, art ? KIND.arterial : KIND.local);
-        along(poly, art ? 0.022 : 0.004, art ? 0.04 : 0.02);
         j = k;
       }
     }
   }
   // Junctions: where three or four block faces meet, or two at a cross of two lines.
-  let bestSignal = Infinity;
-  let bestCross = Infinity;
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < n; j++) {
       const e = j < n - 1 && hp[i][j];
@@ -305,22 +301,11 @@ export function buildTerrain(seed = 20261129): Terrain {
       const r = Math.hypot(p[0], p[1]) / cityR(p);
       const ai = isArt(i - NI) && (e || w);
       const aj = isArt(j - NI) && (nn || s);
-      const down = 0.75 + 0.5 * Math.max(0, 1 - r);
       if (ai && aj) {
-        spot(p, 1.0 * down * (deg === 4 ? 1 : 0.8), "signalized intersection");
-        const d = Math.hypot(p[0] - 0.42, p[1] - 0.05);
-        if (deg === 4 && d < bestSignal) {
-          bestSignal = d;
-          pins.intersection = { x: p[0], y: p[1] };
-        }
+        if (deg === 4) consider("intersection", p, 0.42, 0.05);
       } else if (ai || aj) {
-        spot(p, 0.2 * down, r < 0.45 ? "pedestrian crossing" : "minor intersection");
-        const d = Math.hypot(p[0] + 0.28, p[1] - 0.36);
-        if (r < 0.45 && d < bestCross) {
-          bestCross = d;
-          pins.crossing = { x: p[0], y: p[1] };
-        }
-      } else spot(p, 0.035 * down);
+        if (r < 0.45) consider("crossing", p, -0.3, 0.4);
+      }
     }
   }
 
@@ -334,13 +319,12 @@ export function buildTerrain(seed = 20261129): Terrain {
     [2.3, 1.62],
   ]);
   draw(diag, KIND.arterial);
-  along(diag, 0.025, 0.04);
   {
     const hits: P[] = [];
     for (const g of gridLines) {
       hits.length = 0;
       crossings(diag, g.poly, hits);
-      for (const h of hits) spot(h, g.art ? 1.1 : 0.18, g.art ? "skewed intersection" : "minor intersection");
+      if (g.art) for (const h of hits) consider("skew", h, 1.0, 0.5);
     }
   }
 
@@ -367,8 +351,6 @@ export function buildTerrain(seed = 20261129): Terrain {
     }
   }
   // Take a spread of them: every other start, so not every arterial turns into a highway.
-  let curveBest = 0;
-  let twolaneBest = Infinity;
   starts.forEach((s, si) => {
     if (si % 3 === 1) return;
     let p: P = [s.p[0], s.p[1]];
@@ -385,13 +367,8 @@ export function buildTerrain(seed = 20261129): Terrain {
         curve -= STEP;
         if (!curveMid && curve < curveLen / 2) {
           curveMid = [p[0], p[1]];
-          const w = Math.min(0.85, 0.22 + Math.abs(kappa) * 0.09);
-          spot(curveMid, w, "horizontal curve", w * 0.4);
-          const r = Math.hypot(p[0], p[1]);
-          if (r > 1.35 && r < 2.0 && Math.abs(kappa) > curveBest) {
-            curveBest = Math.abs(kappa);
-            pins.curve = { x: p[0], y: p[1] };
-          }
+          // Sharp curves score better; prefer one west of the city, in the open.
+          if (Math.abs(kappa) > 3) consider("curve", curveMid, -1.9, 0.1, Math.abs(kappa) * 0.02);
         }
       } else {
         h += (h0 - h) * 0.03 + noise(k * 0.05, si, 21) * 0.01;
@@ -404,22 +381,12 @@ export function buildTerrain(seed = 20261129): Terrain {
       }
       p = [p[0] + Math.cos(h) * STEP, p[1] + Math.sin(h) * STEP];
       poly.push(p);
-      if (curve <= 0 && k % 10 === 0) {
-        const r = Math.hypot(p[0], p[1]);
-        const d = Math.abs(r - 1.75);
-        if (d < twolaneBest && r > 1.5) {
-          twolaneBest = d;
-          pins.twolane = { x: p[0], y: p[1] };
-        }
-      }
     }
     highways.push(poly);
     draw(poly, KIND.highway);
-    along(poly, 0.012, 0.02);
   });
 
   /* ---- Farm roads: a coarse survey grid beyond the city ------------------------------------- */
-  const farm: Poly[] = [];
   const FS = 0.46;
   for (const dir of [0, 1]) {
     for (let c = -HALF + 0.2 + rand() * 0.2; c < HALF; c += FS * (0.8 + rand() * 0.45)) {
@@ -430,35 +397,24 @@ export function buildTerrain(seed = 20261129): Terrain {
         const r = Math.hypot(mid[0], mid[1]) / cityR(mid);
         if (r < 1.12 || rand() > 0.55) continue;
         const poly = straight(a, b, warp);
-        farm.push(poly);
         draw(poly, KIND.farm, Math.min(1, (r - 1.12) * 2.5));
       }
     }
-  }
-  {
-    const hits: P[] = [];
-    for (const hw of highways)
-      for (const f of farm) {
-        hits.length = 0;
-        crossings(hw, f, hits);
-        for (const h of hits) spot(h, 0.24, "rural intersection");
-      }
   }
 
   /* ---- Freeway, with diamond interchanges and one cloverleaf -------------------------------- */
   const fwy = spline([
     [-3.4, -1.95],
     [-2.2, -1.38],
-    [-1.05, -1.0],
-    [0.15, -0.86],
-    [1.2, -0.5],
+    [-1.05, -0.86],
+    [0.15, -0.62],
+    [1.2, -0.3],
     [2.05, 0.2],
     [2.6, 1.05],
     [3.4, 1.7],
   ]);
   draw(offset(fwy, () => 0.011), KIND.freeway);
   draw(offset(fwy, () => -0.011), KIND.freeway);
-  along(fwy, 0.018, 0.03);
   {
     const roads: { poly: Poly; big: boolean }[] = [
       ...gridLines.filter((g) => g.art).map((g) => ({ poly: g.poly, big: false })),
@@ -467,7 +423,6 @@ export function buildTerrain(seed = 20261129): Terrain {
     ];
     const done: P[] = [];
     let clover = false;
-    let pinD = Infinity;
     for (const road of roads) {
       const hits: P[] = [];
       crossings(fwy, road.poly, hits);
@@ -512,22 +467,14 @@ export function buildTerrain(seed = 20261129): Terrain {
               const rEnd: P = [x[0] + g[0] * gs * s * 0.17, x[1] + g[1] * gs * s * 0.17];
               draw(quad(at(a * 0.2, s), at(a * 0.12, s, 0.12), [rEnd[0] + f[0] * a * 0.03, rEnd[1] + f[1] * a * 0.03]), KIND.ramp);
             }
-          spot(x, 1.35, "freeway interchange", 1.0);
         } else {
           for (const a of [-1, 1])
             for (const s of [-1, 1]) {
               const end: P = [x[0] + g[0] * gs * s * 0.055, x[1] + g[1] * gs * s * 0.055];
               draw(quad(at(a * 0.17, s), at(a * 0.07, s, 0.05), end), KIND.ramp);
             }
-          spot(x, 1.15, "freeway interchange", 0.8);
-          // The ramp terminals are junctions of their own.
-          for (const s of [-1, 1]) spot([x[0] + g[0] * gs * s * 0.055, x[1] + g[1] * gs * s * 0.055], 0.5);
         }
-        const d = Math.hypot(x[0] - 0.4, x[1] + 0.7);
-        if (d < pinD) {
-          pinD = d;
-          pins.interchange = { x: x[0], y: x[1] };
-        }
+        consider("interchange", x, 0.55, -0.5);
       }
     }
   }
@@ -555,19 +502,13 @@ export function buildTerrain(seed = 20261129): Terrain {
     draw([[p[0] - nx, p[1] - ny], [p[0] + nx, p[1] + ny]], KIND.rail, 0.8);
   }
   {
-    let pinD = Infinity;
     const hits: P[] = [];
     const roads = [...gridLines.map((g) => ({ poly: g.poly, art: g.art })), { poly: diag, art: true }, ...highways.map((h) => ({ poly: h, art: true }))];
     for (const road of roads) {
       hits.length = 0;
       crossings(rail, road.poly, hits);
       for (const h of hits) {
-        spot(h, road.art ? 0.7 : 0.3, "rail crossing");
-        const d = Math.hypot(h[0] + 0.5, h[1] + 0.25);
-        if (road.art && d < pinD) {
-          pinD = d;
-          pins.rail = { x: h[0], y: h[1] };
-        }
+        if (road.art) consider("rail", h, -0.5, -0.25);
       }
     }
   }
@@ -589,105 +530,41 @@ export function buildTerrain(seed = 20261129): Terrain {
   const width = (i: number) => 0.013 + 0.007 * (noise(i * 0.04, 0, 33) * 0.5 + 0.5);
   draw(offset(river, width), KIND.river);
   draw(offset(river, (i) => -width(i)), KIND.river);
-  {
-    const hits: P[] = [];
-    const roads = [...gridLines.filter((g) => g.art).map((g) => g.poly), diag, ...highways];
-    for (const r of roads) {
-      hits.length = 0;
-      crossings(river, r, hits);
-      for (const h of hits) spot(h, 0.25, "bridge");
-    }
-  }
 
-  // A broad rise over downtown, so the city reads as one massif with peaks on it.
-  for (let k = 0; k < 40; k++) {
-    const a = (k / 40) * Math.PI * 2;
-    broad.push(Math.cos(a) * 0.35, Math.sin(a) * 0.35, 0.5);
+  const hotspots: Hotspot[] = [];
+  for (const h of HOTSPOTS) {
+    const b = best[h.key];
+    if (b) hotspots.push({ ...h, x: b.x, y: b.y });
   }
-
-  const field = buildField(tight, broad);
-  return { segs: new Float32Array(segs), count: segs.length / 6, field, features, pins };
+  return { segs: new Float32Array(segs), count: segs.length / 6, field: buildField(hotspots), hotspots };
 }
 
 /* ---------------------------------------------------------------------------------------------- */
 /* Field                                                                                          */
 /* ---------------------------------------------------------------------------------------------- */
 
-/** Adds impulses bilinearly, so peaks do not snap to texels. */
-function splat(out: Float32Array, pts: number[]) {
+/**
+ * Zero everywhere, and a cone at each hotspot with a softly rounded tip, so its contours come out as
+ * evenly spaced rings, like a target. Overlapping cones take the higher value, never the sum.
+ */
+function buildField(hotspots: Hotspot[]) {
+  const out = new Float32Array(GRID * GRID);
   const k = GRID / (2 * HALF);
-  for (let i = 0; i < pts.length; i += 3) {
-    const gx = (pts[i] + HALF) * k - 0.5;
-    const gy = (pts[i + 1] + HALF) * k - 0.5;
-    const ix = Math.floor(gx);
-    const iy = Math.floor(gy);
-    if (ix < 0 || iy < 0 || ix >= GRID - 1 || iy >= GRID - 1) continue;
-    const fx = gx - ix;
-    const fy = gy - iy;
-    const w = pts[i + 2];
-    const o = iy * GRID + ix;
-    out[o] += w * (1 - fx) * (1 - fy);
-    out[o + 1] += w * fx * (1 - fy);
-    out[o + GRID] += w * (1 - fx) * fy;
-    out[o + GRID + 1] += w * fx * fy;
-  }
-}
-
-/** Three box passes along rows then columns: close to a gaussian of the given sigma (texels). */
-function blur(src: Float32Array, sigma: number) {
-  const r = Math.max(1, Math.round((Math.sqrt(4 * sigma * sigma + 1) - 1) / 2));
-  const tmp = new Float32Array(src.length);
-  const line = new Float32Array(GRID);
-  const pass = (a: Float32Array, b: Float32Array, rows: boolean) => {
-    const inv = 1 / (2 * r + 1);
-    for (let l = 0; l < GRID; l++) {
-      const get = (i: number) => a[rows ? l * GRID + i : i * GRID + l];
-      for (let i = 0; i < GRID; i++) line[i] = get(i);
-      let acc = 0;
-      for (let i = -r; i <= r; i++) acc += line[Math.min(GRID - 1, Math.max(0, i))];
-      for (let i = 0; i < GRID; i++) {
-        b[rows ? l * GRID + i : i * GRID + l] = acc * inv;
-        acc += line[Math.min(GRID - 1, i + r + 1)] - line[Math.max(0, i - r)];
+  const TIP = 0.02;
+  for (const h of hotspots) {
+    const x0 = Math.max(0, Math.floor((h.x - h.radius + HALF) * k));
+    const x1 = Math.min(GRID - 1, Math.ceil((h.x + h.radius + HALF) * k));
+    const y0 = Math.max(0, Math.floor((h.y - h.radius + HALF) * k));
+    const y1 = Math.min(GRID - 1, Math.ceil((h.y + h.radius + HALF) * k));
+    for (let y = y0; y <= y1; y++) {
+      const wy = (y + 0.5) / k - HALF;
+      for (let x = x0; x <= x1; x++) {
+        const wx = (x + 0.5) / k - HALF;
+        const r = Math.hypot(wx - h.x, wy - h.y);
+        const v = h.peak * (1 - (Math.sqrt(r * r + TIP * TIP) - TIP) / (h.radius - TIP));
+        const i = y * GRID + x;
+        if (v > out[i]) out[i] = v;
       }
-    }
-  };
-  for (let k = 0; k < 3; k++) {
-    pass(src, tmp, true);
-    pass(tmp, src, false);
-  }
-}
-
-function buildField(tight: number[], broad: number[]) {
-  const a = new Float32Array(GRID * GRID);
-  const b = new Float32Array(GRID * GRID);
-  splat(a, tight);
-  splat(b, broad);
-  const tex = GRID / (2 * HALF);
-  blur(a, 0.065 * tex);
-  blur(b, 0.24 * tex);
-  // Normalize each scale by a high percentile, so a few hot spots do not flatten everything else.
-  const pct = (f: Float32Array, q: number) => {
-    const s = new Float32Array(f.length / 16);
-    for (let i = 0; i < s.length; i++) s[i] = f[i * 16];
-    s.sort();
-    return s[Math.floor(s.length * q)] || 1;
-  };
-  const na = 1 / pct(a, 0.997);
-  const nb = 1 / pct(b, 0.995);
-  const out = a;
-  const K = 1.5;
-  for (let y = 0; y < GRID; y++) {
-    const wy = (y / GRID) * 2 * HALF - HALF;
-    for (let x = 0; x < GRID; x++) {
-      const i = y * GRID + x;
-      const wx = (x / GRID) * 2 * HALF - HALF;
-      const v = 0.75 * a[i] * na + 0.45 * b[i] * nb;
-      // Soft knee toward 0.94: the top of the range compresses, so peaks keep their rings and never
-      // flatten into a plateau at the top level.
-      let h = (1 - Math.exp(-K * v)) * 0.94;
-      // Rolling ground everywhere, so the countryside has a few quiet contours too.
-      h += 0.04 * (fbm(wx * 0.55 + 4, wy * 0.55 - 2, 41) * 0.5 + 0.5);
-      out[i] = Math.min(0.985, Math.max(0, h));
     }
   }
   return out;

@@ -3,15 +3,16 @@
  *
  * Two draws share one heightfield texture. The surface is a grid mesh whose vertices are lifted by the
  * height (vertex displacement); its fragment shader draws only contour lines, from fract(height * levels)
- * with fwidth antialiasing, every fifth line heavier. The roads are instanced screen-space ribbons, one
+ * with fwidth antialiasing. The height is zero except at a few hotspots, so the contours are small sets
+ * of rings, in the accent, heaviest at the centre. The roads are instanced screen-space ribbons, one
  * quad per segment, lifted onto the same surface, so they stay hairline-crisp at any tilt. The surface
  * writes depth, so ridges hide the roads and contours behind them, like a hidden-line plot.
  */
 
 export const MAX_RIPPLES = 4;
 export const MAX_RECTS = 14;
-/** Contour levels over the height range 0 to 1. */
-export const LEVELS = 30;
+/** Contour levels over the height range 0 to 1: a hotspot's cone shows four or five rings. */
+export const LEVELS = 6;
 
 const COMMON = /* glsl */ `#version 300 es
 precision highp float;
@@ -39,7 +40,7 @@ float ripple(vec2 w) {
     float trough = exp(-(x + 0.11) * (x + 0.11) / 0.006);
     s += r.w * exp(-age * 0.85) * (crest - 0.45 * trough) * smoothstep(0.0, 0.15, age + 0.05);
   }
-  return s * 0.14;
+  return s * 0.45;
 }
 
 vec4 place(vec2 w, float h, float lift) {
@@ -107,7 +108,6 @@ in vec2 vW;
 in float vDepth;
 uniform vec3 uInk;
 uniform vec3 uAccent;
-uniform vec2 uProbe;       // level index under the pointer, strength
 uniform float uLevels;
 out vec4 o;
 
@@ -149,31 +149,27 @@ void main() {
   float fw = max(fwidth(v), 1e-5);
   float lvl = floor(v + 0.5);
   if (lvl < 0.5) { o = vec4(0.0); return; }
-  bool major = mod(lvl, 5.0) < 0.5;
+  // 0 for a hotspot's outer ring, 1 for its innermost: inner rings are heavier and stronger.
+  float k = clamp((lvl - 1.0) / 4.0, 0.0, 1.0);
   float dist = abs(v - lvl) / fw;                     // device px from the line's centre
-  float width = (major ? 1.15 : 0.62) * uDpr;
+  float width = mix(0.8, 2.1, k) * uDpr;
   float cov = clamp(width * 0.5 + 0.5 - dist, 0.0, 1.0);
   if (cov <= 0.0) { o = vec4(0.0); return; }
 
-  // Where lines crowd (steep flanks seen edge-on), the minor ones step back so they do not merge to a fill.
-  float gap = 1.0 / (fw * uDpr);                     // css px between neighbouring levels
-  float crowd = smoothstep(2.2, 6.0, gap);
-  float a = major ? 0.5 * mix(0.6, 1.0, crowd) : 0.24 * crowd;
-  // Low ground is quieter than the peaks.
-  a *= mix(0.6, 1.0, smoothstep(0.05, 0.45, h));
+  // Where rings crowd (a cone seen edge-on), they step back so they do not merge to a fill.
+  float gap = 1.0 / (fw * uDpr);                     // css px between neighbouring rings
+  float a = mix(0.38, 1.0, k) * mix(0.35, 1.0, smoothstep(2.5, 6.0, gap));
 
-  // Intro: the rings appear from the peaks down.
-  a *= clamp((lvl / uLevels - (1.0 - uFade.w * 1.2)) * 6.0, 0.0, 1.0);
-  // Thin out: each level drops at its own moment, the minor ones first.
-  float gate = major ? 0.35 + 0.65 * hash1(lvl) : 0.6 * hash1(lvl + 17.0);
-  a *= 1.0 - smoothstep(gate - 0.08, gate + 0.08, uFade.x);
+  // Intro: the rings appear from the centre out.
+  a *= clamp((lvl / uLevels - (1.0 - uFade.w * 1.2)) * 3.0, 0.0, 1.0);
+  // Thin out: the outer rings go first, the centre last.
+  float gate = 0.12 + 0.7 * k;
+  a *= 1.0 - smoothstep(gate - 0.1, gate + 0.1, uFade.x);
 
-  // The probe: contours near the pointer brighten, and the level under it lights up across the map.
-  float near = uPointer.z * (1.0 - smoothstep(50.0, 230.0, length(css - uPointer.xy)));
-  float probe = uProbe.y * (1.0 - step(0.5, abs(lvl - uProbe.x)));
-  a = mix(a, max(a, major ? 0.95 : 0.6), near);
-  a = mix(a, max(a, 0.95), probe);
-  vec3 col = mix(uInk, uAccent, probe);
+  // Near the pointer, rings come up to full strength.
+  float near = uPointer.z * (1.0 - smoothstep(60.0, 240.0, length(css - uPointer.xy)));
+  a = mix(a, 1.0, near * 0.7);
+  vec3 col = uAccent;
 
   a *= m * cov;
   o = vec4(col * a, a);
@@ -192,7 +188,6 @@ uniform float uLift;
 out float vSide;
 out float vHalf;
 out float vAlpha;
-out float vKind;
 out vec2 vW;
 out float vDepth;
 
@@ -200,14 +195,14 @@ void main() {
   float kind = aMeta.x;
   // Width in css px, and strength, per kind.
   float w; float a;
-  if (kind < 0.5) { w = 0.6; a = 0.46; }          // local street
-  else if (kind < 1.5) { w = 1.0; a = 0.78; }     // arterial
-  else if (kind < 2.5) { w = 1.05; a = 0.95; }    // freeway
-  else if (kind < 3.5) { w = 0.85; a = 0.8; }     // ramp
-  else if (kind < 4.5) { w = 0.9; a = 0.66; }     // rural highway
-  else if (kind < 5.5) { w = 0.6; a = 0.26; }     // farm road
-  else if (kind < 6.5) { w = 0.6; a = 0.34; }     // river bank
-  else { w = 0.75; a = 0.55; }                    // rail
+  if (kind < 0.5) { w = 0.7; a = 0.34; }          // local street
+  else if (kind < 1.5) { w = 1.3; a = 0.9; }      // arterial
+  else if (kind < 2.5) { w = 2.0; a = 1.0; }      // freeway carriageway
+  else if (kind < 3.5) { w = 1.1; a = 0.8; }      // ramp
+  else if (kind < 4.5) { w = 1.2; a = 0.78; }     // rural highway
+  else if (kind < 5.5) { w = 0.7; a = 0.26; }     // farm road
+  else if (kind < 6.5) { w = 0.7; a = 0.3; }      // river bank
+  else { w = 0.9; a = 0.6; }                      // rail
   vec2 A = aSeg.xy;
   vec2 B = aSeg.zw;
   vec4 ca = place(A, hLin(A) + ripple(A), uLift);
@@ -226,7 +221,6 @@ void main() {
   vSide = aCorner.y * half_;
   vHalf = w * 0.5;
   vAlpha = a * aMeta.y;
-  vKind = kind;
   vW = mix(A, B, aCorner.x);
   vDepth = c.w;
 }
@@ -239,11 +233,9 @@ export const ROAD_FS =
 in float vSide;
 in float vHalf;
 in float vAlpha;
-in float vKind;
 in vec2 vW;
 in float vDepth;
 uniform vec3 uInk;
-uniform vec3 uAccent;
 out vec4 o;
 void main() {
   vec2 css = cssPos();
@@ -251,11 +243,7 @@ void main() {
   float m = mask(css, vW, vDepth);
   // Roads thin out a little later than the contours, and fade with the intro.
   float a = vAlpha * cov * m * (1.0 - smoothstep(0.55, 0.95, uFade.x)) * smoothstep(0.1, 0.6, uFade.w);
-  float near = uPointer.z * (1.0 - smoothstep(40.0, 200.0, length(css - uPointer.xy)));
-  a = mix(a, min(1.0, a * 1.5), near);
-  bool yellow = vKind > 1.5 && vKind < 3.5;
-  vec3 col = yellow ? uAccent : uInk;
-  o = vec4(col * a, a);
+  o = vec4(uInk * a, a);
 }
 `;
 

@@ -6,15 +6,15 @@ import { TerrainSceneLazy } from "./lazy";
 import type { TerrainPin } from "./terrain-scene";
 
 /**
- * Labels pinned to kinds of place in the drawn network, each linking to the research area that studies
- * that kind of place. The places are procedural; the areas are the lab's own.
+ * One label per hotspot, naming the kind of place where the surface rises and linking to the research
+ * area that studies that kind of place. The places are procedural; the areas are the lab's own.
  */
 const PINS: Omit<TerrainPin, "area">[] = [
   { key: "intersection", spot: "signalized intersection", slug: "crash-prediction" },
   { key: "crossing", spot: "pedestrian crossing", slug: "vulnerable-road-users" },
+  { key: "skew", spot: "skewed intersection", slug: "roadway-design" },
   { key: "interchange", spot: "freeway interchange", slug: "traffic-data" },
-  { key: "curve", spot: "horizontal curve", slug: "roadway-design" },
-  { key: "twolane", spot: "rural two-lane", slug: "speed-management" },
+  { key: "curve", spot: "horizontal curve", slug: "speed-management" },
   { key: "rail", spot: "rail crossing", slug: "rail-crossings" },
 ];
 
@@ -39,15 +39,15 @@ const RISE = `
 
 /**
  * Home hero, risk terrain. A road network seen from above (a city grid that thins out into farm roads, a
- * freeway with interchanges, rural highways, a railway and a river) lies over a surface drawn only as
- * contour lines, which rises at junctions, along arterials and at sharp curves: an illustration of where
- * crash risk concentrates. The title sits large across the bottom of the first screen, with the lead and
+ * freeway with interchanges, rural highways, a railway and a river) is drawn in ink. A surface drawn only
+ * as contour lines is flat everywhere except at six hotspots, each a small target of yellow rings at a
+ * kind of place where crash risk concentrates: an illustration, labelled as one. The title sits large across the bottom of the first screen, with the lead and
  * buttons beside its last line on wide screens.
  *
  * The hero runs on for part of a screen below the words. Through that run-out the terrain holds still
- * (sticky) while the words scroll away: the camera leans back from plan view so the contours rise into
- * relief, then settles back to plan as the contours flatten and thin out into the page, before the next
- * section's heading arrives.
+ * (sticky) while the words scroll away: the camera leans back from plan view so the hotspots rise as
+ * spikes, then settles back to plan as the rings thin out and the map dissolves into the page, before the
+ * next section's heading arrives.
  */
 export function TerrainHero() {
   const areas = new Map(getResearchAreas().map((a) => [a.slug, a.name]));
