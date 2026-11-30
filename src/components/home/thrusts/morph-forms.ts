@@ -9,8 +9,13 @@
 
 export const FORMS = 4;
 
-/** Role of a point within its form: plain, the one key element (paint yellow), or detail that recedes. */
-export const ROLE = { plain: 0, key: 1, recede: 2, sweep: 3 } as const;
+/**
+ * Role of a point within its form: plain; the one key element (paint yellow); detail that recedes; returns
+ * swept by a scan front; a data layer that settles onto the ground; a site that turns to paint once the
+ * layers have settled; a treatment that appears there, in paint. The shader plays each out over how long
+ * the reader stays with the form.
+ */
+export const ROLE = { plain: 0, key: 1, recede: 2, sweep: 3, settle: 4, chosen: 5, treatment: 6 } as const;
 
 /** Where the camera sits for each form: heading and elevation in radians, distance in world units. */
 export type FormCamera = { yaw: number; pitch: number; dist: number; lookZ: number };
@@ -19,7 +24,7 @@ export const CAMERAS: FormCamera[] = [
   { yaw: -0.42, pitch: 0.12, dist: 4.4, lookZ: 0.6 },
   { yaw: 0.62, pitch: 0.5, dist: 4.1, lookZ: 0.05 },
   { yaw: -0.82, pitch: 0.38, dist: 3.6, lookZ: 0.2 },
-  { yaw: 0.28, pitch: 0.62, dist: 4.5, lookZ: 0.1 },
+  { yaw: 0.3, pitch: 0.4, dist: 4.7, lookZ: 0.42 },
 ];
 
 export type MorphCloud = {
@@ -394,74 +399,179 @@ function safeSystemForm(n: number) {
   );
 }
 
-/* ---------- 4. Decision support: a corridor across terrain, its risk resolving into one segment ---------- */
+/* ---------- 4. Decision support: data layers settle onto a rural road and pick the curve to treat ---------- */
 
-const terrain = (x: number, y: number) =>
-  0.16 * Math.sin(x * 1.7 + 0.6) * Math.cos(y * 1.9 - 0.4) + 0.07 * Math.sin(x * 3.8 + y * 2.3) + 0.12;
-const corridorY = (x: number) => 0.32 * Math.sin(x * 1.25 + 0.3) - 0.08;
-/** Crash risk along the corridor, peaking on one segment. */
-const risk = (x: number) =>
-  0.1 + 0.07 * Math.sin(x * 5.1 + 1) ** 2 + 0.12 * Math.exp(-(((x + 0.95) / 0.16) ** 2)) + 0.44 * Math.exp(-(((x - 0.62) / 0.13) ** 2));
-const SEGMENT: [number, number] = [0.44, 0.8];
+/** A rural two-lane road with a few curves: centerline y for a given x. */
+const roadY = (x: number) => 0.4 * Math.sin(x * 2.05 + 0.35) * (0.7 + 0.15 * x);
+/** The highest-ranked site: the curve around this x. */
+const SITE: [number, number] = [-0.05, 0.62];
+const LANE = 0.1;
+const onSite = (x: number) => x > SITE[0] && x < SITE[1];
 
-function corridorForm(n: number) {
+/** A point at distance `off` to the side of the centerline at x (offset along the road's normal). */
+function besideRoad(x: number, off: number): [number, number] {
+  const e = 0.002;
+  const dy = (roadY(x + e) - roadY(x - e)) / (2 * e);
+  const l = Math.hypot(1, dy);
+  return [x - (dy / l) * off, roadY(x) + off / l];
+}
+
+/** Heights of the floating data layers, top to bottom: weather, crashes, speed, inventory. */
+const LAYER = { weather: 1.25, crash: 0.98, speed: 0.72, inventory: 0.46 };
+const X0 = -1.7;
+const X1 = 1.7;
+const Y0 = -0.85;
+const Y1 = 0.85;
+
+/** The outline of a layer plane, so each layer reads as a sheet of data. */
+function frame(r: Rand, z: number): Vec3 {
+  const t = r();
+  const side = Math.floor(r() * 4);
+  if (side === 0) return [lerp(X0, X1, t), Y0, z];
+  if (side === 1) return [lerp(X0, X1, t), Y1, z];
+  if (side === 2) return [X0, lerp(Y0, Y1, t), z];
+  return [X1, lerp(Y0, Y1, t), z];
+}
+
+function roadForm(n: number) {
+  // Crash records cluster at the curves, most of all at the site.
+  const clusters: [number, number][] = [
+    [0.29, 0.5],
+    [-1.25, 0.22],
+    [1.35, 0.18],
+    [-0.6, 0.1],
+  ];
+  const pickCluster = (r: Rand) => {
+    let t = r();
+    for (const [x, share] of clusters) if ((t -= share) <= 0) return x;
+    return clusters[0][0];
+  };
+
   return build(
     n,
     [
-      // Terrain as survey lines across y, like a scanned contour sheet.
+      // Ground, scanned as lines across the road.
       {
-        share: 0.5,
-        w: (p) => 0.26 + p[2] * 0.9,
+        share: 0.2,
+        w: 0.2,
         role: ROLE.plain,
-        at: (r) => {
-          const y = -1 + Math.floor(r() * 30) / 14.5;
-          const x = lerp(-1.75, 1.75, r());
-          return [x, y, terrain(x, y)];
-        },
+        at: (r) => [lerp(X0, X1, r()), Y0 + Math.floor(r() * 26) * ((Y1 - Y0) / 25), 0],
       },
-      // The corridor's two edges, on the ground.
+      // Pavement between the edge lines. On the site it turns to paint: a high-friction surface.
       {
         share: 0.12,
+        w: 0.32,
+        role: ROLE.plain,
+        at: (r) => {
+          let x = lerp(X0, X1, r());
+          // Off the site only: skip the site's stretch by sliding past it.
+          if (onSite(x)) x = x - SITE[0] < (SITE[1] - SITE[0]) / 2 ? lerp(X0, SITE[0], r()) : lerp(SITE[1], X1, r());
+          const [px, py] = besideRoad(x, (r() - 0.5) * 2 * LANE);
+          return [px, py, 0.004];
+        },
+      },
+      {
+        share: 0.06,
+        w: 0.85,
+        role: ROLE.chosen,
+        at: (r) => {
+          const x = lerp(SITE[0], SITE[1], r());
+          const [px, py] = besideRoad(x, (r() - 0.5) * 2 * LANE);
+          return [px, py, 0.006];
+        },
+      },
+      // Edge lines and the dashed centerline.
+      {
+        share: 0.08,
         w: 0.95,
         role: ROLE.plain,
         at: (r) => {
-          const x = lerp(-1.75, 1.75, r());
-          const y = corridorY(x) + (r() < 0.5 ? -0.05 : 0.05);
-          return [x, y, terrain(x, y) + 0.005];
+          const x = lerp(X0, X1, r());
+          const k = Math.floor(r() * 3);
+          if (k === 2 && Math.floor((x + 4) / 0.09) % 2) return [...besideRoad(x, LANE), 0.006];
+          const [px, py] = besideRoad(x, k === 0 ? -LANE : k === 1 ? LANE : 0);
+          return [px, py, 0.006];
         },
       },
-      // Risk along the corridor: thin columns from the road up to the risk value. Off the key segment they
-      // recede as the reader stays, leaving the one segment that needs work.
+      // Data layer: weather, a sparse grid of stations.
       {
-        share: 0.22,
+        share: 0.06,
+        w: 0.55,
+        role: ROLE.settle,
+        at: (r) => {
+          if (r() < 0.3) return frame(r, LAYER.weather);
+          const i = Math.floor(r() * 13);
+          const j = Math.floor(r() * 7);
+          const x = lerp(X0 + 0.13, X1 - 0.13, i / 12);
+          const y = lerp(Y0 + 0.12, Y1 - 0.12, j / 6);
+          const a = r() < 0.5;
+          return [x + (a ? (r() - 0.5) * 0.06 : 0), y + (a ? 0 : (r() - 0.5) * 0.06), LAYER.weather];
+        },
+      },
+      // Data layer: crash records, scattered dots around the curves.
+      {
+        share: 0.1,
+        w: 0.95,
+        role: ROLE.settle,
+        at: (r) => {
+          if (r() < 0.16) return frame(r, LAYER.crash);
+          const x = pickCluster(r) + gauss(r) * 0.22;
+          const [px, py] = besideRoad(x, gauss(r) * 0.12);
+          return [px, py, LAYER.crash];
+        },
+      },
+      // Data layer: operating speed, streamlines along the road.
+      {
+        share: 0.12,
         w: 0.6,
-        role: ROLE.recede,
+        role: ROLE.settle,
         at: (r) => {
-          for (let t = 0; t < 8; t++) {
-            const x = -1.7 + Math.floor(r() * 120) * (3.4 / 120);
-            if (x > SEGMENT[0] && x < SEGMENT[1]) continue;
-            const y = corridorY(x);
-            const z0 = terrain(x, y);
-            return [x, y, z0 + r() * risk(x)];
-          }
-          return [-1.7, corridorY(-1.7), 0.1];
+          if (r() < 0.12) return frame(r, LAYER.speed);
+          const line = Math.floor(r() * 7) - 3;
+          const x = lerp(X0, X1, r());
+          if (Math.floor((x + 4) / 0.05 + line * 0.5) % 3 === 0) return frame(r, LAYER.speed);
+          const [px, py] = besideRoad(x, line * 0.08);
+          return [px, py, LAYER.speed];
         },
       },
+      // Data layer: roadway inventory, the road's edges with a tick at each feature.
       {
-        share: 0.16,
-        w: 1,
-        role: ROLE.key,
+        share: 0.1,
+        w: 0.75,
+        role: ROLE.settle,
         at: (r) => {
-          const x = SEGMENT[0] + Math.floor(r() * 14) * ((SEGMENT[1] - SEGMENT[0]) / 13);
-          const y = corridorY(x);
-          const z0 = terrain(x, y);
-          // Columns, plus the segment drawn on the road itself.
-          if (r() < 0.3) {
-            const xs = lerp(SEGMENT[0], SEGMENT[1], r());
-            const ys = corridorY(xs) + (r() - 0.5) * 0.1;
-            return [xs, ys, terrain(xs, ys) + 0.008];
+          if (r() < 0.15) return frame(r, LAYER.inventory);
+          if (r() < 0.25) {
+            const x = X0 + 0.1 + Math.floor(r() * 16) * ((X1 - X0 - 0.2) / 15);
+            const [px, py] = besideRoad(x, (r() - 0.5) * 0.5);
+            return [px, py, LAYER.inventory];
           }
-          return [x, y, z0 + r() * risk(x)];
+          const x = lerp(X0, X1, r());
+          const [px, py] = besideRoad(x, r() < 0.5 ? -LANE - 0.04 : LANE + 0.04);
+          return [px, py, LAYER.inventory];
+        },
+      },
+      // The treatment: chevron signs on posts along the outside of the curve, in paint.
+      {
+        share: 0.07,
+        w: 1,
+        role: ROLE.treatment,
+        at: (r) => {
+          const k = Math.floor(r() * 6);
+          const x = lerp(SITE[0] + 0.05, SITE[1] - 0.05, k / 5);
+          // The outside of this curve is on the +y side of the road.
+          const [px, py] = besideRoad(x, LANE + 0.11);
+          if (r() < 0.3) return [px, py, r() * 0.13];
+          // A chevron: two strokes meeting at a point, about 0.085 wide and 0.1 tall, turned to face the viewer.
+          const e = 0.002;
+          const dy = (roadY(x + e) - roadY(x - e)) / (2 * e);
+          const l = Math.hypot(1, dy);
+          const u = r();
+          const up = r() < 0.5 ? 1 : -1;
+          const along = (0.5 - Math.abs(u - 0.5)) * 0.085 - 0.021;
+          const h = 0.18 + up * Math.abs(u - 0.5) * 0.1;
+          const thick = (r() - 0.5) * 0.016;
+          return [px + (1 / l) * (along + thick), py + (dy / l) * (along + thick), h];
         },
       },
     ],
@@ -471,7 +581,7 @@ function corridorForm(n: number) {
 
 /** Builds all four forms with `n` points each. */
 export function buildForms(n: number): MorphCloud {
-  const forms = [networkForm(n), lidarForm(n), safeSystemForm(n), corridorForm(n)];
+  const forms = [networkForm(n), lidarForm(n), safeSystemForm(n), roadForm(n)];
   const pos = forms.map((f) => {
     const a = new Float32Array(n * 3);
     f.forEach((q, i) => a.set(q.p, i * 3));

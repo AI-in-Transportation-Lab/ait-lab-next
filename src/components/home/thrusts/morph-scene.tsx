@@ -9,18 +9,19 @@ const MAX_DPR = 2;
 const FOV = (30 * Math.PI) / 180;
 const NAMES = [
   "uMVP",
-  "uZoom",
+  "uFit",
   "uShift",
   "uSize",
   "uFrom",
   "uT",
+  "uDir",
   "uLocal",
   "uPointer",
   "uInk",
   "uAccent",
   "uDpr",
-  "uDepthRef",
-  "uKeep",
+  "uKeepA",
+  "uKeepB",
   "uFeather",
   "uFade",
   "uAlpha",
@@ -28,7 +29,9 @@ const NAMES = [
 ] as const;
 
 type Rgb = [number, number, number];
-type Fit = { zoom: number; sx: number; sy: number; depth: number };
+/** Per form: zoom and NDC shift that fit it beside its thrust's words, depth reference, and the words' px rect. */
+type Fit = { zoom: number; sx: number; sy: number; depth: number; keep: Float32Array };
+const NO_KEEP = new Float32Array([-1e5, -1e5, -1e5, -1e5]);
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => x * x * (3 - 2 * x);
@@ -39,8 +42,9 @@ function phase(m: number) {
   const mm = Math.min(FORMS - 1, Math.max(0, m));
   const from = Math.min(FORMS - 2, Math.floor(mm));
   const f = mm - from;
-  // The morph runs over the middle of the gap between two thrusts; either side the form holds.
-  const t = clamp01((f - 0.3) / 0.62);
+  // The morph runs over the middle of the gap between two thrusts, finishing a little before the next
+  // thrust reaches the reading line, so that form has time to play out (see `shade` in morph-gl.ts).
+  const t = clamp01((f - 0.18) / 0.6);
   // How far the reader is through a form: 0 as it arrives, 1 as it is about to leave.
   const local = (k: number) => clamp01((m - k + 0.45) / 0.8);
   return { from, t, la: local(from), lb: local(from + 1) };
@@ -49,7 +53,8 @@ function phase(m: number) {
 /**
  * The thrusts stage's canvas: one cloud of points that takes four forms in turn as the reader scrolls
  * through the four thrusts (a network resolving into its weighted paths, a LiDAR scan around an automated
- * vehicle, a pedestrian inside nested envelopes, a corridor whose risk resolves into one segment). The
+ * vehicle, a pedestrian inside nested envelopes, data layers settling onto a rural road to pick the curve
+ * to treat). The
  * scroll position arrives as `morph` (0 at the first thrust, 3 at the last). Nothing moves on its own:
  * frames are drawn only when the scroll, the pointer, the size or the theme changes.
  *
@@ -79,7 +84,6 @@ export default function MorphScene({ morph }: { morph: MotionValue<number> }) {
     const mvp = new Float32Array(16);
     const tmp = new Float32Array(3);
     const fits: Fit[] = [];
-    const keep = new Float32Array([-1e5, -1e5, -1e5, -1e5]);
     const fade = new Float32Array(4);
 
     const theme = { ink: [1, 1, 1] as Rgb, accent: [1, 0.78, 0.17] as Rgb, light: false };
@@ -102,34 +106,42 @@ export default function MorphScene({ morph }: { morph: MotionValue<number> }) {
       multiply(mvp, proj, view);
     };
 
-    /** Per form: the zoom and shift that fit it into the free part of the stage, measured from its points. */
+    /**
+     * Per form: the zoom and shift that fit it into the free part of the stage, measured from its points.
+     * Wide: the side of the stage opposite its thrust's words (the words alternate sides). Narrow: the
+     * whole stage, which sits above the words.
+     */
     const fit = () => {
       if (!cloud) return;
       perspective(proj, FOV, width / Math.max(1, height), 0.1, 40);
-      // Free area. Wide: right of the words, which run down the left of the container. Narrow: the whole stage.
-      let left = 16;
-      let right = width - 16;
-      let top = height * 0.1;
-      let bottom = height * 0.9;
-      const col = root?.querySelector<HTMLElement>("[data-thrusts-col]");
-      if (wide && col) {
-        const cr = canvas.getBoundingClientRect();
-        const r = col.getBoundingClientRect();
-        left = r.right - cr.left + 40;
-        right = Math.min(width - 32, left + (width - left) * 0.98);
-        keep.set([r.left - cr.left - 24, -1e5, r.right - cr.left + 24, 1e5]);
-        top = height * 0.12;
-        bottom = height * 0.88;
-      } else {
-        keep.set([-1e5, -1e5, -1e5, -1e5]);
-        top = height * 0.04;
-        bottom = height * 0.96;
-      }
+      const cols = root ? Array.from(root.querySelectorAll<HTMLElement>("[data-thrusts-col]")) : [];
+      const cr = canvas.getBoundingClientRect();
       fade.set(wide ? [0, height * 0.12, height * 0.86, height] : [0, height * 0.03, height * 0.97, height]);
-      const tw = Math.max(80, right - left);
-      const th = Math.max(80, bottom - top);
       const step = Math.max(1, Math.floor(cloud.count / 3000));
       for (let k = 0; k < FORMS; k++) {
+        let left = 16;
+        let right = width - 16;
+        let top = height * 0.04;
+        let bottom = height * 0.96;
+        let keep = NO_KEEP;
+        const col = cols[k];
+        if (wide && col) {
+          const r = col.getBoundingClientRect();
+          const l = r.left - cr.left;
+          const rr = r.right - cr.left;
+          if ((l + rr) / 2 < width / 2) {
+            left = rr + 40;
+            right = width - 32;
+          } else {
+            left = 32;
+            right = l - 40;
+          }
+          keep = new Float32Array([l - 24, -1e5, rr + 24, 1e5]);
+          top = height * 0.12;
+          bottom = height * 0.88;
+        }
+        const tw = Math.max(80, right - left);
+        const th = Math.max(80, bottom - top);
         setCamera(CAMERAS[k]);
         const pos = cloud.pos[k];
         let minX = Infinity;
@@ -157,6 +169,7 @@ export default function MorphScene({ morph }: { morph: MotionValue<number> }) {
           sx: cx - ((minX + maxX) / 2) * zoom,
           sy: cy - ((minY + maxY) / 2) * zoom,
           depth: tmp[2],
+          keep,
         };
       }
     };
@@ -256,14 +269,7 @@ export default function MorphScene({ morph }: { morph: MotionValue<number> }) {
       setCamera(cam, lookX * 0.07, lookY * 0.035);
       const fa = fits[ph.from];
       const fb = fits[ph.from + 1];
-      return {
-        ...ph,
-        zoom: lerp(fa.zoom, fb.zoom, e),
-        sx: lerp(fa.sx, fb.sx, e),
-        sy: lerp(fa.sy, fb.sy, e),
-        depth: lerp(fa.depth, fb.depth, e),
-        m,
-      };
+      return { ...ph, fa, fb, dir: fb.sx >= fa.sx ? 1 : -1 };
     };
 
     const render = () => {
@@ -274,8 +280,9 @@ export default function MorphScene({ morph }: { morph: MotionValue<number> }) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(g.prog);
       gl.uniformMatrix4fv(u.uMVP, false, mvp);
-      gl.uniform1f(u.uZoom, p.zoom);
-      gl.uniform2f(u.uShift, p.sx, p.sy);
+      gl.uniform4f(u.uFit, p.fa.zoom, p.fb.zoom, p.fa.depth, p.fb.depth);
+      gl.uniform4f(u.uShift, p.fa.sx, p.fa.sy, p.fb.sx, p.fb.sy);
+      gl.uniform1f(u.uDir, p.dir);
       gl.uniform2f(u.uSize, width, height);
       gl.uniform1i(u.uFrom, p.from);
       gl.uniform1f(u.uT, p.t);
@@ -284,8 +291,8 @@ export default function MorphScene({ morph }: { morph: MotionValue<number> }) {
       gl.uniform3f(u.uInk, theme.ink[0], theme.ink[1], theme.ink[2]);
       gl.uniform3f(u.uAccent, theme.accent[0], theme.accent[1], theme.accent[2]);
       gl.uniform1f(u.uDpr, dpr);
-      gl.uniform1f(u.uDepthRef, p.depth);
-      gl.uniform4fv(u.uKeep, keep);
+      gl.uniform4fv(u.uKeepA, p.fa.keep);
+      gl.uniform4fv(u.uKeepB, p.fb.keep);
       gl.uniform1f(u.uFeather, 72);
       gl.uniform4fv(u.uFade, fade);
       gl.uniform1f(u.uAlpha, theme.light ? 0.95 : 0.9);
@@ -309,16 +316,21 @@ export default function MorphScene({ morph }: { morph: MotionValue<number> }) {
       const ink = `rgb(${theme.ink.map((v) => Math.round(v * 255)).join(" ")})`;
       const accent = `rgb(${theme.accent.map((v) => Math.round(v * 255)).join(" ")})`;
       const pos = cloud.pos[k];
+      const keep = ft.keep;
+      // The form as the reader sees it with the thrust on the reading line: detail receded, layers settled,
+      // the site and its treatment in paint.
+      const dim: Record<number, number> = { [ROLE.recede]: 0.4, [ROLE.sweep]: 0.8, [ROLE.settle]: 0.5 };
       for (let i = 0; i < cloud.count; i++) {
-        projectPoint(tmp, mvp, pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+        const role = cloud.role[i * 4 + k];
+        const z = role === ROLE.settle ? 0.012 : pos[i * 3 + 2];
+        projectPoint(tmp, mvp, pos[i * 3], pos[i * 3 + 1], z);
         if (tmp[2] <= 0.05) continue;
         const x = ((tmp[0] / tmp[2]) * ft.zoom + ft.sx) * 0.5 * width + width / 2;
         const y = (0.5 - ((tmp[1] / tmp[2]) * ft.zoom + ft.sy) * 0.5) * height;
         if (x < keep[2] + 24 && x > keep[0] - 24) continue;
-        const role = cloud.role[i * 4 + k];
-        const w = cloud.weight[i * 4 + k] * (role === ROLE.recede ? 0.4 : role === ROLE.sweep ? 0.8 : 1);
+        const w = cloud.weight[i * 4 + k] * (dim[role] ?? 1);
         c.globalAlpha = Math.min(1, w) * 0.9;
-        c.fillStyle = role === ROLE.key ? accent : ink;
+        c.fillStyle = role === ROLE.key || role === ROLE.chosen || role === ROLE.treatment ? accent : ink;
         c.fillRect(x, y, 1.25, 1.25);
       }
       c.globalAlpha = 1;

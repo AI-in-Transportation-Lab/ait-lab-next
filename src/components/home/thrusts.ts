@@ -58,9 +58,9 @@ export const THRUSTS: Thrust[] = [
     key: "decision-support",
     title: "Decision-support tools and technology transfer",
     summary:
-      "Results reach practice through software. We build the tools state DOTs use to choose safety improvements, and carry patented methods into a startup.",
-    fact: "Thirteen patent applications are pending, and ATX Science, cofounded in 2022, carries the safe-routing work forward.",
-    figure: "A corridor whose crash risk resolves into one segment",
+      "Results reach practice through software. Our tools join crash, roadway, speed and weather data so state DOTs can rank sites and choose the safety improvement for each.",
+    fact: "Thirteen patent applications are pending, and ATX Science, a startup cofounded in 2022, carries the safe-routing work forward.",
+    figure: "Crash, speed, weather and roadway layers settle onto one road and pick the curve to treat",
     work: [
       { kind: "project", slug: "0-7144", label: "TxDOT 0-7144, urban safety tools" },
       { kind: "project", slug: "rural-speed-safety-project-for-usdot-safety", label: "Rural Speed Safety X" },
