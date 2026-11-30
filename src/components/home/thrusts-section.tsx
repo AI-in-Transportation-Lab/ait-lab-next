@@ -5,7 +5,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { getProject } from "@/lib/data/projects";
 import { getStory } from "@/lib/data/stories";
 import { THRUSTS, type ThrustWork } from "./thrusts";
-import { ThrustsScrolly, type ScrollyItem } from "./thrusts/thrusts-scrolly";
+import { ThrustsStage, type StageStep } from "./thrusts/thrusts-stage";
 
 /** A work link's href, or null when its project or story is gone from the data. */
 function hrefFor(w: ThrustWork): string | null {
@@ -14,59 +14,44 @@ function hrefFor(w: ThrustWork): string | null {
 }
 
 /**
- * Right under the hero: the lab's four research thrusts as a scrollytelling plan set. Each thrust has a
- * drawing of its own (its "prop"); on wide screens the drawings share one pinned sheet that changes and
- * draws itself as the thrusts scroll past (see `thrusts/thrusts-scrolly.tsx`). All text and links are
- * server-rendered here; the client part only arranges and animates.
+ * Right under the hero: the lab's four research thrusts as one scene. A single cloud of points takes a
+ * form for each thrust as the reader scrolls (see `thrusts/thrusts-stage.tsx`). All words and links are
+ * rendered here on the server; the client part only measures the scroll and draws.
  */
 export function ThrustsSection() {
-  const items: ScrollyItem[] = THRUSTS.map((t, i) => {
+  const steps: StageStep[] = THRUSTS.map((t, i) => {
     const work = t.work
       .map((w) => ({ ...w, href: hrefFor(w) }))
       .filter((w): w is typeof w & { href: string } => w.href !== null);
     return {
       key: t.key,
       figure: t.figure,
-      head: (
-        <>
-          <p className="meta tabular text-paint-ink">{String(i + 1).padStart(2, "0")}</p>
-          <h3 id={`thrust-${t.key}`} className="type-h2-md mt-3 max-w-[20ch] text-ink">
+      content: (
+        <article aria-labelledby={`thrust-${t.key}`}>
+          <p className="type-stat-md tabular text-paint-ink">{String(i + 1).padStart(2, "0")}</p>
+          <h3 id={`thrust-${t.key}`} className="type-h2 mt-3 max-w-[14ch] text-ink">
             {t.title}
           </h3>
-        </>
-      ),
-      body: (
-        <>
-          <p className="mt-6 max-w-[56ch] text-body text-ink-2">{t.summary}</p>
-          <p className="mt-6 max-w-[56ch] border-l-2 border-paint pl-4 text-body text-ink">{t.highlight}</p>
-          <ul className="mt-8 border-b border-line">
-            {t.focus.map((f) => (
-              <li key={f} className="border-t border-line py-3 text-body text-ink">
-                {f}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-6 max-w-[46ch] text-body text-ink-2">{t.summary}</p>
+          <p className="mt-4 max-w-[46ch] text-body text-ink">{t.fact}</p>
           {work.length ? (
-            <div className="mt-6">
-              <p className="text-small text-ink-3">Selected work</p>
-              <ul className="mt-3 flex flex-col gap-2.5">
-                {work.map((w) => (
-                  <li key={w.slug}>
-                    <TextLink href={w.href} className="text-body">
-                      {w.label}
-                    </TextLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              {work.map((w) => (
+                <li key={w.slug}>
+                  <TextLink href={w.href} className="text-body">
+                    {w.label}
+                  </TextLink>
+                </li>
+              ))}
+            </ul>
           ) : null}
-        </>
+        </article>
       ),
     };
   });
 
   return (
-    <Section spacing="home" labelledBy="thrusts-title">
+    <Section spacing="home" labelledBy="thrusts-title" className="pb-0! md:pb-0!">
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -79,8 +64,8 @@ export function ThrustsSection() {
             </p>
           </div>
         </Reveal>
-        <ThrustsScrolly items={items} />
       </Container>
+      <ThrustsStage steps={steps} />
     </Section>
   );
 }
