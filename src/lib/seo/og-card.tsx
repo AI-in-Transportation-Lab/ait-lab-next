@@ -413,19 +413,62 @@ function Pill({ children, color, border, bg }: { children: React.ReactNode; colo
  * Home
  * ================================================================================================ */
 
+/** The 8x8 Bayer matrix, as thresholds in 0..1. Same ordered dither as the dithered home hero. */
+const BAYER8 = [
+  0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22,
+  3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21,
+].map((v) => (v + 0.5) / 64);
+
+const hexRgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
 /**
- * The hero night poster, scaled to 1500 px wide and cropped from the left edge and 130 px down: the gantry and its
- * sign land in the upper right, the traffic below it, and the left side is open road and trees for the headline.
+ * The home hero's aerial intersection as a two-tone ordered dither in ink on the page color, drawn here with
+ * sharp so the card matches the live hero. The plan fills the right side and dissolves toward the headline on
+ * the left; grains are 3 px so they survive the scaling social sites apply.
  */
 async function loadHomeBackdrop(): Promise<Pic | undefined> {
   try {
-    const input = await readFile(join(process.cwd(), "public", "images/hero/hero-night.webp"));
-    const { data, info } = await sharp(input)
-      .resize(1500, 844, { fit: "fill" })
-      .extract({ left: 0, top: 130, width: 1200, height: 630 })
-      .jpeg({ quality: 80, mozjpeg: true })
-      .toBuffer({ resolveWithObject: true });
-    return { src: `data:image/jpeg;base64,${data.toString("base64")}`, width: info.width, height: info.height };
+    const cell = 3;
+    const w = Math.ceil(1200 / cell);
+    const h = Math.ceil(630 / cell);
+    const input = await readFile(join(process.cwd(), "public", "images/hero/dither-intersection.webp"));
+    // The whole plan at full height, set against the right edge; the intersection lands in the right third.
+    const plan = await sharp(input).grayscale().resize({ height: h }).raw().toBuffer({ resolveWithObject: true });
+    const pw = plan.info.width;
+    const pc = plan.info.channels;
+    const gray = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const sx = x - (w - pw);
+        gray[y * w + x] = sx >= 0 && sx < pw ? plan.data[(y * pw + sx) * pc] : 0;
+      }
+    }
+    const ink = hexRgb(INK);
+    const bg = hexRgb(BG);
+    const out = Buffer.alloc(w * h * 3);
+    const smooth = (a: number, b: number, x: number) => {
+      const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    };
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        // Contrast lift, then fade out toward the text on the left (and a little under the brand line).
+        let lum = Math.min(1, Math.max(0, (gray[i] / 255 - 0.3) * 1.9));
+        lum *= smooth(0.56, 0.72, x / w);
+        const on = lum > BAYER8[(y % 8) * 8 + (x % 8)];
+        const c = on ? ink : bg;
+        out[i * 3] = c[0];
+        out[i * 3 + 1] = c[1];
+        out[i * 3 + 2] = c[2];
+      }
+    }
+    const png = await sharp(out, { raw: { width: w, height: h, channels: 3 } })
+      .resize(w * cell, h * cell, { kernel: "nearest" })
+      .extract({ left: 0, top: 0, width: 1200, height: 630 })
+      .png({ palette: true, colors: 4 })
+      .toBuffer();
+    return { src: `data:image/png;base64,${png.toString("base64")}`, width: 1200, height: 630 };
   } catch {
     return undefined;
   }
@@ -439,19 +482,6 @@ export async function renderHomeCard() {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={hero.src} width={1200} height={630} alt="" style={{ position: "absolute", left: 0, top: 0 }} />
       ) : null}
-      {/* Scrim: dark on the text side, clear over the highway. */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: 1200,
-          height: 630,
-          display: "flex",
-          background:
-            "linear-gradient(90deg, rgba(12,13,15,0.94) 0%, rgba(12,13,15,0.78) 38%, rgba(12,13,15,0.12) 68%, rgba(12,13,15,0) 100%)",
-        }}
-      />
       <div style={{ position: "absolute", left: PAD, top: 58, display: "flex" }}>
         <Brand />
       </div>
