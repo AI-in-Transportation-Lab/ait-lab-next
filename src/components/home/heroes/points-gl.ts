@@ -108,6 +108,8 @@ uniform float uAlpha;
 uniform vec4 uKeep;
 uniform float uFeather;
 uniform float uLight;
+uniform vec2 uFade;
+uniform vec2 uFar;
 out vec4 vColor;
 
 void main() {
@@ -145,9 +147,17 @@ void main() {
   // A slow shimmer, different for every point.
   a *= 0.84 + 0.16 * sin(uTime * (0.5 + seed * 1.3) + seed * 61.0);
 
-  // Far points are smaller and fade out, so the horizon does not pile up.
+  // Far points and the run-out below the fold thin out: each point drops out at its own threshold, so the
+  // field loses density into the page color instead of stopping at an edge or fading as a wash.
   float depth = uDepthRef / c.w;
-  a *= smoothstep(0.42, 0.78, depth);
+  // The island thins out to the sides and beyond the interchange too, but not on the near side, where the
+  // freeway keeps running toward the viewer and off the bottom of the hero.
+  float reach = smoothstep(1.35, 2.45, length(vec2(aPos.x, max(aPos.y, 0.0))));
+  float thin = max(max(1.0 - smoothstep(uFar.x, uFar.y, depth), reach), smoothstep(uFade.x, uFade.y, px.y));
+  // Lane points share their lane's seed, so they draw their threshold from their place along the lane.
+  float gate = kind > 3.5 && kind < 4.5 ? hash(s * 173.1 + seed * 53.7) : hash(seed * 53.7 + 2.9);
+  if (gate < thin) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; vColor = vec4(0.0); return; }
+  a *= 1.0 - thin * 0.55;
 
   // Relight: points near the pointer, points still displaced, and the ripple front turn to the accent.
   float lit = uPointer.z * pow(clamp(1.0 - length(px - uPointer.xy) / 190.0, 0.0, 1.0), 2.0) * 0.9;

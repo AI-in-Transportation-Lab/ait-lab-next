@@ -17,11 +17,17 @@ import {
 } from "./points-gl";
 
 const MAX_DPR = 2;
-/** Camera: elevation above the ground plane, distance, field of view, and the network's base heading. */
-const PITCH = (40 * Math.PI) / 180;
-const DIST = 4;
-const FOV = (28 * Math.PI) / 180;
-const YAW = (-24 * Math.PI) / 180;
+/**
+ * Camera: a low view up freeway A, so it runs from the vanishing point down past the fold. Elevation above
+ * the ground plane, distance, field of view, and the network's base heading (a few degrees off axis, so the
+ * cross does not read as a target).
+ */
+const PITCH = (25 * Math.PI) / 180;
+const DIST = 3.6;
+const FOV = (34 * Math.PI) / 180;
+const YAW = (-7 * Math.PI) / 180;
+/** How far the camera travels toward the interchange as the hero scrolls away (world units). */
+const DOLLY = 0.7;
 /** Slow sway of the heading while idle, so the raised ramps shift against the ground. */
 const SWAY = (2.2 * Math.PI) / 180;
 /** Radius of the interchange core, fitted to the free part of the hero. */
@@ -50,7 +56,11 @@ const NAMES = [
   "uKeep",
   "uFeather",
   "uLight",
+  "uFade",
+  "uFar",
 ] as const;
+/** Depth (relative to the interchange) where far points are gone, and where they are whole. */
+const FAR: [number, number] = [0.56, 0.8];
 
 /** Reads a CSS color in any syntax by painting one pixel with it. */
 function colorReader() {
@@ -73,6 +83,11 @@ function colorReader() {
  * The points hero's canvas: a stack interchange drawn in about 130,000 points that fall into place on
  * load. The pointer pushes points aside and relights them; the hole heals with a wobble when it moves on.
  * A click or tap sends a ripple through the field. Cars run as lit dashes along the lanes.
+ *
+ * The camera sits low, looking up freeway A, and the interchange is fitted under the words. Below the
+ * first screen the hero runs on for a few rems: there the points thin out one by one (each has its own
+ * threshold), as they do toward the horizon and the sides, so the field ends in the page color with no
+ * edge. Scrolling the hero away carries the camera forward up the freeway.
  *
  * Same discipline as CanvasStage: sized by ResizeObserver, pixel ratio capped at 2, runs only on screen
  * with the tab visible, follows the theme class, tracks the pointer on the window (the canvas takes no
@@ -110,6 +125,8 @@ export default function PointsScene() {
     const keep = new Float32Array(4);
     let feather = 200;
     let hole = 64;
+    const fade = new Float32Array(2);
+    let dolly = 0;
 
     const theme: Theme = { ink: [1, 1, 1], accent: [1, 0.78, 0.17], light: false };
     const readTheme = () => {
@@ -127,8 +144,10 @@ export default function PointsScene() {
     };
     readTheme();
 
-    const camera = (yaw: number) => {
+    // World to camera: the heading, then the world slides toward the camera by `dolly`.
+    const camera = (yaw: number, dolly: number) => {
       rotateZ(model, yaw);
+      model[13] = -dolly;
       multiply(mvp, vp, model);
     };
 
@@ -137,7 +156,7 @@ export default function PointsScene() {
       perspective(proj, FOV, aspect, 0.1, 40);
       lookAtOrigin(view, 0, -DIST * Math.cos(PITCH), DIST * Math.sin(PITCH));
       multiply(vp, proj, view);
-      camera(YAW);
+      camera(YAW, 0);
       // Bounding box of the core ring in NDC, before any zoom.
       let minX = Infinity;
       let maxX = -Infinity;
@@ -158,40 +177,30 @@ export default function PointsScene() {
       const bw = ((maxX - minX) / 2) * width;
       const bh = ((maxY - minY) / 2) * height;
 
-      // Free area: right of the words from lg up, below them on narrower screens.
+      // Free area: below the words, inside the first screen. The rest of the hero is the run-out, where the
+      // freeway carries on down and the points thin out into the page.
       const cr = canvas.getBoundingClientRect();
       const r = copy?.getBoundingClientRect();
-      let left: number;
-      let top: number;
-      let right: number;
-      let bottom: number;
-      if (wide) {
-        const edge = r ? r.right - cr.left : width * 0.42;
-        left = edge + 24;
-        right = width - 24;
-        top = 65 + 16;
-        bottom = height - 24;
-        keep.set([-1e5, -1e5, edge - 40, 1e5]);
-        feather = Math.max(160, Math.min(320, width * 0.16));
-        hole = 64;
-      } else {
-        const edge = r ? r.bottom - cr.top : height * 0.55;
-        left = 12;
-        right = width - 12;
-        top = edge + 8;
-        bottom = height - 8;
-        keep.set([-1e5, -1e5, 1e5, edge - 24]);
-        feather = 96;
-        hole = 52;
-      }
-      const tw = Math.max(80, right - left);
-      const th = Math.max(80, bottom - top);
-      zoom = Math.min(tw / bw, th / bh) * (wide ? 0.8 : 0.96);
-      // Target center in NDC; the core sits a touch low, so the far roads have room to recede.
-      const tx = ((left + right) / 2 / width) * 2 - 1;
-      const ty = 1 - (((top + bottom) / 2 + th * (wide ? 0.03 : 0)) / height) * 2;
+      const vh = Math.min(height, window.innerHeight || height);
+      const copyBottom = r ? r.bottom - cr.top : vh * 0.45;
+      const top = copyBottom + (wide ? 28 : 20);
+      const bottom = vh - (wide ? 20 : 8);
+      const th = Math.max(120, bottom - top);
+      const tw = wide ? Math.min(width * 0.92, 1280) : width * 1.15;
+      zoom = Math.min(tw / bw, th / bh);
+      const tx = 0;
+      const ty = 1 - ((top + th * 0.5) / height) * 2;
       shiftX = tx - ((minX + maxX) / 2) * zoom;
       shiftY = ty - ((minY + maxY) / 2) * zoom;
+      if (r) {
+        const pad = wide ? 28 : 16;
+        keep.set([r.left - cr.left - pad, r.top - cr.top - pad, r.right - cr.left + pad, copyBottom + pad * 0.5]);
+      } else keep.set([-1e5, -1e5, 1e5, vh * 0.45]);
+      feather = wide ? 120 : 64;
+      hole = wide ? 64 : 52;
+      // Bottom dissolve: starts near the bottom of the first screen and is complete just above the hero's edge.
+      fade[0] = Math.min(vh - (wide ? 40 : 30), height - 200);
+      fade[1] = height - 12;
     };
 
     // Pointer, in client px; converted to canvas px each frame so scrolling keeps it true.
@@ -374,6 +383,8 @@ export default function PointsScene() {
       gl.uniform4fv(ud.uKeep, keep);
       gl.uniform1f(ud.uFeather, feather);
       gl.uniform1f(ud.uLight, theme.light ? 1 : 0);
+      gl.uniform2fv(ud.uFade, fade);
+      gl.uniform2f(ud.uFar, FAR[0], FAR[1]);
       gl.bindVertexArray(g.vaos[g.cur]);
       gl.drawArrays(gl.POINTS, 0, cloud.count);
       gl.bindVertexArray(null);
@@ -409,13 +420,20 @@ export default function PointsScene() {
         const x = (nx * 0.5 + 0.5) * width;
         const y = (0.5 - ny * 0.5) * height;
         if (x < 0 || y < 0 || x > width || y > height) continue;
+        // Same thinning as the shader: far points and the run-out drop out by their seed.
         const depth = depthRef / tmp[2];
-        const fade = Math.min(1, Math.max(0, (depth - 0.42) / 0.36));
+        const far = Math.min(1, Math.max(0, (depth - FAR[0]) / (FAR[1] - FAR[0])));
+        const low = Math.min(1, Math.max(0, (y - fade[0]) / (fade[1] - fade[0])));
+        const px = pos[i * 3];
+        const py = Math.max(0, pos[i * 3 + 1]);
+        const reach = Math.min(1, Math.max(0, (Math.hypot(px, py) - 1.35) / 1.1));
+        const thin = Math.max(1 - far, low, reach);
+        if (info[i * 4 + 2] < thin) continue;
         const dx = Math.max(keep[0] - x, x - keep[2]);
         const dy = Math.max(keep[1] - y, y - keep[3]);
         const sd = Math.max(dx, dy);
         const k = Math.min(1, Math.max(0, sd / feather));
-        c.globalAlpha = a * fade * k * 0.9;
+        c.globalAlpha = a * k * (1 - thin * 0.5) * 0.9;
         if (c.globalAlpha < 0.01) continue;
         c.fillRect(x, y, 1.5, 1.5);
       }
@@ -449,7 +467,11 @@ export default function PointsScene() {
       pointer[2] = presence;
       if (active) lastExcite = time;
 
-      camera(YAW + Math.sin(time * 0.07) * SWAY);
+      // Scrolling the hero away carries the camera forward, up the freeway toward the interchange.
+      const vh = window.innerHeight || height;
+      const travel = Math.min(1, Math.max(0, -r.top / vh));
+      dolly += (DOLLY * travel * (2 - travel) - dolly) * (1 - Math.exp(-dt * 10));
+      camera(YAW + Math.sin(time * 0.07) * SWAY, dolly);
 
       if (g && time - lastExcite < 4.5) {
         const n = dt > 1 / 50 ? 2 : 1;
@@ -477,7 +499,7 @@ export default function PointsScene() {
           intro = 10;
           pointer[2] = 0;
         }
-        camera(YAW + Math.sin(time * 0.07) * SWAY);
+        camera(YAW + Math.sin(time * 0.07) * SWAY, reduce.matches ? 0 : dolly);
         paint();
       }
     };
