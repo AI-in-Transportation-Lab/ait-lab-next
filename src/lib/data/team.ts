@@ -82,7 +82,7 @@ function normalizeRole(g: string): PersonRole {
 type RawPerson = (typeof team)[number] & { orcid?: string; awards?: string[]; researchGate?: string };
 
 function nameForSlug(name: string) {
-  return slugify(name.replace(/,?\s*Ph\.?D\.?\s*$/i, ""));
+  return slugify(name.replace(/(,?\s*(Ph\.?D|P\.?E)\.?)+\s*$/i, ""));
 }
 
 function buildPeople(): { director: Person; members: Person[]; fellows: Person[] } {

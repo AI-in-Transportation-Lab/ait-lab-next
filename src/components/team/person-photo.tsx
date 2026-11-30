@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 export function initialsOf(name: string): string {
   const words = name
-    .replace(/,?\s*Ph\.?D\.?\s*$/i, "")
+    .replace(/(,?\s*(Ph\.?D|P\.?E)\.?)+\s*$/i, "")
     .split(/\s+/)
     .filter((w) => /^[A-Za-z]/.test(w));
   if (!words.length) return "";
@@ -25,10 +25,10 @@ type Props = {
  * the frame, so the crop is anchored high. Falls back to initials when there is no image.
  */
 export function PersonPhoto({ person, sizes, priority, className }: Props) {
-  // The director's data image is 300px wide; the About portrait is sharp enough for the large sizes.
-  const src = person.kind === "director" ? "/images/das.webp" : person.image;
-  const size = person.kind === "director" ? undefined : person.imageSize;
-  if (src && (size || person.kind === "director")) {
+  // Current members and the director share one portrait series (same framing and background), 800x1200.
+  const src = person.image;
+  const size = person.imageSize;
+  if (src && size) {
     return (
       <Figure
         src={src}
