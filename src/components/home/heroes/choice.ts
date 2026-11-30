@@ -8,8 +8,19 @@ export type HeroKey = (typeof HERO_KEYS)[number];
  */
 export const SWITCHABLE_HEROES: readonly HeroKey[] = ["dither", "points", "survey", "ascii"];
 
-/** The hero the home page opens on. */
+/** The hero the home page opens on for a first visit (and without JavaScript). */
 export const DEFAULT_HERO: HeroKey = "dither";
+
+/** localStorage key that remembers the hero a visitor picked, so their next visit opens on it. */
+export const HERO_STORAGE_KEY = "ait-hero";
+
+/**
+ * Runs before the hero's HTML is parsed. If the visitor saved a hero other than the default, it marks <html> so
+ * the static default stays hidden until the picker shows the saved one, instead of flashing first.
+ */
+export const HERO_RESTORE_SCRIPT = `try{var h=localStorage.getItem(${JSON.stringify(HERO_STORAGE_KEY)});if(h&&h!==${JSON.stringify(
+  DEFAULT_HERO,
+)}&&${JSON.stringify(SWITCHABLE_HEROES)}.indexOf(h)>-1)document.documentElement.setAttribute("data-hero-wait","")}catch(e){}`;
 
 /** Fired on window when the visitor switches heroes, so the nav can watch the new hero section. */
 export const HERO_CHANGE_EVENT = "ait:hero-change";

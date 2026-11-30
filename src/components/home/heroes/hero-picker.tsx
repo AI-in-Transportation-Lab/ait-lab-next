@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { CaretDown, CaretLeft, CaretRight, HandPointing } from "@phosphor-icons/react";
 import { cn } from "@/lib/cn";
-import { HERO_CHANGE_EVENT } from "./choice";
+import { HERO_CHANGE_EVENT, HERO_STORAGE_KEY } from "./choice";
 
 export type PickerHero = {
   key: string;
@@ -12,32 +12,56 @@ export type PickerHero = {
   node: ReactNode;
 };
 
+const noop = () => () => {};
+
+/** The hero this visitor saved last time, if it is still one of the choices. */
+function readSaved(heroes: { key: string }[]): string | null {
+  try {
+    const v = localStorage.getItem(HERO_STORAGE_KEY);
+    return v && heroes.some((h) => h.key === v) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+function save(key: string) {
+  try {
+    localStorage.setItem(HERO_STORAGE_KEY, key);
+  } catch {
+    // Storage blocked (private mode, settings): the choice just is not remembered.
+  }
+}
+
 const stepClass =
   "inline-flex size-8 shrink-0 items-center justify-center rounded border border-line-strong text-ink " +
   "transition-colors duration-150 ease-road hover:border-ink hover:bg-surface " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paint";
 
 /**
- * The home hero with a slim scene switcher at the bottom of its first screen. Only the chosen hero is mounted,
+ * The home hero, with a slim scene switcher at the bottom of its first screen. Only the chosen hero is mounted,
  * so only its canvas loads and the page keeps one H1. A hand icon marks the scene as
- * something to play with; previous and next buttons and a dropdown switch scenes. On phones the bar sits just
+ * something to play with; previous and next buttons and a dropdown switch scenes, and the choice is saved for the next visit. On phones the bar sits just
  * below the hero.
  */
 export function HeroPicker({ heroes, initial }: { heroes: PickerHero[]; initial: string }) {
-  const [active, setActive] = useState(initial);
-  const first = useRef(true);
+  // The static HTML holds `initial`. In the browser, a hero saved on an earlier visit takes over; the restore
+  // script in page.tsx keeps the static one hidden until then, so it never flashes first.
+  const saved = useSyncExternalStore(noop, () => readSaved(heroes), () => null);
+  const picked = useSyncExternalStore(noop, () => true, () => false);
+  const [chosen, setChosen] = useState<string | null>(null);
+  const active = chosen ?? saved ?? initial;
+  const setActive = (key: string) => {
+    setChosen(key);
+    save(key);
+  };
   const index = Math.max(0, heroes.findIndex((h) => h.key === active));
   const hero = heroes[index];
   const prev = heroes[(index - 1 + heroes.length) % heroes.length];
   const next = heroes[(index + 1) % heroes.length];
   const step = (d: number) => setActive(heroes[(index + d + heroes.length) % heroes.length].key);
 
-  // After a switch, tell the nav to watch the new hero section.
+  // Tell the nav to watch the hero section: on mount (the hero streams in after the nav) and after a switch.
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
     window.dispatchEvent(new Event(HERO_CHANGE_EVENT));
   }, [active]);
 
@@ -83,7 +107,10 @@ export function HeroPicker({ heroes, initial }: { heroes: PickerHero[]; initial:
   );
 
   return (
-    <div className="relative">
+    <div
+      data-hero-picked={picked ? "1" : "0"}
+      className="relative transition-opacity duration-500 ease-road motion-reduce:transition-none"
+    >
       <Fragment key={hero.key}>{hero.node}</Fragment>
       {/* From sm up: at the bottom edge of the hero's first screen. The hero's -65px top margin collapses
           through this wrapper, so its top is the top of the viewport. */}
