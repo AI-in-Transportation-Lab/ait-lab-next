@@ -8,7 +8,7 @@ import { getOngoingProjects } from "@/lib/data/projects";
 import { endsLabel, sponsorBand } from "./band";
 import { GantryRow } from "./gantry-row";
 
-/** Section 2. Ongoing projects as gantry signs: a beam across the row, a sign hanging from it per project. */
+/** Section 3. Ongoing projects as gantry signs: a beam across the row, a sign hanging from it per project. */
 export function OngoingSection() {
   const projects = getOngoingProjects();
   return (
@@ -31,7 +31,7 @@ export function OngoingSection() {
         </Reveal>
       </Container>
       <Reveal delay={0.1} className="mt-6">
-        <GantryRow label="Ongoing projects" count={projects.length} skipTo="#timeline-title">
+        <GantryRow label="Ongoing projects" count={projects.length} skipTo="#tools-title">
           {projects.map((p) => (
             <li
               key={p.slug}

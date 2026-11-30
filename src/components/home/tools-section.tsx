@@ -2,21 +2,13 @@ import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
-import { GuideSign } from "@/components/ui/guide-sign";
+import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
+import { TextLink } from "@/components/ui/text-link";
 import { getTools, type Tool } from "@/lib/data/tools";
-import { NewTabNote } from "@/components/ui/new-tab-note";
 
-const SCALE_LABEL: Record<Tool["scale"], string> = {
-  point: "point scale",
-  segment: "segment scale",
-  area: "area scale",
-  route: "route scale",
-  resource: "resource",
-};
-
-/** Six tools with screenshots: one per scale, first match in source order. Deterministic. */
+/** Three tools with screenshots: a point, a route and an area tool, first match in source order. Deterministic. */
 function pickTools(tools: Tool[]): Tool[] {
   const withImage = tools.filter((t) => t.image && t.imageSize && t.url);
   const used = new Set<string>();
@@ -25,64 +17,35 @@ function pickTools(tools: Tool[]): Tool[] {
     if (t) used.add(t.slug);
     return t;
   };
-  const picks = [
-    take("point", "shiny"),
-    take("route"),
-    take("area", "shiny"),
-    take("segment", "shiny"),
-    take("resource", "web"),
-    take("area", "web"),
-  ].filter((t): t is Tool => Boolean(t));
+  const picks = [take("point", "shiny"), take("route"), take("area", "shiny")].filter((t): t is Tool => Boolean(t));
   for (const t of withImage) {
-    if (picks.length >= 6) break;
+    if (picks.length >= 3) break;
     if (!used.has(t.slug)) picks.push(t);
   }
-  return picks.slice(0, 6);
+  return picks.slice(0, 3);
 }
 
-/** Bento: spans on a 12 column grid per row. Every tile in a row shares one image height. */
-const SPANS = [
-  "lg:col-span-7",
-  "lg:col-span-5",
-  "lg:col-span-5",
-  "lg:col-span-7",
-  "lg:col-span-6",
-  "lg:col-span-6",
-];
-const IMG_H = [
-  "h-52 sm:h-64 lg:h-80",
-  "h-52 sm:h-64 lg:h-80",
-  "h-52 sm:h-64 lg:h-72",
-  "h-52 sm:h-64 lg:h-72",
-  "h-52 sm:h-64 lg:h-64",
-  "h-52 sm:h-64 lg:h-64",
-];
-
-function ToolTile({ tool, index }: { tool: Tool; index: number }) {
-  const sizes = SPANS[index].includes("7") ? "(min-width: 1024px) 800px, 100vw" : "(min-width: 1024px) 560px, 100vw";
+/** A screenshot, the tool's name and one link. Nothing else, so the row stays quiet. */
+function ToolTile({ tool }: { tool: Tool }) {
   return (
     <Card
       as="article"
       interactive
       media={
-        <div className={`relative w-full shrink-0 overflow-hidden border-b border-line bg-bg ${IMG_H[index]}`}>
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-line bg-bg">
           <Image
             src={tool.image!}
             alt={`Screenshot of ${tool.title}`}
             fill
-            sizes={sizes}
+            sizes="(min-width: 1024px) 440px, (min-width: 768px) 50vw, 100vw"
             className="object-cover object-top transition-transform duration-500 ease-road group-hover:scale-[1.03] motion-reduce:transition-none"
           />
         </div>
       }
     >
-      <p className="meta">
-        {tool.kindLabel}, {SCALE_LABEL[tool.scale]}
-      </p>
-      <h3 className="type-card clamp-2 mt-2 text-ink" title={tool.title}>
+      <h3 className="type-card clamp-2 text-ink" title={tool.title}>
         {tool.title}
       </h3>
-      <p className="clamp-3 mt-2 text-small text-ink-2">{tool.description}</p>
       <div className="mt-auto pt-4">
         <a
           href={tool.url}
@@ -100,7 +63,7 @@ function ToolTile({ tool, index }: { tool: Tool; index: number }) {
   );
 }
 
-/** Section 4. A bento of six real tool screenshots with a green sign linking to all of them. */
+/** Section 4. Three real tool screenshots in one row, with a link to the full list. */
 export function ToolsSection() {
   const all = getTools();
   const picks = pickTools(all);
@@ -108,26 +71,24 @@ export function ToolsSection() {
     <Section spacing="home" labelledBy="tools-title">
       <Container>
         <Reveal>
-          <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
               <h2 id="tools-title" className="type-h2 max-w-[14ch] text-ink">
                 Tools you can open
               </h2>
-              <p className="type-lead mt-5 max-w-[46ch]">
+              <p className="mt-4 max-w-[48ch] text-body text-ink-2">
                 Interactive tools that put our crash research to work.
               </p>
             </div>
-            <div className="lg:col-span-5">
-              <GuideSign href="/tools" arrow="right" size="sm" title={`All ${all.length} tools`}>
-                Everything the lab has built
-              </GuideSign>
-            </div>
+            <TextLink href="/tools" className="text-body">
+              All {all.length} tools
+            </TextLink>
           </div>
         </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {picks.map((t, i) => (
-            <Reveal key={t.slug} delay={(i % 2) * 0.08} className={`${SPANS[i]} h-full`}>
-              <ToolTile tool={t} index={i} />
+            <Reveal key={t.slug} delay={i * 0.06} className="h-full">
+              <ToolTile tool={t} />
             </Reveal>
           ))}
         </div>

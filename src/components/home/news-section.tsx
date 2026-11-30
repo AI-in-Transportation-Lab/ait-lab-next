@@ -24,7 +24,7 @@ function excerpt(item: NewsItem, max = 240): string {
 
 const ROW = "grid items-baseline gap-x-6 gap-y-1 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[9rem_14rem_minmax(0,1fr)_1.5rem]";
 
-/** Section 7. The latest article as a media-led lead, then five recent items on one column template. */
+/** Section 5. The latest article as a media-led lead, then five recent items on one column template. */
 export function NewsSection() {
   const lead = getNewsArticles()[0];
   const recent = getNews()
