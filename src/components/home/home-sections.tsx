@@ -2,6 +2,7 @@ import { NewsSection } from "./news-section";
 import { OngoingSection } from "./ongoing-section";
 import { PeopleSection } from "./people-section";
 import { ResearchSection } from "./research-section";
+import { ThrustsSection } from "./thrusts-section";
 import { TimelineSection } from "./timeline-section";
 import { ToolsSection } from "./tools-section";
 
@@ -9,6 +10,7 @@ import { ToolsSection } from "./tools-section";
 export function HomeSections() {
   return (
     <>
+      <ThrustsSection />
       <OngoingSection />
       <TimelineSection />
       <ToolsSection />
