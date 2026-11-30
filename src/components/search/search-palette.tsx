@@ -39,7 +39,7 @@ const GROUPS: { key: GroupKey; label: string; types: SearchType[] }[] = [
   { key: "story", label: "Paper stories", types: ["story"] },
   { key: "pub", label: "Publications", types: ["pub"] },
   { key: "news", label: "News", types: ["news"] },
-  { key: "trb", label: "TRB 2026", types: ["trb"] },
+  { key: "trb", label: "TRB Annual Meeting", types: ["trb"] },
   { key: "thesis", label: "Theses", types: ["thesis"] },
   { key: "course", label: "Courses", types: ["course"] },
   { key: "page", label: "Pages", types: ["page"] },
@@ -61,7 +61,7 @@ const ICONS: Record<SearchType, Icon> = {
   pub: Article,
 };
 
-const JUMP_HREFS = ["/projects", "/research", "/tools", "/publications", "/story", "/team", "/news", "/trbam2026", "/about"];
+const JUMP_HREFS = ["/projects", "/research", "/tools", "/publications", "/story", "/team", "/news", "/trbam2027", "/about"];
 
 type Group = { key: string; label: string; total: number; shown: Entry[]; hasMore: boolean };
 type Row =

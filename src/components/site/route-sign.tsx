@@ -22,6 +22,8 @@ const SECTIONS: Record<string, [plural: string, single: string]> = {
   theses: ["Theses", "Thesis"],
   reports: ["Reports", "Report"],
   trbam2026: ["TRBAM 2026", "TRBAM 2026"],
+  trbam2027: ["TRBAM 2027", "TRBAM 2027"],
+  books: ["Books", "Books"],
 };
 
 function nameFor(path: string, linkText: string): string {

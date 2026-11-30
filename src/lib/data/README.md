@@ -69,7 +69,7 @@ Render `markdown` or `bodyMarkdown` with `react-markdown` and `remark-gfm`. Only
 
 ### trbam.ts
 
-`getTrbamPapers(): TrbamPaper[]` (49, schedule order), `getTrbamDays(): TrbamDay[]` (3 days). `TrbamPaper`: `id`, `title`, `date`, `dayOfWeek`, `start`, `end`, `sessionType`, `sessionKind` (`"poster" | "lectern"`), `location`, `authors`. `TrbamDay`: `{ date, dayOfWeek, label, papers }`.
+`getTrbamPapers(year = 2026): TrbamPaper[]` (49 in 2026, 69 in 2027, schedule order), `getTrbamDays(year = 2026): TrbamDay[]` (3 days each). Data in `src/data/trbam<year>.json`; add a year to `TrbamYear` and `SOURCES` in `trbam.ts`. `TrbamPaper`: `id`, `title`, `date`, `dayOfWeek`, `start`, `end`, `sessionType`, `sessionKind` (`"poster" | "lectern"`), `location`, `authors`. `TrbamDay`: `{ date, dayOfWeek, label, papers }`.
 
 ### impact-factors.ts
 
@@ -146,3 +146,9 @@ Applied in the loaders:
 - New conference schedule: add `{ "name": "...", "shortName": "TRBAM 2027", "year": 2027, "page": "/trbam2027", "pdf": "/trbam2027schedule.pdf" }` to `eventSchedules` (`pdf` is optional).
 
 The footer, the Research menu, the About page and the `/reports` page all read this file, so one entry updates every place. The footer shows the three newest of each and links to `/reports` for the rest. A schedule's `page` must exist as a route.
+
+### books.ts
+
+`getBooks(): Book[]` (6: the 4 in development first, then the 2 published, newest first), `getPublishedBooks()`, `getBooksInDevelopment()`. Data in `src/data/books.json`, from the director's CV.
+
+`Book`: `slug`, `title`, `subtitle?`, `fullTitle`, `authors`, `authorLine`, `editors` (edited volume), `publisher`, `place`, `year` (expected year when in development), `status` (`"published" | "in-development"`), `statusNote?`, `description?` (verbatim), `store?`, `href?`, `code?`, `cover?`, `coverSize?`, `spread?` (open-cover image used on /about).

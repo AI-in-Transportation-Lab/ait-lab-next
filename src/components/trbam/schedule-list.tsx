@@ -6,7 +6,7 @@ import type { TrbamDay } from "@/lib/data/trbam";
 import { ScheduleView, scheduleFilters } from "./schedule-view";
 
 /** Day chips and one search over author names, titles and paper numbers, kept in ?day= and ?q=. */
-export function ScheduleList({ days }: { days: TrbamDay[] }) {
+export function ScheduleList({ days, clearHref }: { days: TrbamDay[]; clearHref: string }) {
   const { get } = useFilterParams();
   const day = get("day");
   const q = get("q").trim().toLowerCase();
@@ -38,7 +38,7 @@ export function ScheduleList({ days }: { days: TrbamDay[] }) {
         {...scheduleFilters(days)}
         summary={shown === total ? `${total} papers` : `${shown} of ${total} papers`}
       />
-      <ScheduleView days={filtered} />
+      <ScheduleView days={filtered} clearHref={clearHref} />
     </>
   );
 }

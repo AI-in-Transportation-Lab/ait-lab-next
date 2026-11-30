@@ -8,6 +8,7 @@ import { getTeam } from "@/lib/data/team";
 import { getTheses } from "@/lib/data/theses";
 import { getTools } from "@/lib/data/tools";
 import { getTrbamPapers } from "@/lib/data/trbam";
+import { getBooks } from "@/lib/data/books";
 import { getResearchAreas } from "@/lib/research-areas";
 import type { SectionCardInput } from "./og-card";
 
@@ -23,6 +24,8 @@ export type SectionKey =
   | "courses"
   | "news"
   | "trbam2026"
+  | "trbam2027"
+  | "books"
   | "reports"
   | "credits";
 
@@ -80,7 +83,14 @@ export async function getSectionCard(key: SectionKey): Promise<SectionCardInput>
       return { title: "News", line: `${all.length} updates since ${since}`, path };
     }
     case "trbam2026":
-      return { title: "TRBAM 2026", line: `TRB Annual Meeting 2026, ${getTrbamPapers().length} papers`, path };
+      return { title: "TRBAM 2026", line: `TRB Annual Meeting 2026, ${getTrbamPapers(2026).length} papers`, path };
+    case "trbam2027":
+      return { title: "TRBAM 2027", line: `TRB Annual Meeting 2027, ${getTrbamPapers(2027).length} presentations`, path };
+    case "books": {
+      const all = getBooks();
+      const published = all.filter((b) => b.status === "published").length;
+      return { title: "Books", line: `${all.length} books, ${published} published and ${all.length - published} in development`, path };
+    }
     case "reports": {
       const years = getAnnualReports().map((r) => r.year);
       const range = years.length > 1 ? `${Math.min(...years)} to ${Math.max(...years)}` : String(years[0] ?? "");
@@ -106,6 +116,8 @@ export function sectionAlt(key: SectionKey): string {
     courses: "Courses",
     news: "News",
     trbam2026: "TRBAM 2026",
+    trbam2027: "TRBAM 2027",
+    books: "Books",
     reports: "Reports",
     credits: "Credits",
   };

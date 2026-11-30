@@ -10,6 +10,7 @@ import {
   getCourses,
   getNews,
   getTrbamPapers,
+  getBooks,
   getPublications,
 } from "@/lib/data";
 import { getResearchAreas } from "@/lib/research-areas";
@@ -41,7 +42,9 @@ const PAGES: [string, string, string, string][] = [
   ["About", "/about", "About the lab", "contact mission director"],
   ["Courses", "/courses", "Courses taught by the lab director", "teaching classes"],
   ["News", "/news", "Lab news and announcements", "announcements updates"],
-  ["TRB 2026", "/trbam2026", "Lab papers at the TRB Annual Meeting 2026", "trbam transportation research board schedule"],
+  ["TRB 2027", "/trbam2027", "Lab papers at the TRB Annual Meeting 2027", "trbam transportation research board schedule 2027"],
+  ["TRB 2026", "/trbam2026", "Lab papers at the TRB Annual Meeting 2026", "trbam transportation research board schedule 2026"],
+  ["Books", "/books", "Books by the lab director, published and in development", "book textbook crc press elsevier"],
 ];
 
 export async function buildSearchIndex(): Promise<SearchIndex> {
@@ -135,13 +138,25 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
     });
   }
 
-  for (const p of getTrbamPapers()) {
+  for (const year of [2027, 2026] as const) {
+    for (const p of getTrbamPapers(year)) {
+      items.push({
+        t: "trb",
+        n: p.title,
+        h: `/trbam${year}`,
+        s: clip(`TRB ${year}, ${p.authors.map((a) => a.name).join(", ")}`, 80),
+        k: `${p.id} ${p.dayOfWeek} trb${year}`,
+      });
+    }
+  }
+
+  for (const b of getBooks()) {
     items.push({
-      t: "trb",
-      n: p.title,
-      h: "/trbam2026",
-      s: clip(p.authors.map((a) => a.name).join(", "), 80),
-      k: `${p.id} ${p.dayOfWeek}`,
+      t: "page",
+      n: b.fullTitle,
+      h: `/books#${b.slug}`,
+      s: `Book, ${b.publisher}, ${b.status === "published" ? b.year : "in development"}`,
+      k: `book ${b.authors.join(" ")}`,
     });
   }
 

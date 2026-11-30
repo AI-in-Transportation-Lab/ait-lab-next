@@ -35,7 +35,7 @@ function Paper({ paper }: { paper: TrbamPaper }) {
       className={`${cols} border-b border-line px-4 py-5 transition-colors duration-150 ease-road hover:bg-raised sm:px-6 lg:items-start`}
     >
       <div className="flex items-baseline gap-3 lg:block">
-        <p className="font-mono text-[1.75rem] font-medium leading-none tabular text-ink sm:text-[2rem]">{paper.start}</p>
+        <p className="whitespace-nowrap font-mono text-[1.75rem] font-medium leading-none tabular text-ink sm:text-[2rem] lg:text-[1.625rem]">{paper.start}</p>
         <p className="meta lg:mt-2">
           to {paper.end}
         </p>
@@ -57,7 +57,8 @@ function Paper({ paper }: { paper: TrbamPaper }) {
 const head = "font-mono text-meta text-ink-3";
 
 /** Day by day departures board. No hooks: rendered on the server as the fallback and by the filtered client list. */
-export function ScheduleView({ days }: { days: TrbamDay[] }) {
+/** `clearHref` is the page path without filters, for the empty state. */
+export function ScheduleView({ days, clearHref }: { days: TrbamDay[]; clearHref: string }) {
   const shown = days.filter((d) => d.papers.length > 0);
   if (shown.length === 0) {
     return (
@@ -65,7 +66,7 @@ export function ScheduleView({ days }: { days: TrbamDay[] }) {
         title="No papers match these filters"
         description="Clear a filter or shorten the search to see more."
         action={
-          <Button href="/trbam2026" variant="secondary">
+          <Button href={clearHref} variant="secondary">
             Clear filters
           </Button>
         }

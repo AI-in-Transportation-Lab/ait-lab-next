@@ -70,11 +70,11 @@ export default function Trbam2026Page() {
             fallback={
               <>
                 <FilterBar className="mb-6" {...scheduleFilters(days)} summary={`${total} papers`} />
-                <ScheduleView days={days} />
+                <ScheduleView days={days} clearHref="/trbam2026" />
               </>
             }
           >
-            <ScheduleList days={days} />
+            <ScheduleList days={days} clearHref="/trbam2026" />
           </Suspense>
         </Container>
       </Section>

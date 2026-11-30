@@ -1,5 +1,11 @@
-import raw from "@/data/trbam2026.json";
+import raw2026 from "@/data/trbam2026.json";
+import raw2027 from "@/data/trbam2027.json";
 import { clean } from "./util";
+
+/** Meetings with a schedule in `src/data/trbam<year>.json`. */
+export type TrbamYear = 2026 | 2027;
+
+const SOURCES: Record<TrbamYear, typeof raw2026> = { 2026: raw2026, 2027: raw2027 };
 
 export interface TrbamAuthor {
   name: string;
@@ -7,7 +13,7 @@ export interface TrbamAuthor {
 }
 
 export interface TrbamPaper {
-  /** TRB paper number, "26-00136". */
+  /** TRB paper number, "26-00136" or "27-05400". */
   id: string;
   title: string;
   /** ISO date. */
@@ -41,9 +47,9 @@ const minutes = (t: string) => {
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/** All 49 papers, in schedule order (date, start time, title). */
-export function getTrbamPapers(): TrbamPaper[] {
-  return raw
+/** All papers of one meeting (49 in 2026, 69 in 2027), in schedule order (date, start time, title). */
+export function getTrbamPapers(year: TrbamYear = 2026): TrbamPaper[] {
+  return SOURCES[year]
     .map((r): TrbamPaper => ({
       id: r.id,
       title: clean(r.title),
@@ -60,9 +66,9 @@ export function getTrbamPapers(): TrbamPaper[] {
 }
 
 /** Papers grouped by day, in date order. */
-export function getTrbamDays(): TrbamDay[] {
+export function getTrbamDays(year: TrbamYear = 2026): TrbamDay[] {
   const days = new Map<string, TrbamDay>();
-  for (const p of getTrbamPapers()) {
+  for (const p of getTrbamPapers(year)) {
     let d = days.get(p.date);
     if (!d) {
       const [, mo, da] = p.date.split("-").map(Number);

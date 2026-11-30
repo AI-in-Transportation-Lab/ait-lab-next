@@ -1,0 +1,1980 @@
+[
+  {
+    "id": "27-05400",
+    "title": "Rural Highway Safety Modeling and Network Screening Using Integrated Speed, Weather, Traffic, and Crash Data",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Srinivas Geedipally",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "27-05416",
+    "title": "Development and Evaluation of Speed-Related Crash Modification Factors for Interrupted-Flow Facilities: Urban and Suburban Arterials",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Seyedehsan Dadvar",
+        "affiliation": "KYM Advisors"
+      },
+      {
+        "name": "Michael Dimaiuta",
+        "affiliation": "GENEX"
+      },
+      {
+        "name": "Lingtao Wu",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "27-05536",
+    "title": "Development and Evaluation of Speed-Related Crash Modification Factors for Continuous-Flow Facilities: Rural Highways and Rural/Urban Freeways",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Seyedehsan Dadvar",
+        "affiliation": "KYM Advisors"
+      },
+      {
+        "name": "Michael Dimaiuta",
+        "affiliation": "GENEX"
+      },
+      {
+        "name": "Lingtao Wu",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "27-01163",
+    "title": "Identifying Lighting-Specific Risk Patterns in Interstate Pedestrian Fatalities Using Cluster Correspondence Analysis and Explainable Machine Learning",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01205",
+    "title": "Neurosymbolic Association Rule Mining of Pedestrian Fatal Crash Patterns Under Different Lighting Conditions during Dark: A Nationwide Analysis",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02654",
+    "title": "Whose Deaths Dominate the News? A National Analysis of Coverage Intensity, Follow-Up, and Attention Inequality Across a Decade of U.S. Pedestrian Fatalities",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02038",
+    "title": "Does the World Cup Hit Harder than the NFL? Event-Type and Proximity Effects on Travel Speeds Around Houston’s NRG Stadium",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Boniphace Kutela",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "27-00240",
+    "title": "Operating Environment and Injury Outcomes in Bicycle and Dirt Bike Crashes: A 20-Year Narrative-Based Study of On-Street and Off-Street Risk",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Samrad Babaee",
+        "affiliation": "UMD"
+      },
+      {
+        "name": "Abbas Sheykhfard",
+        "affiliation": "UNM"
+      },
+      {
+        "name": "Mohammad Azmoodeh",
+        "affiliation": "Westminster"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01320",
+    "title": "Before Impact: A National Typology of Fatal Bicycle Crash Scenarios Using Cluster Correspondence Analysis",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Nixon Deb Pritom",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Irfan Sarwar Pranjol",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01836",
+    "title": "Task-Specific Effects of Prompt Engineering on Large Language Model Classification of Resident-Reported Automated Vehicle Incidents",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Radha Kumari Yadav",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02966",
+    "title": "Disentangling Automation Capability and Crash Narrative Contexts in Automated-Vehicle Injury Severity Analysis",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Shriyank Somvanshi",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03472",
+    "title": "Large Language Model Extraction of Safety Information from California Automated-Vehicle and Non-enclosed Road User Collision Narratives",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sazzad Bin Bashar Polock",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03565",
+    "title": "XRoads: Tiny Vision–Temporal Explainable AI for Crash Detection",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Panick Kalambay",
+        "affiliation": "TSU"
+      },
+      {
+        "name": "Mohammad Jalayer",
+        "affiliation": "Rowan"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-04913",
+    "title": "Auditable Causal Mental Models from Crash Narratives for Unprotected Road Users",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-05035",
+    "title": "Do language models invent the safety data they cannot find? A multi-model benchmark of large language model abstention and fabrication in injury-narrative extraction",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-06122",
+    "title": "Do Not Prune the Crash: Criticality-Aware Compute Allocation with Conformal Rare-Event Recall Control for Streaming Transportation Video-VLMs",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Radha Kumari Yadav",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-06157",
+    "title": "CrashTransformer: Learning Safety-Relevant Representations from Automated Vehicle Crash Narratives",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Reuben Tamakloe",
+        "affiliation": "KAIST"
+      },
+      {
+        "name": "Srinivas Geedipally",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01274",
+    "title": "CivicRisk-AV: A Policy-Aware Human-in-the-Loop Framework for Prioritizing Autonomous Vehicle Public Feedback",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Srinivas Geedipally",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "M. Ashifur Rahman",
+        "affiliation": "LTRC"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01279",
+    "title": "Mining Robotaxi Discussions on BlueSky: Thematic Patterns and Association Rules Across Safety, Deployment, Technology, and Market Narratives",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-04628",
+    "title": "A Person-Centered Taxonomy of Public AI Risk Perception and Its Link to Community Driving-Safety Concerns",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Anika Baitullah",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-06200",
+    "title": "The Roadway Risk Spillover Hypothesis: Predicting General Artificial Intelligence Attitudes from Local Driving-Safety Concerns",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Radha Kumari Yadav",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02821",
+    "title": "Human Versus Machine Braking Decisions in Automation-Engaged Rear-End Crashes Mined from Statewide Police Reports",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02922",
+    "title": "Human-Driven versus Driver-Assistance-Engaged Vehicles: Uncovering Distinct Rear-End Crash Mechanisms across SAE Automation Levels",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Anika Baitullah",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Bahar Dadashova",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "27-02958",
+    "title": "ADAS Technologies and Crash Involvement Across SAE Automation Levels",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Shriyank Somvanshi",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-05751",
+    "title": "Evaluating Effectiveness of Emerging Vehicle Technologies Using Systematic Literature Review and Meta-analysis",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Md Tanvir Ashraf",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Shriyank Somvanshi",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Ameen Siddiqui",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Bahar Dadashova",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Boniphace Kutela",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03561",
+    "title": "Can Small Language Models Be Trusted for Aviation Safety Analysis?",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-04674",
+    "title": "A Dual-Risk Framework for U.S. Wildlife Strikes Weighing Aviation Hazard Against Avian Conservation Cost",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02937",
+    "title": "Narrative-Validated Roles of Unprotected Road Users in a Decade of California Automated Vehicle Collisions",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Lectern (LS# 3002)",
+    "location": "CC, 146C",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01196",
+    "title": "A Hybrid Cluster Correspondence Analysis and Association Rule Mining Approach for Identifying Fog-Related Crash Typologies",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01212",
+    "title": "Beyond Impact Protection: A Semi-Data-Driven Bayesian Scenario Framework for Attenuator-Involved Crash Risk",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02971",
+    "title": "Presumed Intended and Unintended Passing-Related Crashes at No-Passing Zones in Texas: A Narrative-Informed Association Rule Mining Analysis",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Swastika Barua",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Shah Salah Uddin Chowdhury",
+        "affiliation": "UTA"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03342",
+    "title": "How Roadway Design Features Affect Vulnerable Road Users (VRU) Safety: A Statewide Crash Assessment Study in Minnesota",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Mohammad A. Karasneh",
+        "affiliation": "MSU"
+      },
+      {
+        "name": "Peter Savolainen",
+        "affiliation": "MSU"
+      },
+      {
+        "name": "Timothy J. Gates",
+        "affiliation": "MSU"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Kakan Chandra Dey",
+        "affiliation": "MSU"
+      }
+    ]
+  },
+  {
+    "id": "27-03498",
+    "title": "Wet-Weather Control Challenges in SAE Level 2 ADAS-Equipped Vehicles: Evidence from Standing-Water and Wet-Road Crash Patterns",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Anika Baitullah",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Biplov Pandey",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-04945",
+    "title": "What Distinct Crash Profiles Characterize Neighborhood Electric Vehicle Crashes? A CCA and ARM-LIC Analysis",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Irfan Sarwar Pranjol",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-04968",
+    "title": "Safety Evaluation of Shared-Use-Path Roadway Crossings Using Crash Recurrence Survival Analysis Approach",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Boniphace Kutela",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Bahar Dadashova",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-05189",
+    "title": "Exposure-Based Safety Performance Functions and Crash Modification Factors for Shared-Use Path Crossings",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Chunwu Zhu",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Bahar Dadashova",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Joan Hudson",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Boniphace Kutela",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Okan Gurbuz",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "27-05333",
+    "title": "A Negative Binomial–Lindley Approach to Shared-Use Path Crossing Safety",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Richard Dzinyela",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Bahar Dadashova",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01147",
+    "title": "Severity-Specific Motorcycle Crash Profiles Across High-Speed and Low-Speed Roadways: A Neurosymbolic Association Rule Mining Approach",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01174",
+    "title": "Fatal-Crash Profile Analysis Across Electrification Levels Using Association Rule Mining and the Lift Increase Criterion",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01209",
+    "title": "From Driver Assistance to Full Automation: Examining Crash Severity Determinants in Texas",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01241",
+    "title": "Urban–Rural Differences in Fatal U-Turn Crash Patterns: A National Association Rule Mining Analysis",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Syed Aaqib Javed",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Nixon Deb Pritom",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Marcus Brewer",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01246",
+    "title": "Injury Severity in Automated-Vehicle-Involved Rear-End Crashes: Role-Specific Vehicle Effects and Severity Profiles",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01257",
+    "title": "Crash Pattern Analysis of Fatal Freeway Ramp Crashes in Urban and Rural Areas Using Association Rule Mining and the Lift Increase Criterion",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01266",
+    "title": "Context-Specific Motorcycle–Vehicle Interaction Scenarios and Injury Severity: An Integrated Cluster Correspondence and Bayesian Network–Based Pathwise Analysis",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Bahar Dadashova",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01316",
+    "title": "Crash Severity Patterns Among Older Drivers in Automated Vehicles: Association Rule Mining and Path Analysis Approach Using Texas Crash Data",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Nazmuz Sadat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01684",
+    "title": "Crash Severity in Police Vehicle Operations: Contributing Factors and Outcome Risk in Texas",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sazzad Bin Bashar Polock",
+        "affiliation": "UofL"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Bidisha Shrestha",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Syed Aaqib Javed",
+        "affiliation": "FIU"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01846",
+    "title": "Roadway, Environmental, and Driver–Vehicle Associations with Pre-Crash Scenarios Involving Personal Conveyance Users in U.S. Fatal Crashes",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Shriyank Somvanshi",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Bidisha Shrestha",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Abbas Sheykhfard",
+        "affiliation": "TSU"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03187",
+    "title": "How Many Vehicle Defects Have Already Occurred but Not Yet Been Reported? Nowcasting the NHTSA Consumer Complaint Stream with Reporting-Delay Correction",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03247",
+    "title": "Auditable Coverage Guarantees for Deployed Crash Injury Severity Models",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01870",
+    "title": "Automated Driving Under Infrastructure Limits: A Survey of Readiness, Sensing, Localization, and Connectivity",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Shriyank Somvanshi",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Rahul Sheley",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-06187",
+    "title": "Variable Speed Limit Governance: A Scoping Review of Safety Need, Driver Compliance, and Enforcement Practice",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Biplov Pandey",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-00896",
+    "title": "Data-Driven Innovations for Estimating VMT on Local Roads in Texas",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A (B740)",
+    "authors": [
+      {
+        "name": "Ioannis Tsapakis",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Sushant Sharma",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Paul Anderson",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "David Freidenfeld",
+        "affiliation": "TxDOT"
+      },
+      {
+        "name": "Laura Dablain",
+        "affiliation": "TxDOT"
+      }
+    ]
+  },
+  {
+    "id": "27-01904",
+    "title": "Policy and Design Mechanisms for Platform-Based Pooled Ride-Hailing Acceptance in Emerging Mobility Markets",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Abbas Sheykhfard",
+        "affiliation": "UNM"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Ali Soltani",
+        "affiliation": "UNE"
+      }
+    ]
+  },
+  {
+    "id": "27-01202",
+    "title": "Beyond BAC Thresholds: A Semi-Data-Driven Bayesian Network and Copula Framework for Scenario-Level Risk Dependency Analysis in Impaired-Driving Crashes",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Dilruba Afroze",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01219",
+    "title": "Uncovering Latent Behavioral Heterogeneity and Causal Pathways in DWI Crashes Using a Hybrid CCA–Bayesian Network Framework",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Rajesh Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Catalina Gonzalez",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01826",
+    "title": "Perceived Risk Landscapes of Alcohol and Marijuana-Impaired Driving in the United States",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03016",
+    "title": "Short-Trip Risk Discounting in Impaired Driving and the Limits of Distance-Targeted Safety Messaging",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02723",
+    "title": "Latent Class Analysis of Older-Driver Crash Patterns by Vehicle Automation Levels",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Nazmuz Sadat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sawgat Ahmed Shuvo",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03705",
+    "title": "Understanding Human-AI Misalignments: Scenario-Based Analysis of Older Drivers and SAE-Level Interactions",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Mahmuda Sultana Mimi",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Gaurab Chhetri",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03907",
+    "title": "When Drivers Flee: A Neurosymbolic Analysis of Fatal Pedestrian Hit-and-Run Crashes in the United States",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "1:30 PM",
+      "3:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Anika Baitullah",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-05689",
+    "title": "An Integrated Association Rules Mining and Logistic Regression Framework for Older Motorcyclist Injury Severity Analysis: A Data-Driven Interaction Term Approach",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Ahmed Hossain",
+        "affiliation": "ADOT"
+      },
+      {
+        "name": "Rohit Chakraborty",
+        "affiliation": "AtkinsRéalis"
+      },
+      {
+        "name": "Farjana Akter",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-01996",
+    "title": "How Hard Does the World Cup Hit the Road Network? A Cross-City Resilience Analysis of FIFA 2026 Knockout Matches Using High-Resolution Probe Data",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Radha Kumari Yadav",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-04586",
+    "title": "Risk Spillover from Community Driving-Safety Concern to Public Evaluations of AI Versus Human Drivers",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-02879",
+    "title": "Injury Severity Analysis of Tree and Utility Pole Crashes in No-Passing Zones using Autoencoder-Based Neurosymbolic (AERIAL) Association Rules",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Anika Baitullah",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03331",
+    "title": "Statewide Assessment of Roadside Features’ Effects on Roadway Departure Crashes in Minnesota",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Mohammad A. Karasneh",
+        "affiliation": "MSU"
+      },
+      {
+        "name": "Peter Savolainen",
+        "affiliation": "MSU"
+      },
+      {
+        "name": "Timothy J. Gates",
+        "affiliation": "MSU"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Kakan Chandra Dey",
+        "affiliation": "MSU"
+      }
+    ]
+  },
+  {
+    "id": "27-04946",
+    "title": "Assessing the Traffic Safety and Operational Impacts of Retroreflective Barrier Striping in Texas",
+    "date": "2027-01-13",
+    "dayOfWeek": "Wednesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Lectern (LS# 4013)",
+    "location": "CC, 202A",
+    "authors": [
+      {
+        "name": "Boniphace Kutela",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Srinivas Geedipally",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Adam Pike",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Nathan Schulz",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "27-01245",
+    "title": "Exploring the Role of Automated Emergency Braking in Traffic Crash Patterns Using Multivariate Data Mining Method",
+    "date": "2027-01-13",
+    "dayOfWeek": "Wednesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Sharif Ahmed Rafat",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Mahmuda Sultana Mimi",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Tausif Islam Chowdhury",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-00531",
+    "title": "HERMES: Heterogeneous Edge-Relational Multi-Head Embedded SSM Attention for Traffic Conflict Prediction at Signalized Intersections",
+    "date": "2027-01-13",
+    "dayOfWeek": "Wednesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Md Monzurul Islam",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  },
+  {
+    "id": "27-03025",
+    "title": "Who Sees Pedestrian and Bicyclist Safety as a Problem? Evidence from National Survey Data",
+    "date": "2027-01-13",
+    "dayOfWeek": "Wednesday",
+    "time": [
+      "4:00 PM",
+      "5:45 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Anika Baitullah",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Arka Chakraborty",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      }
+    ]
+  }
+]

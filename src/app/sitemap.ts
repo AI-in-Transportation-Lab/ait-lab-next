@@ -19,6 +19,8 @@ const staticRoutes: { path: string; priority: number }[] = [
   { path: "/courses", priority: 0.6 },
   { path: "/news", priority: 0.7 },
   { path: "/reports", priority: 0.5 },
+  { path: "/books", priority: 0.6 },
+  { path: "/trbam2027", priority: 0.6 },
   { path: "/trbam2026", priority: 0.5 },
   { path: "/credits", priority: 0.2 },
 ];

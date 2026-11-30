@@ -5,6 +5,7 @@ export type NavLink = { label: string; href: string };
 export const researchMenu: NavLink[] = [
   { label: "Research overview", href: "/research" },
   { label: "Paper stories", href: "/story" },
+  { label: "Books", href: "/books" },
   { label: "Theses", href: "/theses" },
   { label: "Courses", href: "/courses" },
 ];
@@ -12,6 +13,7 @@ export const researchMenu: NavLink[] = [
 /** Second group in the Research menu and the mobile menu, below a divider. Points at the /reports index. */
 export const resourcesMenu: NavLink[] = [
   { label: "Annual reports", href: "/reports" },
+  { label: "TRBAM 2027 schedule", href: "/trbam2027" },
   { label: "Conference schedules", href: "/reports#schedules" },
 ];
 
