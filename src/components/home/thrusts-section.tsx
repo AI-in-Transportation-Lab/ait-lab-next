@@ -65,7 +65,7 @@ export function ThrustsSection() {
     <Section spacing="home" labelledBy="thrusts-title" className="pb-0! md:pb-0!">
       <Container>
         <Reveal>
-          <h2 id="thrusts-title" className="type-h1 max-w-[12ch] text-ink">
+          <h2 id="thrusts-title" className="type-h1 max-w-[12ch] text-ink lg:max-w-none">
             Research thrusts
           </h2>
         </Reveal>
