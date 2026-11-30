@@ -56,16 +56,6 @@ export function SurveyHero() {
             </div>
           </div>
         </div>
-        {/* What the numbers on the photo are, at the bottom of the first screen. */}
-        <p
-          data-survey-note=""
-          className="sv-up meta absolute right-4 bottom-[calc(9rem+1.25rem)] left-4 text-right sm:right-6 sm:left-auto lg:right-8 lg:bottom-[calc(11rem+1.5rem)]"
-          style={{ animationDelay: "560ms" }}
-        >
-          <span className="rounded-[2px] bg-bg px-1.5 py-0.5 [box-decoration-break:clone]">
-            Generated image. Distances in ft, estimated from its depth map.
-          </span>
-        </p>
       </div>
       <SurveySceneLazy />
     </HeroSection>

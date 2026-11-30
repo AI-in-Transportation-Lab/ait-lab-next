@@ -848,14 +848,14 @@ export default function AsciiScene() {
           className="absolute inset-0 block size-full opacity-0 transition-opacity duration-700 ease-road data-[on='1']:opacity-100"
         />
       </div>
-      {/* The feed's caption. Says what it is: a simulation, with its playback rate. */}
+      {/* The feed's caption: camera name and playback rate. */}
       <div
         ref={captionRef}
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 font-mono text-meta text-ink-3 opacity-0 transition-opacity duration-700 ease-road data-[on='1']:opacity-100"
       >
         <p className="tabular text-ink-2">
-          Cam 04, simulated feed <span ref={rateRef} className="text-ink-3" />
+          Cam 04 <span ref={rateRef} className="text-ink-3" />
         </p>
         <p>
           <span ref={hintRef} />
