@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { BigStat } from "@/components/ui/big-stat";
 import { ScheduleList } from "@/components/trbam/schedule-list";
-import { ScheduleView, scheduleFilters } from "@/components/trbam/schedule-view";
+import { ScheduleView, countLabel, scheduleFilters } from "@/components/trbam/schedule-view";
 import { publicFileSize } from "@/components/theses/file-size";
 import { getTrbamDays } from "@/lib/data/trbam";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -19,7 +19,7 @@ import { absoluteUrl } from "@/lib/seo/site";
 export const metadata: Metadata = buildMetadata({
   title: "TRBAM 2027 presentation schedule",
   description:
-    "The 69 papers from the AIT Lab and its co-authors at the 106th Transportation Research Board Annual Meeting, January 10 to 14, 2027, in Washington, D.C., by day, with time, session and room.",
+    "The 69 papers from the AIT Lab and its co-authors at the 106th Transportation Research Board Annual Meeting, January 10 to 14, 2027, in Washington, D.C., plus a committee talk on NCHRP Synthesis 671, by day, with time, session and room.",
   path: "/trbam2027",
 });
 
@@ -27,8 +27,10 @@ const SCHEDULE_PDF = "/trbam2027schedule.pdf";
 
 export default function Trbam2027Page() {
   const days = getTrbamDays(2027);
-  const total = days.reduce((n, d) => n + d.papers.length, 0);
-  const lectern = days.reduce((n, d) => n + d.papers.filter((p) => p.sessionKind === "lectern").length, 0);
+  const all = days.flatMap((d) => d.papers);
+  const total = all.filter((p) => p.sessionKind !== "meeting").length;
+  const lectern = all.filter((p) => p.sessionKind === "lectern").length;
+  const talks = all.filter((p) => p.sessionKind === "meeting").length;
   const pdfSize = publicFileSize(SCHEDULE_PDF);
 
   return (
@@ -55,7 +57,7 @@ export default function Trbam2027Page() {
       <PageHeader
         title="TRBAM 2027"
         intro="The 106th Transportation Research Board Annual Meeting, January 10 to 14, 2027, at the Walter E. Washington Convention Center in Washington, D.C. Posters are in Hall A; lectern sessions list their room. All times are Eastern Time."
-        meta={<BigStat size="md" value={total} label="papers accepted for presentation" source={`${total - lectern} posters, ${lectern} lectern`} />}
+        meta={<BigStat size="md" value={total} label="papers accepted for presentation" source={`${total - lectern} posters, ${lectern} lectern${talks ? `, plus ${talks} committee ${talks === 1 ? "talk" : "talks"}` : ""}`} />}
         actions={
           <Button
             href={SCHEDULE_PDF}
@@ -70,7 +72,7 @@ export default function Trbam2027Page() {
           <Suspense
             fallback={
               <>
-                <FilterBar className="mb-6" {...scheduleFilters(days)} summary={`${total} papers`} />
+                <FilterBar className="mb-6" {...scheduleFilters(days)} summary={countLabel(days.flatMap((d) => d.papers))} />
                 <ScheduleView days={days} clearHref="/trbam2027" />
               </>
             }

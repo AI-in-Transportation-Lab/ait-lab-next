@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { FilterBar, useFilterParams } from "@/components/ui/filter-bar";
 import type { TrbamDay } from "@/lib/data/trbam";
-import { ScheduleView, scheduleFilters } from "./schedule-view";
+import { ScheduleView, countLabel, scheduleFilters } from "./schedule-view";
 
 /** Day chips and one search over author names, titles and paper numbers, kept in ?day= and ?q=. */
 export function ScheduleList({ days, clearHref }: { days: TrbamDay[]; clearHref: string }) {
@@ -28,15 +28,15 @@ export function ScheduleList({ days, clearHref }: { days: TrbamDay[]; clearHref:
         })),
     [days, day, q],
   );
-  const total = days.reduce((n, d) => n + d.papers.length, 0);
-  const shown = filtered.reduce((n, d) => n + d.papers.length, 0);
+  const all = days.flatMap((d) => d.papers);
+  const visible = filtered.flatMap((d) => d.papers);
 
   return (
     <>
       <FilterBar
         className="mb-6"
         {...scheduleFilters(days)}
-        summary={shown === total ? `${total} papers` : `${shown} of ${total} papers`}
+        summary={visible.length === all.length ? countLabel(all) : `${visible.length} of ${all.length}`}
       />
       <ScheduleView days={filtered} clearHref={clearHref} />
     </>

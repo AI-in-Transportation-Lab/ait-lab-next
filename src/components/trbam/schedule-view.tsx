@@ -28,6 +28,22 @@ function Authors({ paper }: { paper: TrbamPaper }) {
 /** One column template for the board header and every row, so times, types and locations line up. */
 const cols = "lg:grid lg:grid-cols-[9.5rem_9rem_11rem_minmax(0,1fr)] lg:gap-x-8";
 
+const KIND_LABEL: Record<TrbamPaper["sessionKind"], string> = {
+  poster: "Poster",
+  lectern: "Lectern",
+  meeting: "Committee",
+};
+
+/** "3 papers", "1 paper", "2 papers and 1 talk". */
+export function countLabel(papers: TrbamPaper[]) {
+  const talks = papers.filter((p) => p.sessionKind === "meeting").length;
+  const n = papers.length - talks;
+  const parts = [];
+  if (n) parts.push(`${n} ${n === 1 ? "paper" : "papers"}`);
+  if (talks) parts.push(`${talks} ${talks === 1 ? "talk" : "talks"}`);
+  return parts.join(" and ");
+}
+
 function Paper({ paper }: { paper: TrbamPaper }) {
   const session = sessionNumber(paper.sessionType);
   return (
@@ -41,14 +57,18 @@ function Paper({ paper }: { paper: TrbamPaper }) {
         </p>
       </div>
       <p className="mt-3 font-mono text-small text-ink-2 lg:mt-1.5">
-        <span className="font-medium text-ink">{paper.sessionKind === "poster" ? "Poster" : "Lectern"}</span>
+        <span className="font-medium text-ink">{KIND_LABEL[paper.sessionKind]}</span>
         {session ? <span className="block text-ink-3">{session}</span> : null}
       </p>
       <p className="mt-1 font-mono text-small text-ink-2 lg:mt-1.5">{paper.location}</p>
       <div className="mt-3 min-w-0 lg:mt-0">
         <h3 className="max-w-[60ch] type-card text-ink [overflow-wrap:anywhere]">{paper.title}</h3>
         <Authors paper={paper} />
-        <p className="meta mt-2">Paper {paper.id}</p>
+        {paper.sessionKind === "meeting" ? (
+          <p className="mt-2 max-w-[68ch] text-small text-ink-2">{paper.note}</p>
+        ) : (
+          <p className="meta mt-2">Paper {paper.id}</p>
+        )}
       </div>
     </li>
   );
@@ -81,9 +101,7 @@ export function ScheduleView({ days, clearHref }: { days: TrbamDay[]; clearHref:
             <h2 id={`day-${d.date}`} className="type-h2 text-ink">
               {d.label}
             </h2>
-            <p className="meta">
-              {d.papers.length} {d.papers.length === 1 ? "paper" : "papers"}
-            </p>
+            <p className="meta">{countLabel(d.papers)}</p>
           </div>
           <div className="overflow-hidden rounded border border-line bg-surface">
             <div aria-hidden="true" className={`${cols} hidden border-b-2 border-line-strong px-6 py-3 lg:grid`}>

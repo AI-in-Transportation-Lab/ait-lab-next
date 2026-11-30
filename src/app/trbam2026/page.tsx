@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { BigStat } from "@/components/ui/big-stat";
 import { ScheduleList } from "@/components/trbam/schedule-list";
-import { ScheduleView, scheduleFilters } from "@/components/trbam/schedule-view";
+import { ScheduleView, countLabel, scheduleFilters } from "@/components/trbam/schedule-view";
 import { publicFileSize } from "@/components/theses/file-size";
 import { getTrbamDays } from "@/lib/data/trbam";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -69,7 +69,7 @@ export default function Trbam2026Page() {
           <Suspense
             fallback={
               <>
-                <FilterBar className="mb-6" {...scheduleFilters(days)} summary={`${total} papers`} />
+                <FilterBar className="mb-6" {...scheduleFilters(days)} summary={countLabel(days.flatMap((d) => d.papers))} />
                 <ScheduleView days={days} clearHref="/trbam2026" />
               </>
             }

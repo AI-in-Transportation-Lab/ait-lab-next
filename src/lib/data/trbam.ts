@@ -5,7 +5,20 @@ import { clean } from "./util";
 /** Meetings with a schedule in `src/data/trbam<year>.json`. */
 export type TrbamYear = 2026 | 2027;
 
-const SOURCES: Record<TrbamYear, typeof raw2026> = { 2026: raw2026, 2027: raw2027 };
+/** One row of `src/data/trbam<year>.json`. `note` is only on committee talks. */
+type RawPaper = {
+  id: string;
+  title: string;
+  date: string;
+  dayOfWeek: string;
+  time: string[];
+  sessionType: string;
+  location: string;
+  note?: string;
+  authors: { name: string; affiliation: string }[];
+};
+
+const SOURCES: Record<TrbamYear, RawPaper[]> = { 2026: raw2026, 2027: raw2027 };
 
 export interface TrbamAuthor {
   name: string;
@@ -13,7 +26,7 @@ export interface TrbamAuthor {
 }
 
 export interface TrbamPaper {
-  /** TRB paper number, "26-00136" or "27-05400". */
+  /** TRB paper number, "26-00136" or "27-05400"; for a committee talk, what it presents ("NCHRP Synthesis 671"). */
   id: string;
   title: string;
   /** ISO date. */
@@ -23,10 +36,12 @@ export interface TrbamPaper {
   start: string;
   /** "9:45 AM" */
   end: string;
-  /** "Poster" or "Lectern (LS# 2043)". */
+  /** "Poster", "Lectern (LS# 2043)" or "Committee meeting". */
   sessionType: string;
-  /** "poster" | "lectern" */
-  sessionKind: "poster" | "lectern";
+  /** "poster" | "lectern" | "meeting" (an invited talk at a TRB committee or work group meeting). */
+  sessionKind: "poster" | "lectern" | "meeting";
+  /** For a committee talk, where it is given. */
+  note?: string;
   location: string;
   authors: TrbamAuthor[];
 }
@@ -47,7 +62,10 @@ const minutes = (t: string) => {
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/** All papers of one meeting (49 in 2026, 69 in 2027), in schedule order (date, start time, title). */
+/**
+ * All presentations of one meeting, in schedule order (date, start time, title): 49 papers in 2026; 69 papers and
+ * one committee talk in 2027.
+ */
 export function getTrbamPapers(year: TrbamYear = 2026): TrbamPaper[] {
   return SOURCES[year]
     .map((r): TrbamPaper => ({
@@ -58,7 +76,8 @@ export function getTrbamPapers(year: TrbamYear = 2026): TrbamPaper[] {
       start: r.time[0],
       end: r.time[1],
       sessionType: clean(r.sessionType),
-      sessionKind: /^lectern/i.test(r.sessionType) ? "lectern" : "poster",
+      sessionKind: /^lectern/i.test(r.sessionType) ? "lectern" : /meeting/i.test(r.sessionType) ? "meeting" : "poster",
+      note: r.note ? clean(r.note) : undefined,
       location: clean(r.location),
       authors: r.authors.map((a) => ({ name: clean(a.name), affiliation: clean(a.affiliation) })),
     }))

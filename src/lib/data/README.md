@@ -69,7 +69,7 @@ Render `markdown` or `bodyMarkdown` with `react-markdown` and `remark-gfm`. Only
 
 ### trbam.ts
 
-`getTrbamPapers(year = 2026): TrbamPaper[]` (49 in 2026, 69 in 2027, schedule order), `getTrbamDays(year = 2026): TrbamDay[]` (3 days each). Data in `src/data/trbam<year>.json`; add a year to `TrbamYear` and `SOURCES` in `trbam.ts`. `TrbamPaper`: `id`, `title`, `date`, `dayOfWeek`, `start`, `end`, `sessionType`, `sessionKind` (`"poster" | "lectern"`), `location`, `authors`. `TrbamDay`: `{ date, dayOfWeek, label, papers }`.
+`getTrbamPapers(year = 2026): TrbamPaper[]` (49 in 2026; 69 papers and one committee talk in 2027; schedule order), `getTrbamDays(year = 2026): TrbamDay[]`. Data in `src/data/trbam<year>.json`; add a year to `TrbamYear` and `SOURCES` in `trbam.ts`. `TrbamPaper`: `id`, `title`, `date`, `dayOfWeek`, `start`, `end`, `sessionType`, `sessionKind` (`"poster" | "lectern" | "meeting"`), `location`, `authors`, and `note` on committee talks (a row with `"sessionType": "Committee meeting"` and a `note`, its `id` naming what it presents). `TrbamDay`: `{ date, dayOfWeek, label, papers }`.
 
 ### impact-factors.ts
 

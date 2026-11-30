@@ -1976,5 +1976,28 @@
         "affiliation": "Texas State University"
       }
     ]
+  },
+  {
+    "id": "NCHRP Synthesis 671",
+    "title": "NCHRP Synthesis 671: Traffic Analysis Practices for Nonmotorized Modes",
+    "date": "2027-01-10",
+    "dayOfWeek": "Sunday",
+    "time": [
+      "3:30 PM",
+      "4:30 PM"
+    ],
+    "sessionType": "Committee meeting",
+    "location": "Room to be announced",
+    "note": "Invited talk at the Outreach and Applications Technical Work Group, Committee on Intersection and Roadway Capacity and Quality of Service (B0194)",
+    "authors": [
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      }
+    ]
   }
 ]
