@@ -171,8 +171,10 @@ export function CanvasStage({ create, className }: { create: () => Scene; classN
         tapUntil = performance.now() + 1400;
       }
     };
-    const leave = () => {
-      pointer.active = false;
+    // Lifting a finger fires pointerleave on <html>; only a mouse leaving should end the highlight,
+    // so a tap keeps its spot lit until tapUntil runs out.
+    const leave = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") pointer.active = false;
     };
 
     const ro = new ResizeObserver(resize);
