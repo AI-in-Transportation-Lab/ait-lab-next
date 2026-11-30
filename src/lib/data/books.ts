@@ -25,6 +25,12 @@ export interface Book {
   statusNote?: string;
   /** Publisher's description, verbatim. */
   description?: string;
+  /** Two or three sentences quoted verbatim from the description, for the books page. Falls back to it. */
+  summary?: string;
+  /** ISBN-13 from the publisher's product page, digits only. */
+  isbn?: string;
+  /** The real cover's main colour, sampled from the scan (hex). Paints the spine on the /books shelf. */
+  color?: string;
   /** Store name for the link button, "Routledge". */
   store?: string;
   href?: string;
@@ -36,7 +42,7 @@ export interface Book {
   spread?: string;
 }
 
-type Row = (typeof raw)[number] & { subtitle?: string; editors?: boolean; statusNote?: string; description?: string; store?: string; href?: string; code?: string; cover?: string; spread?: string };
+type Row = (typeof raw)[number] & { subtitle?: string; editors?: boolean; statusNote?: string; description?: string; summary?: string; isbn?: string; color?: string; store?: string; href?: string; code?: string; cover?: string; spread?: string };
 
 const joinNames = (names: string[]) =>
   names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
@@ -62,6 +68,9 @@ export function getBooks(): Book[] {
         status: r.status === "published" ? "published" : "in-development",
         statusNote: orUndef(r.statusNote),
         description: orUndef(r.description),
+        summary: orUndef(r.summary) ?? orUndef(r.description),
+        isbn: orUndef(r.isbn),
+        color: orUndef(r.color),
         store: orUndef(r.store),
         href: orUndef(r.href),
         code: orUndef(r.code),

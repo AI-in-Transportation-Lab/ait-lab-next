@@ -51,7 +51,9 @@
     "description": "This comprehensive handbook explores human mobility in urban contexts, covering fundamental concepts, methods, and models. It presents insights into predictive analytics, AI, Machine Learning, and smart city innovations, offering both theoretical frameworks and practical applications for urban planning and development.",
     "store": "Routledge",
     "href": "https://www.routledge.com/Urban-Human-Mobility-Practices-Analytics-and-Strategies-for-Smart-Cities/Huang-Ye-Stewart-Das/p/book/9781032821627",
-    "cover": "/images/books/urban-human-mobility-cover.webp",
+    "cover": "/images/books/urban-human-mobility-front.webp",
+    "isbn": "9781032821627",
+    "color": "#00664f",
     "spread": "/images/books/urban_book.webp"
   },
   {
@@ -62,10 +64,13 @@
     "year": 2022,
     "status": "published",
     "description": "The author is a highway safety expert. He pursues highway safety within its contexts, while drawing attention to the predictive powers of the AI techniques in solving complex problems for safety improvement. This book provides both theoretical and practical aspects of highway safety. Each chapter contains theory and its contexts in plain language with several real-life examples.",
+    "summary": "This book provides both theoretical and practical aspects of highway safety. Each chapter contains theory and its contexts in plain language with several real-life examples.",
     "store": "Routledge",
     "href": "https://www.routledge.com/Artificial-Intelligence-in-Highway-Safety/Das/p/book/9780367436704",
     "code": "https://github.com/subasish/AI_in_HighwaySafety",
     "cover": "/images/books/ai-in-highway-safety-cover.webp",
+    "isbn": "9780367436704",
+    "color": "#0f365d",
     "spread": "/images/books/aihs1.webp"
   }
 ]

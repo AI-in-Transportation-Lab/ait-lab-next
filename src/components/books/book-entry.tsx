@@ -1,64 +1,95 @@
 import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
-import { Figure } from "@/components/ui/figure";
 import type { Book } from "@/lib/data/books";
+import { cn } from "@/lib/cn";
+import { BookObject } from "./book-object";
+import { statusLine } from "./shelf";
+
+/** "9780367436704" to "978-0-367-43670-4": the Taylor and Francis registrant pattern both books use. */
+function formatIsbn(isbn: string) {
+  const m = /^(978)([01])(\d{3})(\d{5})(\d)$/.exec(isbn);
+  return m ? m.slice(1).join("-") : isbn;
+}
+
+function Facts({ book }: { book: Book }) {
+  const rows: [string, string][] = [
+    ["Published", `${book.year}, ${book.publisher}, ${book.place}`],
+    ...(book.isbn ? ([["ISBN", formatIsbn(book.isbn)]] as [string, string][]) : []),
+  ];
+  return (
+    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 border-t border-line pt-5">
+      {rows.map(([k, v]) => (
+        <div key={k} className="contents">
+          <dt className="text-small text-ink-3">{k}</dt>
+          <dd className="font-mono text-small text-ink-2 tabular">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 /**
- * One published book, media-led like ThesisEntry: the front cover (4 of 12 columns), year and publisher in
- * mono, a display title, authors, the publisher's description and the store and code links.
+ * One book in print. The book stands as an object (the 3D display pose: real cover, spine along its edge)
+ * beside a display title, the authors, two or three sentences of the publisher's description, the facts and
+ * the links. `flip` puts the book on the right, so consecutive entries alternate.
  */
-export function BookEntry({ book, priority }: { book: Book; priority?: boolean }) {
+export function BookEntry({ book, flip, priority }: { book: Book; flip?: boolean; priority?: boolean }) {
+  const titleId = `book-${book.slug}`;
   return (
-    <article
-      id={book.slug}
-      aria-labelledby={`book-${book.slug}`}
-      className="grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 border-t border-line py-12 first:border-t-0 first:pt-0 md:py-16 md:first:pt-0 lg:grid-cols-12 lg:items-center"
-    >
-      <div className="max-w-[22rem] lg:col-span-4 lg:max-w-none">
-        {book.cover ? (
-          <Figure
-            src={book.cover}
-            width={book.coverSize?.width}
-            height={book.coverSize?.height}
-            alt={`Front cover of ${book.title}`}
-            sizes="(min-width: 1440px) 440px, (min-width: 1024px) 30vw, 22rem"
-            priority={priority}
-          />
-        ) : null}
-      </div>
-      <div className="flex min-w-0 flex-col lg:col-span-8">
-        <p className="meta">
-          {book.year}, {book.publisher}, {book.place}
-        </p>
-        <h3 id={`book-${book.slug}`} className="type-h2-md mt-4 max-w-[24ch] text-ink">
-          {book.title}
-        </h3>
-        {book.subtitle ? <p className="mt-3 type-h3 max-w-[32ch] text-ink-2">{book.subtitle}</p> : null}
-        <p className="mt-5 text-body font-medium text-ink-2">
-          {book.editors ? "Edited by " : ""}
-          {book.authorLine}
-        </p>
-        {book.description ? <p className="mt-5 max-w-[62ch] text-body text-ink-2">{book.description}</p> : null}
-        <div className="mt-8 flex flex-wrap gap-3">
-          {book.href && book.store ? (
-            <Button
-              href={book.href}
-              iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
-              aria-label={`${book.title} at ${book.store}`}
-            >
-              {`View at ${book.store}`}
-            </Button>
-          ) : null}
-          {book.code ? (
-            <Button
-              href={book.code}
-              variant="secondary"
-              iconStart={<GithubLogo size={20} aria-hidden="true" />}
-              aria-label={`Code and data for ${book.title} on GitHub`}
-            >
-              Code and data
-            </Button>
-          ) : null}
+    <article id={book.slug} aria-labelledby={titleId} className="scroll-mt-24 border-t border-line py-14 first-of-type:border-t-0 first-of-type:pt-0 md:py-20 md:first-of-type:pt-0">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div
+          className={cn(
+            "flex justify-center [--u:26px] sm:[--u:32px] lg:col-span-5 lg:[--u:38px] xl:[--u:44px]",
+            flip && "lg:order-2 lg:col-start-8",
+          )}
+        >
+          <div className="border-b-2 border-line-strong px-[calc(var(--u)*0.8)]">
+            <BookObject
+              book={book}
+              pose="display"
+              priority={priority}
+              sizes="(min-width: 1280px) 300px, (min-width: 1024px) 260px, 220px"
+            />
+          </div>
+        </div>
+        <div className={cn("flex min-w-0 flex-col lg:col-span-7", flip && "lg:order-1 lg:col-start-1")}>
+          <p className="text-small font-medium text-paint-ink">
+            {book.editors ? `${statusLine(book)}, edited volume` : statusLine(book)}
+          </p>
+          <h3 id={titleId} className="type-h2 mt-4 max-w-[16ch] text-ink">
+            {book.title}
+          </h3>
+          {book.subtitle ? <p className="mt-4 type-h3 max-w-[30ch] text-ink-2">{book.subtitle}</p> : null}
+          <p className="mt-6 text-body font-semibold text-ink">
+            {book.editors ? "Edited by " : ""}
+            {book.authorLine}
+          </p>
+          {book.summary ? <p className="mt-5 max-w-[58ch] type-lead">{book.summary}</p> : null}
+          <div className="mt-8 max-w-[36rem]">
+            <Facts book={book} />
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {book.href && book.store ? (
+              <Button
+                href={book.href}
+                iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
+                aria-label={`${book.title} at ${book.store}`}
+              >
+                {`View at ${book.store}`}
+              </Button>
+            ) : null}
+            {book.code ? (
+              <Button
+                href={book.code}
+                variant="secondary"
+                iconStart={<GithubLogo size={20} aria-hidden="true" />}
+                aria-label={`Code and data for ${book.title} on GitHub`}
+              >
+                Code and data
+              </Button>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>
