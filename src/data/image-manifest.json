@@ -1,4 +1,9 @@
 {
+  "/images/books/ai-in-highway-safety-cover.webp": {
+    "width": 596,
+    "height": 924,
+    "color": "#365157"
+  },
   "/images/books/aihs1.webp": {
     "width": 1302,
     "height": 924,
@@ -9,17 +14,22 @@
     "height": 924,
     "color": "#27684e"
   },
+  "/images/books/urban-human-mobility-cover.webp": {
+    "width": 650,
+    "height": 924,
+    "color": "#215a4e"
+  },
   "/images/courses/ce7393.webp": {
     "width": 829,
     "height": 648,
     "color": "#2e3530"
   },
-  "/images/courses/DALL·E 2024-11-25 15.24.27 - A book cover mockup featuring a modern and sleek design for a textbook titled 'Highway Engineering - CE 4361'. The cover includes a visually appealing.webp": {
+  "/images/courses/DALL\u00b7E 2024-11-25 15.24.27 - A book cover mockup featuring a modern and sleek design for a textbook titled 'Highway Engineering - CE 4361'. The cover includes a visually appealing.webp": {
     "width": 1024,
     "height": 1024,
     "color": "#7a807f"
   },
-  "/images/courses/DALL·E 2025-02-08 21.20.26 - A minimalistic 3D textbook for 'CE 4362_ Traffic Engineering' placed on a clean surface. The book cover is sleek, featuring a simple yet professional.webp": {
+  "/images/courses/DALL\u00b7E 2025-02-08 21.20.26 - A minimalistic 3D textbook for 'CE 4362_ Traffic Engineering' placed on a clean surface. The book cover is sleek, featuring a simple yet professional.webp": {
     "width": 1024,
     "height": 1024,
     "color": "#989c99"
@@ -993,5 +1003,85 @@
     "width": 1600,
     "height": 896,
     "color": "#ece6d7"
+  },
+  "/images/team/portraits/subasish-das.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#675d42"
+  },
+  "/images/team/portraits/amir.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#766c57"
+  },
+  "/images/team/portraits/sawgat.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#746b5d"
+  },
+  "/images/team/portraits/nixon.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#8f8868"
+  },
+  "/images/team/portraits/iman.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#9a8e6f"
+  },
+  "/images/team/portraits/tausif.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#98917f"
+  },
+  "/images/team/portraits/arka.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#8f6455"
+  },
+  "/images/team/portraits/sharif.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#9a6a4a"
+  },
+  "/images/team/portraits/anika.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#a09882"
+  },
+  "/images/team/portraits/laboni.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#797979"
+  },
+  "/images/team/portraits/rahman.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#617670"
+  },
+  "/images/team/portraits/samia.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#5e5a44"
+  },
+  "/images/team/portraits/gaurab.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#857d62"
+  },
+  "/images/team/portraits/irfan.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#8f856c"
+  },
+  "/images/team/portraits/radha.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#aea686"
+  },
+  "/images/team/portraits/suman.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#68534a"
   }
 }

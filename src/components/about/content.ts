@@ -4,7 +4,7 @@
  */
 
 export const ownWords: string[] = [
-  "I am Subasish. I grew up in Chattogram, Bangladesh. I am a tenure-track Assistant Professor of Civil Engineering program (Ingram School of Engineering) at Texas State University. Previously, I worked as an Associate Research Scientist at Texas A&M Transportation Institute (TTI) for almost 7 years. I am still affiliated with TTI as a part-time employee. I have more than 13 years of experience related to roadway safety, traffic operation, and CAV technologies.",
+  "I am Subasish. I grew up in Chattogram, Bangladesh. I am an Associate Professor of Civil Engineering program (Ingram School of Engineering) at Texas State University. Previously, I worked as an Associate Research Scientist at Texas A&M Transportation Institute (TTI) for almost 7 years. I am still affiliated with TTI as a part-time employee. I have more than 13 years of experience related to roadway safety, traffic operation, and CAV technologies.",
   "My major areas of expertise include database management, statistical analysis, and machine learning with an emphasis on safety and transportation operations, spatial analysis with modern web GIS tools, computer programming (R, Python, VBA, HTML, and JavaScript), interactive data visualization, and deep learning tools for CV/AV technologies.",
   "I have published more than 120 technical reports and journal articles. I am an active member of ITE and ASCE. I am an Eno Fellow. I recently served as vice-president of membership of Young Professionals in Transportation Houston chapter.",
 ];
@@ -29,20 +29,3 @@ export const interview = {
 
 /** One sentence from the interview answers below, verbatim, shown large as a pull quote. */
 export const pullQuote = "Conventional statistical models cannot process big data and data stream-related problems.";
-
-export const books = [
-  {
-    title: "Artificial Intelligence in Highway Safety",
-    authors: "Subasish Das",
-    publisher: "Routledge",
-    href: "https://www.routledge.com/Artificial-Intelligence-in-Highway-Safety/Das/p/book/9780367436704",
-    image: "/images/books/aihs1.webp",
-  },
-  {
-    title: "Urban Human Mobility: Practices, Analytics, and Strategies for Smart Cities",
-    authors: "X. Huang, X. Ye, K. Stewart, S. Das",
-    publisher: "Routledge",
-    href: "https://www.routledge.com/Urban-Human-Mobility-Practices-Analytics-and-Strategies-for-Smart-Cities/Huang-Ye-Stewart-Das/p/book/9781032821627",
-    image: "/images/books/urban_book.webp",
-  },
-];

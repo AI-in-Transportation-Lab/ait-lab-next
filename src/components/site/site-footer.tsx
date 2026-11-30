@@ -21,7 +21,7 @@ const research = [
 ];
 const lab = [
   ...primaryLinks.filter((l) => ["/team", "/news"].includes(l.href)),
-  ...researchMenu.filter((l) => ["/theses", "/courses"].includes(l.href)),
+  ...researchMenu.filter((l) => ["/books", "/theses", "/courses"].includes(l.href)),
   { label: "About", href: "/about" },
 ];
 

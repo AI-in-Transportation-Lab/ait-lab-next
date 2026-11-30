@@ -10,7 +10,8 @@ import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { PersonLinkIcons, getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
 import { WorkWithLab } from "@/components/about/work-with-lab";
-import { books, interview, ownWords, pullQuote } from "@/components/about/content";
+import { interview, ownWords, pullQuote } from "@/components/about/content";
+import { getBooks, getPublishedBooks } from "@/lib/data/books";
 import { publicFileSize } from "@/components/theses/file-size";
 import { getDirector } from "@/lib/data/team";
 import { breadcrumbList, person } from "@/lib/seo/jsonld";
@@ -20,7 +21,7 @@ import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 export const metadata: Metadata = buildMetadata({
   title: "About Dr. Das",
   description:
-    "Subasish Das directs the AIT Lab at Texas State University and works on roadway safety with AI and statistics. Read his story, an interview and his two books.",
+    "Subasish Das directs the AIT Lab at Texas State University and works on roadway safety with AI and statistics. Read his story, an interview and his books.",
   path: "/about",
 });
 
@@ -39,7 +40,7 @@ export default function AboutPage() {
           person({
             name: d.name,
             path: "/about",
-            jobTitle: "Director, AIT Lab, and Assistant Professor of Civil Engineering",
+            jobTitle: "Director, AIT Lab, and Associate Professor of Civil Engineering",
             image: "/images/das.webp",
             description: d.bio,
             sameAs,
@@ -60,9 +61,9 @@ export default function AboutPage() {
               imageClassName="h-full! w-full object-cover object-[50%_12%]"
             />
             <div className="min-w-0 lg:col-span-8">
-              <h1 className="type-h1 text-ink">Subasish Das</h1>
+              <h1 className="type-h1 text-ink">Subasish Das, Ph.D., P.E.</h1>
               <p className="mt-5 max-w-[34ch] type-lead">
-                Director of AIT Lab and Assistant Professor at Texas State University
+                Director of AIT Lab, Associate Professor at Texas State University and a licensed professional engineer (P.E.)
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button
@@ -157,31 +158,34 @@ export default function AboutPage() {
             Books
           </h2>
           <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
-            {books.map((b) => (
+            {getPublishedBooks().map((b) => (
               <li key={b.href} className="flex min-w-0 flex-col">
                 <Figure
-                  src={b.image}
+                  src={b.spread ?? b.cover ?? ""}
                   alt={`Cover of ${b.title}`}
                   sizes="(min-width: 1440px) 680px, (min-width: 768px) 48vw, 100vw"
                   className="aspect-[1302/924] overflow-hidden rounded"
                   imageClassName="h-full! w-full object-cover"
                 />
-                <h3 className="mt-6 type-h3 text-ink clamp-2 [text-wrap:balance]">{b.title}</h3>
-                <p className="mt-3 text-body text-ink-2">{b.authors}</p>
-                <p className="meta mt-1">{b.publisher}</p>
+                <h3 className="mt-6 type-h3 text-ink clamp-2 [text-wrap:balance]">{b.fullTitle}</h3>
+                <p className="mt-3 text-body text-ink-2">{b.authorLine}</p>
+                <p className="meta mt-1">{b.publisher}, {b.year}</p>
                 <div className="mt-6">
                   <Button
                     href={b.href}
                     variant="secondary"
                     iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
-                    aria-label={`${b.title.split(":")[0]} at ${b.publisher}`}
+                    aria-label={`${b.title} at ${b.store}`}
                   >
-                    {`View at ${b.publisher}`}
+                    {`View at ${b.store}`}
                   </Button>
                 </div>
               </li>
             ))}
           </ul>
+          <TextLink href="/books" className="mt-12 inline-flex text-body">
+            {`All ${getBooks().length} books, including the ${getBooks().length - getPublishedBooks().length} in development`}
+          </TextLink>
         </Container>
       </Section>
 

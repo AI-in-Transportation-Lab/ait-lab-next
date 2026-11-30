@@ -9,3 +9,4 @@ export * from "./trbam";
 export * from "./impact-factors";
 export * from "./publications";
 export * from "./images";
+export * from "./books";
