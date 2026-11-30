@@ -5,6 +5,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { getProject } from "@/lib/data/projects";
 import { getStory } from "@/lib/data/stories";
 import { THRUSTS, type ThrustWork } from "./thrusts";
+import { ThrustsScrolly, type ScrollyItem } from "./thrusts/thrusts-scrolly";
 
 /** A work link's href, or null when its project or story is gone from the data. */
 function hrefFor(w: ThrustWork): string | null {
@@ -13,10 +14,57 @@ function hrefFor(w: ThrustWork): string | null {
 }
 
 /**
- * Right under the hero: the lab's four research thrusts, numbered like a plan sheet: each has a
- * short case for the thrust, three lines of focus and links to real projects and surveys behind it.
+ * Right under the hero: the lab's four research thrusts as a scrollytelling plan set. Each thrust has a
+ * drawing of its own (its "prop"); on wide screens the drawings share one pinned sheet that changes and
+ * draws itself as the thrusts scroll past (see `thrusts/thrusts-scrolly.tsx`). All text and links are
+ * server-rendered here; the client part only arranges and animates.
  */
 export function ThrustsSection() {
+  const items: ScrollyItem[] = THRUSTS.map((t, i) => {
+    const work = t.work
+      .map((w) => ({ ...w, href: hrefFor(w) }))
+      .filter((w): w is typeof w & { href: string } => w.href !== null);
+    return {
+      key: t.key,
+      figure: t.figure,
+      head: (
+        <>
+          <p className="meta tabular text-paint-ink">{String(i + 1).padStart(2, "0")}</p>
+          <h3 id={`thrust-${t.key}`} className="type-h2-md mt-3 max-w-[20ch] text-ink">
+            {t.title}
+          </h3>
+        </>
+      ),
+      body: (
+        <>
+          <p className="mt-6 max-w-[56ch] text-body text-ink-2">{t.summary}</p>
+          <p className="mt-6 max-w-[56ch] border-l-2 border-paint pl-4 text-body text-ink">{t.highlight}</p>
+          <ul className="mt-8 border-b border-line">
+            {t.focus.map((f) => (
+              <li key={f} className="border-t border-line py-3 text-body text-ink">
+                {f}
+              </li>
+            ))}
+          </ul>
+          {work.length ? (
+            <div className="mt-6">
+              <p className="text-small text-ink-3">Selected work</p>
+              <ul className="mt-3 flex flex-col gap-2.5">
+                {work.map((w) => (
+                  <li key={w.slug}>
+                    <TextLink href={w.href} className="text-body">
+                      {w.label}
+                    </TextLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </>
+      ),
+    };
+  });
+
   return (
     <Section spacing="home" labelledBy="thrusts-title">
       <Container>
@@ -31,47 +79,7 @@ export function ThrustsSection() {
             </p>
           </div>
         </Reveal>
-        <ol className="mt-14 grid gap-x-12 gap-y-16 md:mt-20 md:grid-cols-2 lg:gap-x-16">
-          {THRUSTS.map((t, i) => {
-            const work = t.work
-              .map((w) => ({ ...w, href: hrefFor(w) }))
-              .filter((w): w is typeof w & { href: string } => w.href !== null);
-            return (
-              <li key={t.key} className="min-w-0">
-                <Reveal delay={(i % 2) * 0.06}>
-                  <article aria-labelledby={`thrust-${t.key}`} className="border-t-2 border-line-strong pt-6">
-                    <p className="meta tabular text-paint-ink">{String(i + 1).padStart(2, "0")}</p>
-                    <h3 id={`thrust-${t.key}`} className="type-h2-md mt-3 max-w-[20ch] text-ink">
-                      {t.title}
-                    </h3>
-                    <p className="mt-5 max-w-[56ch] text-body text-ink-2">{t.summary}</p>
-                    <ul className="mt-6 border-b border-line">
-                      {t.focus.map((f) => (
-                        <li key={f} className="border-t border-line py-3 text-body text-ink">
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                    {work.length ? (
-                      <div className="mt-6">
-                        <p className="meta">Selected work</p>
-                        <ul className="mt-3 flex flex-col gap-2.5">
-                          {work.map((w) => (
-                            <li key={w.slug}>
-                              <TextLink href={w.href} className="text-body">
-                                {w.label}
-                              </TextLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ) : null}
-                  </article>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ol>
+        <ThrustsScrolly items={items} />
       </Container>
     </Section>
   );
