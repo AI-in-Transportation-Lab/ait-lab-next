@@ -28,6 +28,18 @@ const TRAIL = 32;
 const LENS = 150; // CSS px radius of the resolving lens
 const BAND_PERIOD = 13; // seconds per idle sweep, pause included
 const BAND_TRAVEL = 0.72; // share of the period the band is moving
+/** Text boxes the grain clears around (lines of the title and lead, the buttons). Must match the shader. */
+const MAX_RECTS = 16;
+/** How far (CSS px) the ragged edges of the fades reach, per grain. */
+const FRAY = 90;
+/**
+ * The south approach, in image coordinates: its sidewalks, curbs and lane lines run off the bottom of the
+ * photo. Below the photo the scene repeats the last rows of that strip (no cars in them), so the road keeps
+ * going down past the words and dissolves into the next section, its lane lines leading the eye down.
+ */
+const ROAD_U0 = 0.625;
+const ROAD_U1 = 0.841;
+const STRIP_V0 = 0.94;
 /**
  * Tone curve (lo, hi, gamma) from photo brightness to ink density. Bright things take ink in both themes,
  * so lane paint, crosswalks, kerbs and roofs read as the lines of a plan drawing (light on night, dark on
@@ -52,7 +64,11 @@ uniform sampler2D uTex;
 uniform vec2 uRes;        // canvas size, device px
 uniform float uDpr;
 uniform vec4 uMap;        // css px -> uv: (ox, oy, 1/drawnW, 1/drawnH)
-uniform vec4 uFade;       // (start, end, axis 0=x 1=y, unused): ink density ramps from 0 to 1 across start..end
+uniform vec4 uFade;       // top fade (from, to) and bottom dissolve (from, to), css y
+uniform vec2 uRoad;       // the road's own dissolve (from, to), css y; it reaches nothing at the hero's bottom edge
+uniform vec2 uClear;      // clearing around the words: (inner, outer) css px from a text box
+uniform vec4 uRects[${MAX_RECTS}]; // text boxes, css px (x0, y0, x1, y1)
+uniform int uRectCount;
 uniform vec3 uInk;
 uniform vec3 uBg;
 uniform vec3 uAccent;
@@ -82,6 +98,11 @@ float hash(vec2 p) {
 // Ink density of the photo at a css position, sampled over a cell of the given css size.
 float density(vec2 css, float cellCss, float detail) {
   vec2 uv = (css - uMap.xy) * uMap.zw;
+  // Past the bottom of the photo only the road continues, as its last rows repeated.
+  if (uv.y > 1.0) {
+    if (uv.x < ROAD_U0 || uv.x > ROAD_U1) return 0.0;
+    uv.y = STRIP_V0 + mod(uv.y - 1.0, 1.0 - STRIP_V0);
+  }
   float lod = log2(max(1.0, cellCss * uTexel));
   float l = textureLod(uTex, uv, lod).r;
   // Tone curve (see TONE). Resolved detail keeps more of the low range, so the lens shows the asphalt.
@@ -100,11 +121,24 @@ void main() {
   vec2 dev = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 css = dev / uDpr;
 
-  // The photo dissolves toward the words. The edge is jittered per grain (only away from the words) so it
-  // frays instead of drawing a straight column of first dots, and the ramp is eased so it ends very sparse.
-  float axis = uFade.z < 0.5 ? css.x : css.y;
-  float jitter = hash(floor(dev / max(1.0, floor(2.0 * uDpr + 0.5)))) * 90.0;
-  float fade = smoothstep(uFade.x, uFade.y, axis - jitter);
+  // Where the photo may put ink (mirrors maskAt in JS): it appears below the nav, clears around every
+  // line of the words and dissolves to nothing at the bottom edge, so the next section starts on plain
+  // ground. Each edge is jittered per grain, only ever away from the words and the bottom, so it frays
+  // like spilled grain instead of a straight line, and the product is eased so the ends are very sparse.
+  float j = hash(floor(dev / max(1.0, floor(2.0 * uDpr + 0.5)))) * FRAY;
+  float u = (css.x - uMap.x) * uMap.z;
+  bool road = u >= ROAD_U0 && u <= ROAD_U1;
+  float fade = smoothstep(uFade.x, uFade.y, css.y - j * 0.4) * (road
+    ? 1.0 - smoothstep(uRoad.x, uRoad.y, css.y + j)
+    : 1.0 - smoothstep(uFade.z, uFade.w, css.y + j));
+  float dist = 1e5;
+  for (int i = 0; i < ${MAX_RECTS}; i++) {
+    if (i >= uRectCount) break;
+    vec4 r = uRects[i];
+    vec2 q = max(max(r.xy - css, css - r.zw), 0.0);
+    dist = min(dist, length(q));
+  }
+  fade *= smoothstep(uClear.x, uClear.y, dist - j * 0.5);
   fade *= fade;
   if (fade <= 0.0) { outColor = vec4(uBg, 1.0); return; }
 
@@ -157,6 +191,10 @@ void main() {
   outColor = vec4(col, 1.0);
 }
 `
+  .replace("FRAY", FRAY.toFixed(1))
+  .replaceAll("ROAD_U0", ROAD_U0.toFixed(4))
+  .replaceAll("ROAD_U1", ROAD_U1.toFixed(4))
+  .replaceAll("STRIP_V0", STRIP_V0.toFixed(4))
   .replace("LENS_INNER", (LENS * 0.55).toFixed(1))
   .replace("LENS_OUTER", LENS.toFixed(1));
 
@@ -203,6 +241,8 @@ function readColors(): Colors {
 /* Layout: where the photo sits and where it fades out                                              */
 /* ------------------------------------------------------------------------------------------------ */
 
+type Box = { x0: number; y0: number; x1: number; y1: number };
+
 type Layout = {
   width: number;
   height: number;
@@ -212,81 +252,128 @@ type Layout = {
   dh: number;
   ox: number;
   oy: number;
-  /** Ink ramps from nothing at `fadeA` to full at `fadeB`, along x (wide) or y (narrow). */
-  fadeA: number;
-  fadeB: number;
-  /** The words, relative to the canvas, so labels keep clear of them. */
-  copy: { x0: number; y0: number; x1: number; y1: number };
+  /** Ink fades in from `topA` to `topB` below the nav, and dissolves from `botA` to nothing at `botB`. */
+  topA: number;
+  topB: number;
+  botA: number;
+  botB: number;
+  /** Inside the road corridor the dissolve runs later, from `roadA` to nothing at `roadB` (the bottom edge). */
+  roadA: number;
+  roadB: number;
+  /** The clearing around the words: no ink within `clearIn` of a text box, full ink past `clearOut`. */
+  clearIn: number;
+  clearOut: number;
+  /** Text boxes relative to the canvas, flat (x0, y0, x1, y1) for the shader, and their union. */
+  rects: Float32Array;
+  count: number;
+  copy: Box;
 };
 
 const IMG_W = 1600;
 const IMG_H = 900;
 
 /**
- * The box the words actually cover: the union of their text lines and the buttons. The copy's block is
- * wider than its longest line, and the photo should come as close to the words as it can.
+ * The boxes the words actually cover: one per line of text (title lines, lead lines) and one per button,
+ * relative to `origin`. The grain clears around these, so it can come right up to the shape of the words.
  */
-function inkBounds(el: Element) {
-  let x0 = Infinity;
-  let y0 = Infinity;
-  let x1 = -Infinity;
-  let y1 = -Infinity;
+function textBoxes(el: Element, origin: DOMRect, out: Float32Array) {
+  let n = 0;
   const add = (r: DOMRect) => {
-    if (r.width === 0 || r.height === 0) return;
-    x0 = Math.min(x0, r.left);
-    y0 = Math.min(y0, r.top);
-    x1 = Math.max(x1, r.right);
-    y1 = Math.max(y1, r.bottom);
+    if (r.width === 0 || r.height === 0 || n >= MAX_RECTS) return;
+    out[n * 4] = r.left - origin.left;
+    out[n * 4 + 1] = r.top - origin.top;
+    out[n * 4 + 2] = r.right - origin.left;
+    out[n * 4 + 3] = r.bottom - origin.top;
+    n++;
   };
   const range = document.createRange();
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (!n.textContent?.trim() || n.parentElement?.closest("style")) continue;
-    range.selectNodeContents(n);
+  for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+    if (!t.textContent?.trim() || t.parentElement?.closest("style, a, button")) continue;
+    range.selectNodeContents(t);
     for (const r of range.getClientRects()) add(r);
   }
   for (const a of el.querySelectorAll("a, button")) add(a.getBoundingClientRect());
-  if (!Number.isFinite(x0)) return el.getBoundingClientRect();
-  return { left: x0, top: y0, right: x1, bottom: y1 };
+  return n;
 }
 
-function computeLayout(canvas: HTMLElement, copyEl: Element | null): Layout {
+function computeLayout(canvas: HTMLElement, copyEl: Element | null, rects: Float32Array): Layout {
   const r = canvas.getBoundingClientRect();
   const width = Math.max(1, Math.round(r.width));
   const height = Math.max(1, Math.round(r.height));
   const wide = window.matchMedia("(min-width: 1024px)").matches;
-  const c = copyEl ? inkBounds(copyEl) : null;
-  const copy = c
-    ? { x0: c.left - r.left, y0: c.top - r.top, x1: c.right - r.left, y1: c.bottom - r.top }
-    : { x0: 0, y0: 0, x1: wide ? width * 0.4 : width, y1: wide ? height : height * 0.55 };
+  const count = copyEl ? textBoxes(copyEl, r, rects) : 0;
+  const copy: Box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  for (let i = 0; i < count; i++) {
+    copy.x0 = Math.min(copy.x0, rects[i * 4]);
+    copy.y0 = Math.min(copy.y0, rects[i * 4 + 1]);
+    copy.x1 = Math.max(copy.x1, rects[i * 4 + 2]);
+    copy.y1 = Math.max(copy.y1, rects[i * 4 + 3]);
+  }
+  if (!count) Object.assign(copy, { x0: 0, y0: height * 0.6, x1: width, y1: height });
 
-  // The frame the photo covers: the whole hero beside the words, or the part below them on phones.
-  const fx = 0;
-  const fw = width;
-  const fy = wide ? 0 : Math.max(0, copy.y1 - 40);
-  const fh = Math.max(1, height - fy);
-  // Cover, plus a little bleed so the drift never shows an edge.
+  // The grain dissolves to nothing a little below the top of the words, so the photo only has to cover
+  // down to there (plus a bleed so the drift never shows an edge). That leaves room to lift the
+  // intersection into the open ground above the words instead of centring it on the whole hero.
+  const nav = 65;
+  // Wide screens: the words sit in the bottom left, so the plan dissolves over the lower part of the hero
+  // beside them. Phones: the words span the width, so it dissolves just above and into them.
+  const botA = wide ? height * 0.5 : Math.min(copy.y0 - 80, height * 0.6);
+  const botB = wide ? height * 0.84 : Math.min(height - 6, copy.y0 + (height - copy.y0) * 0.5);
   const bleed = 28;
-  const s = Math.max((fw + bleed * 2) / IMG_W, (fh + bleed * 2) / IMG_H);
+  const s = Math.max((width + bleed * 2) / IMG_W, (botB + bleed * 2) / IMG_H);
   const dw = IMG_W * s;
   const dh = IMG_H * s;
-  // Put the focus where the eye lands: the middle of the free area, clamped so the photo still covers.
-  const targetX = wide ? copy.x1 + (width - copy.x1) * 0.52 : fx + fw * 0.5;
-  const targetY = fy + fh * 0.5;
-  const ox = Math.min(fx - bleed, Math.max(fx + fw + bleed - dw, targetX - FOCUS_U * dw));
-  const oy = Math.min(fy - bleed, Math.max(fy + fh + bleed - dh, targetY - FOCUS_V * dh));
+  // The intersection sits in the open ground beside the words (above them on phones), clamped so the
+  // photo still covers.
+  const targetX = wide ? copy.x1 + (width - copy.x1) * 0.5 : width * 0.5;
+  const targetY = nav + ((wide ? botB : copy.y0) - nav) * 0.5;
+  const ox = Math.min(-bleed, Math.max(width + bleed - dw, targetX - FOCUS_U * dw));
+  const oy = Math.min(-bleed, Math.max(botB + bleed - dh, targetY - FOCUS_V * dh));
 
-  // No ink reaches the words: the ramp starts just past their edge (the shader only frays it outward).
-  const fadeA = wide ? copy.x1 + 16 : copy.y1 + 16;
-  const fadeB = wide ? fadeA + Math.min(340, width * 0.24) : fadeA + Math.min(160, fh * 0.45);
-  return { width, height, wide, dw, dh, ox, oy, fadeA, fadeB, copy };
+  return {
+    width,
+    height,
+    wide,
+    dw,
+    dh,
+    ox,
+    oy,
+    topA: nav + 2,
+    topB: nav + 56,
+    botA,
+    botB,
+    // Phones: the words span the width and the road would only leave stray grains between them, so it
+    // dissolves with everything else.
+    roadA: wide ? Math.min(botB, height - 170) : botA,
+    roadB: wide ? height - 4 : botB,
+    clearIn: wide ? 16 : 12,
+    clearOut: wide ? 104 : 64,
+    rects,
+    count,
+    copy,
+  };
 }
 
-/** 0 to 1: how much ink the fade lets through at a CSS point. Mirrors smoothstep in the shader. */
-function fadeAt(l: Layout, x: number, y: number) {
-  const a = l.wide ? x : y;
-  const t = Math.min(1, Math.max(0, (a - l.fadeA) / Math.max(1, l.fadeB - l.fadeA)));
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / Math.max(1e-3, b - a)));
   return t * t * (3 - 2 * t);
+};
+
+/** 0 to 1: how much ink the mask lets through at a CSS point. `j` is the fray, 0 to FRAY. Mirrors the shader. */
+function maskAt(l: Layout, x: number, y: number, j = 0) {
+  const u = (x - l.ox) / l.dw;
+  const road = u >= ROAD_U0 && u <= ROAD_U1;
+  let m = smooth(l.topA, l.topB, y - j * 0.4) * (1 - (road ? smooth(l.roadA, l.roadB, y + j) : smooth(l.botA, l.botB, y + j)));
+  if (m <= 0) return 0;
+  let dist = 1e5;
+  for (let i = 0; i < l.count; i++) {
+    const qx = Math.max(l.rects[i * 4] - x, x - l.rects[i * 4 + 2], 0);
+    const qy = Math.max(l.rects[i * 4 + 1] - y, y - l.rects[i * 4 + 3], 0);
+    dist = Math.min(dist, Math.hypot(qx, qy));
+  }
+  m *= smooth(l.clearIn, l.clearOut, dist - j * 0.5);
+  return m * m;
 }
 
 /* ------------------------------------------------------------------------------------------------ */
@@ -315,6 +402,17 @@ function drawFallback(ctx: CanvasRenderingContext2D, img: HTMLImageElement, l: L
   const o = off.getContext("2d", { willReadFrequently: true });
   if (!o) return;
   o.drawImage(img, l.ox / cell, l.oy / cell, l.dw / cell, l.dh / cell);
+  // The road continues below the photo: repeat the strip of its last rows down to the bottom.
+  const iw = img.naturalWidth;
+  const ih = img.naturalHeight;
+  const sx = ROAD_U0 * iw;
+  const sw = (ROAD_U1 - ROAD_U0) * iw;
+  const sy = STRIP_V0 * ih;
+  const sh = ih - sy;
+  const stripH = ((1 - STRIP_V0) * l.dh) / cell;
+  for (let y = (l.oy + l.dh) / cell; y < h; y += stripH) {
+    o.drawImage(img, sx, sy, sw, sh, (l.ox + ROAD_U0 * l.dw) / cell, y, (sw / iw) * (l.dw / cell), stripH);
+  }
   const data = o.getImageData(0, 0, w, h);
   const px = data.data;
   const to255 = (v: Rgb) => v.map((n) => Math.round(n * 255));
@@ -327,9 +425,8 @@ function drawFallback(ctx: CanvasRenderingContext2D, img: HTMLImageElement, l: L
       let d = lum;
       const [lo, hi, gamma] = c.dark ? TONE.dark : TONE.light;
       d = Math.pow(Math.min(1, Math.max(0, (d - lo) / (hi - lo))), gamma);
-      const j = -BAYER[((x * 5 + y * 3) & 7) * 8 + ((y * 7) & 7)] * 90;
-      const f = fadeAt(l, (x + 0.5) * cell + (l.wide ? j : 0), (y + 0.5) * cell + (l.wide ? 0 : j));
-      d *= f * f;
+      const j = BAYER[((x * 5 + y * 3) & 7) * 8 + ((y * 7) & 7)] * FRAY;
+      d *= maskAt(l, (x + 0.5) * cell, (y + 0.5) * cell, j);
       const ink = d > BAYER[(y & 7) * 8 + (x & 7)];
       px[i] = ink ? ir : br;
       px[i + 1] = ink ? ig : bg;
@@ -405,7 +502,7 @@ function setupGl(gl: WebGL2RenderingContext, img: HTMLImageElement): Gl | null {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
   const names = [
-    "uTex", "uRes", "uDpr", "uMap", "uFade", "uInk", "uBg", "uAccent",
+    "uTex", "uRes", "uDpr", "uMap", "uFade", "uRoad", "uClear", "uRects", "uRectCount", "uInk", "uBg", "uAccent",
     "uPointer", "uBand", "uTrail", "uTrailBox", "uTime", "uTexel", "uTone",
   ];
   const u: Gl["u"] = {};
@@ -426,15 +523,17 @@ function setupGl(gl: WebGL2RenderingContext, img: HTMLImageElement): Gl | null {
  */
 export default function DitherScene({ pins }: { pins: DitherPin[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const flatRef = useRef<HTMLCanvasElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
   const leaderRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const flat = flatRef.current;
     const layer = layerRef.current;
     const svg = leaderRef.current;
     const section = canvas?.closest("section");
-    if (!canvas || !layer || !svg || !section) return;
+    if (!canvas || !flat || !layer || !svg || !section) return;
     const copyEl = section.querySelector("[data-hero-copy]");
     const tags = Array.from(layer.querySelectorAll<HTMLElement>("[data-pin]"));
     const lines = Array.from(svg.querySelectorAll<SVGLineElement>("line"));
@@ -442,7 +541,8 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let colors = readColors();
-    let layout = computeLayout(canvas, copyEl);
+    const rects = new Float32Array(MAX_RECTS * 4);
+    let layout = computeLayout(canvas, copyEl, rects);
     let dpr = 1;
     let raf = 0;
     let last = 0;
@@ -501,11 +601,15 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
         const ty = sy + dy - th / 2;
         const box = { x0: tx - pad, y0: ty - pad, x1: tx + tw + pad, y1: ty + th + pad };
         const inView = sx > 8 && sx < l.width - 8 && sy > navClear && sy < bottomClear;
-        const inInk = fadeAt(l, sx, sy) > 0.6;
+        const inInk = maskAt(l, sx, sy) > 0.5;
         const fits = tx > 12 && tx + tw < l.width - 12 && ty > navClear && ty + th < bottomClear;
-        const m = 24;
-        const clearCopy =
-          box.x0 > l.copy.x1 + m || box.y0 > l.copy.y1 + m || box.x1 < l.copy.x0 - m || box.y1 < l.copy.y0 - m;
+        // Keep clear of every line of the words, with room to spare.
+        const m = 28;
+        let clearCopy = true;
+        for (let r = 0; r < l.count && clearCopy; r++) {
+          const [x0, y0, x1, y1] = l.rects.subarray(r * 4, r * 4 + 4);
+          clearCopy = box.x0 > x1 + m || box.y0 > y1 + m || box.x1 < x0 - m || box.y1 < y0 - m;
+        }
         const clearOthers = boxes.every((b) => box.x0 > b.x1 || box.x1 < b.x0 || box.y0 > b.y1 || box.y1 < b.y0);
         // Phones get two labels at most, so the small picture stays a picture.
         const room = l.wide || boxes.length < 2;
@@ -542,7 +646,11 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(u.uRes, canvas.width, canvas.height);
       gl.uniform1f(u.uDpr, dpr);
-      gl.uniform4f(u.uFade, layout.fadeA, layout.fadeB, layout.wide ? 0 : 1, 0);
+      gl.uniform4f(u.uFade, layout.topA, layout.topB, layout.botA, layout.botB);
+      gl.uniform2f(u.uRoad, layout.roadA, layout.roadB);
+      gl.uniform2f(u.uClear, layout.clearIn, layout.clearOut);
+      gl.uniform4fv(u.uRects, layout.rects);
+      gl.uniform1i(u.uRectCount, layout.count);
       gl.uniform3f(u.uInk, colors.ink[0], colors.ink[1], colors.ink[2]);
       gl.uniform3f(u.uBg, colors.bg[0], colors.bg[1], colors.bg[2]);
       gl.uniform3f(u.uAccent, colors.accent[0], colors.accent[1], colors.accent[2]);
@@ -563,11 +671,12 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
         gl.uniform4fv(u.uTrailBox, box);
         gl.uniform1f(u.uTime, time);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (canvas.dataset.on !== "1") canvas.dataset.on = "1";
       } else if (ctx2d && img) {
         drawFallback(ctx2d, img, layout, colors);
+        flat.dataset.on = "1";
       }
       layer.style.transform = `translate3d(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px, 0)`;
-      if (canvas.dataset.on !== "1") canvas.dataset.on = "1";
       if (layer.dataset.on !== "1") layer.dataset.on = "1";
     };
 
@@ -631,9 +740,9 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
         }
       }
 
-      // Idle sweep: a band crosses the free area, then rests.
+      // Idle sweep: a band crosses the plan, then rests.
       const phase = (time % BAND_PERIOD) / BAND_PERIOD;
-      const start = layout.wide ? layout.fadeA : 0;
+      const start = 0;
       if (phase < BAND_TRAVEL) {
         const t = phase / BAND_TRAVEL;
         const e = t * t * (3 - 2 * t);
@@ -688,11 +797,20 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
       if (!run && ready()) still();
     };
 
+    // The words moved (their entrance finished, fonts arrived, a line rewrapped): re-measure, no resize.
+    const measure = () => {
+      if (disposed) return;
+      layout = computeLayout(canvas, copyEl, rects);
+      placeLabels();
+      uploadStatic();
+      if (!raf && ready()) still();
+    };
+
     const resize = () => {
-      layout = computeLayout(canvas, copyEl);
+      layout = computeLayout(canvas, copyEl, rects);
       dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
-      canvas.width = Math.max(1, Math.round(layout.width * dpr));
-      canvas.height = Math.max(1, Math.round(layout.height * dpr));
+      canvas.width = flat.width = Math.max(1, Math.round(layout.width * dpr));
+      canvas.height = flat.height = Math.max(1, Math.round(layout.height * dpr));
       svg.setAttribute("viewBox", `0 0 ${layout.width} ${layout.height}`);
       placeLabels();
       uploadStatic();
@@ -727,7 +845,9 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
       if (disposed || !img) return;
       const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: "low-power" });
       g = gl ? setupGl(gl, img) : null;
-      if (!g) ctx2d = canvas.getContext("2d");
+      // No WebGL2 (or the shader failed): the still 2D dither, on its own canvas, since a canvas that
+      // already holds a WebGL context cannot give a 2D one.
+      if (!g) ctx2d = flat.getContext("2d");
       resize();
       sync();
     };
@@ -737,10 +857,18 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
       g = null;
+      // Until the context comes back, show the still 2D dither in its place.
+      ctx2d = flat.getContext("2d");
+      canvas.dataset.on = "0";
+      sync();
     };
     const onRestored = () => {
       const gl = canvas.getContext("webgl2");
       if (gl && img) g = setupGl(gl, img);
+      if (g) {
+        ctx2d = null;
+        flat.dataset.on = "0";
+      }
       uploadStatic();
       sync();
     };
@@ -770,9 +898,9 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
     canvas.addEventListener("webglcontextlost", onLost);
     canvas.addEventListener("webglcontextrestored", onRestored);
     // Label widths change once the mono font arrives.
-    void document.fonts?.ready.then(() => {
-      if (!disposed) resize();
-    });
+    void document.fonts?.ready.then(measure);
+    // The title lines rise into place on load; measure again once each entrance ends.
+    copyEl?.addEventListener("animationend", measure);
 
     const image = new Image();
     image.decoding = "async";
@@ -796,6 +924,7 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
       window.removeEventListener("pointerdown", move);
       document.documentElement.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", sync);
+      copyEl?.removeEventListener("animationend", measure);
       reduce.removeEventListener("change", sync);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
@@ -813,6 +942,10 @@ export default function DitherScene({ pins }: { pins: DitherPin[] }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <canvas
           ref={canvasRef}
+          className="absolute inset-0 block size-full opacity-0 transition-opacity duration-700 ease-road data-[on='1']:opacity-100"
+        />
+        <canvas
+          ref={flatRef}
           className="absolute inset-0 block size-full opacity-0 transition-opacity duration-700 ease-road data-[on='1']:opacity-100"
         />
       </div>

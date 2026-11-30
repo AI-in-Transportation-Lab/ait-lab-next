@@ -1,5 +1,7 @@
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { Button } from "@/components/ui/button";
 import { getResearchAreas } from "@/lib/research-areas";
-import { HeroCopy, HeroSection } from "./hero-frame";
+import { HeroSection } from "./hero-frame";
 import { DitherSceneLazy } from "./lazy";
 import type { DitherPin } from "./dither-scene";
 
@@ -34,12 +36,23 @@ const SHORT: Record<string, string> = {
   "traffic-data": "Traffic data",
 };
 
+/** The words rise out of a mask once. Transform only, so they are in the HTML and visible without JS. */
+const RISE = `
+@keyframes dx-rise { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes dx-up { from { transform: translateY(16px); } to { transform: none; } }
+.dx-line > span { display: block; animation: dx-rise 900ms cubic-bezier(0.16,1,0.3,1) both; }
+.dx-up { animation: dx-up 800ms cubic-bezier(0.16,1,0.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .dx-line > span, .dx-up { animation: none; } }
+`;
+
 /**
- * Home hero, dithered intersection. An aerial photo of a signalized intersection is drawn live as a
- * two-tone ordered dither in the page's ink and background. Around the pointer the grain resolves to finer
- * detail and the pointer leaves a fading wake of grain; with no pointer a slow band sweeps across and
- * resolves what it passes. Small specimen labels pin research areas to the spots they study.
- * The words sit left (on top on phones) in server HTML; the image dissolves into grain before it reaches them.
+ * Home hero, dithered intersection, set like a poster. An aerial plan of a signalized intersection spans
+ * the hero, drawn live as a two-tone ordered dither in the page's ink and background, and the title is set
+ * large in the bottom left corner, with the grain cleared around every line of the words. The plan
+ * dissolves toward the bottom, all but the south approach, whose lane lines run on down past the words and
+ * thin out to nothing at the hero's edge, leading into the next section. Around the pointer the grain
+ * resolves and the pointer leaves a fading wake; with no pointer a slow band sweeps across. Specimen labels
+ * pin research areas to the spots they study.
  */
 export function DitherHero() {
   const areas = new Map(getResearchAreas().map((a) => [a.slug, a.name]));
@@ -48,10 +61,33 @@ export function DitherHero() {
     area: SHORT[p.slug] ?? areas.get(p.slug) ?? p.slug,
   }));
   return (
-    <HeroSection>
-      <div className="mx-auto flex min-h-[min(100svh,60rem)] w-full max-w-[1440px] flex-col px-4 pt-[calc(65px+2.5rem)] pb-[max(18rem,46svh)] sm:px-6 sm:pt-[calc(65px+4rem)] lg:flex-row lg:items-center lg:px-8 lg:pt-[65px] lg:pb-16">
-        <div data-hero-copy className="lg:max-w-[min(40rem,40%)]">
-          <HeroCopy />
+    // No bottom rule: the grain dissolves into the page instead.
+    <HeroSection className="border-transparent!">
+      <style>{RISE}</style>
+      <div className="mx-auto flex min-h-svh w-full max-w-[1440px] flex-col justify-end px-4 pt-[calc(65px+17rem)] pb-14 sm:px-6 sm:pt-[calc(65px+22rem)] lg:px-8 lg:pt-[calc(65px+12rem)] lg:pb-16">
+        <div data-hero-copy className="max-w-[46rem] lg:max-w-[60rem]">
+          <h1 id="hero-title" style={{ fontSize: "clamp(56px, min(9.4vw, 14.5dvh), 168px)" }} className="type-hero text-ink">
+            <span className="dx-line block overflow-hidden pb-[0.06em]">
+              <span style={{ animationDelay: "60ms" }}>AI for every</span>
+            </span>
+            <span className="dx-line block overflow-hidden pb-[0.06em]">
+              <span style={{ animationDelay: "160ms" }}>way we move</span>
+            </span>
+          </h1>
+          <div className="mt-5">
+            <p className="dx-up type-lead max-w-[38ch] text-ink-2" style={{ animationDelay: "380ms" }}>
+              At Texas State University, we turn data into evidence that helps agencies make the whole
+              transportation system safer.
+            </p>
+            <div className="dx-up mt-7 flex flex-wrap gap-3" style={{ animationDelay: "480ms" }}>
+              <Button href="/projects" size="lg" iconEnd={<ArrowRight size={20} weight="bold" aria-hidden="true" />}>
+                Projects
+              </Button>
+              <Button href="/tools" size="lg" variant="secondary">
+                Tools
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
       <DitherSceneLazy pins={pins} />
