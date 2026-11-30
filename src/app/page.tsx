@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { HEROES, HOME_HERO } from "@/components/home/heroes";
-import { NewsSection } from "@/components/home/news-section";
-import { OngoingSection } from "@/components/home/ongoing-section";
-import { PeopleSection } from "@/components/home/people-section";
-import { ResearchSection } from "@/components/home/research-section";
-import { TimelineSection } from "@/components/home/timeline-section";
-import { ToolsSection } from "@/components/home/tools-section";
+import { HomeSections } from "@/components/home/home-sections";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -22,12 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <OngoingSection />
-      <TimelineSection />
-      <ToolsSection />
-      <ResearchSection />
-      <PeopleSection />
-      <NewsSection />
+      <HomeSections />
     </>
   );
 }

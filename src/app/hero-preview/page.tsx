@@ -18,7 +18,7 @@ export default function HeroPreviewIndex() {
     <>
       <PageHeader
         title="Home hero preview"
-        intro="Each variant renders on its own page, exactly as it would at the top of the home page. The one marked live is on the home page now."
+        intro="Each variant opens as the full home page with that hero on top. Use the switcher at the bottom of the screen to move between them. The one marked live is on the home page now."
       />
       <Container className="pb-24 pt-10">
         <ul className="border-t-2 border-line-strong">
