@@ -1,114 +1,112 @@
-# **AIT Lab Website**
+# AIT Lab website
 
-The official website for the Artificial Intelligence in Transportation (AIT) Lab at Texas State University. Built with **Next.js**, this project features a modern, responsive design and a well-structured codebase for easy maintenance and scalability.
+The website of the Artificial Intelligence in Transportation (AIT) Lab at Texas State University. It shows the lab's research areas, funded projects, tools, publications, paper stories, theses, team, courses and news.
 
----
+Built with Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript and Tailwind CSS 4. Every page is prerendered. Only the publication list is refreshed from the lab's Google Scholar export, once a day.
 
-## **Project Structure**
+## Run it
 
-```plaintext
-├── src/                  # Source code directory
-│   ├── app/              # Next.js App Router pages and layout components
-│   ├── components/       # Reusable UI components
-│   ├── data/             # Static data in JSON format (news, projects, tools)
-│   │   ├── news.json     # Lab news and announcements
-│   │   ├── projects.json # Research projects data
-│   │   └── lab_tools.json # Interactive lab tools information
-│   └── types/            # TypeScript type definitions
-├── public/               # Static assets (images, icons, etc.)
-├── .next/                # Next.js build output (generated)
-├── next-sitemap.config.js # Sitemap configuration
-├── package.json          # Project metadata and dependencies
-├── tsconfig.json         # TypeScript configuration
-└── README.md             # Project overview and instructions (this file)
+Requirements: Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run start      # serve the production build
+npm run lint
 ```
 
----
+Set the production address with one environment variable. It is used for canonical URLs, the sitemap, social cards and structured data:
 
-## **Features**
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
+```
 
-- **Responsive Design:** Fully optimized for all devices.
-- **SEO Optimized:** Automatically generates sitemaps using `next-sitemap`.
-- **Scalable Architecture:** Well-structured folders for better maintainability.
-- **Reusable Components:** Shared UI components for consistent styling and functionality.
+Without it, a Vercel deployment uses its own Vercel address, and anywhere else the site uses `https://ait-lab.vercel.app`.
 
----
+## Deploy
 
-## **Getting Started**
+The site deploys to Vercel as a standard Next.js project: import the repository (or run `vercel` in this folder), keep the detected framework settings, and deploy. No other configuration is needed.
 
-### **Prerequisites**
+| Environment variable | When to set it |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Once the real domain is ready, for example `https://aitlab.txstate.edu`. |
+| `SITE_NOINDEX=1` | On trial or preview deployments you share for feedback. It tells search engines to skip the whole site, so a trial never competes with the live one. Remove it for the real launch. |
 
-- **Node.js**: v16 or higher
-- **npm**: v7 or higher
+## Update content
 
-### **Installation**
+All content lives in this repository. There is no CMS or backend. Edit a file, run `npm run build` to check it, then deploy.
 
-1. Clone the repository:
+| Content | File | Notes |
+|---|---|---|
+| Projects | `src/data/projects.json` | Each project gets a page at `/projects/<number>`. Use `"ongoing"` or `"completed"` for status. A budget is shown only if the description says `TXST Budget: $...`. |
+| Tools | `src/data/lab_tools.json` | Put the project number in the title or project field to link a tool to its project. |
+| Team | `src/data/team.json`, `src/data/fellow.json` | Current members and fellows. Each person gets a page at `/team/<name>`. |
+| Alumni | `src/data/alumni.json` | Grouped by degree. |
+| News | `src/data/news.json` | One entry per item. For a full article, add `src/content/news/<slug>.md` and set the same `slug` on the item. |
+| Paper stories | `src/content/story/<slug>.mdx` | Front matter plus MDX. Use `<YouTube id="..." />` for videos and `$...$` for math. |
+| Theses | `src/data/theses.json` | Documents go in `public/theses/`. |
+| Courses | `src/data/courses.json` | |
+| TRB 2026 schedule | `src/data/trbam2026.json` | |
+| Annual reports and conference schedules | `src/data/resources.json` | One entry per report or event. Put the PDF in `public/`. The footer, menu, About page and `/reports` update on their own. |
+| Journal impact factors | `src/data/journal_impact_factors.json` | Joined to publications by journal name. |
+| Publications | Remote Google Scholar export | Fetched on the server and cached for a day. If the fetch fails, the page shows a message and a link to Google Scholar. |
+| Research areas | `src/lib/research-areas.ts` | Keyword rules that tag projects, tools and papers into areas. |
 
-   ```bash
-   git clone https://github.com/Xatta-Trone/ait-lab-next.git
-   ```
+Pages never read these files directly. Typed loaders in `src/lib/data/` clean and normalize them. `src/lib/data/README.md` lists every loader and cleanup rule.
 
-2. Navigate to the project directory:
+### Images
 
-   ```bash
-   cd ait-lab-next
-   ```
+Images live in `public/images/<folder>/` as `.webp`, at most 1600px on the long side, and the data references them by that path. Their sizes are recorded in `src/data/image-manifest.json`, which pages use to reserve space so nothing jumps while images load.
 
-3. Install dependencies:
+To add images, put the originals (PNG or JPG) in a folder laid out like the old site's `public/` (`<dir>/images/<folder>/...`), reference them in the data, then run:
 
-   ```bash
-   npm install
-   ```
+```bash
+node scripts/optimize-images.mjs <dir>      # converts referenced images to WebP and updates the manifest
+node scripts/rewrite-image-paths.mjs        # points .png and .jpg references in the data at the .webp files
+```
 
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
+Both scripts are safe to run again. Old `.png` and `.jpg` URLs redirect to the `.webp` files.
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the website.
+## Project layout
 
----
+```
+src/
+  app/                 routes, metadata, sitemap, robots, social cards
+  components/
+    ui/                shared components (buttons, cards, route shield, filter bar, ...)
+    site/              nav, mobile menu, footer, logo, theme toggle
+    search/            the Cmd+K site search
+    hero3d/            the 3D night highway on the home page
+    visuals/           lane timeline and charts
+    home/ projects/ research/ ...   page sections
+  lib/
+    data/              typed data loaders
+    seo/               metadata, structured data and social card helpers
+    search/            search index and scoring
+  content/             news articles (Markdown) and paper stories (MDX)
+  data/                JSON content
+  styles/              design tokens and long-form text styles
+public/
+  images/              WebP images
+  models/              3D models (CC0 and CC-BY, see public/models/LICENSE.md)
+  brand/               logo files for use elsewhere
+scripts/               image conversion and data cleanup
+DESIGN.md              the design system: tokens, type, components, rules
+```
 
-## **Scripts**
+## Design
 
-The following scripts are available in `package.json`:
+`DESIGN.md` describes the design system ("Highway at night"): colors and contrast ratios, the type scale, every shared component with examples, motion rules and the patterns to avoid. Dark is the default theme and a light theme is available from the toggle in the nav.
 
-- `npm run dev`: Starts the development server.
-- `npm run build`: Builds the project for production.
-- `npm run start`: Starts the production server.
-- `npm run lint`: Lints the codebase using ESLint.
-- `npm run postbuild`: Runs `next-sitemap` to generate the sitemap.
+## Search
 
----
+Press Cmd+K (Ctrl+K on Windows and Linux) or `/`, or use the Search button in the nav. The index is built at build time from all the data above and served from `/search-index`.
 
-## **Key Files**
+## Credits
 
-### **`next-sitemap.config.js`**
+3D model credits: vehicles, street lights, trees and rocks by Quaternius (CC0); Mitsubishi L200 by Muhammad Reyhan and Cargo Truck by J-Toastie (CC BY 3.0), via Poly Pizza. Details in public/models/LICENSE.md. Route shield geometry follows the public-domain US Interstate shield.
 
-Configures sitemap generation for SEO optimization. Update this file to reflect changes to routes or priorities.
+## Old links
 
-### **`tsconfig.json`**
-
-Defines TypeScript configuration for strict typing and IntelliSense support.
-
-## **Tech Stack**
-
-- **Framework:** Next.js 14 (App Router)
-- **Styling:** TailwindCSS
-- **Language:** TypeScript
-- **UI Components:** Shadcn UI
-- **Icons:** Lucide React
-- **SEO Tools:** next-sitemap
-- **Content Management:** JSON data files
-
----
-
-## **Contact**
-
-For questions or support, contact the maintainers:
-
-- **Md Monzurul Islam**  
-  GitHub: [@Xatta-Trone](https://github.com/Xatta-Trone)
-- **Gaurab Chhetri**  
-  GitHub: [@gauravfs-14](https://github.com/gauravfs-14)
+Run `node scripts/check-legacy-urls.mjs http://localhost:3300` to check that every old page, route, public file and query param still works (add `PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs` to include the browser filter checks).

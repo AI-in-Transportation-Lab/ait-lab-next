@@ -1,42 +1,31 @@
-import Hero from "@/components/home-page/hero-new";
-import Projects from "@/components/home-page/projects";
-import News from "@/components/home-page/news";
-import BookPromotion from "@/components/home-page/book-promotion";
-import Contact from "@/components/home-page/contact";
-import { Suspense } from "react";
-import { Spinner } from "@/components/ui/spinner";
+import type { Metadata } from "next";
+import { DEFAULT_HERO, HERO_NAMES, HEROES, SWITCHABLE_HEROES } from "@/components/home/heroes";
+import { HERO_RESTORE_SCRIPT } from "@/components/home/heroes/choice";
+import { HeroPicker } from "@/components/home/heroes/hero-picker";
+import { HomeSections } from "@/components/home/home-sections";
+import { buildMetadata } from "@/lib/seo/metadata";
+
+export const metadata: Metadata = buildMetadata({
+  title: "AI in Transportation Lab at Texas State University",
+  description:
+    "The AIT Lab at Texas State University uses AI and statistics to make the whole transportation system safer, from roadway design and speed to pedestrians, rail crossings and automated vehicles.",
+  path: "/",
+});
 
 export default function Home() {
-  const books = [
-    {
-      title:
-        "Urban Human Mobility: Practices, Analytics, and Strategies for Smart Cities",
-      author: "X. Huang, X. Ye, K. Stewart, S. Das",
-      description:
-        "This comprehensive handbook explores human mobility in urban contexts, covering fundamental concepts, methods, and models. It presents insights into predictive analytics, AI, Machine Learning, and smart city innovations, offering both theoretical frameworks and practical applications for urban planning and development.",
-      link: "https://www.routledge.com/Urban-Human-Mobility-Practices-Analytics-and-Strategies-for-Smart-Cities/Huang-Ye-Stewart-Das/p/book/9781032821627",
-      image: "/images/books/urban_book.jpg",
-    },
-    {
-      title: "Artificial Intelligence in Highway Safety",
-      author: "Dr. Subasish Das",
-      description:
-        "Artificial Intelligence in Highway Safety provides cutting-edge advances in highway safety using AI. The author is a highway safety expert, drawing attention to the predictive powers of AI techniques in solving complex problems for safety improvement.",
-      link: "https://www.routledge.com/Artificial-Intelligence-in-Highway-Safety/Das/p/book/9780367436704",
-      image: "/images/books/aihs1.png",
-    },
-  ];
+  // The page stays fully static and opens on DEFAULT_HERO (src/components/home/heroes/choice.ts). A visitor who
+  // switches heroes gets that one again next time: HeroPicker saves it, and the script below keeps the static
+  // default hidden until the saved one is shown.
+  const heroes = SWITCHABLE_HEROES.map((key) => {
+    const Hero = HEROES[key];
+    return { key, ...HERO_NAMES[key], node: <Hero /> };
+  });
   return (
     <>
-      <Hero />
-      <Suspense fallback={<Spinner />}>
-        <Projects />
-      </Suspense>
-      <Suspense fallback={<Spinner />}>
-        <News />
-      </Suspense>
-      <BookPromotion books={books} />
-      <Contact />
+      <script dangerouslySetInnerHTML={{ __html: HERO_RESTORE_SCRIPT }} />
+      <style>{"html[data-hero-wait] [data-hero-picked='0']{opacity:0}"}</style>
+      <HeroPicker heroes={heroes} initial={DEFAULT_HERO} />
+      <HomeSections />
     </>
   );
 }

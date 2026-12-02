@@ -1,106 +1,105 @@
 [
-      {
-        "number": "0-7301",
-        "title": "High Performance Waterborne Traffic Paint: Financial, Safety, and Durability Potential as Substitutes to Thermoplastic Pavement",
-        "description": "TxDOT Project (TTI as Prime), PS 27-055 (0-7301). This study evaluates the financial, safety, and durability performance potential of high performance waterborne traffic paint as a substitute to thermoplastic pavement markings. TXST Budget: $110,000.",
-        "link": "",
-        "sponsor": "TxDOT",
-        "PI": "Subasish Das, Lead-PI: Adam Pike (TTI)",
-        "PI_role": "Institutional PI",
-        "start_date": {
-            "year": 2026,
-            "month": "September"
-        },
-        "end_date": {
-            "year": 2030,
-            "month": "August"
-        },
-        "status": "ongoing",
-        "image": "27-055.png"
+  {
+    "number": "0-7301",
+    "title": "High Performance Waterborne Traffic Paint: Financial, Safety, and Durability Potential as Substitutes to Thermoplastic Pavement",
+    "description": "TxDOT Project (TTI as Prime), PS 27-055 (0-7301). This study evaluates the financial, safety, and durability performance potential of high performance waterborne traffic paint as a substitute to thermoplastic pavement markings. TXST Budget: $110,000.",
+    "link": "",
+    "sponsor": "TxDOT",
+    "PI": "Subasish Das, Lead-PI: Adam Pike (TTI)",
+    "PI_role": "Institutional PI",
+    "start_date": {
+      "year": 2026,
+      "month": "September"
     },
-    {
-        "number": "0-7289",
-        "title": "Tracking Performance of Access Management Improvements",
-        "description": "TxDOT Project (TTI as Prime), PS 27-177 (0-7289). This project tracks the performance of access management improvements to better understand their operational and safety impacts. TXST Budget: $70,000.",
-        "link": "",
-        "sponsor": "TxDOT",
-        "PI": "Subasish Das, Lead-PI: Bahar Dadashova (TTI)",
-        "PI_role": "Institutional PI",
-        "start_date": {
-            "year": 2026,
-            "month": "September"
-        },
-        "end_date": {
-            "year": 2028,
-            "month": "August"
-        },
-        "status": "ongoing",
-        "image": "0-7289.png"
+    "end_date": {
+      "year": 2030,
+      "month": "August"
     },
-    {
-        "number": "",
-        "title": "Telematics-Informed Crash Risk Modeling to Support Targeted Traffic Enforcement for CMV Safety",
-        "description": "This project aims to develop a telematics-informed crash risk model to support targeted traffic enforcement for commercial motor vehicle (CMV) safety. The model will integrate real-time vehicle data, such as speed, location, and driver behavior, with historical crash data to identify high-risk CMV operations and target enforcement efforts effectively.",
-        "link": "",
-        "sponsor": "Federal Motor Carrier Safety Administration (FMCSA)",
-        "PI": "Subasish Das",
-        "PI_role": "Principal",
-        "start_date": {
-            "year": 2026,
-            "month": "January"
-        },
-        "end_date": {
-            "year": 2027,
-            "month": "December"
-        },
-        "status": "ongoing",
-        "image": "Telematics-Informed Crash Risk Modeling to Support Targeted Traffic Enforcement for CMV Safety.png"
+    "status": "ongoing",
+    "image": "/images/projects/27-055.webp"
+  },
+  {
+    "number": "0-7289",
+    "title": "Tracking Performance of Access Management Improvements",
+    "description": "TxDOT Project (TTI as Prime), PS 27-177 (0-7289). This project tracks the performance of access management improvements to better understand their operational and safety impacts. TXST Budget: $70,000.",
+    "link": "",
+    "sponsor": "TxDOT",
+    "PI": "Subasish Das, Lead-PI: Bahar Dadashova (TTI)",
+    "PI_role": "Institutional PI",
+    "start_date": {
+      "year": 2026,
+      "month": "September"
     },
-    
-    {
-      "number": "",
-      "title": "Role of emerging transportation technologies and safety initiatives in mitigating crashes in coastal communities",
-      "description": "This project investigates the impact of emerging transportation technologies and safety initiatives specifically designed for coastal communities to mitigate traffic crashes. The research focuses on unique challenges faced by these areas, such as weather-related visibility issues, tourist-related traffic fluctuations, and specific infrastructure needs, to determine the effectiveness of modern countermeasures.",
-      "link": "",
-      "sponsor": "USDOT (UTC CREATE)",
-      "PI": "Subasish Das",
-      "PI_role": "Principal",
-      "start_date": {
-        "year": 2026,
-        "month": "January"
-      },
-      "end_date": {
-        "year": 2026,
-        "month": "December"
-      },
-      "status": "ongoing",
-      "image": "Role of emerging transportation technologies and safety initiatives in mitigating crashes in coastal communities.png"
+    "end_date": {
+      "year": 2028,
+      "month": "August"
     },
-    {
-      "number": "",
-      "title": "Sheaf-Theoretic Identifiability in Technology-Enhanced Multi-Sensor Safety Infrastructure",
-      "description": "This research explores the application of sheaf theory, a mathematical framework from topology, to address identifiability issues within multi-sensor safety infrastructure. The project aims to develop robust methods for integrating and interpreting data from diverse sensors (e.g., cameras, radar, LiDAR) to enhance the reliability and accuracy of crash prediction and prevention systems in technology-enhanced transportation environments.",
-      "link": "",
-      "sponsor": "REP, Texas State University",
-      "PI": "Subasish Das",
-      "PI_role": "Principal",
-      "start_date": {
-        "year": 2026,
-        "month": "January"
-      },
-      "end_date": {
-        "year": 2026,
-        "month": "December"
-      },
-      "status": "ongoing",
-      "image": "Sheaf-Theoretic Identifiability in Technology-Enhanced Multi-Sensor Safety Infrastructure.png"
+    "status": "ongoing",
+    "image": "/images/projects/0-7289.webp"
+  },
+  {
+    "number": "",
+    "title": "Telematics-Informed Crash Risk Modeling to Support Targeted Traffic Enforcement for CMV Safety",
+    "description": "This project aims to develop a telematics-informed crash risk model to support targeted traffic enforcement for commercial motor vehicle (CMV) safety. The model will integrate real-time vehicle data, such as speed, location, and driver behavior, with historical crash data to identify high-risk CMV operations and target enforcement efforts effectively.",
+    "link": "",
+    "sponsor": "Federal Motor Carrier Safety Administration (FMCSA)",
+    "PI": "Subasish Das",
+    "PI_role": "Principal",
+    "start_date": {
+      "year": 2026,
+      "month": "January"
     },
+    "end_date": {
+      "year": 2027,
+      "month": "December"
+    },
+    "status": "ongoing",
+    "image": "/images/projects/Telematics-Informed Crash Risk Modeling to Support Targeted Traffic Enforcement for CMV Safety.webp"
+  },
+  {
+    "number": "",
+    "title": "Role of emerging transportation technologies and safety initiatives in mitigating crashes in coastal communities",
+    "description": "This project investigates the impact of emerging transportation technologies and safety initiatives specifically designed for coastal communities to mitigate traffic crashes. The research focuses on unique challenges faced by these areas, such as weather-related visibility issues, tourist-related traffic fluctuations, and specific infrastructure needs, to determine the effectiveness of modern countermeasures.",
+    "link": "",
+    "sponsor": "USDOT (UTC CREATE)",
+    "PI": "Subasish Das",
+    "PI_role": "Principal",
+    "start_date": {
+      "year": 2026,
+      "month": "January"
+    },
+    "end_date": {
+      "year": 2026,
+      "month": "December"
+    },
+    "status": "ongoing",
+    "image": "/images/projects/Role of emerging transportation technologies and safety initiatives in mitigating crashes in coastal communities.webp"
+  },
+  {
+    "number": "",
+    "title": "Sheaf-Theoretic Identifiability in Technology-Enhanced Multi-Sensor Safety Infrastructure",
+    "description": "This research explores the application of sheaf theory, a mathematical framework from topology, to address identifiability issues within multi-sensor safety infrastructure. The project aims to develop robust methods for integrating and interpreting data from diverse sensors (e.g., cameras, radar, LiDAR) to enhance the reliability and accuracy of crash prediction and prevention systems in technology-enhanced transportation environments.",
+    "link": "",
+    "sponsor": "REP, Texas State University",
+    "PI": "Subasish Das",
+    "PI_role": "Principal",
+    "start_date": {
+      "year": 2026,
+      "month": "January"
+    },
+    "end_date": {
+      "year": 2026,
+      "month": "December"
+    },
+    "status": "ongoing",
+    "image": "/images/projects/Sheaf-Theoretic Identifiability in Technology-Enhanced Multi-Sensor Safety Infrastructure.webp"
+  },
   {
     "number": "",
     "title": "Examining the Pre-Crash Circumstances Leading to Pedestrian Fatalities",
     "description": "This project aims to investigate the specific events and contributing factors in the moments leading up to fatal pedestrian-vehicle crashes. Utilizing a detailed analysis of data, the research will focus on identifying key behavioral patterns of both pedestrians and drivers, as well as environmental and infrastructural conditions, that contribute to these tragic incidents. The study will examine factors such as distracted walking (e.g., smartphone use), driver inattention, visibility issues (e.g., time of day, weather, lighting), and the effectiveness of existing traffic control devices and crosswalk markings. The ultimate goal is to develop a comprehensive understanding of these \"pre-crash circumstances\" to inform the creation of targeted countermeasures, public awareness campaigns, and engineering improvements that can save lives and reduce the number of pedestrian fatalities on our roadways.",
     "link": "",
-    "sponsor": "AAA Foundation for Traffic Safety (AAAFTS)",
+    "sponsor": "AAA Foundation for Traffic Safety",
     "PI": "Subasish Das",
     "PI_role": "Institutional PI",
     "start_date": {
@@ -112,14 +111,14 @@
       "month": "March"
     },
     "status": "ongoing",
-    "image": "Examining the Pre-Crash Circumstances Leading to Pedestrian Fatalities.png"
+    "image": "/images/projects/Examining the Pre-Crash Circumstances Leading to Pedestrian Fatalities.webp"
   },
   {
     "number": "BTSCRP BTS-42",
     "title": "Guidelines for Authorizing, Implementing, and Operating Automated Traffic Enforcement Programs",
     "description": "The objective of this research is to develop guidelines for (1) authorizing, implementing, and operating automated traffic enforcement programs that inspire confidence and trust and (2) assessing public opinion and concerns regarding automated traffic enforcement by jurisdictions using, or considering the use of, this technology.",
     "link": "https://apps.trb.org/cmsfeed/TRBNetProjectDisplay.asp?ProjectID=5739",
-    "sponsor": "National Academies of Sciences, Engineering, and Medicine",
+    "sponsor": "National Academies",
     "PI": "Subasish Das, Co-PI: Anandi K. Dutta",
     "PI_role": "PI",
     "start_date": {
@@ -131,8 +130,7 @@
       "month": "December"
     },
     "status": "ongoing",
-    "image": "BTSCRP-BTS-42.png"
-
+    "image": "/images/projects/BTSCRP-BTS-42.webp"
   },
   {
     "number": "0-7259",
@@ -150,7 +148,7 @@
       "month": "December"
     },
     "status": "ongoing",
-    "image": "Perform Assessment of TxDOT Safety Scoring Tools to Determine Effectiveness and Calibration.png"
+    "image": "/images/projects/Perform Assessment of TxDOT Safety Scoring Tools to Determine Effectiveness and Calibration.webp"
   },
   {
     "number": "0-7263",
@@ -167,7 +165,7 @@
       "year": 2027,
       "month": "December"
     },
-    "image": "Optimize Tradeoffs between Centerline Buffers, Lane Width, and Shoulders for Rural Undivided HighwaysOptimize Tradeoffs between Centerline Buffers, Lane Width, and Shoulders for Rural Undivided Highways.png",
+    "image": "/images/projects/Optimize Tradeoffs between Centerline Buffers, Lane Width, and Shoulders for Rural Undivided HighwaysOptimize Tradeoffs between Centerline Buffers, Lane Width, and Shoulders for Rural Undivided Highways.webp",
     "status": "ongoing"
   },
   {
@@ -186,7 +184,7 @@
       "month": "December"
     },
     "status": "ongoing",
-    "image": "Cost Effective Roundabouts- Evaluate Options for Reducing Roundabout Footprints and Construction Costs.png"
+    "image": "/images/projects/Cost Effective Roundabouts- Evaluate Options for Reducing Roundabout Footprints and Construction Costs.webp"
   },
   {
     "number": "BTSCRP BTS-39",
@@ -205,7 +203,7 @@
       "month": "December"
     },
     "status": "ongoing",
-    "image": "Toolkit for Reducing Substance-Impaired Driving for the Last Leg of the Journey.png"
+    "image": "/images/projects/Toolkit for Reducing Substance-Impaired Driving for the Last Leg of the Journey.webp"
   },
   {
     "number": "",
@@ -223,7 +221,7 @@
       "month": "September"
     },
     "status": "ongoing",
-    "image": "Developing Fatigue Management Decision Support System for the U.S. Rail Industry.png"
+    "image": "/images/projects/Developing Fatigue Management Decision Support System for the U.S. Rail Industry.webp"
   },
   {
     "number": "0-7274",
@@ -241,7 +239,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "Synthesis on Evaluate Effectiveness of Pedestrian Elements Constructed through Competitive Funding Mechanisms.png"
+    "image": "/images/projects/Synthesis on Evaluate Effectiveness of Pedestrian Elements Constructed through Competitive Funding Mechanisms.webp"
   },
   {
     "number": "0-7265",
@@ -259,7 +257,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "Evaluate Emerging Transportation Technologies and Advancements in Engineering and Roadway Safety Efforts Impact on Crashes.png"
+    "image": "/images/projects/Evaluate Emerging Transportation Technologies and Advancements in Engineering and Roadway Safety Efforts Impact on Crashes.webp"
   },
   {
     "number": "NCHRP 17-133",
@@ -278,7 +276,7 @@
       "month": "June"
     },
     "status": "ongoing",
-    "image": "Applicability of the 85th Percentile for Setting Speed Limits on Freeways, Expressways, and Rural Highways.png"
+    "image": "/images/projects/Applicability of the 85th Percentile for Setting Speed Limits on Freeways, Expressways, and Rural Highways.webp"
   },
   {
     "number": "",
@@ -297,7 +295,7 @@
       "month": ""
     },
     "status": "ongoing",
-    "image": "Refining the Understanding of Parking Space Requirements and Its Impact on Vehicle Miles Traveled.jpg"
+    "image": "/images/projects/Refining the Understanding of Parking Space Requirements and Its Impact on Vehicle Miles Traveled.webp"
   },
   {
     "number": "NCHRP 56-05",
@@ -316,7 +314,7 @@
       "month": "October"
     },
     "status": "ongoing",
-    "image": "nchrp5605.png"
+    "image": "/images/projects/nchrp5605.webp"
   },
   {
     "number": "0-7215",
@@ -335,7 +333,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "road-5902758_640.jpg"
+    "image": "/images/projects/road-5902758_640.webp"
   },
   {
     "number": "0-7230",
@@ -354,7 +352,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "pexels-darshan394-1044329.jpg"
+    "image": "/images/projects/pexels-darshan394-1044329.webp"
   },
   {
     "number": "0-7226",
@@ -373,7 +371,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "intersection-2683894_640.jpg"
+    "image": "/images/projects/intersection-2683894_640.webp"
   },
   {
     "number": "0-7222",
@@ -392,7 +390,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "pexels-kindelmedia-9716374.jpg"
+    "image": "/images/projects/pexels-kindelmedia-9716374.webp"
   },
   {
     "number": "",
@@ -411,13 +409,12 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "pexels-andrey-karpov-3835451-7821835.jpg"
+    "image": "/images/projects/pexels-andrey-karpov-3835451-7821835.webp"
   },
   {
     "number": "",
     "title": "Social and Community Factors Contributing to Pedestrian Trespass Behaviors (and Motorist Incursions) on Railroad Systems",
     "description": "",
-    
     "sponsor": "FRA",
     "PI": "Subasish Das",
     "PI_role": "PI",
@@ -430,7 +427,7 @@
       "month": "June"
     },
     "status": "ongoing",
-    "image": "Social and Community Factors Contributing to Pedestrian Trespass Behaviors (and Motorist Incursions) on Railroad Systems.jpg"
+    "image": "/images/projects/Social and Community Factors Contributing to Pedestrian Trespass Behaviors (and Motorist Incursions) on Railroad Systems.webp"
   },
   {
     "number": "",
@@ -449,7 +446,7 @@
       "month": "December"
     },
     "status": "ongoing",
-    "image": "road-7106236_640.jpg"
+    "image": "/images/projects/road-7106236_640.webp"
   },
   {
     "number": "NCHRP 17-113",
@@ -468,13 +465,12 @@
       "month": "January"
     },
     "status": "ongoing",
-    "image": "pexels-zaki-zakria-743790498-18867028.jpg"
+    "image": "/images/projects/pexels-zaki-zakria-743790498-18867028.webp"
   },
   {
     "number": "",
     "title": "Increasing Equity in Traffic Safety",
     "description": "",
-    
     "sponsor": "AAA Foundation for Traffic Safety",
     "PI": "Subasish Das, Lead-PI: Angela Kitali (UW)",
     "PI_role": "Institutional PI",
@@ -487,7 +483,7 @@
       "month": ""
     },
     "status": "ongoing",
-    "image": "highway-3392100_640.jpg"
+    "image": "/images/projects/highway-3392100_640.webp"
   },
   {
     "number": "",
@@ -506,7 +502,7 @@
       "month": "August"
     },
     "status": "completed",
-    "image": "safety-cone-3442464_640.jpg",
+    "image": "/images/projects/safety-cone-3442464_640.webp",
     "links": [
       {
         "label": "https://nsf.elsevierpure.com/en/projects/i-corps-safe-driving-routing-tool",
@@ -531,7 +527,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "pexels-willianjusten-29175971.jpg"
+    "image": "/images/projects/pexels-willianjusten-29175971.webp"
   },
   {
     "number": "0-7187",
@@ -550,7 +546,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "pexels-crp-films-2071264-11089197.jpg"
+    "image": "/images/projects/pexels-crp-films-2071264-11089197.webp"
   },
   {
     "number": "0-7189",
@@ -569,7 +565,7 @@
       "month": "August"
     },
     "status": "ongoing",
-    "image": "pexels-jill-burrow-8953363.jpg"
+    "image": "/images/projects/pexels-jill-burrow-8953363.webp"
   },
   {
     "number": "0-7171",
@@ -588,7 +584,7 @@
       "month": "December"
     },
     "status": "ongoing",
-    "image": "drive-through-5036312_640.jpg"
+    "image": "/images/projects/drive-through-5036312_640.webp"
   },
   {
     "number": "",
@@ -607,7 +603,7 @@
       "month": "November"
     },
     "status": "ongoing",
-    "image": "road-166543_640.jpg"
+    "image": "/images/projects/road-166543_640.webp"
   },
   {
     "number": "0-7144",
@@ -626,7 +622,7 @@
       "month": "December"
     },
     "status": "ongoing",
-    "image": "pexels-song-kaiyue-1051966-2029478.jpg"
+    "image": "/images/projects/pexels-song-kaiyue-1051966-2029478.webp"
   },
   {
     "number": "0-7131",
@@ -645,7 +641,7 @@
       "month": "August"
     },
     "status": "completed",
-    "image": "pexels-cottonbro-6153354.jpg"
+    "image": "/images/projects/pexels-cottonbro-6153354.webp"
   },
   {
     "number": "0-7156",
@@ -664,7 +660,7 @@
       "month": "July"
     },
     "status": "completed",
-    "image": "pexels-carlos-copete-114407612-10438754.jpg"
+    "image": "/images/projects/pexels-carlos-copete-114407612-10438754.webp"
   },
   {
     "number": "",
@@ -683,7 +679,7 @@
       "month": "July"
     },
     "status": "completed",
-    "image": "pexels-norma-mortenson-4391222.jpg"
+    "image": "/images/projects/pexels-norma-mortenson-4391222.webp"
   },
   {
     "number": "TCRP SB-33",
@@ -702,7 +698,7 @@
       "month": "August"
     },
     "status": "completed",
-    "image": "pexels-rdne-6414907.jpg"
+    "image": "/images/projects/pexels-rdne-6414907.webp"
   },
   {
     "number": "",
@@ -721,7 +717,7 @@
       "month": "December"
     },
     "status": "completed",
-    "image": "pexels-owen-outdoors-409204690-29509685.jpg"
+    "image": "/images/projects/pexels-owen-outdoors-409204690-29509685.webp"
   },
   {
     "number": "",
@@ -740,7 +736,7 @@
       "month": "July"
     },
     "status": "completed",
-    "image": "pexels-catalina-carvajal-arango-616576304-17332439.jpg"
+    "image": "/images/projects/pexels-catalina-carvajal-arango-616576304-17332439.webp"
   },
   {
     "number": "0-7051",
@@ -759,7 +755,7 @@
       "month": "March"
     },
     "status": "completed",
-    "image": "pexels-gustavo-fring-4148829.jpg"
+    "image": "/images/projects/pexels-gustavo-fring-4148829.webp"
   },
   {
     "number": "",
@@ -778,7 +774,7 @@
       "month": "January"
     },
     "status": "completed",
-    "image": "pexels-chaiya-saleethong-497043682-16033915.jpg"
+    "image": "/images/projects/pexels-chaiya-saleethong-497043682-16033915.webp"
   },
   {
     "number": "",
@@ -797,7 +793,7 @@
       "month": "July"
     },
     "status": "completed",
-    "image": "technology-7111798_640.jpg"
+    "image": "/images/projects/technology-7111798_640.webp"
   },
   {
     "number": "NCHRP 20-07 (384)",
@@ -816,7 +812,7 @@
       "month": "June"
     },
     "status": "completed",
-    "image": "startup-3267505_640.jpg"
+    "image": "/images/projects/startup-3267505_640.webp"
   },
   {
     "number": "NCHRP 14-40",
@@ -835,7 +831,7 @@
       "month": "February"
     },
     "status": "completed",
-    "image": "road-4835215_640.jpg"
+    "image": "/images/projects/road-4835215_640.webp"
   },
   {
     "number": "",
@@ -854,7 +850,7 @@
       "month": "February"
     },
     "status": "completed",
-    "image": "pexels-tomfisk-2892011.jpg"
+    "image": "/images/projects/pexels-tomfisk-2892011.webp"
   },
   {
     "number": "",
@@ -863,7 +859,7 @@
     "link": "https://rosap.ntl.bts.gov/view/dot/37080",
     "sponsor": "",
     "PI": "Subasish Das, PI: Eva Shipp (TTI)",
-    "PI_role": "CO-PI",
+    "PI_role": "Co-PI",
     "start_date": {
       "year": 2017,
       "month": "December"
@@ -892,7 +888,7 @@
       "month": "April"
     },
     "status": "completed",
-    "image": "road-3188793_640.jpg"
+    "image": "/images/projects/road-3188793_640.webp"
   },
   {
     "number": "",
@@ -911,7 +907,7 @@
       "month": "February"
     },
     "status": "completed",
-    "image": "car-7614510_640.jpg"
+    "image": "/images/projects/car-7614510_640.webp"
   },
   {
     "number": "",
@@ -930,7 +926,7 @@
       "month": "June"
     },
     "status": "completed",
-    "image": "pexels-lukas-rychvalsky-1600909.jpg"
+    "image": "/images/projects/pexels-lukas-rychvalsky-1600909.webp"
   },
   {
     "number": "",
@@ -949,7 +945,7 @@
       "month": "July"
     },
     "status": "completed",
-    "image": "pexels-dominika-kwiatkowska-1796968-3368844.jpg"
+    "image": "/images/projects/pexels-dominika-kwiatkowska-1796968-3368844.webp"
   },
   {
     "number": "NCHRP 15-76",
@@ -966,7 +962,7 @@
       "year": 2024
     },
     "status": "completed",
-    "image": "pexels-lotaguuue-1095138305-29543723.jpg"
+    "image": "/images/projects/pexels-lotaguuue-1095138305-29543723.webp"
   },
   {
     "number": "NCHRP 07-30",
@@ -983,7 +979,7 @@
       "year": 2024
     },
     "status": "completed",
-    "image": "saketh-tw1CjEGyUUI-unsplash.jpg"
+    "image": "/images/projects/saketh-tw1CjEGyUUI-unsplash.webp"
   },
   {
     "number": "NCHRP 03-144",
@@ -1000,13 +996,12 @@
       "year": 2024
     },
     "status": "completed",
-    "image": "pexels-meruyert-gonullu-7314593.jpg"
+    "image": "/images/projects/pexels-meruyert-gonullu-7314593.webp"
   },
   {
     "number": "",
     "title": "Using Machine Learning Tools to Identify Pedestrian Crash Types",
     "description": "",
-    
     "sponsor": "",
     "PI": "Subasish Das",
     "PI_role": "Key Researcher",
@@ -1017,7 +1012,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "pexels-tara-winstead-8386440.jpg"
+    "image": "/images/projects/pexels-tara-winstead-8386440.webp"
   },
   {
     "number": "",
@@ -1034,7 +1029,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "pexels-vincentphotography-17034001.jpg"
+    "image": "/images/projects/pexels-vincentphotography-17034001.webp"
   },
   {
     "number": "0-7083",
@@ -1051,7 +1046,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "pexels-maxavans-5075777.jpg"
+    "image": "/images/projects/pexels-maxavans-5075777.webp"
   },
   {
     "number": "0-7067",
@@ -1068,7 +1063,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "pexels-introspectivedsgn-4257573.jpg"
+    "image": "/images/projects/pexels-introspectivedsgn-4257573.webp"
   },
   {
     "number": "0-7049",
@@ -1085,7 +1080,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "pexels-didsss-5556550.jpg"
+    "image": "/images/projects/pexels-didsss-5556550.webp"
   },
   {
     "number": "NCHRP 03-134",
@@ -1102,7 +1097,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "pexels-yury-kim-181374-585418.jpg"
+    "image": "/images/projects/pexels-yury-kim-181374-585418.webp"
   },
   {
     "number": "NCHRP 17-92",
@@ -1119,7 +1114,7 @@
       "year": 2024
     },
     "status": "completed",
-    "image": "pexels-breaks-10594292.jpg"
+    "image": "/images/projects/pexels-breaks-10594292.webp"
   },
   {
     "number": "NCHRP 14-41",
@@ -1136,7 +1131,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "pexels-hardeep-29517842.jpg"
+    "image": "/images/projects/pexels-hardeep-29517842.webp"
   },
   {
     "number": "TTI-Student-05",
@@ -1153,7 +1148,7 @@
       "year": 2019
     },
     "status": "completed",
-    "image": "pexels-jonathanborba-19431209.jpg"
+    "image": "/images/projects/pexels-jonathanborba-19431209.webp"
   },
   {
     "number": "",
@@ -1170,7 +1165,7 @@
       "year": 2016
     },
     "status": "completed",
-    "image": "pexels-harrisonhaines-3122735.jpg"
+    "image": "/images/projects/pexels-harrisonhaines-3122735.webp"
   },
   {
     "number": "NCHRP 17-66",
@@ -1187,7 +1182,7 @@
       "year": 2021
     },
     "status": "completed",
-    "image": "automobile-8078415_640.jpg"
+    "image": "/images/projects/automobile-8078415_640.webp"
   },
   {
     "number": "FHWA-HRT-21-105",
@@ -1204,7 +1199,7 @@
       "year": 2021
     },
     "status": "completed",
-    "image": "pedestrian-417047_640.jpg"
+    "image": "/images/projects/pedestrian-417047_640.webp"
   },
   {
     "number": "NCHRP 06-18",
@@ -1221,7 +1216,7 @@
       "year": 2022
     },
     "status": "completed",
-    "image": "road-5903402_640.jpg"
+    "image": "/images/projects/road-5903402_640.webp"
   },
   {
     "number": "FHWA-SA-20-064",
@@ -1238,7 +1233,7 @@
       "year": 2019
     },
     "status": "completed",
-    "image": "pexels-shantumsingh-29548259.jpg"
+    "image": "/images/projects/pexels-shantumsingh-29548259.webp"
   },
   {
     "number": "NCHRP 17-76",
@@ -1255,7 +1250,7 @@
       "year": 2018
     },
     "status": "completed",
-    "image": "pexels-introspectivedsgn-6390214.jpg"
+    "image": "/images/projects/pexels-introspectivedsgn-6390214.webp"
   },
   {
     "number": "FHWA-HRT-21-105",
@@ -1272,7 +1267,7 @@
       "year": 2021
     },
     "status": "completed",
-    "image": "pexels-kelly-1179532-2833683.jpg"
+    "image": "/images/projects/pexels-kelly-1179532-2833683.webp"
   },
   {
     "number": "FHWA/TX-21/0-7035-R1",
@@ -1289,7 +1284,7 @@
       "year": 2021
     },
     "status": "completed",
-    "image": "road-3240759_640.jpg"
+    "image": "/images/projects/road-3240759_640.webp"
   },
   {
     "number": "FHWA/TX-20/0-6991-R1",
@@ -1306,7 +1301,7 @@
       "year": 2020
     },
     "status": "completed",
-    "image": "pexels-ricardousher71-12216961.jpg"
+    "image": "/images/projects/pexels-ricardousher71-12216961.webp"
   },
   {
     "number": "FHWA/TX-19/0-6961-R1",
@@ -1323,7 +1318,7 @@
       "year": 2019
     },
     "status": "completed",
-    "image": "way-7642285_640.jpg"
+    "image": "/images/projects/way-7642285_640.webp"
   },
   {
     "number": "FHWA/TX-19/0-6927-R1",
@@ -1340,7 +1335,7 @@
       "year": 2019
     },
     "status": "completed",
-    "image": "bicyclists-7316854_640.jpg"
+    "image": "/images/projects/bicyclists-7316854_640.webp"
   },
   {
     "number": "TTI-01-04",
@@ -1357,7 +1352,7 @@
       "year": 2018
     },
     "status": "completed",
-    "image": "highway-7060427_640.jpg"
+    "image": "/images/projects/highway-7060427_640.webp"
   },
   {
     "number": "FHWA/TX-18/0-6927-P6",
@@ -1374,7 +1369,7 @@
       "year": 2018
     },
     "status": "completed",
-    "image": "pexels-diana-nguyen-2046174056-29531042.jpg"
+    "image": "/images/projects/pexels-diana-nguyen-2046174056-29531042.webp"
   },
   {
     "number": "FHWA/TX-18/0-6932-R1",
@@ -1392,8 +1387,8 @@
       "year": 2018,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "pexels-alican-helik-362148343-15295150.jpg"
+    "status": "completed",
+    "image": "/images/projects/pexels-alican-helik-362148343-15295150.webp"
   },
   {
     "number": "FHWA-SA-18-032",
@@ -1411,8 +1406,8 @@
       "year": 2018,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "shopping-street-7924559_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/shopping-street-7924559_640.webp"
   },
   {
     "number": "FHWA/TX-15/0-6840-1",
@@ -1430,8 +1425,8 @@
       "year": 2016,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "architecture-1836381_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/architecture-1836381_640.webp"
   },
   {
     "number": "FHWA-SA-17-041",
@@ -1449,8 +1444,8 @@
       "year": 2017,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "pedestrian-lights-49704_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/pedestrian-lights-49704_640.webp"
   },
   {
     "number": "0-6992",
@@ -1468,8 +1463,8 @@
       "year": 2021,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "pexels-george-desipris-753619.jpg"
+    "status": "completed",
+    "image": "/images/projects/pexels-george-desipris-753619.webp"
   },
   {
     "number": "",
@@ -1487,8 +1482,8 @@
       "year": 2016,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "pexels-bertellifotografia-18999317.jpg"
+    "status": "completed",
+    "image": "/images/projects/pexels-bertellifotografia-18999317.webp"
   },
   {
     "number": "ATLAS-2016-14",
@@ -1506,8 +1501,8 @@
       "year": 2016,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "pexels-tkirkgoz-13289120.jpg"
+    "status": "completed",
+    "image": "/images/projects/pexels-tkirkgoz-13289120.webp"
   },
   {
     "number": "FHWA/LA.14/548",
@@ -1525,8 +1520,8 @@
       "year": 2015,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "road-2952040_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/road-2952040_640.webp"
   },
   {
     "number": "FHWA/LA.13/508",
@@ -1544,8 +1539,8 @@
       "year": 2014,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "road-238458_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/road-238458_640.webp"
   },
   {
     "number": "FHWA/LA.11/487",
@@ -1563,8 +1558,8 @@
       "year": 2013,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "traffic-3612474_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/traffic-3612474_640.webp"
   },
   {
     "number": "FHWA/LA.11/487",
@@ -1582,8 +1577,8 @@
       "year": 2012,
       "month": "December"
     },
-    "status": "Completed",
-    "image": "road-5704083_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/road-5704083_640.webp"
   },
   {
     "number": "",
@@ -1599,8 +1594,8 @@
     "end_date": {
       "year": 2019
     },
-    "status": "Completed",
-    "image": "crash-1308575_640.jpg"
+    "status": "completed",
+    "image": "/images/projects/crash-1308575_640.webp"
   },
   {
     "number": "",
@@ -1616,8 +1611,8 @@
     "end_date": {
       "year": 2017
     },
-    "status": "Completed",
-    "image": "pexels-kampus-7476897.jpg"
+    "status": "completed",
+    "image": "/images/projects/pexels-kampus-7476897.webp"
   },
   {
     "number": "",
@@ -1633,8 +1628,8 @@
     "end_date": {
       "year": 2022
     },
-    "status": "Completed",
-    "image": "pexels-vividcafe-681335.jpg"
+    "status": "completed",
+    "image": "/images/projects/pexels-vividcafe-681335.webp"
   },
   {
     "number": "",
@@ -1650,8 +1645,8 @@
     "end_date": {
       "year": 2019
     },
-    "status": "Completed",
-    "image": "pexels-pixabay-210092.jpg"
+    "status": "completed",
+    "image": "/images/projects/pexels-pixabay-210092.webp"
   },
   {
     "number": "NCHRP 17-134",
@@ -1670,6 +1665,6 @@
       "month": "May"
     },
     "status": "ongoing",
-    "image": "road-5902758_640.jpg"
+    "image": "/images/projects/road-5902758_640.webp"
   }
 ]

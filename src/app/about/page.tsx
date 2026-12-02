@@ -1,165 +1,195 @@
-import Image from "next/image";
-import Link from "next/link";
-import { FileText, ExternalLink } from "lucide-react";
+import type { Metadata } from "next";
+import { Container } from "@/components/ui/container";
+import { Figure } from "@/components/ui/figure";
+import { JsonLd } from "@/components/ui/json-ld";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
-import SectionHeading from "@/components/ui/section-heading";
-import BookPromotion from "@/components/home-page/book-promotion";
+import { Centerline } from "@/components/ui/centerline";
+import { Reveal } from "@/components/ui/reveal";
+import { Section } from "@/components/ui/section";
+import { TextLink } from "@/components/ui/text-link";
+import { PersonLinkIcons, getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
+import { WorkWithLab } from "@/components/about/work-with-lab";
+import { interview, ownWords, pullQuote } from "@/components/about/content";
+import { getBooks, getPublishedBooks } from "@/lib/data/books";
+import { publicFileSize } from "@/components/theses/file-size";
+import { getDirector } from "@/lib/data/team";
+import { breadcrumbList, person } from "@/lib/seo/jsonld";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { ArrowUpRight, DownloadSimple } from "@phosphor-icons/react/dist/ssr";
 
-const AboutPage = () => {
+export const metadata: Metadata = buildMetadata({
+  title: "About Dr. Das",
+  description:
+    "Subasish Das directs the AIT Lab at Texas State University and works on roadway safety with AI and statistics. Read his story, an interview and his books.",
+  path: "/about",
+});
+
+export default function AboutPage() {
+  const d = getDirector();
+  const cvSize = publicFileSize("/DasCV.pdf");
+  const links = getPersonLinks(d);
+  const sameAs = [...links.filter((l) => l.external).map((l) => l.href), ...getPersonWebsites(d)];
+  const crumbs = [{ name: "About", path: "/about" }];
+
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container py-16 md:py-24 space-y-16">
-        {/* Heading */}
-        <SectionHeading
-          title={
-            <span className="gradient-text text-4xl font-extrabold">
-              About Dr. Das
-            </span>
-          }
-          subtitle="Director of AIT Lab and Assistant Professor at Texas State University"
-        />
+    <>
+      <JsonLd
+        data={[
+          breadcrumbList(crumbs),
+          person({
+            name: d.name,
+            path: "/about",
+            jobTitle: "Director, AIT Lab, and Associate Professor of Civil Engineering",
+            image: "/images/das.webp",
+            description: d.bio,
+            sameAs,
+          }),
+        ]}
+      />
 
-        {/* About Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="flex flex-col justify-center">
-            <p className="text-lg mb-4">
-              I am Subasish. I grew up in Chattogram, Bangladesh. I am a
-              tenure-track Assistant Professor of Civil Engineering program
-              (Ingram School of Engineering) at Texas State University.
-              Previously, I worked as an Associate Research Scientist at Texas
-              A&M Transportation Institute (TTI) for almost 7 years. I am still
-              affiliated with TTI as a part-time employee. I have more than 13
-              years of experience related to roadway safety, traffic operation,
-              and CAV technologies.
-            </p>
-            <p className="text-lg mb-4">
-              My major areas of expertise include database management,
-              statistical analysis, and machine learning with an emphasis on
-              safety and transportation operations, spatial analysis with modern
-              web GIS tools, computer programming (R, Python, VBA, HTML, and
-              JavaScript), interactive data visualization, and deep learning
-              tools for CV/AV technologies.
-            </p>
-            <p className="text-lg mb-4">
-              I have published more than 120 technical reports and journal
-              articles. I am an active member of ITE and ASCE. I am an Eno
-              Fellow. I recently served as vice-president of membership of Young
-              Professionals in Transportation Houston chapter.
-            </p>
-            <Link
-              href="https://subasish.github.io/ait_lab/pdfs/Subasish%20Das%20CV%20revised.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-fit"
-            >
-              <Button className="text-white px-8 py-6 rounded-full group shadow-md hover:shadow-lg">
-                <span>Resume</span>
-                <FileText className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </Link>
-          </div>
-          <div className="flex justify-center">
-            <Image
-              src="/images/das.jpg"
-              alt="Dr. Subasish Das"
-              width={400}
-              height={400}
-              className="rounded-lg shadow-lg"
+      <header className="pt-12 md:pt-20">
+        <Container>
+          <Breadcrumbs items={crumbs} className="mb-8" />
+          <div className="grid gap-x-12 gap-y-8 pb-10 md:pb-14 lg:grid-cols-12 lg:items-end">
+            <Figure
+              src="/images/das.webp"
+              alt="Portrait of Subasish Das"
+              sizes="(min-width: 1024px) 520px, (min-width: 640px) 440px, 100vw"
+              priority
+              className="aspect-[4/5] w-full max-w-[28rem] overflow-hidden rounded lg:col-span-4 lg:max-w-none"
+              imageClassName="h-full! w-full object-cover object-[50%_12%]"
             />
-          </div>
-        </div>
-
-        {/* Interview Section */}
-        <section className="section-divider relative overflow-hidden">
-          <div className="section-divider::before top-0"></div>
-          <div className="absolute inset-0 bg-dots"></div>
-          <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl opacity-50"></div>
-          <div className="relative z-10">
-            <SectionHeading title="Traffic Technology International Interview" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-              <div className="space-y-6">
-                <p className="text-lg leading-relaxed">
-                  Researchers at Texas A&M Transportation Institute are using AI
-                  to predict exactly where and when crashes will occur so that
-                  road authorities can prioritize funding for safety
-                  improvements in a more targeted fashion than ever before.
-                  Traffic Technology International interviewed Subasish Das on
-                  this issue. This issue was featured in Texas Transportation
-                  International&apos;s{" "}
-                  <Link
-                    href="https://tti.mydigitalpublication.co.uk/publication/?i=672384"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline inline-flex items-center text-blue-600 hover:text-blue-800"
-                  >
-                    September 2020
-                    <ExternalLink className="ml-1 h-4 w-4" />
-                  </Link>{" "}
-                  issue.
-                </p>
-
-                <h3 className="text-xl font-bold">
-                  Q1. Can AI algorithms deliver more accurate predictions?
-                </h3>
-                <p className="text-lg leading-relaxed">
-                  In the conventional model we just use roadway geometric
-                  information and traffic volume. But other data such as
-                  operating speed — which is very important in predicting crash
-                  severity — and weather conditions are never used in the
-                  statistical model. In the AI tools we can import this kind of
-                  granular information, which helps us to make it much more
-                  accurate. In conventional statistical models, we develop
-                  annual crash predictions. So, we can say that on that road,
-                  annually, 20 crashes will happen. But in one AI project I
-                  recently finished for USDOT for their Safety Data Initiative
-                  project, we developed a daily model. And we are now trying to
-                  get even more detail, down to daytime crashes versus nighttime
-                  crashes.
-                </p>
-
-                <h3 className="text-xl font-bold">
-                  Q2. Why AI in highway safety analysis?
-                </h3>
-                <p className="text-lg leading-relaxed">
-                  Conventional statistical models cannot process big data and
-                  data stream-related problems. We need some advanced AI to get
-                  that done and from there we can offer predictions that are
-                  daily or even hourly. Once the predictions are delivered, road
-                  authorities can view them on a heat map to help decide in
-                  which areas they will invest in countermeasures in an attempt
-                  to improve safety and cool the accident hot spots.
-                </p>
+            <div className="min-w-0 lg:col-span-8">
+              <h1 className="type-h1 text-ink">Subasish Das, Ph.D., P.E.</h1>
+              <p className="mt-5 max-w-[34ch] type-lead">
+                Director of AIT Lab, Associate Professor at Texas State University and a licensed professional engineer (P.E.)
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button
+                  href="/DasCV.pdf"
+                  iconStart={<DownloadSimple size={20} weight="bold" aria-hidden="true" />}
+                >
+                  Curriculum vitae (PDF{cvSize ? `, ${cvSize}` : ""})
+                </Button>
+                <PersonLinkIcons person={d} />
               </div>
-              <div className="flex justify-center">
-                <Image
-                  src="/images/das_fea1.png"
-                  alt="Dr. Das Interview"
-                  width={500}
-                  height={500}
-                  className="rounded-lg shadow-lg"
+            </div>
+          </div>
+          <Centerline />
+        </Container>
+      </header>
+
+      <Section spacing="page" labelledBy="bio-h2">
+        <Container>
+          <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
+            <h2 id="bio-h2" className="type-h2 text-ink lg:col-span-4">
+              In his own words
+            </h2>
+            <div className="min-w-0 space-y-5 lg:col-span-8">
+              {ownWords.map((t, i) => (
+                <p
+                  key={t}
+                  className={
+                    i === 0
+                      ? "max-w-[44ch] text-[1.25rem] leading-[1.5] text-ink sm:text-[1.5rem] [text-wrap:pretty]"
+                      : "max-w-[68ch] text-body text-ink-2"
+                  }
+                >
+                  {t}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className="mt-14 grid gap-x-12 gap-y-6 border-t border-line pt-14 lg:grid-cols-12">
+            <h2 className="type-h2 text-ink lg:col-span-4">Biography</h2>
+            <div className="min-w-0 lg:col-span-8">
+              <p className="max-w-[68ch] text-body text-ink">{d.bio}</p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section spacing="page" tone="surface" labelledBy="interview-h2">
+        <Container>
+          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <h2 id="interview-h2" className="type-h2 text-ink">
+                Traffic Technology International interview
+              </h2>
+              <Reveal>
+                <figure className="mt-10 border-l-[6px] border-paint pl-6 sm:pl-10">
+                  <blockquote className="type-h2-md text-ink">
+                    <p>{pullQuote}</p>
+                  </blockquote>
+                  <figcaption className="mt-5 meta">
+                    Subasish Das, Traffic Technology International, {interview.issueLabel}
+                  </figcaption>
+                </figure>
+              </Reveal>
+              <p className="mt-12 max-w-[68ch] text-body text-ink-2">
+                {interview.before}{" "}
+                <TextLink href={interview.issueUrl}>{interview.issueLabel}</TextLink> {interview.after}
+              </p>
+              {interview.questions.map((q) => (
+                <div key={q.q} className="mt-10 max-w-[68ch] border-t border-line pt-8">
+                  <h3 className="type-card text-ink">{q.q}</h3>
+                  <p className="mt-3 text-body text-ink">{q.a}</p>
+                </div>
+              ))}
+            </div>
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-28">
+                <Figure
+                  src="/images/das_fea1.webp"
+                  alt="Magazine page headed AI in crash prediction, with a portrait of Subasish Das and a pull quote about predicting daytime and nighttime crashes"
+                  sizes="(min-width: 1024px) 420px, 100vw"
+                  className="max-w-sm lg:max-w-none"
                 />
               </div>
             </div>
           </div>
-        </section>
-      </div>
+        </Container>
+      </Section>
 
-      {/* Book Section */}
-      <BookPromotion />
+      <Section spacing="page" labelledBy="books-h2">
+        <Container>
+          <h2 id="books-h2" className="type-h2 text-ink">
+            Books
+          </h2>
+          <ul className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {getPublishedBooks().map((b) => (
+              <li key={b.href} className="flex min-w-0 flex-col">
+                <Figure
+                  src={b.spread ?? b.cover ?? ""}
+                  alt={`Cover of ${b.title}`}
+                  sizes="(min-width: 1440px) 680px, (min-width: 768px) 48vw, 100vw"
+                  className="aspect-[1302/924] overflow-hidden rounded"
+                  imageClassName="h-full! w-full object-cover"
+                />
+                <h3 className="mt-6 type-h3 text-ink clamp-2 [text-wrap:balance]">{b.fullTitle}</h3>
+                <p className="mt-3 text-body text-ink-2">{b.authorLine}</p>
+                <p className="meta mt-1">{b.publisher}, {b.year}</p>
+                <div className="mt-6">
+                  <Button
+                    href={b.href}
+                    variant="secondary"
+                    iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
+                    aria-label={`${b.title} at ${b.store}`}
+                  >
+                    {`View at ${b.store}`}
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <TextLink href="/books" className="mt-12 inline-flex text-body">
+            {`All ${getBooks().length} books, including the ${getBooks().length - getPublishedBooks().length} in development`}
+          </TextLink>
+        </Container>
+      </Section>
 
-      {/* Sponsors Section */}
-      <div className="space-y-8 container pb-16 md:pb-24">
-        <div className="flex justify-center aspect-[13/3.8] relative">
-          <Image
-            src="/images/spon.png"
-            alt="AIT Lab Sponsors"
-            fill
-            className="rounded-lg object-contain"
-          />
-        </div>
-      </div>
-    </div>
+      <WorkWithLab />
+    </>
   );
-};
-
-export default AboutPage;
+}

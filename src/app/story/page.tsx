@@ -1,31 +1,55 @@
-import SectionHeading from "@/components/ui/section-heading";
-import {
-  getAllStories,
-  getUniqueCategories,
-  getUniqueYears,
-} from "@/utils/mdx-stories";
-import { StoriesPageClient } from "./stories-page-client";
+import type { Metadata } from "next";
+import { Container } from "@/components/ui/container";
+import { JsonLd } from "@/components/ui/json-ld";
+import { PageHeader } from "@/components/ui/page-header";
+import { Section } from "@/components/ui/section";
+import { BigStat } from "@/components/ui/big-stat";
+import { StoryRow } from "@/components/story/story-list-item";
+import { getStories } from "@/lib/data/stories";
+import { buildMetadata } from "@/lib/seo/metadata";
+import { breadcrumbList } from "@/lib/seo/jsonld";
 
-export default function PaperStoriesPage() {
-  // Server-side data fetching at build time
-  const stories = getAllStories();
-  const categories = getUniqueCategories();
-  const years = getUniqueYears();
+export const metadata: Metadata = buildMetadata({
+  title: "Paper stories",
+  description:
+    "Readable write-ups of the AIT Lab survey papers, with the key figures, the paper, the code and citations.",
+  path: "/story",
+});
+
+export default function StoryIndexPage() {
+  const stories = getStories();
+  const years = stories.map((s) => s.year);
+  const first = Math.min(...years);
+  const last = Math.max(...years);
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container py-16 md:py-24">
-        <SectionHeading
-          title={<span className="gradient-text">Paper Stories</span>}
-          subtitle="Discover the stories behind our research papers - in-depth explorations of our work, methodologies, and findings"
-        />
-
-        <StoriesPageClient
-          stories={stories}
-          categories={categories}
-          years={years}
-        />
-      </div>
-    </div>
+    <>
+      <JsonLd data={breadcrumbList([{ name: "Paper stories", path: "/story" }])} />
+      <PageHeader
+        title="Paper stories"
+        titleSize="xl"
+        intro="Our survey papers, written up to read on a page."
+        meta={
+          <BigStat
+            size="md"
+            value={stories.length}
+            label="paper stories"
+            source={first === last ? String(first) : `${first} to ${last}`}
+          />
+        }
+      />
+      <Section spacing="page" labelledBy="all-stories">
+        <Container>
+          <h2 id="all-stories" className="sr-only">
+            All paper stories
+          </h2>
+          <ul className="m-0 list-none p-0">
+            {stories.map((s) => (
+              <StoryRow key={s.slug} story={s} />
+            ))}
+          </ul>
+        </Container>
+      </Section>
+    </>
   );
 }

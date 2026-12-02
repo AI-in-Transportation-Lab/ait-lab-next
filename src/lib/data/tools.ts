@@ -1,0 +1,124 @@
+import raw from "@/data/lab_tools.json";
+import { getProjects } from "./projects";
+import { clean, img, parseLongDate, slugify, uniqueSlugs } from "./util";
+
+/** The interface uses no emoji. A few tool descriptions start lines with one; drop the glyphs, keep the words. */
+function stripEmoji(text: string): string {
+  return text
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/^[ \t]+/gm, "")
+    .trim();
+}
+
+export type ToolKind = "shiny" | "web";
+export type ToolScale = "point" | "segment" | "area" | "route" | "resource";
+
+export interface Tool {
+  slug: string;
+  title: string;
+  description: string;
+  kind: ToolKind;
+  /** "Shiny app" or "Web tool". */
+  kindLabel: string;
+  scale: ToolScale;
+  /** Live tool URL. */
+  url: string;
+  /** Extra versions of the tool, when the data lists them. */
+  versions: { label: string; url: string }[];
+  /** Public path of the optimized screenshot, if any (one tool has none). */
+  image?: string;
+  imageSize?: { width: number; height: number };
+  /** ISO date from the data ("2024-01-15"). */
+  date: string;
+  dateLabel: string;
+  /** The "project" field verbatim ("TxDOT 0-7051 Project"), or null when empty. */
+  projectLabel: string | null;
+  /** Slug of the linked project, or null. Set only on a shared project number or an exact title match. */
+  projectSlug: string | null;
+}
+
+const KINDS: Record<string, ToolKind> = { shiny: "shiny", web: "web" };
+const SCALES: Record<string, ToolScale> = {
+  point: "point",
+  segment: "segment",
+  area: "area",
+  route: "route",
+  resource: "resource",
+};
+
+/** Project slugs that can be matched by number, including a short form for "BTSCRP BTS-39". */
+function numberAliases(): Map<string, string> {
+  const aliases = new Map<string, string[]>();
+  const add = (alias: string, slug: string) => aliases.set(alias, [...(aliases.get(alias) ?? []), slug]);
+  for (const p of getProjects()) {
+    if (!p.number) continue;
+    const base = slugify(p.number);
+    add(base, p.slug);
+    if (base.startsWith("btscrp-")) add(base.slice("btscrp-".length), p.slug);
+  }
+  // Keep only aliases that point at exactly one project.
+  const out = new Map<string, string>();
+  for (const [alias, slugs] of aliases) if (new Set(slugs).size === 1) out.set(alias, slugs[0]);
+  return out;
+}
+
+function linkProject(title: string, projectField: string, aliases: Map<string, string>): string | null {
+  const text = `-${slugify(`${title} ${projectField}`)}-`;
+  const hits = new Set<string>();
+  for (const [alias, slug] of aliases) if (text.includes(`-${alias}-`)) hits.add(slug);
+  if (hits.size === 1) return [...hits][0];
+  if (hits.size > 1) return null;
+
+  // Exact title match, allowing a leading code such as "FRA-HF-001 ".
+  const t = slugify(title);
+  const matches = getProjects().filter((p) => {
+    const pt = slugify(p.title);
+    return pt.length > 20 && (t === pt || (t.endsWith(`-${pt}`) && /\d/.test(t.slice(0, t.length - pt.length))));
+  });
+  return matches.length === 1 ? matches[0].slug : null;
+}
+
+function build(): Tool[] {
+  const aliases = numberAliases();
+  const slugs = uniqueSlugs(raw.map((r) => slugify(r.title, 8)));
+  return raw.map((r, i) => {
+    const kind = KINDS[r.type.trim().toLowerCase()] ?? "web";
+    const image = clean(r.image) || undefined;
+    const im = img(image);
+    const links: { label: string; url: string }[] = [];
+    for (const l of r.links) if (!links.some((x) => x.url === l.url)) links.push({ label: clean(l.label), url: clean(l.url) });
+    return {
+      slug: slugs[i],
+      title: clean(r.title),
+      description: stripEmoji(r.description),
+      kind,
+      kindLabel: kind === "shiny" ? "Shiny app" : "Web tool",
+      scale: SCALES[r.dataBranch.trim().toLowerCase()] ?? "resource",
+      url: clean(r.latestProjectLink),
+      versions: links,
+      image,
+      imageSize: im && "width" in im && im.width ? { width: im.width, height: im.height! } : undefined,
+      date: parseLongDate(r.date),
+      dateLabel: r.date,
+      projectLabel: clean(r.project) || null,
+      projectSlug: linkProject(r.title, r.project, aliases),
+    };
+  });
+}
+
+let cache: Tool[] | undefined;
+const all = () => (cache ??= build());
+
+/** All tools in the order of the source file. */
+export function getTools(): Tool[] {
+  return all();
+}
+
+export function getTool(slug: string): Tool | undefined {
+  return all().find((t) => t.slug === slug);
+}
+
+export function getToolsForProject(slug: string): Tool[] {
+  return all().filter((t) => t.projectSlug === slug);
+}

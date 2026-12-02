@@ -1,261 +1,331 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Import KaTeX styles for LaTeX math rendering */
-@import 'katex/dist/katex.min.css';
-
-/* Import Prism themes for syntax highlighting */
-@import 'prism-themes/themes/prism-vsc-dark-plus.css';
-
-/* Custom code block styling - override Prism defaults */
-pre[class*="language-"] {
-  background: rgb(15 23 42) !important; /* slate-900 */
-  color: rgb(241 245 249) !important; /* slate-100 */
-  border: 1px solid rgb(51 65 85) !important; /* slate-700 */
-  border-radius: 0.5rem !important;
-  padding: 1rem !important;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
-  overflow-x: auto !important;
-  margin: 1.5rem 0 !important;
-}
-
-.dark pre[class*="language-"] {
-  background: rgb(2 6 23) !important; /* slate-950 */
-  border-color: rgb(30 41 59) !important; /* slate-800 */
-}
-
-/* Ensure prose code blocks get the same styling */
-.prose pre {
-  background: rgb(15 23 42) !important; /* slate-900 */
-  color: rgb(241 245 249) !important; /* slate-100 */
-  border: 1px solid rgb(51 65 85) !important; /* slate-700 */
-  border-radius: 0.5rem !important;
-  padding: 1rem !important;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
-  overflow-x: auto !important;
-}
-
-.dark .prose pre {
-  background: rgb(2 6 23) !important; /* slate-950 */
-  border-color: rgb(30 41 59) !important; /* slate-800 */
-}
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/prose.css";
 
 @layer base {
-  :root {
-    --background: 210 40% 98%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.75rem;
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+    scrollbar-color: var(--line-strong) var(--bg);
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground scroll-smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--selection-ink);
+  }
+
+  /* Focus: a yellow ring inside a 2px ink outline. Readable on both themes. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--paint);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+  }
+  em,
+  i {
+    font-style: normal;
   }
 }
 
-/* Custom styles */
-.glass-card {
-  @apply bg-white/80 dark:bg-black/10 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-sm;
+/*
+ * Display type scale. Barlow Condensed, tight leading, slight negative tracking only at large sizes.
+ * text-h1/h2/h3 are aliases kept for older pages; they resolve to the same scale.
+ */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 2.2rem + 6.2vw, 9.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 2rem + 4.6vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility type-h1-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 1.8rem + 2.8vw, 4.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+@utility type-h2-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+@utility type-card {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  line-height: 1.1;
+}
+@utility type-stat {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 2.4rem + 4.6vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@utility type-stat-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@utility type-lead {
+  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 2.2rem + 6.2vw, 9.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility text-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 2rem + 4.6vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility text-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+@utility text-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  line-height: 1.05;
 }
 
-.glass-card-hero {
-  @apply bg-white dark:bg-black/10 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-sm;
+/* Reserved-height text clamps. Same row, same baseline: a 1 line title keeps the room of 2. */
+@utility clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2lh;
+  overflow-wrap: anywhere;
+}
+@utility clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-height: 3lh;
+  overflow-wrap: anywhere;
+}
+@utility clamp-4 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  min-height: 4lh;
+  overflow-wrap: anywhere;
+}
+/* Same clamp without reserved height. */
+@utility clamp-fit-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@utility clamp-fit-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
-.glass-nav {
-  @apply bg-white/60 dark:bg-black/60 backdrop-blur-md border-b border-white/20 dark:border-white/10 shadow-sm;
+/* Type utilities that carry more than a size. */
+@utility tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
 }
 
-.glass-button {
-  @apply bg-white/50 dark:bg-white/10 backdrop-blur-sm hover:bg-white/70 dark:hover:bg-white/20 border border-white/50 dark:border-white/20 transition-all shadow-sm hover:text-white;
+/* Meta text: mono, small, secondary ink. Numbers align. */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-.glass-button-book {
-  @apply bg-white/50 dark:bg-white/10 backdrop-blur-sm hover:bg-white/70 dark:hover:bg-white/20 border border-blue-500/50 dark:border-white/20 transition-all shadow-sm hover:text-white;
+/* The centerline: dashed road paint. Used as divider, link underline, progress bar. */
+@utility centerline {
+  height: 2px;
+  background-image: linear-gradient(
+    90deg,
+    var(--centerline-color, var(--line-strong)) 0 10px,
+    transparent 10px 18px
+  );
+  background-size: 18px 2px;
+  background-repeat: repeat-x;
 }
 
-.glass-button-hero {
-  @apply bg-white dark:bg-white/10 backdrop-blur-sm dark:hover:bg-white/20 border border-white/50 dark:border-white/20 transition-all shadow-sm hover:text-white;
+@utility centerline-thick {
+  height: 4px;
+  background-size: 28px 4px;
+  background-image: linear-gradient(
+    90deg,
+    var(--centerline-color, var(--line-strong)) 0 16px,
+    transparent 16px 28px
+  );
 }
 
-.gradient-text {
-  @apply bg-clip-text text-transparent;
-  background-image: linear-gradient(to right, #3b82f6, #60a5fa);
-}
-.gradient-text-hero {
-  @apply bg-clip-text text-transparent;
-  background-image: linear-gradient(to right, #1f4179, #235fa9);
+@utility ease-road {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dark .gradient-text {
-  background-image: linear-gradient(to right, #60a5fa, #93c5fd);
+@utility duration-feedback {
+  transition-duration: 150ms;
+}
+@utility duration-state {
+  transition-duration: 300ms;
+}
+@utility duration-enter {
+  transition-duration: 600ms;
 }
 
-.section-divider {
-  @apply relative py-24;
+/* Skip link: first focusable element on every page. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 16px;
+  min-height: 44px;
+  background: var(--paint);
+  color: var(--on-paint);
+  font-weight: 600;
+  border-radius: 4px;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
 }
 
-.section-divider::before {
-  content: "";
-  @apply absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.section-divider.light-section {
-  @apply bg-white/50 dark:bg-transparent backdrop-blur-sm;
+/* Navigation feedback (RouteSign). On click the page acknowledges at once: the link that was clicked
+   shows as pending and the current page eases back, then the "Next exit" sign appears for slower loads. */
+html[data-navigating] {
+  cursor: progress;
 }
-
-.section-divider.dark-section {
-  @apply bg-gray-50/80 dark:bg-black/20 backdrop-blur-sm;
+html[data-navigating] #main {
+  opacity: 0.55;
+  transition: opacity 200ms var(--ease-road, cubic-bezier(0.16, 1, 0.3, 1)) 60ms;
 }
-
-/* Replace the existing bg-grid styles with these new background patterns */
-
-.bg-grid {
-  background-size: 100px 100px;
-  background-image: radial-gradient(circle, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+#main {
+  transition: opacity 150ms var(--ease-road, cubic-bezier(0.16, 1, 0.3, 1));
 }
-
-.dark .bg-grid {
-  background-image: radial-gradient(circle, rgba(96, 165, 250, 0.03) 1px, transparent 1px);
+a[data-pending] {
+  opacity: 0.7;
 }
-
-.bg-dots {
-  background-size: 20px 20px;
-  background-image: radial-gradient(circle, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+@media (prefers-reduced-motion: reduce) {
+  html[data-navigating] #main {
+    transition: none;
+  }
 }
-
-.dark .bg-dots {
-  background-image: radial-gradient(circle, rgba(96, 165, 250, 0.03) 1px, transparent 1px);
-}
-
-.bg-gradient-mesh {
-  background: linear-gradient(120deg, rgba(59, 130, 246, 0.04) 50%, transparent 100%),
-    linear-gradient(240deg, rgba(96, 165, 250, 0.04) 50%, transparent 100%);
-}
-
-.dark .bg-gradient-mesh {
-  background: linear-gradient(120deg, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
-    linear-gradient(240deg, rgba(96, 165, 250, 0.05) 0%, transparent 50%);
-}
-
-.glow {
-  position: relative;
-}
-
-.glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(circle at center, var(--tw-gradient-from) 0%, transparent 70%);
-  opacity: 0.4;
-  filter: blur(40px);
-}
-
-.glow-primary::after {
-  --tw-gradient-from: #3b82f6;
-}
-
-.dark .glow-primary::after {
-  --tw-gradient-from: #60a5fa;
-}
-
-.glow-blue::after {
-  --tw-gradient-from: #60a5fa;
-}
-
-.card-hover {
-  @apply transition-all duration-300 hover:translate-y-[-5px];
-}
-
-.card-hover:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-.dark .card-hover:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-}
-
-/* Custom Navigation Dropdown Styles */
-.nav-dropdown {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  border-radius: 0.5rem;
-}
-
-.dark .nav-dropdown {
-  background: rgba(17, 24, 39, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.nav-dropdown-item {
-  transition: all 0.15s ease-in-out;
-  position: relative;
-  isolation: isolate;
-}
-
-.nav-dropdown-item:hover span {
-  width: calc(100% - 1.5rem) !important;
-}
-
-/* Ensure proper isolation for nav items */
-.nav-item {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Smooth chevron rotation */
-.nav-chevron {
-  transition: transform 0.2s ease-in-out;
-}
-
-.nav-chevron.open {
-  transform: rotate(180deg);
-}
-

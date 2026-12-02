@@ -1,50 +1,87 @@
-import type React from "react";
-import "@/app/globals.css";
-import { Inter } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
-import type { Metadata } from "next";
-import Navbar from "@/components/navbar";
-import Footer from "@/components/home-page/footer";
-import { NuqsAdapter } from "nuqs/adapters/next/app";
+import type { Metadata, Viewport } from "next";
+import { Barlow_Condensed, Overpass, Overpass_Mono } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/site/theme-provider";
+import { SiteNav } from "@/components/site/site-nav";
+import { Suspense } from "react";
+import { RouteSign } from "@/components/site/route-sign";
+import { ArrivalSign } from "@/components/site/arrival-sign";
+import { INTRO_GATE_SCRIPT } from "@/components/home/intro-gate";
+import { DEFAULT_HERO } from "@/components/home/heroes/choice";
+import { SiteFooter } from "@/components/site/site-footer";
+import { JsonLd } from "@/components/ui/json-ld";
+import { organization } from "@/lib/seo/jsonld";
+import { siteDescription, siteName, siteUrl, siteNoindex } from "@/lib/seo/site";
 
-const inter = Inter({ subsets: ["latin"] });
+const overpass = Overpass({
+  variable: "--font-overpass",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const barlow = Barlow_Condensed({
+  variable: "--font-barlow",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+});
+
+const overpassMono = Overpass_Mono({
+  variable: "--font-overpass-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Home - Artificial Intelligence in Transportation (AIT Lab)",
-  description:
-    "Artificial Intelligence in Transportation Lab at Texas State University",
+  metadataBase: new URL(siteUrl),
+  title: { default: siteName, template: `%s · ${siteName}` },
+  description: siteDescription,
+  applicationName: siteName,
+  openGraph: { siteName, type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  ...(siteNoindex ? { robots: { index: false, follow: false } } : {}),
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NuqsAdapter>
-            <div className="min-h-screen bg-background relative overflow-hidden">
-              {/* Background decorative elements */}
-              <div className="fixed inset-0 bg-gradient-mesh z-0 pointer-events-none"></div>
-              <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl opacity-50 z-0 pointer-events-none"></div>
-              <div className="fixed bottom-0 left-0 w-[500px] h-[500px] bg-blue-400/5 rounded-full blur-3xl opacity-50 z-0 pointer-events-none"></div>
+export const viewport: Viewport = {
+  colorScheme: "dark light",
+  themeColor: "#0c0d0f",
+};
 
-              {/* Content */}
-              <div className="relative z-10">
-                <Navbar />
-                <main>{children}</main>
-                <Footer />
-              </div>
-            </div>
-          </NuqsAdapter>
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`dark ${overpass.variable} ${overpassMono.variable} ${barlow.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col bg-bg font-sans text-ink">
+        {/*
+          Home intro gate: on a direct load of the home page, decides before anything paints whether the
+          intro overlay shows (sets <html data-hero-intro>). Lives in the root layout because the layout is
+          never re-rendered on client navigation, so React never meets this script on the client.
+          Client navigation to the home page is handled inside HeroIntro. See hero-intro.tsx.
+        */}
+        {/* Only the 3D hero has an intro overlay; the canvas heroes need no gate. */}
+        {DEFAULT_HERO === "3d" ? (
+          <script dangerouslySetInnerHTML={{ __html: `if(location.pathname==="/"){${INTRO_GATE_SCRIPT}}` }} />
+        ) : null}
+        <ThemeProvider>
+          <a href="#main" className="skip-link">
+            Skip to main content
+          </a>
+          <SiteNav />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <Suspense fallback={null}>
+            <RouteSign />
+          </Suspense>
+          <ArrivalSign />
         </ThemeProvider>
+        <JsonLd data={organization()} />
       </body>
     </html>
   );

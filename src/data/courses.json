@@ -9,7 +9,7 @@
       "grade": "C"
     },
     "level": "Undergraduate",
-    "image": "DALL·E 2024-11-25 15.24.27 - A book cover mockup featuring a modern and sleek design for a textbook titled 'Highway Engineering - CE 4361'. The cover includes a visually appealing.webp"
+    "image": "/images/courses/DALL·E 2024-11-25 15.24.27 - A book cover mockup featuring a modern and sleek design for a textbook titled 'Highway Engineering - CE 4361'. The cover includes a visually appealing.webp"
   },
   {
     "title": "CE 4362: Traffic Engineering",
@@ -21,7 +21,7 @@
       "grade": "C"
     },
     "level": "Undergraduate",
-    "image": "DALL·E 2025-02-08 21.20.26 - A minimalistic 3D textbook for 'CE 4362_ Traffic Engineering' placed on a clean surface. The book cover is sleek, featuring a simple yet professional.webp"
+    "image": "/images/courses/DALL·E 2025-02-08 21.20.26 - A minimalistic 3D textbook for 'CE 4362_ Traffic Engineering' placed on a clean surface. The book cover is sleek, featuring a simple yet professional.webp"
   },
   {
     "title": "CE 7393. Artificial Intelligence Applications in Civil Engineering",
@@ -43,6 +43,6 @@
       "label": "Course Website",
       "url": "https://subasish.quarto.pub/ce7393-fall24/"
     },
-    "image": "ce7393.png"
+    "image": "/images/courses/ce7393.webp"
   }
 ]

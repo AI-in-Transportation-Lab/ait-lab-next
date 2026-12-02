@@ -1,0 +1,1117 @@
+{
+  "/images/books/ai-in-highway-safety-cover.webp": {
+    "width": 596,
+    "height": 924,
+    "color": "#365157"
+  },
+  "/images/books/aihs1.webp": {
+    "width": 1302,
+    "height": 924,
+    "color": "#315064"
+  },
+  "/images/books/urban_book.webp": {
+    "width": 1302,
+    "height": 924,
+    "color": "#27684e"
+  },
+  "/images/books/urban-human-mobility-front.webp": {
+    "width": 646,
+    "height": 924,
+    "color": "#1c574a"
+  },
+  "/images/courses/ce7393.webp": {
+    "width": 829,
+    "height": 648,
+    "color": "#2e3530"
+  },
+  "/images/courses/DALL·E 2024-11-25 15.24.27 - A book cover mockup featuring a modern and sleek design for a textbook titled 'Highway Engineering - CE 4361'. The cover includes a visually appealing.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#7a807f"
+  },
+  "/images/courses/DALL·E 2025-02-08 21.20.26 - A minimalistic 3D textbook for 'CE 4362_ Traffic Engineering' placed on a clean surface. The book cover is sleek, featuring a simple yet professional.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#989c99"
+  },
+  "/images/courses/default.webp": {
+    "width": 649,
+    "height": 376,
+    "color": "#626262"
+  },
+  "/images/das_fea1.webp": {
+    "width": 878,
+    "height": 1072,
+    "color": "#c48789"
+  },
+  "/images/das.webp": {
+    "width": 1143,
+    "height": 1600,
+    "color": "#59564d"
+  },
+  "/images/hero/dither-intersection-sm.webp": {
+    "width": 960,
+    "height": 540,
+    "color": "#6c6c6c"
+  },
+  "/images/hero/dither-intersection.webp": {
+    "width": 1600,
+    "height": 900,
+    "color": "#6c6c6c"
+  },
+  "/images/hero/survey-depth-sm.webp": {
+    "width": 960,
+    "height": 540,
+    "color": "#584000"
+  },
+  "/images/hero/survey-depth.webp": {
+    "width": 1672,
+    "height": 941,
+    "color": "#584000"
+  },
+  "/images/hero/survey-photo-sm.webp": {
+    "width": 960,
+    "height": 540,
+    "color": "#2a2a2a"
+  },
+  "/images/hero/survey-photo.webp": {
+    "width": 1672,
+    "height": 941,
+    "color": "#2a2a2a"
+  },
+  "/images/lab_tools/0-7144.webp": {
+    "width": 1600,
+    "height": 770,
+    "color": "#a0a1a4"
+  },
+  "/images/lab_tools/08-185.webp": {
+    "width": 1600,
+    "height": 777,
+    "color": "#e0dee6"
+  },
+  "/images/lab_tools/bts39.webp": {
+    "width": 1600,
+    "height": 770,
+    "color": "#99a8a8"
+  },
+  "/images/lab_tools/fra-hf-001.webp": {
+    "width": 1600,
+    "height": 770,
+    "color": "#dce0e0"
+  },
+  "/images/lab_tools/inno-inter.webp": {
+    "width": 1600,
+    "height": 777,
+    "color": "#d8e1e8"
+  },
+  "/images/lab_tools/last-leg-toolkit.webp": {
+    "width": 1600,
+    "height": 941,
+    "color": "#857b71"
+  },
+  "/images/lab_tools/nbs.webp": {
+    "width": 1600,
+    "height": 777,
+    "color": "#d4dee8"
+  },
+  "/images/lab_tools/near-miss.webp": {
+    "width": 1600,
+    "height": 777,
+    "color": "#d4dee7"
+  },
+  "/images/lab_tools/pm25.webp": {
+    "width": 1600,
+    "height": 777,
+    "color": "#d9e1e8"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 175009.webp": {
+    "width": 1600,
+    "height": 835,
+    "color": "#abacad"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 175408.webp": {
+    "width": 1600,
+    "height": 833,
+    "color": "#828284"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 175600.webp": {
+    "width": 1600,
+    "height": 829,
+    "color": "#e9eae9"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 175834.webp": {
+    "width": 1600,
+    "height": 832,
+    "color": "#bdbdbc"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 175942.webp": {
+    "width": 1600,
+    "height": 834,
+    "color": "#b1ab94"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 180107.webp": {
+    "width": 1600,
+    "height": 829,
+    "color": "#f2edee"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 180237.webp": {
+    "width": 1600,
+    "height": 832,
+    "color": "#f7f7f5"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 180417.webp": {
+    "width": 1600,
+    "height": 823,
+    "color": "#e5eaed"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 180540.webp": {
+    "width": 1600,
+    "height": 842,
+    "color": "#373833"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 180819.webp": {
+    "width": 1600,
+    "height": 833,
+    "color": "#f9f9f9"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 180933.webp": {
+    "width": 1600,
+    "height": 832,
+    "color": "#f0f0f1"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 181044.webp": {
+    "width": 1600,
+    "height": 835,
+    "color": "#f9f9fb"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 181142.webp": {
+    "width": 1600,
+    "height": 833,
+    "color": "#dcdedc"
+  },
+  "/images/lab_tools/Screenshot 2024-12-02 181234.webp": {
+    "width": 1600,
+    "height": 836,
+    "color": "#d3dbd6"
+  },
+  "/images/lab_tools/Screenshot 2025-03-04 235104.webp": {
+    "width": 1600,
+    "height": 950,
+    "color": "#2e3222"
+  },
+  "/images/lab_tools/Screenshot 2025-03-04 235232.webp": {
+    "width": 1600,
+    "height": 966,
+    "color": "#f1f1f1"
+  },
+  "/images/lab_tools/Screenshot 2025-03-04 235325.webp": {
+    "width": 1600,
+    "height": 971,
+    "color": "#dad7e3"
+  },
+  "/images/lab_tools/Screenshot 2025-03-04 235515.webp": {
+    "width": 1600,
+    "height": 967,
+    "color": "#303121"
+  },
+  "/images/lab_tools/Screenshot 2025-03-04 235614.webp": {
+    "width": 1600,
+    "height": 972,
+    "color": "#eceadb"
+  },
+  "/images/lab_tools/Screenshot 2025-03-04 235826.webp": {
+    "width": 1600,
+    "height": 965,
+    "color": "#e5e3df"
+  },
+  "/images/lab_tools/Screenshot 2025-03-04 235940.webp": {
+    "width": 1600,
+    "height": 963,
+    "color": "#e9eadc"
+  },
+  "/images/lab_tools/Screenshot 2025-03-23 162707.webp": {
+    "width": 1600,
+    "height": 932,
+    "color": "#dee5eb"
+  },
+  "/images/lab_tools/Screenshot 2025-03-23 162754.webp": {
+    "width": 1600,
+    "height": 933,
+    "color": "#f8f6f6"
+  },
+  "/images/lab_tools/Screenshot 2025-03-23 163033.webp": {
+    "width": 1600,
+    "height": 934,
+    "color": "#1b1d36"
+  },
+  "/images/lab_tools/Screenshot 2025-03-23 163408.webp": {
+    "width": 1600,
+    "height": 932,
+    "color": "#f2f4f5"
+  },
+  "/images/lab_tools/Screenshot 2025-03-23 163846.webp": {
+    "width": 1600,
+    "height": 936,
+    "color": "#d3e2eb"
+  },
+  "/images/lab_tools/Screenshot 2025-03-23 163939.webp": {
+    "width": 1600,
+    "height": 928,
+    "color": "#ddded6"
+  },
+  "/images/lab_tools/Screenshot 2025-03-23 164137.webp": {
+    "width": 1600,
+    "height": 934,
+    "color": "#e7eee6"
+  },
+  "/images/lab_tools/screenshot-1741191946388.webp": {
+    "width": 1600,
+    "height": 777,
+    "color": "#dcdede"
+  },
+  "/images/lab_tools/tx-intersections.webp": {
+    "width": 1600,
+    "height": 770,
+    "color": "#bdc5cc"
+  },
+  "/images/lab_tools/txdot7274.webp": {
+    "width": 1600,
+    "height": 773,
+    "color": "#c8ced7"
+  },
+  "/images/news/mimi-wts/image1.webp": {
+    "width": 1200,
+    "height": 1600,
+    "color": "#a59080"
+  },
+  "/images/news/trbam2026/01.webp": {
+    "width": 1600,
+    "height": 900,
+    "color": "#908582"
+  },
+  "/images/news/trbam2026/02.webp": {
+    "width": 1600,
+    "height": 901,
+    "color": "#655640"
+  },
+  "/images/news/trbam2026/03.webp": {
+    "width": 1600,
+    "height": 1600,
+    "color": "#8a725a"
+  },
+  "/images/news/trbam2026/04.webp": {
+    "width": 1600,
+    "height": 1200,
+    "color": "#96775a"
+  },
+  "/images/news/trbam2026/05.webp": {
+    "width": 1600,
+    "height": 1200,
+    "color": "#736668"
+  },
+  "/images/news/trbam2026/06.webp": {
+    "width": 1600,
+    "height": 1200,
+    "color": "#505151"
+  },
+  "/images/news/trbam2026/07.webp": {
+    "width": 1600,
+    "height": 1200,
+    "color": "#5f514d"
+  },
+  "/images/news/trbam2026/08.webp": {
+    "width": 1600,
+    "height": 1200,
+    "color": "#77756d"
+  },
+  "/images/news/trbam2026/09.webp": {
+    "width": 1600,
+    "height": 901,
+    "color": "#655240"
+  },
+  "/images/placeholder.webp": {
+    "width": 688,
+    "height": 688,
+    "color": "#f6faff"
+  },
+  "/images/projects/0-7289.webp": {
+    "width": 1024,
+    "height": 559,
+    "color": "#888977"
+  },
+  "/images/projects/27-055.webp": {
+    "width": 1024,
+    "height": 559,
+    "color": "#7d837e"
+  },
+  "/images/projects/Applicability of the 85th Percentile for Setting Speed Limits on Freeways, Expressways, and Rural Highways.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#6f5f4d"
+  },
+  "/images/projects/architecture-1836381_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#2e3340"
+  },
+  "/images/projects/automobile-8078415_640.webp": {
+    "width": 640,
+    "height": 413,
+    "color": "#4a5d5e"
+  },
+  "/images/projects/bicyclists-7316854_640.webp": {
+    "width": 427,
+    "height": 640,
+    "color": "#9c9d9c"
+  },
+  "/images/projects/BTSCRP-BTS-42.webp": {
+    "width": 1022,
+    "height": 690,
+    "color": "#a1927b"
+  },
+  "/images/projects/car-7614510_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#252927"
+  },
+  "/images/projects/Cost Effective Roundabouts- Evaluate Options for Reducing Roundabout Footprints and Construction Costs.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#7c7464"
+  },
+  "/images/projects/crash-1308575_640.webp": {
+    "width": 640,
+    "height": 425,
+    "color": "#7d7772"
+  },
+  "/images/projects/Developing Fatigue Management Decision Support System for the U.S. Rail Industry.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#122438"
+  },
+  "/images/projects/drive-through-5036312_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#8f7866"
+  },
+  "/images/projects/Evaluate Emerging Transportation Technologies and Advancements in Engineering and Roadway Safety Efforts Impact on Crashes.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#4e515b"
+  },
+  "/images/projects/Examining the Pre-Crash Circumstances Leading to Pedestrian Fatalities.webp": {
+    "width": 1600,
+    "height": 1600,
+    "color": "#454c50"
+  },
+  "/images/projects/highway-3392100_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#64796d"
+  },
+  "/images/projects/highway-7060427_640.webp": {
+    "width": 640,
+    "height": 409,
+    "color": "#978787"
+  },
+  "/images/projects/intersection-2683894_640.webp": {
+    "width": 640,
+    "height": 480,
+    "color": "#73786b"
+  },
+  "/images/projects/nchrp5605.webp": {
+    "width": 1049,
+    "height": 659,
+    "color": "#515151"
+  },
+  "/images/projects/Optimize Tradeoffs between Centerline Buffers, Lane Width, and Shoulders for Rural Undivided HighwaysOptimize Tradeoffs between Centerline Buffers, Lane Width, and Shoulders for Rural Undivided Highways.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#8c856b"
+  },
+  "/images/projects/pedestrian-417047_640.webp": {
+    "width": 427,
+    "height": 640,
+    "color": "#7d7a7f"
+  },
+  "/images/projects/pedestrian-lights-49704_640.webp": {
+    "width": 480,
+    "height": 640,
+    "color": "#092624"
+  },
+  "/images/projects/Perform Assessment of TxDOT Safety Scoring Tools to Determine Effectiveness and Calibration.webp": {
+    "width": 1536,
+    "height": 1024,
+    "color": "#897a5e"
+  },
+  "/images/projects/pexels-alican-helik-362148343-15295150.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#4b757c"
+  },
+  "/images/projects/pexels-andrey-karpov-3835451-7821835.webp": {
+    "width": 640,
+    "height": 425,
+    "color": "#7a767d"
+  },
+  "/images/projects/pexels-bertellifotografia-18999317.webp": {
+    "width": 640,
+    "height": 853,
+    "color": "#9a8f86"
+  },
+  "/images/projects/pexels-breaks-10594292.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#7f816d"
+  },
+  "/images/projects/pexels-carlos-copete-114407612-10438754.webp": {
+    "width": 640,
+    "height": 897,
+    "color": "#908686"
+  },
+  "/images/projects/pexels-catalina-carvajal-arango-616576304-17332439.webp": {
+    "width": 640,
+    "height": 442,
+    "color": "#8f9690"
+  },
+  "/images/projects/pexels-chaiya-saleethong-497043682-16033915.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#746c58"
+  },
+  "/images/projects/pexels-cottonbro-6153354.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#b0a8a4"
+  },
+  "/images/projects/pexels-crp-films-2071264-11089197.webp": {
+    "width": 640,
+    "height": 360,
+    "color": "#706e69"
+  },
+  "/images/projects/pexels-darshan394-1044329.webp": {
+    "width": 639,
+    "height": 359,
+    "color": "#555d5b"
+  },
+  "/images/projects/pexels-diana-nguyen-2046174056-29531042.webp": {
+    "width": 640,
+    "height": 960,
+    "color": "#8e8d8e"
+  },
+  "/images/projects/pexels-didsss-5556550.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#57626f"
+  },
+  "/images/projects/pexels-dominika-kwiatkowska-1796968-3368844.webp": {
+    "width": 640,
+    "height": 480,
+    "color": "#69774b"
+  },
+  "/images/projects/pexels-george-desipris-753619.webp": {
+    "width": 640,
+    "height": 360,
+    "color": "#727475"
+  },
+  "/images/projects/pexels-gustavo-fring-4148829.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#b5a08c"
+  },
+  "/images/projects/pexels-hardeep-29517842.webp": {
+    "width": 640,
+    "height": 853,
+    "color": "#2e5f79"
+  },
+  "/images/projects/pexels-harrisonhaines-3122735.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#4f4f4f"
+  },
+  "/images/projects/pexels-introspectivedsgn-4257573.webp": {
+    "width": 640,
+    "height": 960,
+    "color": "#6e6a6b"
+  },
+  "/images/projects/pexels-introspectivedsgn-6390214.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#9fa29a"
+  },
+  "/images/projects/pexels-jill-burrow-8953363.webp": {
+    "width": 640,
+    "height": 853,
+    "color": "#807e81"
+  },
+  "/images/projects/pexels-jonathanborba-19431209.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#838066"
+  },
+  "/images/projects/pexels-kampus-7476897.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#737376"
+  },
+  "/images/projects/pexels-kelly-1179532-2833683.webp": {
+    "width": 640,
+    "height": 371,
+    "color": "#64626a"
+  },
+  "/images/projects/pexels-kindelmedia-9716374.webp": {
+    "width": 640,
+    "height": 480,
+    "color": "#707b7f"
+  },
+  "/images/projects/pexels-lotaguuue-1095138305-29543723.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#706550"
+  },
+  "/images/projects/pexels-lukas-rychvalsky-1600909.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#374d4c"
+  },
+  "/images/projects/pexels-maxavans-5075777.webp": {
+    "width": 640,
+    "height": 800,
+    "color": "#876a49"
+  },
+  "/images/projects/pexels-meruyert-gonullu-7314593.webp": {
+    "width": 640,
+    "height": 598,
+    "color": "#5b614d"
+  },
+  "/images/projects/pexels-norma-mortenson-4391222.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#91827f"
+  },
+  "/images/projects/pexels-owen-outdoors-409204690-29509685.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#d4dae0"
+  },
+  "/images/projects/pexels-pixabay-210092.webp": {
+    "width": 640,
+    "height": 368,
+    "color": "#827d6f"
+  },
+  "/images/projects/pexels-rdne-6414907.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#978071"
+  },
+  "/images/projects/pexels-ricardousher71-12216961.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#9fa1a0"
+  },
+  "/images/projects/pexels-shantumsingh-29548259.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#7e868d"
+  },
+  "/images/projects/pexels-song-kaiyue-1051966-2029478.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#82665c"
+  },
+  "/images/projects/pexels-tara-winstead-8386440.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#0f406c"
+  },
+  "/images/projects/pexels-tkirkgoz-13289120.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#646257"
+  },
+  "/images/projects/pexels-tomfisk-2892011.webp": {
+    "width": 639,
+    "height": 426,
+    "color": "#7e7b6d"
+  },
+  "/images/projects/pexels-vincentphotography-17034001.webp": {
+    "width": 640,
+    "height": 360,
+    "color": "#7e7162"
+  },
+  "/images/projects/pexels-vividcafe-681335.webp": {
+    "width": 640,
+    "height": 360,
+    "color": "#535551"
+  },
+  "/images/projects/pexels-willianjusten-29175971.webp": {
+    "width": 640,
+    "height": 800,
+    "color": "#7a9699"
+  },
+  "/images/projects/pexels-yury-kim-181374-585418.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#677680"
+  },
+  "/images/projects/pexels-zaki-zakria-743790498-18867028.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#4c4e4f"
+  },
+  "/images/projects/Refining the Understanding of Parking Space Requirements and Its Impact on Vehicle Miles Traveled.webp": {
+    "width": 800,
+    "height": 538,
+    "color": "#727572"
+  },
+  "/images/projects/road-166543_640.webp": {
+    "width": 640,
+    "height": 503,
+    "color": "#96886b"
+  },
+  "/images/projects/road-238458_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#9f9996"
+  },
+  "/images/projects/road-2952040_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#5d4219"
+  },
+  "/images/projects/road-3188793_640.webp": {
+    "width": 640,
+    "height": 425,
+    "color": "#7c6e51"
+  },
+  "/images/projects/road-3240759_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#898e88"
+  },
+  "/images/projects/road-4835215_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#5a6c46"
+  },
+  "/images/projects/road-5704083_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#524f4c"
+  },
+  "/images/projects/road-5902758_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#767162"
+  },
+  "/images/projects/road-5903402_640.webp": {
+    "width": 640,
+    "height": 412,
+    "color": "#8796b0"
+  },
+  "/images/projects/road-7106236_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#9f8657"
+  },
+  "/images/projects/Role of emerging transportation technologies and safety initiatives in mitigating crashes in coastal communities.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#666c73"
+  },
+  "/images/projects/safety-cone-3442464_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#929898"
+  },
+  "/images/projects/saketh-tw1CjEGyUUI-unsplash.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#858486"
+  },
+  "/images/projects/Sheaf-Theoretic Identifiability in Technology-Enhanced Multi-Sensor Safety Infrastructure.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#594c5a"
+  },
+  "/images/projects/shopping-street-7924559_640.webp": {
+    "width": 640,
+    "height": 425,
+    "color": "#86848f"
+  },
+  "/images/projects/Social and Community Factors Contributing to Pedestrian Trespass Behaviors (and Motorist Incursions) on Railroad Systems.webp": {
+    "width": 708,
+    "height": 512,
+    "color": "#7b8265"
+  },
+  "/images/projects/startup-3267505_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#9faab4"
+  },
+  "/images/projects/Synthesis on Evaluate Effectiveness of Pedestrian Elements Constructed through Competitive Funding Mechanisms.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#5e6665"
+  },
+  "/images/projects/technology-7111798_640.webp": {
+    "width": 640,
+    "height": 350,
+    "color": "#caccc6"
+  },
+  "/images/projects/Telematics-Informed Crash Risk Modeling to Support Targeted Traffic Enforcement for CMV Safety.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#999e9b"
+  },
+  "/images/projects/Toolkit for Reducing Substance-Impaired Driving for the Last Leg of the Journey.webp": {
+    "width": 1024,
+    "height": 1024,
+    "color": "#232828"
+  },
+  "/images/projects/traffic-3612474_640.webp": {
+    "width": 640,
+    "height": 456,
+    "color": "#574d33"
+  },
+  "/images/projects/way-7642285_640.webp": {
+    "width": 640,
+    "height": 427,
+    "color": "#7e6655"
+  },
+  "/images/spon.webp": {
+    "width": 1600,
+    "height": 467,
+    "color": "#d9d9dc"
+  },
+  "/images/story/evolution_bia.webp": {
+    "width": 1424,
+    "height": 788,
+    "color": "#f7f7f9"
+  },
+  "/images/story/evolution-qc.webp": {
+    "width": 1600,
+    "height": 787,
+    "color": "#e2e3dd"
+  },
+  "/images/story/jepa-timeline.webp": {
+    "width": 1364,
+    "height": 606,
+    "color": "#f3f4f2"
+  },
+  "/images/story/kan_arch.webp": {
+    "width": 1600,
+    "height": 938,
+    "color": "#f2f3f3"
+  },
+  "/images/story/linear_ssl.webp": {
+    "width": 996,
+    "height": 530,
+    "color": "#f2f4f4"
+  },
+  "/images/story/mcp_org.webp": {
+    "width": 1382,
+    "height": 828,
+    "color": "#f0f0ef"
+  },
+  "/images/story/ml-dsa-pqc.webp": {
+    "width": 1408,
+    "height": 616,
+    "color": "#f2f3f4"
+  },
+  "/images/story/rad-sdg-diff.webp": {
+    "width": 1236,
+    "height": 548,
+    "color": "#f0f3f5"
+  },
+  "/images/story/tax-interpret.webp": {
+    "width": 1140,
+    "height": 696,
+    "color": "#e8e7e7"
+  },
+  "/images/story/tdl_SubTab.webp": {
+    "width": 1388,
+    "height": 642,
+    "color": "#f0f4f3"
+  },
+  "/images/story/tinyml.webp": {
+    "width": 1400,
+    "height": 840,
+    "color": "#f2f4f4"
+  },
+  "/images/story/wf-and-prob-mul.webp": {
+    "width": 1262,
+    "height": 710,
+    "color": "#ebebea"
+  },
+  "/images/team/ahmed_hossain.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#8c8782"
+  },
+  "/images/team/amir.webp": {
+    "width": 900,
+    "height": 1600,
+    "color": "#827669"
+  },
+  "/images/team/anika-new.webp": {
+    "width": 1067,
+    "height": 1600,
+    "color": "#c1bcb0"
+  },
+  "/images/team/arka.webp": {
+    "width": 450,
+    "height": 800,
+    "color": "#9a7269"
+  },
+  "/images/team/darrell_anderson.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#948e85"
+  },
+  "/images/team/david_a._mills.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#8f888a"
+  },
+  "/images/team/default.webp": {
+    "width": 750,
+    "height": 810,
+    "color": "#7a6a65"
+  },
+  "/images/team/dr._md._nasim_khan.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#989595"
+  },
+  "/images/team/dr._subasish_das.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#84847e"
+  },
+  "/images/team/gaurab-new.webp": {
+    "width": 533,
+    "height": 800,
+    "color": "#a09c96"
+  },
+  "/images/team/gian_Antariksa.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#3e3d43"
+  },
+  "/images/team/iman.webp": {
+    "width": 1085,
+    "height": 1198,
+    "color": "#8b7b5a"
+  },
+  "/images/team/irfan.webp": {
+    "width": 900,
+    "height": 1600,
+    "color": "#96836d"
+  },
+  "/images/team/jett_tipsword.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#8c8a86"
+  },
+  "/images/team/jinli_liu.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#98928a"
+  },
+  "/images/team/laboni-new.webp": {
+    "width": 1067,
+    "height": 1600,
+    "color": "#9a97a3"
+  },
+  "/images/team/mahmuda_sultana_mimi.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#89827c"
+  },
+  "/images/team/md_monzurul_islam.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#c5c2a7"
+  },
+  "/images/team/michael_j_starewich.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#a4a097"
+  },
+  "/images/team/monire_jafari.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#9a847c"
+  },
+  "/images/team/nixon.webp": {
+    "width": 1073,
+    "height": 1600,
+    "color": "#ba9886"
+  },
+  "/images/team/radha.webp": {
+    "width": 1067,
+    "height": 1600,
+    "color": "#dbd6c4"
+  },
+  "/images/team/rahman.webp": {
+    "width": 1254,
+    "height": 1600,
+    "color": "#637780"
+  },
+  "/images/team/samia.webp": {
+    "width": 1325,
+    "height": 1600,
+    "color": "#726d5d"
+  },
+  "/images/team/sawgat.webp": {
+    "width": 900,
+    "height": 1600,
+    "color": "#867770"
+  },
+  "/images/team/sazzad_bin_bashar_polock.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#8e8773"
+  },
+  "/images/team/shamyo.webp": {
+    "width": 450,
+    "height": 800,
+    "color": "#85736c"
+  },
+  "/images/team/sharif.webp": {
+    "width": 900,
+    "height": 1600,
+    "color": "#9f7565"
+  },
+  "/images/team/shriyank_somvanshi.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#a6a29c"
+  },
+  "/images/team/suman.webp": {
+    "width": 951,
+    "height": 1600,
+    "color": "#795549"
+  },
+  "/images/team/swastika_barua.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#938f8f"
+  },
+  "/images/team/syed_aaqib_javed.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#a4a19e"
+  },
+  "/images/team/tausif.webp": {
+    "width": 300,
+    "height": 450,
+    "color": "#a59c9a"
+  },
+  "/images/theses/javed_theses.webp": {
+    "width": 1600,
+    "height": 894,
+    "color": "#efedde"
+  },
+  "/images/theses/liu_theses.webp": {
+    "width": 1600,
+    "height": 1086,
+    "color": "#d1d2cd"
+  },
+  "/images/theses/mimi_theses.webp": {
+    "width": 1600,
+    "height": 904,
+    "color": "#f2ece4"
+  },
+  "/images/theses/rohit_theses.webp": {
+    "width": 1600,
+    "height": 898,
+    "color": "#f5f1e7"
+  },
+  "/images/theses/swastika_theses.webp": {
+    "width": 1600,
+    "height": 896,
+    "color": "#ece6d7"
+  },
+  "/images/team/portraits/subasish-das.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#675d42"
+  },
+  "/images/team/portraits/amir.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#766c57"
+  },
+  "/images/team/portraits/sawgat.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#746b5d"
+  },
+  "/images/team/portraits/nixon.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#8f8868"
+  },
+  "/images/team/portraits/iman.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#9a8e6f"
+  },
+  "/images/team/portraits/tausif.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#98917f"
+  },
+  "/images/team/portraits/arka.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#8f6455"
+  },
+  "/images/team/portraits/sharif.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#9a6a4a"
+  },
+  "/images/team/portraits/anika.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#a09882"
+  },
+  "/images/team/portraits/laboni.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#797979"
+  },
+  "/images/team/portraits/rahman.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#617670"
+  },
+  "/images/team/portraits/samia.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#5e5a44"
+  },
+  "/images/team/portraits/gaurab.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#857d62"
+  },
+  "/images/team/portraits/irfan.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#8f856c"
+  },
+  "/images/team/portraits/radha.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#aea686"
+  },
+  "/images/team/portraits/suman.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#68534a"
+  }
+}
