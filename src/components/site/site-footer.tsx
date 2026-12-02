@@ -238,7 +238,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        {/* /credits carries the attribution the CC BY 3.0 models in the home scene require (public/models/LICENSE.md). */}
+        {/* /credits says how the site's images were made and lists the type and icons, with their licenses. */}
         <p className="meta w-full text-ink-3">
           Designed and built by{" "}
           <TextLink href="https://gaurabchhetri.com.np" className="whitespace-nowrap">
@@ -248,7 +248,7 @@ export function SiteFooter() {
             ·
           </span>
           <TextLink href="/credits" className="whitespace-nowrap">
-            3D credits
+            Credits
           </TextLink>
         </p>
       </div>

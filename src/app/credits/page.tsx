@@ -11,32 +11,12 @@ import { breadcrumbList } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Credits",
-  description: "Who built the AIT Lab website, and the 3D models, typefaces and icons it uses, with their licenses.",
+  description: "Who built the AIT Lab website, how its images were made, and the typefaces and icons it uses, with their licenses.",
   path: "/credits",
 });
 
-const CC_BY = "https://creativecommons.org/licenses/by/3.0/";
 const CC0 = "https://creativecommons.org/publicdomain/zero/1.0/";
 const OFL = "https://openfontlicense.org/";
-
-/** Models in the home page scene. Source of truth: public/models/LICENSE.md. */
-const models: { title: string; author: string; href: string; license: "CC BY 3.0" | "CC0" }[] = [
-  { title: "Mitsubishi L200", author: "Muhammad Reyhan", href: "https://poly.pizza/m/4qjS9tFhsJg", license: "CC BY 3.0" },
-  { title: "Cargo Truck", author: "J-Toastie", href: "https://poly.pizza/m/Fy3WI3uXNQ", license: "CC BY 3.0" },
-  { title: "Car", author: "Quaternius", href: "https://poly.pizza/m/Cz6yDaUcM9", license: "CC0" },
-  { title: "Car", author: "Quaternius", href: "https://poly.pizza/m/unqqkULtRU", license: "CC0" },
-  { title: "SUV", author: "Quaternius", href: "https://poly.pizza/m/xsMtZhBkxL", license: "CC0" },
-  { title: "Police Car", author: "Quaternius", href: "https://poly.pizza/m/BwwnUrWGmV", license: "CC0" },
-  { title: "Streetlight", author: "Quaternius", href: "https://poly.pizza/m/Wp6Eh4r9VX", license: "CC0" },
-  { title: "Streetlight", author: "Quaternius", href: "https://poly.pizza/m/Bq1Qj4DAre", license: "CC0" },
-  { title: "Twisted Tree", author: "Quaternius", href: "https://poly.pizza/m/GVTsMmuzv7", license: "CC0" },
-  { title: "Tree", author: "Quaternius", href: "https://poly.pizza/m/qZtx0AHhcy", license: "CC0" },
-  { title: "Pine", author: "Quaternius", href: "https://poly.pizza/m/igSu0cPoBz", license: "CC0" },
-  { title: "Pine", author: "Quaternius", href: "https://poly.pizza/m/Zt62gceKXZ", license: "CC0" },
-  { title: "Bush", author: "Quaternius", href: "https://poly.pizza/m/ooG6CkLyE8", license: "CC0" },
-  { title: "Rock Large", author: "Quaternius", href: "https://poly.pizza/m/54jZKTAt5p", license: "CC0" },
-  { title: "Rock Medium", author: "Quaternius", href: "https://poly.pizza/m/s1OJ3bBzqc", license: "CC0" },
-];
 
 const assets: { name: string; by: string; href: string; license: string; licenseHref: string }[] = [
   { name: "Barlow Condensed", by: "Jeremy Tribby", href: "https://fonts.google.com/specimen/Barlow+Condensed", license: "SIL OFL 1.1", licenseHref: OFL },
@@ -79,29 +59,20 @@ export default function CreditsPage() {
         </ul>
       </Block>
 
-      <Block id="models" title="3D models" tone="surface">
-        <p className="max-w-[65ch] text-body text-ink-2">
-          The vehicles, streetlights, trees and rocks on the home page come from{" "}
-          <TextLink href="https://poly.pizza">Poly Pizza</TextLink>. They were resized, recolored for Central Texas and compressed;
-          nothing else was changed. The road, signs, terrain and buildings are drawn in code, and the Interstate shield
-          follows the public-domain federal design.
-        </p>
-        <ul className="mt-8 border-t-2 border-line-strong">
-          {models.map((m) => (
-            <li
-              key={m.href}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-b border-line py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_7rem]"
-            >
-              <span className="min-w-0 font-semibold text-ink">
-                <TextLink href={m.href}>{m.title}</TextLink>
-              </span>
-              <span className="meta col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">by {m.author}</span>
-              <span className="meta row-span-2 text-right sm:row-span-1">
-                <TextLink href={m.license === "CC0" ? CC0 : CC_BY}>{m.license}</TextLink>
-              </span>
-            </li>
-          ))}
-        </ul>
+      <Block id="images" title="Images" tone="surface">
+        <div className="max-w-[65ch] space-y-4 text-body text-ink-2">
+          <p>
+            The home page scenes are drawn in code with WebGL. The aerial intersection and the highway interchange behind
+            them are images generated with OpenAI&rsquo;s image model for this site, and the interchange&rsquo;s depth was
+            estimated with <TextLink href="https://github.com/DepthAnything/Depth-Anything-V2">Depth Anything V2</TextLink>.
+            The point-cloud interchange, the traffic camera and the research thrust figures are built from geometry in code.
+          </p>
+          <p>
+            Team portraits are photos of each member. Their backgrounds were adjusted with generative AI so they share one
+            look; faces, clothing and features are the members&rsquo; own.
+          </p>
+          <p>Covers of the books in development are our own typographic designs until the publishers release theirs.</p>
+        </div>
       </Block>
 
       <Block id="type" title="Type and icons">

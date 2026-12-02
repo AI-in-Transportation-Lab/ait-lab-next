@@ -21,7 +21,7 @@ const RISE = `
  *
  * The hero is a little taller than the screen. As it scrolls away the last sweep runs out to the far
  * depths, the halftone drops out, and only the contour lines remain, thinning into the page before the
- * next section. Depth readouts are estimates from the image's own depth map (the image is generated).
+ * next section. Depth readouts are estimates from the image's own depth map (the image is generated; see /credits).
  */
 export function SurveyHero() {
   return (

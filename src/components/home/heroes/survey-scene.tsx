@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
  *   n = 0.06 + 0.94 * (1 - e),  e = ln(ft / DMIN) / ln(DMAX / DMIN),  sky n = 0.
  * The depth is 12-bit, packed into the red (high) and green (low) bytes of a lossless WebP, so the
  * contour lines run smooth instead of stepping. Feet come from fitting the model's relative disparity to the road surface, for a camera 10 ft up with a
- * 60 degree field of view. They are estimates for a generated image, and the hero says so.
+ * 60 degree field of view. They are estimates for a generated image (the credits page says how it was made).
  */
 const PHOTO = "/images/hero/survey-photo.webp";
 const PHOTO_SM = "/images/hero/survey-photo-sm.webp";

@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
       to("/index.html", "/"),
 
       // Team portraits re-cropped so every face sits on the same line; the old names point at the new files.
-      to("/images/team/portraits/:name(tausif|sawgat|sharif|nixon).webp", "/images/team/portraits/:name-v2.webp"),
+      to("/images/team/portraits/:name(tausif|sawgat|sharif|nixon|gaurab).webp", "/images/team/portraits/:name-v2.webp"),
 
       // Old logos and favicons.
       to("/images/ait_blue_logo.png", "/brand/logo-full.svg"),
