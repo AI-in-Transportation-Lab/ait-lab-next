@@ -1094,11 +1094,6 @@
     "height": 1200,
     "color": "#5e5a44"
   },
-  "/images/team/portraits/gaurab-v2.webp": {
-    "width": 800,
-    "height": 1200,
-    "color": "#857d62"
-  },
   "/images/team/portraits/irfan.webp": {
     "width": 800,
     "height": 1200,
@@ -1113,5 +1108,15 @@
     "width": 800,
     "height": 1200,
     "color": "#68534a"
+  },
+  "/images/team/portraits/susmita.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#383838"
+  },
+  "/images/team/portraits/gaurab.webp": {
+    "width": 800,
+    "height": 1200,
+    "color": "#857d62"
   }
 }
