@@ -137,6 +137,9 @@ export default function TeamPage() {
             <span className="meta">{memberCount}</span>
           </div>
           <Groups groups={team} size="md" priorityFirst />
+          <p className="meta mt-10 max-w-[60ch]">
+            The backgrounds of these portraits were adjusted with generative AI so they share one look.
+          </p>
         </Container>
       </Section>
 

@@ -49,6 +49,9 @@ const nextConfig: NextConfig = {
       ].flatMap(([from, dest]) => [to(from, dest), to(`${from}/`, dest), to(`${from}/index.html`, dest)]),
       to("/index.html", "/"),
 
+      // Team portraits re-cropped so every face sits on the same line; the old names point at the new files.
+      to("/images/team/portraits/:name(tausif|sawgat|sharif|nixon).webp", "/images/team/portraits/:name-v2.webp"),
+
       // Old logos and favicons.
       to("/images/ait_blue_logo.png", "/brand/logo-full.svg"),
       to("/images/New_WHBG_AIT_Logo.png", "/brand/logo-full.svg"),
