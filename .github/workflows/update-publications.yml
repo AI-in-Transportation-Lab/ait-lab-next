@@ -15,7 +15,7 @@ on:
   # TEMPORARY: test the job on this branch before it reaches main. Remove before merging.
   push:
     branches: [test/openalex-publications]
-    paths: [.github/workflows/update-publications.yml]
+    paths: [.github/workflows/update-publications.yml, src/data/publications.json]
 
 permissions:
   contents: write
