@@ -26,10 +26,8 @@ export function PublicationsPerYearChart({ data, highlightYear }: PublicationsPe
   const baseline = PAD.top + innerH;
   // Label every year when there is room, otherwise every second or fifth.
   const every = rows.length <= 12 ? 1 : rows.length <= 22 ? 2 : 5;
-  // "509 publications from 2012 to 2026, shown by year. 2026 is highlighted." (the total, not a yearly rate)
-  const caption = `${total} publications from ${first} to ${last}, shown by year.${
-    highlightYear ? ` ${highlightYear} is highlighted.` : ""
-  }`;
+  // "509 publications from 2012 to 2026." The total, not a yearly rate; the bars and the yellow year speak for themselves.
+  const caption = `${total} publications from ${first} to ${last}.`;
 
   return (
     <figure className="m-0">
