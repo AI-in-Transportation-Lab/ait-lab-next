@@ -69,6 +69,12 @@ function numberAliases(): Map<string, string> {
   return out;
 }
 
+/** A project number ("0-7189", "NCHRP 17-113") or slug from the tool data, to the project's slug. */
+function linkByKey(key: string, aliases: Map<string, string>): string | null {
+  const k = slugify(key);
+  return aliases.get(k) ?? getProjects().find((p) => p.slug === k)?.slug ?? null;
+}
+
 function linkProject(title: string, projectField: string, aliases: Map<string, string>): string | null {
   const text = `-${slugify(`${title} ${projectField}`)}-`;
   const hits = new Set<string>();
@@ -111,7 +117,10 @@ function build(): Tool[] {
       areaTags: "areas" in r && Array.isArray(r.areas) ? r.areas.map(clean).filter(Boolean) : [],
       dateLabel: r.date,
       projectLabel: clean(r.project) || null,
-      projectSlug: linkProject(r.title, r.project, aliases),
+      // An explicit "linkedProject" (a project number or slug) wins over matching by name.
+      projectSlug:
+        ("linkedProject" in r && r.linkedProject ? linkByKey(String(r.linkedProject), aliases) : null) ??
+        linkProject(r.title, r.project, aliases),
     };
   });
 }

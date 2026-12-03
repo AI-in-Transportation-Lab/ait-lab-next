@@ -64,13 +64,40 @@ export interface Project {
   /** Public path of the optimized image, if the data has one. */
   image?: string;
   imageSize?: { width: number; height: number };
-  /** Always false. The data does not say which images are generated. */
+  /** True when the image was made with generative AI (the page marks it). */
   imageIsGenerated: boolean;
+  /** Who took the photo and where it is published, shown under the image. */
+  imageCredit?: { by?: string; site: string; url: string };
+  /** Plain description of the image for screen readers. Empty when the image is decorative. */
+  imageAlt?: string;
+  /** Plain-language summary in paragraphs, written from the sponsor's project statement and the reports. */
+  summary: string[];
+  /** The project's stated objectives or tasks. */
+  objectives: string[];
+  /** The sponsor's official record of the project (TRB, TxDOT, NSF, ...). */
+  projectPage?: { label: string; url: string };
+  /** Reports and other documents the project produced. */
+  reports: { label: string; url: string; year?: number }[];
+  /** DOIs of papers that came out of the project, matched to the publication list on the page. */
+  paperDois: string[];
   /** Problems found in the source record that the loader did not change. */
   warnings: string[];
 }
 
-type RawProject = (typeof raw)[number] & { links?: { label: string; url: string }[]; link?: string };
+type RawProject = (typeof raw)[number] & {
+  links?: { label: string; url: string }[];
+  link?: string;
+  /** Fixed URL slug, so a corrected title or number keeps the page's address. */
+  slug?: string;
+  summary?: string[];
+  objectives?: string[];
+  projectPage?: { label: string; url: string };
+  reports?: { label: string; url: string; year?: number }[];
+  papers?: string[];
+  imageAi?: boolean;
+  imageCredit?: { by?: string; site: string; url: string };
+  imageAlt?: string;
+};
 
 /* ---------- sponsors ---------- */
 
@@ -185,6 +212,7 @@ function build(): Project[] {
     if (k) numberCounts.set(k, (numberCounts.get(k) ?? 0) + 1);
   }
   const baseSlugs = rows.map((r) => {
+    if (r.slug) return r.slug;
     const num = slugify(clean(r.number));
     if (num && numberCounts.get(num) === 1) return num;
     const t = slugify(clean(r.title), 7);
@@ -238,7 +266,14 @@ function build(): Project[] {
       links,
       image,
       imageSize: im && "width" in im && im.width ? { width: im.width, height: im.height! } : undefined,
-      imageIsGenerated: false,
+      imageIsGenerated: Boolean(r.imageAi),
+      imageCredit: r.imageCredit,
+      imageAlt: r.imageAlt,
+      summary: (r.summary ?? []).map(clean).filter(Boolean),
+      objectives: (r.objectives ?? []).map(clean).filter(Boolean),
+      projectPage: r.projectPage,
+      reports: r.reports ?? [],
+      paperDois: (r.papers ?? []).map((d) => d.toLowerCase()),
       warnings,
     };
   });
