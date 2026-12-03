@@ -5,6 +5,21 @@ import { clean, contentPath, img, parseLongDate, slugify, uniqueSlugs } from "./
 
 export type NewsCategory = "funding" | "award" | "publication" | "event" | "other";
 
+/** What the item is, from its title: a paper, new funding, a student achievement or a lab milestone. */
+export type NewsKind = "paper" | "funding" | "student" | "lab";
+
+/** The description split into a heading and the details under it, so the list can show a clear hierarchy. */
+export interface NewsParts {
+  /** Paper title, project title, or the achievement sentence without the closing "Congrats". */
+  heading: string;
+  /** Papers: the journal or conference ("Transport Policy"), or "arXiv" for a preprint. */
+  venue?: string;
+  /** Papers: the author list as written. */
+  authors?: string;
+  /** Funding and some milestones: labelled details such as Sponsor, PI and Budget, in source order. */
+  facts: { label: string; value: string }[];
+}
+
 export interface NewsGalleryImage {
   src: string;
   width?: number;
@@ -30,6 +45,8 @@ export interface NewsItem {
    * Undefined for "Student Achievement" and "Lab Achievement", which mix awards, defenses and talks.
    */
   category?: NewsCategory;
+  kind: NewsKind;
+  parts: NewsParts;
   /** True for items that have a Markdown article at /news/[slug]. */
   hasArticle: boolean;
   /** Article headline (first H1 of the Markdown). Only when hasArticle. */
@@ -52,6 +69,48 @@ const CATEGORY_BY_TITLE: Record<string, NewsCategory> = {
 // The old /news/[slug] page hardcoded these for the TRBAM 2026 article.
 const TRBAM_SLUG = "2026-ait-lab-trbam-representation";
 const TRBAM_GALLERY = Array.from({ length: 9 }, (_, i) => `/images/news/trbam2026/${String(i + 1).padStart(2, "0")}.webp`);
+
+const KIND_BY_TITLE: Record<string, NewsKind> = {
+  "new paper published": "paper",
+  "new funding alert": "funding",
+  "student achievement": "student",
+  "lab achievement": "lab",
+};
+
+const FACT_LABELS: Record<string, string> = {
+  sponsor: "Sponsor",
+  pi: "PI",
+  "co-pi": "Co-PI",
+  team: "Team",
+  "txst budget": "TXST budget",
+  budget: "Budget",
+  authors: "Authors",
+};
+
+const FACT_SPLIT = /\.\s+(?=(?:Sponsor|PI|Co-PI|Team|TXST Budget|Budget|Authors):\s)/;
+
+/**
+ * Splits a description written in the news format (see src/data/news.json):
+ * papers "Title accepted at Venue - Authors", funding "Title. Sponsor: ... PI: ... TXST Budget: $...",
+ * achievements "Sentence. Congrats!". Anything that does not fit keeps the whole text as the heading.
+ */
+export function parseNews(kind: NewsKind, description: string): NewsParts {
+  const text = description.replace(/\s*Congrats[^!]*!\s*$/, "").trim();
+  if (kind === "paper") {
+    const dash = text.lastIndexOf(" - ");
+    const head = dash > 0 ? text.slice(0, dash) : text;
+    const authors = dash > 0 ? text.slice(dash + 3).trim() : undefined;
+    const m = /^(.*) (?:accepted at|published in|posted on) (.+)$/.exec(head);
+    return m ? { heading: m[1].trim(), venue: m[2].trim(), authors, facts: [] } : { heading: head, authors, facts: [] };
+  }
+  const [first, ...rest] = text.split(FACT_SPLIT);
+  const facts = rest.map((chunk) => {
+    const i = chunk.indexOf(":");
+    const key = chunk.slice(0, i).trim().toLowerCase();
+    return { label: FACT_LABELS[key] ?? chunk.slice(0, i).trim(), value: chunk.slice(i + 1).trim().replace(/\.$/, "") };
+  });
+  return { heading: rest.length ? first.trim().replace(/\.$/, "") : first.trim(), facts };
+}
 
 function readArticle(slug: string): string | undefined {
   const file = contentPath("news", `${slug}.md`);
@@ -83,6 +142,8 @@ function build(): NewsItem[] {
       year: Number(date.slice(0, 4)),
       link: clean(r.link) || undefined,
       category: CATEGORY_BY_TITLE[clean(r.title).toLowerCase()],
+      kind: KIND_BY_TITLE[clean(r.title).toLowerCase()] ?? "lab",
+      parts: parseNews(KIND_BY_TITLE[clean(r.title).toLowerCase()] ?? "lab", clean(r.description)),
       hasArticle: markdown !== undefined,
       headline: h1 ? clean(h1[1]) : undefined,
       markdown,

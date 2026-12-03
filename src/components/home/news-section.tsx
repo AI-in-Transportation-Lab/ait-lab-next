@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
+import { KIND } from "@/components/news/timeline-view";
 import { getNews, getNewsArticles, type NewsItem } from "@/lib/data/news";
 
 /** First paragraph of the article, plain text, cut at a word boundary. */
@@ -89,8 +90,8 @@ export function NewsSection() {
                   <time dateTime={n.date} className="meta">
                     {n.dateLabel}
                   </time>
-                  <span className="meta hidden lg:block">{n.title}</span>
-                  <span className="clamp-fit-3 min-w-0 text-body text-ink sm:col-start-2 lg:col-start-3">{n.description}</span>
+                  <span className="hidden text-small text-ink-3 lg:block">{KIND[n.kind].label}</span>
+                  <span className="clamp-fit-3 min-w-0 text-body font-medium text-ink sm:col-start-2 lg:col-start-3">{n.parts.heading}</span>
                   {n.link ? (
                     <ArrowUpRight size={20} weight="bold" aria-hidden="true" className="hidden text-ink-3 transition-colors duration-150 ease-road group-hover/item:text-paint-ink lg:block" />
                   ) : null}

@@ -33,6 +33,8 @@ export default function NewsPage() {
     link: n.link,
     hasArticle: n.hasArticle,
     category: n.category,
+    kind: n.kind,
+    parts: n.parts,
   }));
 
   return (
