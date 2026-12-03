@@ -1,5 +1,6 @@
 ---
 title: "Model Context Protocols in Adaptive Transport Systems: A Survey"
+short_title: "MCP in transport"
 authors:
   - name: "Gaurab Chhetri"
     profile: "https://scholar.google.com/citations?user=NRzdAVEAAAAJ&hl=en"
@@ -27,6 +28,7 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2025
+publication_date: "2025-08-26"
 category: "arXiv preprint"
 abstract: "The rapid expansion of interconnected devices, autonomous systems, and AI applications has created severe fragmentation in adaptive transport systems, where diverse protocols and context sources remain isolated. This survey provides the first systematic investigation of the Model Context Protocol (MCP) as a unifying paradigm, highlighting its ability to bridge protocol-level adaptation with context-aware decision making. Analyzing established literature, we show that existing efforts have implicitly converged toward MCP-like architectures, signaling a natural evolution from fragmented solutions to standardized integration frameworks. We propose a five-category taxonomy covering adaptive mechanisms, context-aware frameworks, unification models, integration strategies, and MCP-enabled architectures. Our findings reveal three key insights: traditional transport protocols have reached the limits of isolated adaptation, MCP's client-server and JSON-RPC structure enables semantic interoperability, and AI-driven transport demands integration paradigms uniquely suited to MCP. Finally, we present a research roadmap positioning MCP as a foundation for next-generation adaptive, context-aware, and intelligent transport infrastructures."
 keywords:
@@ -41,14 +43,83 @@ keywords:
    "autonomous systems",
    "Internet of Things"
   ]
-description: "Comprehensive survey of MCP exploring their theoretical foundations, evolution, applications, and future potential in AI-enabled adaptive systems."
-featured_image: "/images/story/mcp_org.webp"
+description: "Our survey of the Model Context Protocol as a shared context and capability layer for adaptive transport and other autonomous systems."
+tldr: "MCP could give every layer of an adaptive transport system the same context, if evaluation shows it is worth the overhead."
+featured_image: "/images/story/mcp-taxonomy.webp"
+featured_image_alt: "Timeline from 1999 to 2025 of milestones in adaptive transport, from SPIN, FAST TCP and SOCAM through QUIC, TCP BBR and MLACC to MCP by Anthropic and ADAPT-OR, each tagged with its taxonomy category."
+stats:
+  - value: 5
+    label: "taxonomy categories"
+  - value: 100
+    label: "references synthesized"
+  - value: 3
+    label: "kinds of fragmentation"
+  - value: 5
+    label: "autonomy-centric evaluation metrics"
+takeaways:
+  - "Fragmentation shows up three ways: protocols such as QUIC, V2X and IoT transports adapt on local signals, telemetry and application state stay siloed, and control policies in different layers make conflicting decisions."
+  - "We treat MCP as a coordination layer that sits on top of TCP, UDP or QUIC rather than replacing them. Its sessions, JSON-RPC 2.0 messages and capability negotiation let agents discover at run time which sensing and actuation tools exist."
+  - "MCP is one integration option next to REST APIs, MQTT or AMQP brokers and domain middleware. Where real-time or certification limits are strict those may still win, so MCP designs should be measured against them."
+timeline:
+  - year: 1999
+    label: "SPIN"
+    note: "Adaptive protocols for information dissemination in wireless sensor networks."
+  - year: 2003
+    label: "FAST TCP"
+    note: "An adaptive protocol mechanism for congestion control."
+  - year: 2004
+    label: "SOCAM"
+    note: "An early context-aware framework."
+  - year: 2006
+    label: "TCP CUBIC"
+    note: "A congestion control algorithm in the adaptive protocol category."
+  - year: 2013
+    label: "QUIC"
+    note: "Lower latency, stream multiplexing and integrated security."
+  - year: 2016
+    label: "TCP BBR"
+    note: "Google's congestion control, another protocol-layer adaptation."
+  - year: 2022
+    label: "MLACC"
+    note: "Machine-learning-aided congestion control."
+  - year: 2024
+    label: "MCP"
+    note: "Anthropic's open protocol connecting AI applications to tools and data through client-server sessions."
+taxonomy:
+  title: "Five places adaptation can live"
+  groups:
+    - name: "Adaptive protocol mechanisms"
+      summary: "Local, reactive behavior inside the transport layer: adjusting send rates, windows and retransmission as links change. These are component-level techniques, used here as examples of protocol-layer adaptation."
+      items: ["Congestion control", "Flow control", "Error recovery", "Bandwidth adaptation", "QoS management", "Multipath TCP", "TCP BBR"]
+    - name: "Context-aware frameworks"
+      summary: "Middleware that acquires, models and reasons over user, network and environmental context. They bridge raw sensing and decisions, and use sampling or selective reporting to keep monitoring overhead down."
+      items: ["Environmental context processing", "Application context recognition", "User behavior adaptation", "SOCAM", "CAMPUS"]
+    - name: "Unification models"
+      summary: "Architectural patterns that join adaptive services and layers into one control loop. They predate MCP and serve as the baselines we compare MCP designs against. Cross-layer optimization gains performance but costs modularity."
+      items: ["Protocol-layer abstraction", "Service integration", "Cross-layer optimization", "Standardization and interoperability", "ADAPT-OR"]
+    - name: "Transport system integration"
+      summary: "Embedding adaptive transport in larger platforms. Constrained IoT devices, edge processing that cuts latency, and elastic cloud-native services each pull the design in a different direction."
+      items: ["Multi-modal transport", "IoT integration", "Edge computing", "Cloud-native protocols", "QUIC in OS ecosystems"]
+    - name: "MCP-enabled architectures"
+      summary: "Designs that run MCP above existing transport, ITS and middleware as a context-exchange and tool-orchestration layer. We treat them as early examples, not as the endpoint every older system was heading toward."
+      items: ["Context representation", "Context exchange", "Contextual decision making", "Capability negotiation", "Tool orchestration"]
+open_problems:
+  - title: "Sessions under mobility"
+    text: "Vehicles crossing roadside units and cell boundaries break persistent MCP sessions. It is open whether to re-bind sessions, shard them at edge nodes or use idempotent reconnection."
+  - title: "Fitting into existing standards"
+    text: "MCP has to work with ITS, IoT and middleware standards without duplicating or undermining what they already do."
+  - title: "Governing schemas and permissions"
+    text: "Safety-critical deployments need rules for schema evolution, security boundaries and capability negotiation. Slow consensus can fragment versions, and strict validation can reject useful signals."
+  - title: "Learning state as context"
+    text: "AI-driven adaptation needs learning state, exploration limits and safety margins exposed as context objects, so convergence and robustness can be compared with non-MCP baselines."
+  - title: "Placement on the edge-cloud continuum"
+    text: "Where to put MCP servers and hosts, and how to route sessions across edge domains while keeping end-to-end consistency, is still unstudied."
 buttons:
-  - text: "ArXiv Preprint"
+  - text: "arXiv preprint"
     url: "https://arxiv.org/abs/2508.19239"
     icon: "globe"
     variant: "default"
-  - text: "Watch Video"
+  - text: "Watch video"
     url: "https://youtu.be/ob1e6kABXz0"
     icon: "play"
     variant: "secondary"
@@ -57,61 +128,69 @@ buttons:
     icon: "github"
     variant: "secondary"
 bibtex: |
-    @misc{chhetri2025modelcontextprotocolsadaptive,
-        title={Model Context Protocols in Adaptive Transport Systems: A Survey}, 
-        author={Gaurab Chhetri and Shriyank Somvanshi and Md Monzurul Islam and Shamyo Brotee and Mahmuda Sultana Mimi and Dipti Koirala and Biplov Pandey and Subasish Das},
-        year={2025},
-        eprint={2508.19239},
-        archivePrefix={arXiv},
-        primaryClass={cs.AI},
-        url={https://arxiv.org/abs/2508.19239}, 
-    }
+  @misc{chhetri2025modelcontextprotocolsadaptive,
+    title = {Model Context Protocols in Adaptive Transport Systems: A Survey},
+    author = {Chhetri, Gaurab and Somvanshi, Shriyank and Islam, Md Monzurul and Brotee, Shamyo and Mimi, Mahmuda Sultana and Koirala, Dipti and Pandey, Biplov and Das, Subasish},
+    year = {2025},
+    eprint = {2508.19239},
+    archivePrefix = {arXiv},
+    primaryClass = {cs.AI},
+    doi = {10.48550/arXiv.2508.19239},
+    url = {https://arxiv.org/abs/2508.19239}
+  }
 ---
 
+Picture an intersection with autonomous vehicles, a traffic signal, pedestrian sensors and an ambulance on the way. Each one adapts on its own. The car's transport stack tunes its send rate, the signal controller reads its own detectors, and the planner on the vehicle never hears that the roadside link just degraded. Every piece works. The whole system still makes decisions that conflict.
 
-![MCP Paper Organization](/images/story/mcp_org.webp)
-_Figure 1: Organization of the MCP paper_
+That is the gap we set out to study. Work on adaptive transport, context-aware computing and integration architectures has run as three separate threads for nearly thirty years. The Model Context Protocol (MCP), released by Anthropic in 2024 to connect AI applications with outside tools and data, has the pieces a shared coordination layer would need: persistent sessions, structured messages and explicit capability negotiation. We asked what happens if you read MCP as a way to put context and adaptation state in one place where every agent can see it.
 
-## What is the problem/motivation
+![Timeline from 1999 to 2025 of milestones in adaptive transport, from SPIN, FAST TCP and SOCAM through QUIC, TCP BBR and MLACC to MCP by Anthropic and ADAPT-OR, each tagged with its taxonomy category.](/images/story/mcp-taxonomy.webp)
+_Figure 1: Milestones in adaptive transport from 1999 to 2025, each tagged with its category in our taxonomy._
 
-* We live in a world where many devices, autonomous systems, Internet of Things (IoT), etc. are connected, moving, sensing, acting. Transport systems (e.g. autonomous vehicles, smart traffic lights, edge/cloud systems) are becoming adaptive and context‐aware. 
+## How MCP works
 
-* But there is **fragmentation**: protocols act in isolation, context data is siloed, adaptation/decision logic is spread across layers or domains. These cause inefficiency, safety risks, duplicated effort, mismatches in behavior. 
+MCP is a client-server protocol. A host process, such as a chat app, an IDE or an AI agent, runs MCP clients. Each client holds a one-to-one session with an MCP server, and servers expose three kinds of things: tools, resources and prompts. The host enforces privacy controls and capability boundaries for every client it runs.
 
-* There has been recent work in adaptive transport, context‐aware computing, multi‐agent systems, etc., but there’s no unified framework or standardized protocol to tie together context, tools, and adaptive behavior across heterogeneous systems. 
+![MCP workflow: a user prompt goes to an MCP host, whose client talks to an MCP server through a transfer layer of request, response and notification; the server exposes tools, resources and prompts backed by web services, databases and local files](/images/story/mcp-architecture.webp)
+_Figure 2: The MCP architecture and workflow. Hosts run clients, clients hold 1:1 sessions with servers, and servers reach data sources through tools, resources and prompts._
 
-## What the paper proposes/covers
+Messages are JSON-RPC 2.0, in four types: requests, results, errors and notifications. Our paper gives a transport example of each. An in-vehicle client asks a routes tool for a plan with a 600-second travel limit and a link to avoid. The tool returns a 540-second route tagged with the version of the network topology it used. A second request gets a 403 error because route changes are disabled in a school zone. A network telemetry tool then pushes a notification that the link between two roadside units has degraded and latency will rise by about 30 ms.
 
-* The authors survey existing literature and architectures in the intersection of adaptive transport protocols, context‐aware systems, and unification/integration models. They introduce a taxonomy with **five categories**:
+Two transports are defined: stdio for embedded settings and Streamable HTTP for distributed, event-driven ones. Sessions start with a capability exchange, and servers can add or revoke tools mid-session. For an autonomous agent this is dynamic action-space discovery. The agent learns at run time what it can sense and do, and its policy space changes as tools appear and disappear. Authentication uses role-based access control and OAuth 2.1, which helps in managed deployments but leans on identity infrastructure that lightweight or decentralized systems may not have.
 
-  1. Adaptive Protocol Mechanisms (things like congestion control, flow control, error recovery, etc.) 
-  2. Context‐Aware Frameworks (how systems sense, interpret, and use context) 
-  3. Unification Models (architectural strategies to bring together protocol + context + tools) 
-  4. Transport System Integration architectures (how adaptive transport is embedded in larger systems: IoT, edge/cloud, multimodal transport, etc.) 
-  5. MCP‐Enabled Architectures: how Model Context Protocol (MCP) fits in, what its mechanisms are, how decisions, exchanges, representations etc. happen under MCP. 
+## What each choice costs
 
-* They explain MCP in detail: its architecture (client‐server model), how context is represented (schemas, metadata, uncertainty, provenance), how context is exchanged (using JSON‐RPC, capability negotiation, etc.), how contextual decision making is enabled. 
+Every MCP feature we looked at buys something and charges for it. We tried to keep both columns visible.
 
-* Then they map MCP’s potential onto transport systems: environmental context (sensor fusion, uncertainty, roadside units, etc.), application context (user intent, driver behavior, etc.), network state awareness (bandwidth, latency, link quality) 
+| Mechanism | What it gives | What it costs |
+| --- | --- | --- |
+| Persistent sessions | Real-time updates and fewer round trips in multi-step work | More resources held per client at scale |
+| JSON-RPC text messages | Predictable format, easy to integrate | Verbose encoding wastes bandwidth in data-heavy settings |
+| Provenance, validity and uncertainty metadata | Consumers can judge how far to trust context | Larger messages, lower throughput at high rates |
+| Semantic routing and QoS levels | Critical messages go first | Inspecting context adds delay under heavy load |
+| Batching and context aggregation | Better bandwidth use | Late delivery if thresholds are tuned badly |
+| Tool orchestration with retries and circuit breakers | Sequential, parallel and conditional workflows | Dependency bottlenecks, error propagation, harder debugging |
 
-* They also analyze performance/evaluation: what metrics are used, what methodologies, what trade‐offs (overhead, latency, scalability). 
+The comparison with older integration styles comes out the same way. Point-to-point adapters cost more to maintain as systems multiply. Domain middleware for IoT or vehicular networks does not carry across domains. REST services give syntactic interoperability without semantic context or capability negotiation. MQTT and AMQP brokers deliver efficiently but say little about what a payload means. MCP addresses each of these, but it is still young, and its adoption and standardization are unsettled.
 
-* Finally they identify open challenges: scalability, cost/complexity, security/privacy, standardization, governance of schemas, overheads, how to maintain consistency in semantics, etc. And they propose a roadmap for future research. 
+We are explicit that the transport scenarios in the paper are prospective. Published MCP work in transport is mostly small prototypes. We sketch three uses: a cooperative-perception corridor where roadside units publish lane-level occupancy to vehicle clients, a Mobility-as-a-Service platform where MCP links journey planners, ticketing and pricing, and a traffic operations center that treats incident tools and digital twins as MCP tools on a shared context graph. These are blueprints for simulation and testbeds, not reports of deployed systems.
 
-## What is new/what insight emerges
+## Measuring whether it helps
 
-* The survey argues that many earlier works are *implicitly* converging on architectures that look like MCP even if they haven’t used that name. So MCP is not entirely novel but helps unify thinking, make explicit what many adaptive systems are tending towards. 
-* MCP’s strong points are semantic interoperability (i.e. not just sending bits/messages but meaning, metadata, uncertainty, provenance), capability negotiation, tool orchestration, which allow systems to dynamically discover, adapt, share context more richly. 
-* But with those rich capabilities come trade-offs: overhead, complexity, the burden of standardization, maintaining semantic consistency across many actors, privacy/trust issues, etc. The paper does a good job of balancing the promise with realistic challenges.
+Throughput, latency and packet loss cannot tell you whether shared context made a fleet of agents behave better. We propose metrics aimed at the closed loop.
 
-## Why this matters/potential impact
+| Metric | What it measures |
+| --- | --- |
+| Adaptation latency | How fast agents change policy or action after context changes |
+| Policy stability | Whether adaptation settles or oscillates |
+| Coordination consistency | The share of decisions that stay jointly feasible across interacting agents |
+| Decision conflict rate | How often agents with the same context propose incompatible actions |
+| Recovery under partial observability | How sessions cope with missing, late or stale context |
 
-* As transport systems become more interconnected (autonomous vehicles, smart infrastructure, IoT, edge/cloud compute) having a common protocol or framework for context exchange could reduce friction, increase safety, efficiency, adaptability.
+MCP studies should also report session churn and recovery time under mobility, context freshness along MCP channels, capability discovery latency and failure rate, and schema validation overhead. No single method covers all of this. Simulators such as SUMO and VISSIM scale but simplify, testbeds are realistic but costly, and trace-driven replays depend on the data you can get. We recommend hybrid campaigns that combine traffic simulation, MCP-aware testbeds and replayed MCP session logs, always reported against a non-MCP baseline.
 
-* MCP could serve as a foundation for future transport/mobility infrastructures that are robust under variable conditions, that can coordinate across domains (vehicle‐to‐infrastructure, infrastructure‐to‐cloud, etc.), which is especially critical in urban settings, emergencies, mobility as a service, etc.
+## Resources
 
-* Better standardization can reduce duplication, make it easier for vendors/municipalities/cities/researchers to interoperate.
-
-* On the flip side, attention must be paid to overheads, ensure that standardization does not stifle innovation, manage privacy/security carefully.
+We keep [awesome-mcp](https://github.com/gauravfs-14/awesome-mcp), a curated list of MCP tools, libraries and papers for anyone who wants to build and test MCP-based autonomy. The video below walks through the survey.
 
 <YouTube id="ob1e6kABXz0" />

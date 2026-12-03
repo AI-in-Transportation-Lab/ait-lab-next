@@ -1,5 +1,6 @@
 ---
-title: "A Survey on Deep Tabular Learning"
+title: "A Survey on Tabular Data: From Tree-based Methods to Tabular Deep Learning"
+short_title: "Tabular data"
 authors:
   - name: "Shriyank Somvanshi"
     profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
@@ -19,31 +20,105 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2026
+publication_date: "2026-10-12"
 category: "ACM Computing Surveys"
-abstract: "Tabular data, widely used in industries like healthcare, finance, and transportation, presents unique challenges for deep learning due to its heterogeneous nature and lack of spatial structure. This survey reviews the evolution of deep learning models for tabular data, from early fully connected networks (FCNs) to advanced architectures like TabNet, SAINT, TabTranSELU, and MambaNet. These models incorporate attention mechanisms, feature embeddings, and hybrid architectures to address tabular data complexities. TabNet uses sequential attention for instance-wise feature selection, improving interpretability, while SAINT combines self-attention and intersample attention to capture complex interactions across features and data points, both advancing scalability and reducing computational overhead. Hybrid architectures such as TabTransformer and FT-Transformer integrate attention mechanisms with multi-layer perceptrons (MLPs) to handle categorical and numerical data, with FT-Transformer adapting transformers for tabular datasets. Research continues to balance performance and efficiency for large datasets. Graph-based models like GNN4TDL and GANDALF combine neural networks with decision trees or graph structures, enhancing feature representation and mitigating overfitting in small datasets through advanced regularization techniques. Diffusion-based models like the Tabular Denoising Diffusion Probabilistic Model (TabDDPM) generate synthetic data to address data scarcity, improving model robustness. Similarly, models like TabPFN and Ptab leverage pre-trained language models, incorporating transfer learning and self-supervised techniques into tabular tasks. This survey highlights key advancements and outlines future research directions on scalability, generalization, and interpretability in diverse tabular data applications."
+doi: "10.1145/3807777"
 keywords:
   [
-    "Computing methodologies",
-    "Machine learning",
-    "Deep learning",
     "Tabular data",
+    "Tree-based methods",
+    "Gradient boosting",
+    "Tabular deep learning",
     "Attention mechanisms",
-    "Feature embeddings",
     "Hybrid architectures",
-    "Graph-based models",
-    "Diffusion models",
-    "Transfer learning",
     "Self-supervised learning",
-    "Interpretability",
+    "Transfer learning",
+    "Diffusion models",
+    "Graph neural networks",
   ]
-description: "Comprehensive survey of deep learning models for tabular data exploring their evolution, architectures, and applications across various domains."
-featured_image: "/images/story/tdl_SubTab.webp"
+description: "A survey of tabular data modeling, from decision trees and gradient boosting to attention-based, hybrid, pretrained, diffusion and graph models, and when deep learning beats trees."
+tldr: "Deep models have caught up on tables in many cases, but tree ensembles still win on small datasets."
+featured_image: "/images/story/tdl-timeline.webp"
+featured_image_alt: "Timeline of tabular deep learning models from 2019 to 2024, starting with TabNet, NODE, DeepGBM and SuperTML in 2019 and ending with TabTranSELU, MambaTab, SwitchTab, TP-BERTa, CARTE, BiSHop and LF-Transformer in 2024."
+stats:
+  - value: 10
+    suffix: "+"
+    label: "years of research synthesized"
+  - value: 3
+    label: "major trends identified"
+  - value: 142
+    label: "references"
+takeaways:
+  - "Tree ensembles such as XGBoost and random forests remain strong baselines, especially on small and low-dimensional tables. They split the feature space into locally constant regions and shrug off uninformative columns, two things plain MLPs do badly."
+  - "Attention and hybrid designs are where deep models gained ground: TabNet picks features per row with sequential attention, SAINT attends across rows as well as columns, and NODE and DeepGBM fold decision trees into networks trained end to end. They pay for it in compute and in interpretability compared with GBDTs."
+  - "Pretraining, self-supervision and foundation-model-style priors are the main defense against overfitting on small tables, while diffusion models such as TabDDPM and graph models such as GNN4TDL and CARTE add synthetic data and relational structure."
+timeline:
+  - year: 2016
+    label: "Wide&Deep"
+    note: "Paired a wide memorization component with a deep generalization component and embeddings for categorical features."
+  - year: 2019
+    label: "TabNet"
+    note: "Sequential attention that selects a different subset of features for each row and decision step."
+  - year: 2019
+    label: "NODE"
+    note: "Stacked differentiable oblivious decision trees, with entmax splits, trained end to end."
+  - year: 2020
+    label: "TabTransformer"
+    note: "Self-attention over column embeddings of categorical features, followed by an MLP."
+  - year: 2021
+    label: "SAINT"
+    note: "Self-attention within a row plus intersample attention between rows."
+  - year: 2022
+    label: "TabDDPM"
+    note: "Multinomial and Gaussian diffusion to generate categorical and numerical columns."
+  - year: 2023
+    label: "TabR"
+    note: "A feed-forward network augmented with L2 nearest-neighbor retrieval from the training set."
+  - year: 2024
+    label: "MambaTab"
+    note: "Structured state-space (Mamba) blocks with feature-incremental learning."
+taxonomy:
+  title: "How we organized the field"
+  groups:
+    - name: "Classical and tree-based models"
+      summary: "Decision trees, ensembles and linear models that have long been the default for tables. They are fast, handle mixed feature types and stay competitive, but deep trees overfit, univariate splits oversimplify interactions, and imbalanced classes bias them."
+      items: ["Decision trees", "Random forests", "GBDT", "XGBoost", "Logistic regression", "SVM"]
+    - name: "Shallow and regularized networks"
+      summary: "Fully connected networks adapted for tables. Plain MLPs usually trail GBDTs, but tuning, regularization and small structural changes close much of the gap."
+      items: ["MLP", "Net-DNF", "DNF-Net", "MLP+", "RLN", "Regularized DNNs"]
+    - name: "Attention-based models"
+      summary: "Transformers and attention modules that model non-local interactions between features, and sometimes between rows. Strong accuracy, but attention cost grows quadratically with the number of features and the models are harder to explain than trees."
+      items: ["TabNet", "TabTransformer", "FT-Transformer", "SAINT", "TabTranSELU", "DANets", "LF-Transformer", "Trompt"]
+    - name: "Tree and neural hybrids"
+      summary: "Models that build decision-tree structure or GBDT knowledge into a network. They keep useful tree inductive biases but need careful tuning and longer training than the GBDTs they borrow from."
+      items: ["NODE", "DeepGBM", "TabNN", "Boost-GNN"]
+    - name: "Pretrained, language-model and self-supervised models"
+      summary: "Models that learn from unlabeled tables, other tables or text before seeing the target task, which helps most when labels are scarce. Feature mismatch across tables and catastrophic forgetting remain hurdles."
+      items: ["TabPFN", "TabLLM", "Ptab", "TP-BERTa", "XTab", "TransTab", "VIME", "SubTab"]
+    - name: "Generative, diffusion and graph models"
+      summary: "Models that synthesize realistic rows to fight data scarcity, or recast a table as a graph or hypergraph to expose relational structure."
+      items: ["TabDDPM", "CTGAN", "GReaT", "GNN4TDL", "CARTE", "HYTREL"]
+open_problems:
+  - title: "Scalability"
+    text: "Attention over many features, intersample attention and LLM-based models are expensive. Scalability leads our research agenda."
+  - title: "Interpretability"
+    text: "SHAP is more consistent than LIME but too slow for real-time use, and LIME is unstable on high-dimensional data. Faster, causality-aware explanations are needed for healthcare and transportation safety."
+  - title: "Unified modeling"
+    text: "Tree-based methods and deep models still win in different regimes, and our agenda calls for unified modeling across the two families."
+  - title: "Fair, broad benchmarks"
+    text: "Model comparisons are scattered across datasets and setups. Rigorous evaluations on diverse datasets are needed to say when deep learning delivers real gains."
+  - title: "Self-supervised pretext tasks for tables"
+    text: "Rotations and token masking do not carry over to tables. Pretext tasks such as feature-subset reconstruction and masked-value prediction need more work."
 buttons:
-  - text: "ArXiv Preprint"
+  - text: "Read the paper"
+    url: "https://doi.org/10.1145/3807777"
+    icon: "file"
+    variant: "default"
+  - text: "arXiv preprint"
     url: "https://arxiv.org/abs/2410.12034"
     icon: "globe"
-    variant: "default"
-  - text: "Watch Video"
+    variant: "secondary"
+  - text: "Watch video"
     url: "https://youtu.be/ponutmABFh4"
     icon: "play"
     variant: "secondary"
@@ -51,243 +126,80 @@ buttons:
     url: "https://github.com/Xatta-Trone/awesome-tdl"
     icon: "github"
     variant: "secondary"
+abstract: "Tabular data remains one of the most challenging modalities for deep learning due to its heterogeneity, lack of spatial or sequential inductive bias, and small-sample regimes. Key complexities include mixed feature types, high-cardinality categoricals, missing or sparse entries, and weak or irregular feature interactions-conditions that make representation learning and generalization difficult for neural networks. While early neural approaches struggled to match tree-based methods, recent advances demonstrate measurable progress across representation learning, regularization, and architectural design. This survey synthesizes findings from more than a decade of research, highlighting tabular data across two major families of approaches: classical models centered on decision trees and ensembles, and deep learning architectures. We identify three major trends: (1) the shift toward attention-based and hybrid architectures capable of modeling non-local interactions; (2) growing use of pretraining, self-supervision, and foundation-model-style priors to mitigate overfitting; and (3) emerging diffusion, graph-based, and multimodal frameworks that improve robustness and generalization. Despite these advances, tree-based methods remain strong baselines in low-dimensional and small-data contexts. By distilling empirical patterns across benchmarks and applications, this survey clarifies when deep learning delivers real gains for tabular data. We close with a prioritized research agenda on scalability, interpretability, and unified modeling."
 bibtex: |
-  @article{2410.12034,
-        author = {Somvanshi, Shriyank and Das, Subasish and Javed, Syed Aaqib and Antariksa, Gian and Hossain, Ahmed},
-        title = {A Survey on Deep Tabular Learning},
-        year = {2024},
-        publisher = {arXiv},
-        url = {https://arxiv.org/abs/2410.12034},
-        doi = {10.48550/arXiv.2410.12034},
-        note = {arXiv preprint},
-        journal = {arXiv:2410.12034},
-        keywords = {Deep Tabular Learning, Tabular Data, Attention Mechanisms, Feature Embeddings, Hybrid Architectures}
-    }
+  @article{somvanshi2026tabular,
+    author = {Somvanshi, Shriyank and Das, Subasish and Javed, Syed Aaqib and Antariksa, Gian and Hossain, Ahmed},
+    title = {A Survey on Tabular Data: From Tree-based Methods to Tabular Deep Learning},
+    journal = {ACM Computing Surveys},
+    year = {2026},
+    volume = {58},
+    number = {16},
+    pages = {1--45},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    issn = {0360-0300},
+    doi = {10.1145/3807777},
+    url = {https://doi.org/10.1145/3807777}
+  }
 ---
 
-## Deep Tabular Learning Evolution
+Rows and columns hold most of the data that matters in transportation safety, healthcare and finance. A crash record is a row: speed, time, vehicle type, road surface, severity. Deep learning took over images and text, yet on tables like this a well-tuned gradient-boosted tree often still wins. We first wrote this survey in 2024 to trace how neural models for tables evolved. The published version widens the frame to tree-based methods and asks a narrower question: when do deep models actually pay off on tabular data?
 
-Tabular data, characterized by its heterogeneous nature and lack of spatial structure, presents unique challenges for deep learning applications. Unlike image or text data, tabular data consists of mixed data types (numerical, categorical, ordinal) without inherent spatial or sequential relationships, making traditional deep learning architectures less effective.
+![Timeline of tabular deep learning models from 2019 to 2024, starting with TabNet, NODE, DeepGBM and SuperTML in 2019 and ending with TabTranSELU, MambaTab, SwitchTab, TP-BERTa, CARTE, BiSHop and LF-Transformer in 2024.](/images/story/tdl-timeline.webp)
+_Figure 1: Tabular deep learning models from 2019 to 2024._
 
-This survey traces the evolution of deep learning models for tabular data, from early fully connected networks (FCNs) to sophisticated architectures that incorporate attention mechanisms, feature embeddings, and hybrid approaches. The field has witnessed significant advancements in addressing the fundamental challenges of tabular data representation and learning.
+## Why tables resist deep learning
 
-![Deep Tabular Learning Architecture](/images/story/tdl_SubTab.webp)
+Three properties of tabular data work against neural networks.
 
-_Figure 1: SubTab framework._
+The columns are heterogeneous. One table can mix continuous values (age, income), categories (gender, city), ordinal codes and even free text. Each needs a different encoding before a network can use it.
 
-## 🌱 Key Architectural Innovations
+There is no spatial or sequential order. A CNN exploits the fact that neighboring pixels are related, and an RNN exploits word order. Shuffle the columns of a table and nothing changes, so those inductive biases have nothing to hold on to.
 
-### **Attention-Based Models**
+The datasets are small. ImageNet has millions of labeled images. Tabular datasets in engineering, healthcare and finance often have hundreds or thousands of rows, and a network with many parameters will memorize them.
 
-Attention mechanisms have revolutionized deep tabular learning by enabling models to focus on relevant features and capture complex interactions:
+Trees fit this setting well. A decision tree partitions the feature space and learns a locally constant function, which suits the irregular targets common in tables. Trees ignore uninformative columns that would distract an MLP, and they preserve the original orientation of the data, which matters when each column has its own meaning, like age or income. Trees have their own failure modes: deep trees overfit, univariate splits produce needlessly large trees when interactions are complex, imbalanced classes bias them toward the majority, and training cost grows as trees deepen on large datasets.
 
-#### **TabNet**
+## How the main deep architectures work
 
-- **Sequential Attention**: Instance-wise feature selection for improved interpretability
-- **Feature Selection**: Automatic identification of important features for each prediction
-- **Sparse Feature Selection**: Reducing computational overhead while maintaining performance
-- **Interpretable Decisions**: Providing insights into feature importance for each prediction
+The models below are the ones the field keeps returning to. Each entry is how we describe it in the survey.
 
-#### **SAINT (Self-Attention and Intersample Attention Transformer)**
+| Model | Year | Core idea |
+| --- | --- | --- |
+| TabNet | 2019 | Sequential attention chooses a sparse subset of features for each row at each decision step; supports masked-feature self-supervised pretraining |
+| NODE (Neural Oblivious Decision Ensembles) | 2019 | Layers of differentiable oblivious decision trees, where every node at a given depth shares one split, with entmax making splits soft |
+| DeepGBM | 2019 | CatNN handles sparse categorical features; GBDT2NN distills a GBDT's trees and feature importance into a network for dense numerical features |
+| TabTransformer | 2020 | Column embeddings for categorical features pass through transformer layers, then join continuous features in an MLP |
+| FT-Transformer | 2021 | A feature tokenizer turns both numerical and categorical features into embeddings for a standard transformer |
+| SAINT | 2021 | Self-attention across features within a row plus intersample attention across rows |
+| GANDALF (Gated Adaptive Network for Deep Automated Learning of Features) | 2022 | Gated feature learning units (GFLUs) with learnable feature masks and hierarchical gating |
+| TabPFN (Tabular Prior-Data Fitted Network) | 2022 | Grouped with Ptab among the pretrained models that bring transfer learning to tabular tasks |
+| TabDDPM | 2022 | Multinomial diffusion for categorical columns and Gaussian diffusion for numerical columns, used to generate synthetic rows |
+| Ptab | 2022 | A pretrained language model trained in three stages: modality transformation, masked-language fine-tuning, classification fine-tuning |
+| GNN4TDL | 2023 | Builds a graph from the table's feature embeddings and learns on it with a graph neural network |
+| TabTranSELU | 2024 | A slimmed transformer with one encoder and one decoder layer that swaps ReLU for SELU and adds positional encoding to numerical features |
+| MambaTab | 2024 | Mamba state-space blocks that capture long-range dependencies and adapt as new features arrive |
 
-- **Self-Attention**: Capturing feature-to-feature interactions within samples
-- **Intersample Attention**: Modeling relationships between different data points
-- **Dual Attention Mechanism**: Combining both attention types for comprehensive modeling
-- **Scalability**: Efficient attention computation for large datasets
+## What the evidence shows
 
-#### **TabTranSELU**
+The comparisons in the literature are mixed, and the gains are smaller than headlines suggest.
 
-- **SELU Activation**: Self-normalizing neural networks for stable training
-- **Attention Integration**: Combining attention with SELU for better performance
-- **Feature Interaction Modeling**: Capturing complex feature relationships
-- **Training Stability**: Improved convergence through self-normalization
+TabNet is interpretable at both the row and the dataset level, yet across many datasets XGBoost outperforms it, with less tuning and more consistent results, and TabNet takes longer to train. NODE handles mixed data types and class imbalance but also needs more tuning than XGBoost, though pairing NODE with XGBoost improves performance. Grinsztajn and colleagues found tree models still ahead on medium-sized datasets even after extensive hyperparameter search.
 
-### **Hybrid Architectures**
+Where deep models win, the margins are narrow. GatedTabTransformer, which adds a gated MLP to TabTransformer, improves AUROC by about one percent. TabTranSELU comes within 0.2 percent of XGBoost on larger datasets while staying cheap to train. DANets beat XGBoost and TabNet, but extra depth shows diminishing returns because tables have few features to abstract.
 
-Modern deep tabular learning models combine multiple architectural paradigms to leverage their complementary strengths:
+Simple networks are not hopeless either. A "cocktail" of regularizers (weight decay, dropout, Mixup) lets plain MLPs outperform GBDTs on some benchmarks, and changes like Leaky Gates and Ghost Batch Norm push MLPs past GBDTs in several cases.
 
-#### **TabTransformer**
+The survey also compares TabNet and FT-Transformer under random hyperparameter search.
 
-- **Transformer Integration**: Adapting transformer architectures for tabular data
-- **Categorical Embeddings**: Learning meaningful representations for categorical features
-- **Numerical Processing**: Specialized handling of numerical features
-- **Multi-head Attention**: Capturing diverse feature interaction patterns
+![Two line plots against the number of random search iterations on a log scale. Left: normalized score of the best model, with FT-Transformer above TabNet at every point. Right: log-loss, with FT-Transformer lower than TabNet throughout.](/images/story/tdl-tabnet-ft-transformer.webp)
+_Figure 2: Performance (left) and log-loss (right) of TabNet and FT-Transformer as random search iterations increase. FT-Transformer leads at every search budget._
 
-#### **FT-Transformer (Feature Tokenizer Transformer)**
+The cost side matters as much as accuracy. FT-Transformer's attention scales quadratically with the number of features. SAINT's intersample attention makes it heavier still on large datasets. TaBERT, pretrained on 26 million tables, uses "content snapshots" of a few relevant rows to keep cost down, at the risk of dropping rows that mattered.
 
-- **Feature Tokenization**: Converting tabular features into token representations
-- **Transformer Adaptation**: Modifying transformer architecture for tabular datasets
-- **Categorical-Numerical Fusion**: Unified processing of mixed data types
-- **Scalable Architecture**: Efficient processing of large tabular datasets
+## Resources
 
-#### **MambaNet**
-
-- **State Space Models**: Leveraging structured state space models for tabular data
-- **Linear Complexity**: Efficient processing with linear computational complexity
-- **Long-range Dependencies**: Capturing complex feature interactions
-- **Memory Efficiency**: Reduced memory requirements compared to attention-based models
-
-## 📈 Advanced Model Categories
-
-### **Graph-Based Models**
-
-Graph-based approaches represent tabular data as graphs to capture complex relationships:
-
-#### **GNN4TDL (Graph Neural Networks for Tabular Deep Learning)**
-
-- **Graph Construction**: Converting tabular data into graph representations
-- **Node Features**: Representing data points as graph nodes
-- **Edge Relationships**: Modeling feature interactions as graph edges
-- **Graph Neural Networks**: Applying GNN architectures for learning
-
-#### **GANDALF (Graph Attention Networks with Decision Trees)**
-
-- **Hybrid Architecture**: Combining neural networks with decision trees
-- **Graph Attention**: Attention mechanisms in graph neural networks
-- **Tree Integration**: Incorporating decision tree structures
-- **Regularization**: Advanced techniques to prevent overfitting
-
-### **Diffusion-Based Models**
-
-Diffusion models have been adapted for tabular data generation and augmentation:
-
-#### **TabDDPM (Tabular Denoising Diffusion Probabilistic Model)**
-
-- **Synthetic Data Generation**: Creating realistic tabular data samples
-- **Data Augmentation**: Addressing data scarcity through generation
-- **Model Robustness**: Improving model performance with synthetic data
-- **Privacy Preservation**: Generating data while maintaining privacy
-
-### **Pre-trained Language Model Integration**
-
-Recent approaches leverage pre-trained language models for tabular tasks:
-
-#### **TabPFN (Tabular Prior-Free Neural Network)**
-
-- **Pre-trained Models**: Leveraging language model pre-training
-- **Transfer Learning**: Applying knowledge from pre-trained models
-- **Few-shot Learning**: Learning from limited tabular data
-- **Scalable Architecture**: Efficient processing of large datasets
-
-#### **Ptab**
-
-- **Language Model Adaptation**: Adapting language models for tabular data
-- **Self-supervised Learning**: Leveraging self-supervised techniques
-- **Feature Representation**: Learning meaningful feature embeddings
-- **Cross-modal Transfer**: Transferring knowledge across different data modalities
+We keep a curated list of tabular learning papers, libraries and benchmarks in the [awesome-tdl repository](https://github.com/Xatta-Trone/awesome-tdl). The video below walks through the survey.
 
 <YouTube id="ponutmABFh4" />
-
-## 🔬 Applications Across Domains
-
-Deep tabular learning has demonstrated remarkable success across diverse application domains:
-
-### **Healthcare & Medical**
-
-- **Disease Diagnosis**: Predicting medical conditions from patient data
-- **Drug Discovery**: Molecular property prediction and drug design
-- **Clinical Decision Support**: Assisting healthcare professionals
-- **Patient Risk Assessment**: Predicting health outcomes and risks
-- **Medical Imaging Analysis**: Combining tabular data with imaging
-
-### **Finance & Banking**
-
-- **Credit Scoring**: Assessing creditworthiness from financial data
-- **Fraud Detection**: Identifying fraudulent transactions
-- **Risk Management**: Predicting financial risks and market trends
-- **Customer Segmentation**: Understanding customer behavior patterns
-- **Algorithmic Trading**: Market prediction and trading strategies
-
-### **Transportation & Logistics**
-
-- **Traffic Prediction**: Forecasting traffic patterns and congestion
-- **Route Optimization**: Finding optimal transportation routes
-- **Demand Forecasting**: Predicting transportation demand
-- **Vehicle Maintenance**: Predictive maintenance scheduling
-- **Supply Chain Optimization**: Logistics and inventory management
-
-### **E-commerce & Retail**
-
-- **Recommendation Systems**: Product and content recommendations
-- **Customer Behavior Analysis**: Understanding purchasing patterns
-- **Inventory Management**: Optimizing stock levels
-- **Price Optimization**: Dynamic pricing strategies
-- **Churn Prediction**: Identifying customers likely to leave
-
-### **Manufacturing & Industry**
-
-- **Quality Control**: Predicting product quality from process data
-- **Predictive Maintenance**: Equipment failure prediction
-- **Process Optimization**: Improving manufacturing efficiency
-- **Energy Management**: Optimizing energy consumption
-- **Supply Chain Management**: End-to-end supply chain optimization
-
-## 🚀 Emerging Trends & Future Directions
-
-### **Scalability & Efficiency**
-
-- **Large-scale Processing**: Handling massive tabular datasets
-- **Computational Efficiency**: Reducing training and inference time
-- **Memory Optimization**: Managing memory requirements for large models
-- **Distributed Training**: Scaling across multiple computing resources
-
-### **Generalization & Robustness**
-
-- **Domain Adaptation**: Transferring knowledge across different domains
-- **Out-of-Distribution Generalization**: Handling unseen data distributions
-- **Adversarial Robustness**: Defending against adversarial attacks
-- **Uncertainty Quantification**: Estimating prediction uncertainty
-
-### **Interpretability & Explainability**
-
-- **Feature Importance**: Understanding which features drive predictions
-- **Model Interpretability**: Making complex models understandable
-- **Decision Explanations**: Providing explanations for model decisions
-- **Fairness & Bias**: Ensuring fair and unbiased predictions
-
-### **Multi-modal Integration**
-
-- **Tabular + Text**: Combining tabular data with text information
-- **Tabular + Image**: Integrating tabular data with visual information
-- **Tabular + Time Series**: Handling temporal aspects of tabular data
-- **Cross-modal Learning**: Learning representations across different modalities
-
-## 📊 Research Impact & Community Engagement
-
-This comprehensive survey provides a foundational resource for researchers and practitioners working in deep tabular learning.
-
-The survey addresses critical challenges in tabular data modeling, including:
-
-- **Heterogeneous Data Types**: Handling mixed numerical and categorical features
-- **Feature Interactions**: Capturing complex relationships between features
-- **Scalability**: Processing large-scale tabular datasets efficiently
-- **Interpretability**: Making deep learning models understandable for tabular data
-
-The research community has shown increasing interest in deep tabular learning as a solution for complex tabular data problems across various industries. This survey serves as a comprehensive guide for understanding the current state of the field and identifying future research directions.
-
-The work has fostered discussions about the applicability of deep learning to tabular data, challenging the traditional dominance of tree-based methods and gradient boosting in this domain. This has implications for the broader adoption of deep learning in industries that primarily work with tabular data.
-
-## 🔮 Future Challenges & Opportunities
-
-### **Technical Challenges**
-
-1. **Feature Engineering**: Automating the process of feature creation and selection
-2. **Data Quality**: Handling missing values, outliers, and noisy data
-3. **Model Complexity**: Balancing model performance with interpretability
-4. **Computational Resources**: Managing the computational cost of deep models
-
-### **Research Opportunities**
-
-1. **Novel Architectures**: Designing specialized architectures for tabular data
-2. **Advanced Optimization**: Developing efficient training and inference methods
-3. **Multi-modal Learning**: Integrating tabular data with other data types
-4. **Automated Machine Learning**: Building AutoML systems for tabular data
-
-### **Industry Applications**
-
-1. **Real-time Systems**: Deploying deep tabular models in production environments
-2. **Edge Computing**: Running models on resource-constrained devices
-3. **Privacy-preserving Learning**: Training models while protecting data privacy
-4. **Federated Learning**: Collaborative learning across distributed datasets
-
-The survey provides a roadmap for future research and development in deep tabular learning, highlighting the potential for transformative impact across industries that rely heavily on tabular data for decision-making and prediction tasks.

@@ -1,0 +1,96 @@
+---
+title: "Not Just Another Survey on Physics-Informed Neural Networks (PINNs): Foundations, Advances, and Open Problems"
+short_title: "PINNs"
+authors:
+  - name: "Shriyank Somvanshi"
+    profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+  - name: "Mathew Olajiire Aibinu"
+    affiliation: "Texas State University, USA"
+  - name: "Rohit Chakraborty"
+    affiliation: "Texas State University, USA"
+  - name: "Md Monzurul Islam"
+    profile: "https://scholar.google.com/citations?hl=en&user=edkjFpwAAAAJ"
+    affiliation: "Texas State University, USA"
+  - name: "Mahmuda Sultana Mimi"
+    profile: "https://scholar.google.com/citations?user=CUmpUkAAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+  - name: "Dipti Koirala"
+    affiliation: "Texas State University, USA"
+  - name: "Shamyo Brotee"
+    profile: "https://scholar.google.com/citations?hl=en&user=2jHz2x0AAAAJ"
+    affiliation: "Texas State University, USA"
+  - name: "Anandi Dutta, Ph.D."
+    profile: "https://scholar.google.com/citations?hl=en&user=x55wcQIAAAAJ"
+    affiliation: "Texas State University, USA"
+  - name: "Subasish Das, Ph.D."
+    profile: "https://scholar.google.com/citations?user=qK-YgxAAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+affiliations:
+  - "Texas State University, USA"
+year: 2025
+publication_date: "2025-08-29"
+category: "SSRN working paper"
+keywords: ["Physics-Informed Neural Networks", "Neural Networks", "AI"]
+description: "A critical survey of physics-informed neural networks (PINNs): how physics enters the loss, training strategies, extensions such as XPINNs, VPINNs and fPINNs, applications, comparisons with traditional solvers, and open problems."
+tldr: "PINNs put physics into the loss function. They are flexible and mesh-free, but hard to train and scale."
+takeaways:
+  - "PINNs embed physical constraints through differential operators computed with automatic differentiation, which makes them mesh-free and data-efficient for both forward and inverse problems."
+  - "The survey reviews two lines of work on making PINNs practical: training strategies such as adaptive loss balancing, collocation sampling and optimizer choice, and extensions such as XPINNs, VPINNs and fPINNs for long-time integration, multi-scale behavior, stochasticity and fractional PDEs."
+  - "Set against traditional solvers and purely data-driven models, PINNs involve trade-offs in accuracy, flexibility and scalability, so none of the three wins everywhere."
+taxonomy:
+  title: "What the survey covers"
+  groups:
+    - name: "Foundations"
+      summary: "How physical laws enter a neural network: the PDE, its boundary and initial conditions become loss terms, and derivatives come from automatic differentiation."
+      items: ["Differential operators", "Automatic differentiation", "Forward problems", "Inverse problems"]
+    - name: "Training strategies"
+      summary: "The choices that govern training dynamics, one of the persistent challenges the survey names."
+      items: ["Adaptive loss balancing", "Collocation sampling", "Optimizer choices"]
+    - name: "Extensions"
+      summary: "Variants built to handle long-time integration, multi-scale phenomena, stochasticity and fractional PDEs."
+      items: ["XPINNs", "VPINNs", "fPINNs"]
+    - name: "Applications"
+      summary: "Simulation and inverse modeling across physical and life sciences."
+      items: ["Fluid dynamics", "Solid mechanics", "Biomedicine"]
+    - name: "Comparison and tooling"
+      summary: "How PINNs stack up against traditional solvers and data-driven models, and what practitioners can build on."
+      items: ["Traditional numerical solvers", "Data-driven models", "Benchmark datasets", "Software libraries", "Best practices"]
+buttons:
+  - text: "Read on SSRN"
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5397746"
+    icon: "file"
+    variant: "default"
+  - text: "GitHub"
+    url: "https://github.com/AI-in-Transportation-Lab/awesome-pinns"
+    icon: "github"
+    variant: "secondary"
+abstract: "Physics-Informed Neural Networks (PINNs) have emerged as a powerful paradigm in scientific machine learning, offering a mesh-free, data-efficient approach for solving forward and inverse problems governed by partial differential equations (PDEs). Despite their rapid adoption, PINNs face persistent challenges in training dynamics, scalability, and theoretical guarantees. This survey provides a comprehensive and critical review of the field, combining mathematical rigor with practical insights. We begin by outlining the theoretical underpinnings of PINNs, including how physical constraints are embedded into neural networks through differential operators and automatic differentiation. We then examine the landscape of training strategies-such as adaptive loss balancing, collocation sampling, and optimizer choices-and review key extensions including XPINNs, VPINNs, and fPINNs, designed to address long-time integration, multi-scale phenomena, stochasticity, and fractional PDEs. Applications across domains like fluid dynamics, solid mechanics, and biomedicine demonstrate PINNs' versatility in simulation and inverse modeling. Comparative analysis with traditional solvers and data-driven models highlights trade-offs in accuracy, flexibility, and scalability. We also discuss benchmark datasets, software libraries, and emerging best practices. The survey concludes by identifying key open challenges and research directions at the intersection of physics, artificial intelligence, and numerical computation, aiming to guide future development in robust and scalable PINN methodologies."
+bibtex: |
+  @misc{somvanshi2025not,
+    author = {Somvanshi, Shriyank and Aibinu, Mathew Olajiire and Chakraborty, Rohit and Islam, Md Monzurul and Mimi, Mahmuda Sultana and Koirala, Dipti and Brotee, Shamyo and Dutta, Anandi and Das, Subasish},
+    title = {Not Just Another Survey on Physics-Informed Neural Networks (PINNs): Foundations, Advances, and Open Problems},
+    year = {2025},
+    publisher = {SSRN},
+    url = {https://ssrn.com/abstract=5397746},
+    note = {SSRN working paper}
+  }
+---
+
+Classical solvers for partial differential equations need a mesh, and they struggle when the equation's coefficients are unknown and have to be inferred from sparse measurements. Physics-informed neural networks take a different route. They train a network to fit whatever data exist while also satisfying the governing equations, so the physics acts as a constraint on what the network is allowed to learn.
+
+PINNs spread quickly through scientific machine learning, but three problems kept coming back: unstable training dynamics, poor scaling to larger problems, and few theoretical guarantees. We wrote this survey to put the mathematics and the practical experience side by side, and to be direct about where the method still falls short.
+
+## Background
+
+In the standard formulation, a network $u_\theta(x, t)$ approximates the solution of a PDE $\mathcal{N}[u] = 0$. Training minimizes a loss with several parts:
+
+$$\mathcal{L}(\theta) = \mathcal{L}_{\text{data}} + \mathcal{L}_{\text{PDE}} + \mathcal{L}_{\text{BC}} + \mathcal{L}_{\text{IC}}$$
+
+The data term measures misfit to observations. The PDE term is the squared residual $\mathcal{N}[u_\theta]$ evaluated at collocation points scattered through the domain, with every derivative computed by automatic differentiation rather than finite differences. The last two terms enforce boundary and initial conditions. Because the residual is evaluated at points, not on a grid, no mesh is needed. For an inverse problem, unknown physical parameters join $\theta$ as trainable variables and are recovered along with the solution.
+
+That loss is also where most of the trouble starts. The terms compete with each other, where the collocation points sit shapes what the network learns, and the optimizer has to balance all of it at once. Adaptive loss balancing, collocation sampling and optimizer choice, the strategies the survey examines in detail, all target this one objective.
+
+## Resources
+
+The lab maintains [Awesome PINNs](https://github.com/AI-in-Transportation-Lab/awesome-pinns), a curated list of physics-informed machine learning libraries, tutorials and papers that updates itself with new PINN and PIML papers from arXiv.

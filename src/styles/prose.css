@@ -187,3 +187,16 @@
   font-variant-numeric: tabular-nums;
 }
 }
+
+/* Long equations scroll inside their own box instead of widening the page on phones. */
+.prose-ait .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+/* Inline math in tables stays on one line. */
+.prose-ait td .katex,
+.prose-ait th .katex {
+  white-space: nowrap;
+}

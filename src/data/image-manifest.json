@@ -1488,5 +1488,105 @@
     "width": 2400,
     "height": 1800,
     "color": "#e7e7e8"
+  },
+  "/images/story/jepa-world-model-families.webp": {
+    "width": 1600,
+    "height": 699,
+    "color": "#e1e5e9"
+  },
+  "/images/story/kan-timeline-2024.webp": {
+    "width": 1585,
+    "height": 870,
+    "color": "#f2f4f5"
+  },
+  "/images/story/mcp-architecture.webp": {
+    "width": 1600,
+    "height": 606,
+    "color": "#d3d6d1"
+  },
+  "/images/story/mcp-taxonomy.webp": {
+    "width": 1600,
+    "height": 934,
+    "color": "#f0f0f0"
+  },
+  "/images/story/pqc-cloudflare.webp": {
+    "width": 1600,
+    "height": 515,
+    "color": "#eff4f3"
+  },
+  "/images/story/pqc-families.webp": {
+    "width": 1600,
+    "height": 865,
+    "color": "#e4e4e2"
+  },
+  "/images/story/tdl-tabnet-ft-transformer.webp": {
+    "width": 1600,
+    "height": 720,
+    "color": "#f1f2f6"
+  },
+  "/images/story/tdl-timeline.webp": {
+    "width": 1600,
+    "height": 727,
+    "color": "#f1f2f3"
+  },
+  "/images/story/tinyml-vs-tinydl.webp": {
+    "width": 1195,
+    "height": 615,
+    "color": "#74c0c2"
+  },
+  "/images/story/bia-taxonomy.webp": {
+    "width": 1480,
+    "height": 880,
+    "color": "#eae6e7"
+  },
+  "/images/story/causal-ai-epistemic-workflow.webp": {
+    "width": 1600,
+    "height": 1206,
+    "color": "#e2dcde"
+  },
+  "/images/story/causal-ai-epistemology-tree.webp": {
+    "width": 1600,
+    "height": 919,
+    "color": "#e3e2de"
+  },
+  "/images/story/causal-ai-evidence-pyramid.webp": {
+    "width": 1600,
+    "height": 492,
+    "color": "#eee7e5"
+  },
+  "/images/story/mech-interp-ioi-circuit.webp": {
+    "width": 1600,
+    "height": 707,
+    "color": "#e9ecea"
+  },
+  "/images/story/safe-path-planning-timeline.webp": {
+    "width": 1600,
+    "height": 777,
+    "color": "#dce0df"
+  },
+  "/images/story/safe-system-pillars.webp": {
+    "width": 1600,
+    "height": 634,
+    "color": "#e7e8e3"
+  },
+  "/images/story/safe-system-principles.webp": {
+    "width": 1600,
+    "height": 894,
+    "color": "#eaeaea"
+  },
+  "/images/story/safe-system-prisma.webp": {
+    "width": 1600,
+    "height": 927,
+    "color": "#eeede6"
+  },
+  "/images/story/quantum-qpso-signal-timing.webp": {
+    "width": 1600,
+    "height": 892,
+    "color": "#bcc7c9"
+  },
+  "/images/story/sdg-rad-timeline.webp": {
+    "width": 1600,
+    "height": 1114,
+    "color": "#f0efee"
   }
 }

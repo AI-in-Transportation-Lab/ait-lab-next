@@ -1,5 +1,6 @@
 ---
-title: "From S4 to Mamba: A Comprehensive Survey on Structured State Space Models"
+title: "Advancing intelligent sequence modeling: Evolution, trade-offs, and applications of state-space architectures from S4 to Mamba—A survey"
+short_title: "S4 to Mamba"
 authors:
   - name: "Shriyank Somvanshi"
     profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
@@ -16,32 +17,115 @@ authors:
   - name: "Gaurab Chhetri"
     profile: "https://scholar.google.com/citations?user=NRzdAVEAAAAJ&hl=en"
     affiliation: "Texas State University, USA"
+  - name: "Anandi Dutta, Ph.D."
+    profile: "https://scholar.google.com/citations?hl=en&user=x55wcQIAAAAJ"
+    affiliation: "Texas State University, USA"
+  - name: "Amir Rafe, Ph.D."
+    profile: "https://scholar.google.com/citations?hl=en&user=IUVLrp9PgFEC"
+    affiliation: "Texas State University, USA"
   - name: "Subasish Das, Ph.D."
     profile: "https://scholar.google.com/citations?user=qK-YgxAAAAAJ&hl=en"
     affiliation: "Texas State University, USA"
 affiliations:
   - "Texas State University, USA"
-year: 2025
-category: "arXiv preprint"
-abstract: "Recent advancements in sequence modeling have led to the emergence of Structured State Space Models (SSMs) as an efficient alternative to Recurrent Neural Networks (RNNs) and Transformers, addressing challenges in long-range dependency modeling and computational efficiency. While RNNs suffer from vanishing gradients and sequential inefficiencies, and Transformers face quadratic complexity, SSMs leverage structured recurrence and state-space representations to achieve superior long-sequence processing with linear or near-linear complexity. This survey provides a comprehensive review of SSMs, tracing their evolution from the foundational S4 model to its successors like Mamba, Simplified Structured State Space Sequence Model (S5), and Jamba, highlighting their improvements in computational efficiency, memory optimization, and inference speed. By comparing SSMs with traditional sequence models across domains such as natural language processing (NLP), speech recognition, vision, and time-series forecasting, we demonstrate their advantages in handling long-range dependencies while reducing computational overhead. Despite their potential, challenges remain in areas such as training optimization, hybrid modeling, and interpretability. This survey serves as a structured guide for researchers and practitioners, detailing the advancements, trade-offs, and future directions of SSM-based architectures in AI and deep learning."
+year: 2026
+category: "Neurocomputing"
+doi: "10.1016/j.neucom.2026.135736"
+publication_date: "2026-11-21"
+abstract: "Structured State Space Models (SSMs) have become a prominent class of sequence models, developed against two long-standing difficulties: the sequential computation and gradient propagation limits of Recurrent Neural Networks (RNNs), and the quadratic time and memory cost of self-attention in Transformers. By combining structured recurrence with state-space representations, SSMs attain linear or near-linear scaling in sequence length and hold a constant-size recurrent state during autoregressive decoding, so that no key-value cache grows with context. This paper is a structured review of the lineage running from the Structured State Space Sequence model (S4), through its diagonal and simplified successors S4D, Diagonal State Spaces (DSS) and S5, to the selective models Mamba and Mamba-2, and on to SSM-attention hybrids. Rather than describing models one at a time, the analysis is organized around cross-cutting design dimensions: input-dependent selectivity, the recurrent and convolutional views and when each is preferable, diagonalization, cache behavior at inference, hardware-aware kernels, and hybridization. Structured state-space duality is treated as a central thread, because it accounts for the equivalence between the recurrent and the attention-like form and for why hybrid designs work. Reported efficiency and accuracy results are presented with their measurement configuration and evidence level, because observed speedups reflect the combined effects of the algorithm, implementation kernel and hardware rather than an intrinsic property of the model alone. SSMs are competitive with Transformers and more efficient in specific long-context regimes, whereas attention retains an advantage on tasks dominated by exact retrieval and associative recall. The review closes with limitations, failure modes, deployment considerations and open problems."
 keywords:
   [
-    "Computing methodologies",
-    "Machine learning",
-    "Deep learning theory",
-    "Structured State Space Models (SSMs)",
+    "Structured state space models",
+    "S4",
+    "Mamba",
+    "Mamba-2",
+    "Structured state-space duality",
     "Sequence modeling",
-    "Computational efficiency",
-    "Efficient transformer alternatives",
+    "SSM-attention hybrids",
+    "Long-context inference",
   ]
-description: "Comprehensive survey of Structured State Space Models (SSMs) exploring their theoretical foundations, evolution, applications, and future potential in sequence modeling."
+description: "A structured review of state-space sequence models from S4 to Mamba-2 and SSM-attention hybrids, organized by design dimension, with every efficiency result reported alongside its measurement setup."
+tldr: "From S4 to Mamba-2, the edge of state-space models is a memory that never grows. Exact recall still needs attention."
 featured_image: "/images/story/linear_ssl.webp"
+featured_image_alt: "Three views of a linear state-space layer: a continuous-time system with matrices A, B, C and D, its discretized recurrent form unrolled over time steps, and the equivalent convolutional form with kernel K."
+stats:
+  - value: 103
+    label: "works in the review corpus"
+  - value: 85
+    label: "state-space papers from 2020 onward"
+  - value: 7
+    label: "literature databases searched"
+  - value: 9
+    label: "earlier surveys compared"
+takeaways:
+  - "The cost that matters most in deployment is the decoding state, not the training complexity. Jamba-1.5 reports a 9 GB cache at a 256K context against 80 GB for a 70B Transformer, and Hymba reports an 11.67-fold cache reduction against Llama-3.2-3B."
+  - "A state of fixed width N is a hard limit on exact recall. Raising N from 16 to 256 in Mamba-2 improves associative recall steadily, but no finite state removes the bound."
+  - "Independent hybrid designs keep converging on a small share of attention: one layer in eight in Jamba, one shared block in Zamba, and about ten percent of layers in the Mamba-2 ablation."
+timeline:
+  - year: 2020
+    label: "HiPPO"
+    note: "Projects the input history onto an orthogonal polynomial basis and supplies the initialization later models rely on."
+  - year: 2021
+    label: "LSSL"
+    note: "Unifies the recurrent, convolutional and continuous-time views of a linear state-space layer, but with a dense, impractical state matrix."
+  - year: 2022
+    label: "S4"
+    note: "A diagonal-plus-low-rank state matrix evaluated as one long FFT convolution makes the approach tractable."
+  - year: 2022
+    label: "DSS and S4D"
+    note: "Show that a purely diagonal state matrix recovers S4-level Long Range Arena accuracy."
+  - year: 2023
+    label: "S5"
+    note: "One multi-input, multi-output state evaluated by an associative parallel scan instead of a convolution."
+  - year: 2024
+    label: "Mamba"
+    note: "Makes the state transition, input and output depend on the input, so the model chooses what to keep."
+  - year: 2024
+    label: "Mamba-2"
+    note: "Structured state-space duality moves the work onto matrix units and allows a much larger state."
+  - year: 2025
+    label: "Jamba"
+    note: "Interleaves Mamba and attention at seven to one, with mixture-of-experts layers, at a 256K context."
+taxonomy:
+  title: "Model families in the review"
+  groups:
+    - name: "Foundational theory"
+      summary: "Principles rather than usable layers. HiPPO gives the initialization; LSSL shows the three views of a linear state-space layer but is computationally impractical."
+      items: ["HiPPO", "LSSL"]
+    - name: "S4 family (linear time-invariant)"
+      summary: "Structured recurrences that apply the same operator at every position, so training can run as an FFT convolution. Strong on long smooth signals, but they cannot condition on content."
+      items: ["S4", "DSS", "S4D", "S5", "S4ND", "Liquid-S4", "GSS", "H3"]
+    - name: "Selective state spaces"
+      summary: "The state transition depends on the input, which closes much of the content-reasoning gap with attention. The cost is losing the convolutional view, so computation needs a scan or the duality."
+      items: ["Mamba (S6)", "Mamba-2 (SSD)"]
+    - name: "SSM-attention hybrids"
+      summary: "A state-space backbone with a small amount of attention for exact lookup. They differ in where the attention sits: interleaved in depth, shared, windowed or run as parallel heads."
+      items: ["Jamba", "Zamba", "Samba", "Hymba", "Griffin", "RecurrentGemma"]
+    - name: "Domain adaptations"
+      summary: "Models that keep the recurrence unchanged and fit it to a data modality. We treat them as applications, not as architectural variants."
+      items: ["U-Mamba", "MambaTS", "Graph-Mamba", "FusionMamba", "Coupled Mamba", "VL-Mamba"]
+    - name: "Adjacent subquadratic models"
+      summary: "Reach subquadratic sequence mixing without a state-space recurrence. We include them for context and do not count them as S4 descendants."
+      items: ["RWKV", "RetNet", "LRU", "HGRN", "Hyena", "Mega", "TNN"]
+open_problems:
+  - title: "Raising the recall ceiling"
+    text: "It is open whether smarter state allocation can improve exact recall without growing the state everywhere, and whether selectivity and depth-dependent gating fix the same limitation."
+  - title: "A benchmark that still discriminates"
+    text: "Long Range Arena no longer separates the leading models, and nothing has replaced it. Long-context claims now rest on perplexity and retrieval probes the models were partly designed against."
+  - title: "Quantizing a propagated state"
+    text: "Quantization error in the recurrent state is fed back through every step and can accumulate over thousands of steps. Published evidence here is thinner than for Transformers."
+  - title: "Tooling behind the architecture"
+    text: "Competitive speed depends on custom fused kernels, and fine-tuning and quantization tools assume attention projections and a key-value cache. Adoption is now limited more by this ecosystem than by the models."
 buttons:
-  - text: "ArXiv Preprint"
+  - text: "Read the paper"
+    url: "https://doi.org/10.1016/j.neucom.2026.135736"
+    icon: "file"
+    variant: "default"
+  - text: "arXiv preprint"
     url: "https://arxiv.org/abs/2503.18970"
     icon: "globe"
-    variant: "default"
-  - text: "Watch Video"
+    variant: "secondary"
+  - text: "Watch video"
     url: "https://youtu.be/4J90pwoVOIE"
     icon: "play"
     variant: "secondary"
@@ -50,71 +134,67 @@ buttons:
     icon: "github"
     variant: "secondary"
 bibtex: |
-  @article{2503.18970,
-        author = {Somvanshi, Shriyank and Islam, Md Monzurul and Mimi, Mahmuda Sultana and Polock, Sazzad Bin Bashar and Chhetri, Gaurab and Das, Subasish},
-        title = {From S4 to Mamba: A Comprehensive Survey on Structured State Space Models},
-        year = {2025},
-        publisher = {arXiv},
-        url = {https://arxiv.org/abs/2503.18970},
-        doi = {10.48550/arXiv.2503.18970},
-        note = {arXiv preprint},
-        journal = {arXiv:2503.18970},
-        month = mar,
-        keywords = {Structured State Space Models, S4, Mamba, Sequence Modeling}
-    }
+  @article{somvanshi2027s4mamba,
+    author = {Somvanshi, Shriyank and Islam, Md Monzurul and Mimi, Mahmuda Sultana and Polock, Sazzad Bin Bashar and Chhetri, Gaurab and Dutta, Anandi and Rafe, Amir and Das, Subasish},
+    title = {Advancing intelligent sequence modeling: Evolution, trade-offs, and applications of state-space architectures from {S4} to {Mamba}---A survey},
+    journal = {Neurocomputing},
+    volume = {713},
+    pages = {135736},
+    year = {2027},
+    issn = {0925-2312},
+    doi = {10.1016/j.neucom.2026.135736},
+    url = {https://doi.org/10.1016/j.neucom.2026.135736}
+  }
 ---
 
-## SSM Architecture
+Most reviews of state-space models either stay inside one application area, such as vision, medical imaging or remote sensing, or list models and reported results one after another. We wanted to explain why each model in the lineage exists. HiPPO gave a principled initialization. S4 made the resulting operator cheap enough to use. DSS and S4D showed that a diagonal state matrix does most of the work. S5 brought back parallelism through a scan. Mamba added content dependence and gave up time invariance to get it. Structured state-space duality then won back the hardware efficiency that selectivity had cost.
 
-Structured State Space Models (SSMs) represent a paradigm shift in sequence modeling, offering an efficient alternative to traditional Recurrent Neural Networks (RNNs) and Transformers. At their core, SSMs leverage structured recurrence and state-space representations to achieve superior long-sequence processing with linear or near-linear complexity.
+We also kept three costs apart that are usually folded into one complexity column: training cost, per-token decoding cost and the memory held during decoding. They behave very differently, and the third is where state-space models really differ from Transformers. Every efficiency number in the paper carries the baseline, device, batch size and scope it was measured under, because a throughput multiplier without those is not comparable across papers.
 
-The fundamental architecture of SSMs is based on continuous-time state-space equations that are discretized for practical implementation. This approach enables efficient processing of long sequences while maintaining the ability to capture complex temporal dependencies.
+## Background
 
-![Structured State Space Model Architecture](/images/story/linear_ssl.webp)
-_Figure 1: Three Views of Linear State Space Layer_
+A state-space layer maps an input $u(t)$ to an output $y(t)$ through a hidden state $x(t)$:
 
-## 🌱 Evolution from S4 to Mamba
+$$\dot{x}(t) = A x(t) + B u(t), \qquad y(t) = C x(t) + D u(t)$$
 
-The journey of Structured State Space Models has been marked by significant architectural innovations, each building upon the previous to address specific computational and modeling challenges.
+Discretizing with a step size $\Delta t$ turns this into a recurrence. When the matrices are the same at every step (linear time-invariant), the whole output can also be written as one long convolution with a kernel $K$ built from $A$, $B$ and $C$.
 
-- **S4 (Structured State Space Sequence Model)**: The foundational model that introduced structured state-space representations for efficient sequence modeling, achieving linear complexity while maintaining strong performance on long-range tasks.
+![A continuous-time state-space system on the left, its discretized recurrent form unrolled over steps k-1, k and k+1 in the middle, and the equivalent convolution with kernel K on the right](/images/story/linear_ssl.webp)
+_Figure 1: Three views of a linear state-space layer: continuous-time, recurrent and convolutional (adapted from Gu et al., 2021)._
 
-- **Mamba**: A breakthrough architecture that combines the efficiency of SSMs with selective state updates, enabling even faster inference and better scaling to longer sequences. Mamba introduces a selective scan mechanism that adaptively processes relevant parts of the input.
+The views suit different jobs. The convolution trains in parallel in $O(T \log T)$ time with the FFT, which is the route S4 takes. The recurrence generates each new token with constant compute and constant memory. When the matrices depend on the input, as in Mamba, the convolution no longer exists, and a parallel scan keeps training parallel. So one model can use different algorithms for training and for decoding, and a single speed number cannot describe both.
 
-- **S5 (Simplified Structured State Space Sequence Model)**: An optimized variant that simplifies the S4 architecture while maintaining its core benefits, offering improved training stability and easier implementation.
+## Why Mamba-2 looks like attention
 
-- **Jamba**: A hybrid architecture that combines the strengths of SSMs with attention mechanisms, providing a flexible framework for various sequence modeling tasks.
+Write any causal state-space layer as one matrix $M$ acting on the sequence, $y = Mx$. Its entries are $M_{ji} = C_j^\top A_j A_{j-1} \cdots A_{i+1} B_i$ for $j \ge i$. Every block of this matrix below the diagonal has rank at most $N$, the state size. That rank bound is the matrix form of a simple fact: everything the past tells the future passes through $N$ numbers.
 
-These variants demonstrate the continuous evolution of SSM architectures, each addressing specific challenges in computational efficiency, memory usage, and modeling capabilities.
+Multiplying by $M$ directly costs $O(T^2)$ and is the attention-like mode. Carrying the state forward costs $O(TN^2)$ and is the recurrent mode. They are two orderings of the same computation. Mamba-2 restricts each state transition to a scalar times the identity, which turns the layer into masked attention with a structured mask. Expressivity drops on purpose. In return the work runs as dense matrix multiplications on the accelerator's matrix units, and the state can grow from $N = 16$ in Mamba's released models to 64, 128 and 256.
+
+The same bound explains why hybrids work. Attention keeps every key and value, so it can look up any earlier position exactly; a fixed-width state cannot. A few attention layers supply that lookup, and the rest of the network keeps linear-time throughput and a constant decoding state. In Dao and Gu's own ablation, a 350M-parameter model on the Pile reaches perplexity 8.26 with six attention blocks, against 8.60 for pure Mamba-2 and 8.68 for a strong Transformer recipe.
+
+## What the reported numbers support
+
+We found Long Range Arena results harder to compare than they look. The widely cited S4 average of 86.09 comes from a later update using S4D and HiPPO follow-up results. The original S4 paper reported 80.48. The papers also average differently: the benchmark's own paper uses five tasks and skips Path-X, while the S4, S4D and S5 papers use six and score a Path-X failure as 50.
+
+| Model | Long Range Arena average | Averaging convention |
+| --- | --- | --- |
+| Transformer | 54.39 | Five tasks, Path-X excluded |
+| S4 (original) | 80.48 | Six tasks, failure scored 50 |
+| S4 (updated hyperparameters) | 86.09 | Six tasks, failure scored 50 |
+| DSS (softmax) | 81.88 | Six tasks, failure scored 0 |
+| S4D-LegS | 84.89 | Six tasks, failure scored 50 |
+| S5 | 87.46 | Six tasks, failure scored 50 |
+
+Once several models sit in the mid-80s, the gaps between them are about as large as the effect of protocol choices. Neither Mamba nor Mamba-2 reports Long Range Arena at all. Language modeling tells a more useful story. S4 at 249M parameters reaches WikiText-103 perplexity 20.95, against 20.51 for a 247M Transformer. Mamba-2 at 2.7B parameters reaches 6.09 on the Pile, and 5.95 with 6 attention layers among 58 state-space layers, against 6.13 for a Transformer recipe trained the same way. These are specific results at specific scales, not proof that state-space models beat Transformers in general.
+
+Speed claims need the same care. The often-quoted "2 to 8 times faster" for Mamba-2 is a single-layer kernel benchmark on one A100 80GB PCIe at $N = 64$, swept over lengths from 512 to 512K. It is not an end-to-end speedup. Dao and Gu also note that at around 2K tokens a full Mamba-2 model can train more slowly than a parameter-matched Transformer.
+
+## Choosing an architecture
+
+Our guidance comes down to the workload. Attention suits short contexts, exact retrieval, verbatim copying and in-context learning over discrete tokens, or cases where mature tooling decides the matter. Pure state-space models suit long sequences, continuous signals such as audio, sensor and biological data, and streaming deployments where decoding memory is the binding limit. Most general-purpose language modeling has both kinds of demand, which is why hybrids with roughly ten percent attention keep winning.
+
+## Resources
+
+The review corpus is kept as an open index at [pozapas/s4-to-mamba](https://github.com/pozapas/s4-to-mamba), with each efficiency result stored next to its baseline, device and batch size. Our [awesome-mamba](https://github.com/gauravfs-14/awesome-mamba) list tracks state-space papers and code.
 
 <YouTube id="4J90pwoVOIE" />
-
-## 📈 Research Impact & Applications
-
-This comprehensive survey provides a structured guide for researchers and practitioners working with Structured State Space Models. The work has been submitted to arXiv and is currently under review, reflecting the growing interest in efficient sequence modeling alternatives.
-
-The survey covers multiple domains where SSMs have shown promising results:
-
-- **Natural Language Processing (NLP)**: SSMs have demonstrated competitive performance with Transformers while requiring significantly less computational resources for long sequences.
-
-- **Speech Recognition**: The linear complexity of SSMs makes them particularly suitable for processing long audio sequences, where traditional models struggle with computational overhead.
-
-- **Computer Vision**: SSMs have been successfully applied to video understanding tasks, leveraging their ability to model temporal dependencies efficiently.
-
-- **Time-Series Forecasting**: The structured nature of SSMs makes them well-suited for modeling complex temporal patterns in various forecasting applications.
-
-The research community has shown significant interest in SSMs as a potential alternative to Transformers, particularly for applications requiring long-range dependencies. The survey serves as a comprehensive resource for understanding the current state of SSM research and identifying future directions for development.
-
-## 🔬 Technical Contributions
-
-The survey provides detailed analysis of several key aspects of SSMs:
-
-1. **Theoretical Foundations**: Comprehensive coverage of the mathematical underpinnings of state-space modeling and its discretization for practical applications.
-
-2. **Architectural Comparisons**: Detailed comparison of SSMs with RNNs and Transformers across multiple dimensions including computational complexity, memory usage, and modeling capabilities.
-
-3. **Implementation Considerations**: Practical guidance on training optimization, memory management, and hybrid modeling approaches.
-
-4. **Future Directions**: Identification of open challenges and promising research directions in SSM development.
-
-The work contributes to the broader understanding of efficient sequence modeling and provides a foundation for future research in this rapidly evolving field.

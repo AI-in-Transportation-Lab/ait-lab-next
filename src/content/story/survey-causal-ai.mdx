@@ -1,0 +1,156 @@
+---
+title: "Causal AI and Computational Epistemology - A Survey"
+short_title: "Causal AI"
+authors:
+  - name: "Amir Rafe, Ph.D."
+    profile: "https://scholar.google.com/citations?hl=en&user=IUVLrp9PgFEC"
+    affiliation: "Texas State University, USA"
+  - name: "Subasish Das, Ph.D."
+    profile: "https://scholar.google.com/citations?user=qK-YgxAAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+affiliations:
+  - "Texas State University, USA"
+year: 2026
+publication_date: "2026-01-12"
+category: "SSRN working paper"
+doi: "10.2139/ssrn.6045495"
+keywords:
+  [
+    "Causal inference",
+    "Causal AI",
+    "Identifiability",
+    "Counterfactuals",
+    "Invariance",
+    "Robustness",
+    "Epistemology",
+  ]
+description: "A survey that treats causal AI as computational epistemology: what counts as knowledge in causal claims, how assumptions buy identifiability, and how to audit causal AI studies with an Epistemic Engineering checklist."
+tldr: "Causal claims are only as strong as their stated assumptions. We give a checklist to audit them."
+featured_image: "/images/story/causal-ai-epistemology-tree.webp"
+featured_image_alt: "Conceptual tree of causal AI. Roots labeled epistemology and philosophy of science, probability and decision theory, and domain theory grow from soil labeled data, environments and values. The trunk holds the semantic core (SCMs and Pearl's hierarchy) and the epistemic currency (graphs and assumptions). Three branches spread into queries and identification, learning and representation, and estimation, evaluation and practice."
+stats:
+  - value: 3
+    label: "levels of causal queries"
+  - value: 5
+    label: "families of causal assumptions"
+  - value: 8
+    label: "checklist steps"
+  - value: 103
+    label: "references"
+takeaways:
+  - "Assumptions work like currency. Stronger ones such as no unmeasured confounding or an additive noise model buy point identification but raise the cost of being wrong; weaker ones only give bounds, but those bounds are more credible."
+  - "Fit to observational data is the weakest form of evidence. Our evidence pyramid climbs from observational patterns through identification arguments, interventional validation and cross-environment robustness to mechanistic corroboration."
+  - "Underspecification and shortcut learning are failures of evidence, not only of models. Max-min gap tests in neural causal models, invariance tests, placebo treatments and negative controls tie each failure to the assumption it violates."
+taxonomy:
+  title: "The conceptual tree of causal AI"
+  groups:
+    - name: "Semantic core and epistemic currency"
+      summary: "The trunk of the tree. Structural causal models and Pearl's hierarchy fix what a causal claim means, and graphs plus assumptions are what we spend to make it identifiable."
+      items: ["Structural causal models", "Pearl's causal hierarchy (L1, L2, L3)", "Causal graphs (DAGs)", "Confounding, invariance and positivity assumptions"]
+    - name: "Queries and identification"
+      summary: "Turning a causal question into a quantity that can be computed from data, and deciding when that answer carries over to a new population."
+      items: ["Back-door and front-door adjustment", "do-calculus", "Mediation", "Transportability", "Domain adaptation", "Data fusion"]
+    - name: "Learning and representation"
+      summary: "Recovering causal structure and causal variables from data, and using stability across environments as a signal of causation."
+      items: ["Causal discovery (PC, GES)", "Invariant causal prediction (ICP)", "Invariant risk minimization (IRM)", "Causal representation learning", "Causal abstraction", "Neural causal models"]
+    - name: "Estimation, evaluation and practice"
+      summary: "Estimating effects, stress-testing them under shift, and documenting the choices so others can audit the chain from data to conclusion."
+      items: ["ATE and CATE", "Policy value", "Causal RL", "Shift-aware OOD evaluation", "Refutation tests", "Model cards and datasheets", "Epistemic Engineering checklist"]
+open_problems:
+  - title: "Scalable identification"
+    text: "Identification in high-dimensional, partially observed settings is still hard. Causal representation learning and neural causal models can find latent structure, but their identifiability conditions are fragile."
+  - title: "Audits under deep opacity"
+    text: "Mechanistic interpretability, causal abstraction and invariance diagnostics each give a partial view. There is no agreed method for certifying causal behavior in large foundation models or multi-agent systems."
+  - title: "Non-unique mechanistic explanations"
+    text: "Several incompatible algorithms can align perfectly with the same network's behavior, so a mechanistic explanation can itself be non-identifiable."
+  - title: "Values inside the workflow"
+    text: "Datasets, adjustment sets, estimands and fairness constraints all shape what a system accepts as true. The field lacks shared practice for making these choices explicit, contestable and auditable."
+buttons:
+  - text: "Read the paper"
+    url: "https://doi.org/10.2139/ssrn.6045495"
+    icon: "file"
+    variant: "default"
+  - text: "GitHub"
+    url: "https://github.com/pozapas/awesome-causal-ai"
+    icon: "github"
+    variant: "secondary"
+abstract: "Causal artificial intelligence (AI) promises explanations and reliable decision support beyond purely predictive models, yet we still lack a clear account of what counts as \"knowledge\" in these systems and how it should be evaluated. This study develops a computational epistemology for causal AI that treats causal methods as knowledge producing instruments rather than generic predictors. We ask what counts as knowledge in causal claims, how assumptions and graphical structure justify identification, and how to reason under model opacity and inductive risk. The survey maps associational, interventional, and counterfactual queries within the structural causal model framework, formalizes identifiability and counterfactual reasoning, and articulates evidence standards that prioritize stability, invariance, and mechanistic explanation. Assumptions are treated as epistemic currency that trades credibility for identifiability, and generalization under distribution shift is reframed as a problem of epistemic stability rather than solely a statistical challenge. The survey concludes with an Epistemic Engineering checklist that summarizes these principles for the design and audit of causal AI workflows."
+bibtex: |
+  @misc{rafe2026causal,
+    author = {Rafe, Amir and Das, Subasish},
+    title = {Causal AI and Computational Epistemology - A Survey},
+    year = {2026},
+    publisher = {SSRN},
+    doi = {10.2139/ssrn.6045495},
+    url = {https://ssrn.com/abstract=6045495},
+    note = {SSRN working paper}
+  }
+---
+
+A predictive model is judged by how well it approximates $P(y \mid x)$ on data from a fixed distribution. A causal model claims more. It says what would happen if we set $X$ to a value, $P(y \mid do(x))$, or what would have happened to a specific case under a different decision. Those claims drive real interventions in medicine, public health, transportation safety and evacuation planning, and in those settings a good fit to historical data is not enough reason to act.
+
+Most surveys of causal AI catalog algorithms. We asked a different question: what counts as knowledge in a causal claim, and what evidence should back it? Our answer is that causal AI is a form of computational epistemology. It encodes hypotheses about how the data were generated, trades assumptions for identifiability, and owes the reader a chain of justification from data to conclusion. Algorithm catalogs and benchmark engineering are deliberately out of scope here.
+
+![Conceptual tree of causal AI. Roots labeled epistemology and philosophy of science, probability and decision theory, and domain theory grow from soil labeled data, environments and values. The trunk holds the semantic core (SCMs and Pearl's hierarchy) and the epistemic currency (graphs and assumptions). Three branches spread into queries and identification, learning and representation, and estimation, evaluation and practice.](/images/story/causal-ai-epistemology-tree.webp)
+_Figure 1: Causal AI as a tree. Epistemology, probability and domain theory are the roots, structural causal models and assumptions the trunk, and queries, learning and estimation the branches._
+
+## Three kinds of causal question
+
+Pearl's causal hierarchy sorts questions into three levels, and each level asks for more knowledge than the one below.
+
+| Level | Typical form | Identification tool | What you must assume |
+| --- | --- | --- | --- |
+| Associational (L1) | $P(y \mid x)$ | Conditioning | Observational data are enough |
+| Interventional (L2) | $P(y \mid do(x))$ | do-calculus, back-door and front-door formulas | A causal diagram |
+| Counterfactual (L3) | $P(y_x \mid x', y')$ | Abduction, action, prediction; twin networks | Structural equations and noise distributions |
+
+A structural causal model $\mathcal{M} = \langle U, V, F, P(U) \rangle$ writes each variable as $V_i := f_i(\mathrm{Pa}_i, U_i)$. An intervention cuts the arrows into $X$ and keeps every other mechanism. A query is identifiable when any two models that agree on the graph and the observed distribution also agree on the answer. When a set $Z$ blocks every back-door path, the effect reduces to an observational quantity:
+
+$$P(y \mid do(x)) = \sum_z P(y \mid x, z)\,P(z)$$
+
+Higher levels cannot in general be recovered from lower ones without extra assumptions or data. That gap is where most of the epistemic risk in causal AI sits.
+
+![Evidence pyramid with five tiers, from observational patterns at the base through identification arguments, interventional validation and cross-environment robustness to mechanistic and structural corroboration at the top, mapped to Layers 1 to 3 of Pearl's hierarchy](/images/story/causal-ai-evidence-pyramid.webp)
+_Figure 2: Our evidence pyramid for causal AI. Evidentiary strength rises from surface-level data patterns to mechanistic hypotheses, which travel better across settings when roughly correct but stay provisional._
+
+## What each assumption buys
+
+We treat assumptions as the currency a study spends to get identifiability. Stronger assumptions turn wide bounds into point estimates, but many cannot be tested from observational data and small violations can cause large errors. The table condenses the assumption, identifiability and credibility matrix from the paper.
+
+| Assumption | What it buys | How to probe it | Fallback if it is in doubt |
+| --- | --- | --- | --- |
+| No unmeasured confounding | Point estimates of ATE or ITE from observational data | Covariate balance checks, negative controls | Causal bounds, partial identification |
+| Faithfulness | A unique DAG among Markov-equivalent structures | Tests for independencies the graph does not imply | Report the equivalence class (CPDAG or PAG) |
+| Invariance and stability | Reliable out-of-distribution generalization | Constancy tests across environments | Robust optimization, minimax regret bounds |
+| Monotonicity | Identifiable probability of necessity and sufficiency | Data-compatibility inequalities | Counterfactual bounds under relaxed monotonicity |
+| Functional form (ANM, PNL, LiNGAM) | The direction of a cause-effect pair | Residual independence tests (RESIT with HSIC) | Set identification |
+
+The functional models show the trade most clearly. Linear Gaussian models cannot tell $X \rightarrow Y$ from $Y \rightarrow X$. An additive noise model $Y = f(X) + N$ with $N$ independent of $X$ usually cannot be fitted in the reverse direction, so regressing both ways and testing the residuals for independence picks the direction. The price is believing the noise really enters that way.
+
+## Distribution shift as a question of stability
+
+We read each kind of shift through the causal graph. Covariate shift changes $P(X)$ while the mechanism $P(Y \mid X)$ stays put, which is what you expect when $X$ causes $Y$. Label shift is the anticausal case, where $Y$ causes $X$. Mechanism shift is an intervention on a structural function itself, and the sparse mechanism shift hypothesis says real changes usually touch only a few modules. Selection bias is collider bias: conditioning on a selection variable that both $X$ and $Y$ affect opens a spurious path, as in Berkson's paradox.
+
+That reading changes how models should be tested. A random train-test split certifies performance in one environment. It cannot show whether a model learned a mechanism or a shortcut, such as a pneumonia detector that keys on hospital-specific scanner marks. We recommend leave-one-domain-out splits, worst-group metrics for subpopulation shift, perturbations that break spurious cues, and train-on-past, test-on-future designs for shifts in space and time.
+
+## The Epistemic Engineering checklist
+
+The survey closes with eight steps meant as a contract between authors, reviewers and users of a causal study.
+
+1. Map the question to a precise estimand, population, interventions and outcomes.
+2. Encode domain knowledge in an SCM or DAG and state the core assumptions.
+3. Show the estimand is identifiable, or report partial-identification bounds.
+4. Justify the estimator and report uncertainty that covers doubt about mechanisms as well as noise.
+5. Run at least one shift-aware evaluation and report how conclusions change.
+6. Report which evidence standards are met and include structural diagnostics.
+7. Document data provenance, assumptions, inductive-risk trade-offs and value-laden choices.
+8. Release code, SCM specifications, seeds and environment splits so others can audit the chain.
+
+![Swimlane workflow with lanes for data and documentation, modeling, identification, estimation, validation and reporting across five phases from foundation to publication, running from documenting provenance through formulating the SCM, checking identifiability and applying refutation tests to stating causal conclusions](/images/story/causal-ai-epistemic-workflow.webp)
+_Figure 3: The checklist as a workflow for a publishable causal AI study. Columns are project phases and rows are functional lanes._
+
+We do not see causal AI as a replacement for scientists. People supply estimands, diagrams, mechanistic priors and the values that set acceptable error. Machines search hypothesis spaces, run identification at scale and execute large batteries of refutation tests. How well those roles are coordinated decides how much a causal claim is worth.
+
+## Resources
+
+Amir Rafe maintains [Awesome Causal AI](https://github.com/pozapas/awesome-causal-ai) alongside this survey, a curated index of causal AI papers, libraries, datasets and courses archived on Zenodo. A companion Part II will apply the principles here to concrete algorithm families, benchmarks and evaluation protocols.

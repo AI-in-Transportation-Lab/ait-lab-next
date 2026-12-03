@@ -12,7 +12,8 @@ export function storyDoi(story: Story): string | undefined {
   return undefined;
 }
 
-function cleanName(name: string): string {
+/** "Subasish Das, Ph.D." becomes "Subasish Das", so a comma-separated author line reads cleanly. */
+export function cleanName(name: string): string {
   return name.replace(/,?\s*(Ph\.?D\.?|M\.?Sc?\.?|Dr\.)\s*$/i, "").trim();
 }
 
@@ -100,4 +101,13 @@ export function storyToc(source: string): TocItem[] {
     items.push({ id, label: label || plain });
   }
   return items;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-11-21" becomes "Nov 2026"; a bare year stays as it is. */
+export function formatStoryDate(iso: string): string {
+  const [y, m] = iso.split("-");
+  const month = m ? MONTHS[Number(m) - 1] : undefined;
+  return month ? `${month} ${y}` : y;
 }

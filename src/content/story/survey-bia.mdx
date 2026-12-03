@@ -1,5 +1,6 @@
 ---
-title: "A Comprehensive Survey on Bio-Inspired Algorithms: Taxonomy, Applications, and Future Directions"
+title: "A Review on Influx of Bio-Inspired Algorithms: Critique and Improvement Needs"
+short_title: "Bio-inspired algorithms"
 authors:
   - name: "Shriyank Somvanshi"
     profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
@@ -31,169 +32,165 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2025
+publication_date: "2025-09-15"
 category: "arXiv preprint"
-abstract: "Bio-inspired algorithms (BIAs) utilize natural processes such as evolution, swarm behavior, foraging, and plant growth to solve complex, nonlinear, high-dimensional optimization problems. This survey categorizes BIAs into eight groups: evolutionary, swarm intelligence, physics-inspired, ecosystem and plant-based, predator-prey, neural-inspired, human-inspired, and hybrid approaches, and reviews their core principles, strengths, and limitations. We illustrate the usage of these algorithms in machine learning, engineering design, bioinformatics, and intelligent systems, and highlight recent advances in hybridization, parameter tuning, and adaptive strategies. Finally, we identify open challenges such as scalability, convergence, reliability, and interpretability to suggest directions for future research. This work aims to serve as a foundational resource for both researchers and practitioners interested in understanding the current landscape and future directions of bio-inspired computing."
+doi: "10.48550/arXiv.2506.04238"
 keywords:
   [
-    "Computing methodologies",
-    "Bio-inspired approaches",
-    "Heuristic function construction",
-    "Theory of computation",
+    "Bio-inspired algorithms",
+    "Swarm intelligence",
     "Evolutionary algorithms",
-    "Optimization algorithms",
-    "Mathematics of computing",
-    "Mathematical optimization",
-    "Swarm Intelligence",
-    "Hybrid Optimization",
-    "Multiobjective Optimization",
-    "Nature-Inspired Computing",
+    "Metaheuristics",
+    "Hybrid optimization",
+    "Multi-objective optimization",
+    "Nature-inspired computing",
+    "Benchmarking",
+    "Reproducibility",
   ]
-description: "Comprehensive survey of bio-inspired algorithms exploring their theoretical foundations, applications, and future potential in optimization and machine learning."
-featured_image: "/images/story/evolution_bia.webp"
+description: "A critical review of bio-inspired optimization algorithms: which ones introduced real operators, which are metaphors over PSO and DE, and what the field needs to regain credibility."
+tldr: "A few bio-inspired algorithms brought real search operators. Most newer metaphors only rename them."
+featured_image: "/images/story/bia-taxonomy.webp"
+featured_image_alt: "Taxonomy chart of bio-inspired algorithms in eight groups: evolution-based (GA, GP, DE, ES, AIS), swarm intelligence-based (ACO, PSO and others), ecosystem or plant-based, predator-prey and foraging, physics-based, human-inspired, neural-inspired and hybrid models such as PSO-NN, GA-SVM and NEAT."
+stats:
+  - value: "1/3"
+    suffix: "+"
+    label: "of published solvers are variants of classical algorithms"
+  - value: 5
+    label: "application domains reviewed"
+  - value: 115
+    label: "references"
+takeaways:
+  - "A small set of algorithms carries the field: GA, ES, DE, PSO, ACO and ABC. Each introduced a distinct operator, such as DE's mutation by differencing or ACO's pheromone-weighted path choice, and each has theory and decades of benchmarks behind it."
+  - "Many newer metaphors add vocabulary, not operators. Cuckoo Search is functionally equivalent to DE and ES, Grasshopper Optimization reduces to PSO, Harmony Search was formally shown to reduce to existing strategies, and the Salp Swarm Algorithm is not shift invariant and can do worse than random search."
+  - "Real gains now come from hybrids that combine validated operators, such as GA-PSO for load dispatch and cloud scheduling or WOA-DE for power grid optimization, and from tying BIAs to machine learning. Meanwhile CMA-ES, Bayesian optimization and ML-based solvers are taking over mainstream optimization."
+timeline:
+  - year: 1975
+    label: "Genetic Algorithm"
+    note: "Holland's population-based search guided by selection, crossover and mutation."
+  - year: 1992
+    label: "Ant Colony Optimization"
+    note: "Pheromone reinforcement for routing, scheduling and combinatorial problems."
+  - year: 1995
+    label: "Particle Swarm Optimization"
+    note: "Velocity updates pulled toward each particle's best and the swarm's best positions."
+  - year: 2002
+    label: "Bacterial Foraging Optimization"
+    note: "E. coli chemotaxis; robust to noise but criticized for poor scalability."
+  - year: 2005
+    label: "Artificial Bee Colony"
+    note: "Employed, onlooker and scout bees; a legitimate swarm model, less mature in theory."
+  - year: 2009
+    label: "Cuckoo Search"
+    note: "Brood-parasitism metaphor later shown equivalent to DE and ES."
+  - year: 2017
+    label: "Salp Swarm Algorithm"
+    note: "Salp chain metaphor later shown to be conceptually flawed."
+  - year: 2023
+    label: "Hybrid BIAs for feature selection"
+    note: "Combining PSO, ABC and GWO, part of the shift from new metaphors to integration."
+taxonomy:
+  title: "How we sorted the algorithms"
+  groups:
+    - name: "Evolutionary and population-based"
+      summary: "The most firmly established family. Selection, mutation, crossover, self-adaptation and differencing are genuine operators backed by schema theory and Markov models."
+      items: ["Genetic Algorithm", "Genetic Programming", "Evolution Strategies", "Differential Evolution"]
+    - name: "Swarm intelligence"
+      summary: "PSO, ACO and ABC are validated and conceptually distinct. Later swarm metaphors mostly restate PSO's attraction and leader-follower rules."
+      items: ["PSO", "ACO", "ABC", "Firefly", "Bat", "Grey Wolf Optimizer", "Salp Swarm", "Grasshopper"]
+    - name: "Plant-, ecosystem- and foraging-inspired"
+      summary: "Pollination, paddy fields, algae and foraging analogies. BFO keeps niche value in noisy control problems; most others reduce to Levy flights, random walks or DE."
+      items: ["Flower Pollination", "Paddy Field", "Algae-based models", "Bacterial Foraging", "Cuckoo Search", "Ant Lion"]
+    - name: "Physics- and human-inspired"
+      summary: "Gravity, waves, vortices, brainstorming and construction metaphors. Creative, but mostly underexplored, thinly benchmarked and often reducible to PSO or DE operators."
+      items: ["Gravitational Search", "Water Wave Optimization", "Vortex Search", "Brain Storm Optimization", "Great Wall Construction"]
+    - name: "Neural-inspired and hybrid"
+      summary: "The constructive direction. Value comes from combining validated search with neural networks or other solvers, for feature selection, classification and reinforcement learning."
+      items: ["NEAT", "PSO-NN", "GA-SVM", "ACO-NN", "GA-PSO", "pGWO-CSA", "WOA-DE"]
+open_problems:
+  - title: "Scalability in high dimensions"
+    text: "PSO and ACO degrade as dimensions grow, treating thousands of features as equally relevant. Dimensionality-aware operators and lightweight implementations are needed."
+  - title: "Weak theory"
+    text: "Convergence proofs exist mainly for idealized cases such as infinite populations. Most metaphor-driven variants have no formal justification at all."
+  - title: "Parameter sensitivity"
+    text: "Mutation rates, inertia weights and population sizes are tuned by trial and error. Self-adaptive and RL-based control helps but adds overhead and is not standardized."
+  - title: "Dynamic environments"
+    text: "Standard BIAs assume a static landscape and stagnate when optima move. Memory archives, hypermutation and multi-swarm methods remain ad hoc."
+  - title: "Benchmarking and reproducibility"
+    text: "Many papers test on a few low-dimensional functions and report best runs. We call for CEC testbeds, the COCO platform, multiple runs, non-parametric tests and full configurations."
 buttons:
-  - text: "ArXiv Preprint"
+  - text: "Read the paper"
     url: "https://arxiv.org/abs/2506.04238"
-    icon: "globe"
+    icon: "file"
     variant: "default"
-  - text: "Watch Video"
+  - text: "Watch video"
     url: "https://youtu.be/BnftNTFpJMc"
     icon: "play"
     variant: "secondary"
+abstract: "Bio-inspired algorithms utilize natural processes such as evolution, swarm behavior, foraging, and plant growth to solve complex, nonlinear, high-dimensional optimization problems. However, a plethora of these algorithms require a more rigorous review before making them applicable to the relevant fields. This survey categorizes these algorithms into eight groups: evolutionary, swarm intelligence, physics-inspired, ecosystem and plant-based, predator-prey, neural-inspired, human-inspired, and hybrid approaches, and reviews their principles, strengths, novelty, and critical limitations. We provide a critique on the novelty issues of many of these algorithms. We illustrate some of the suitable usage of the prominent algorithms in machine learning, engineering design, bioinformatics, and intelligent systems, and highlight recent advances in hybridization, parameter tuning, and adaptive strategies. Finally, we identify open challenges such as scalability, convergence, reliability, and interpretability to suggest directions for future research. This work aims to serve as a resource for both researchers and practitioners interested in understanding the current landscape and future directions of reliable and authentic advancement of bio-inspired algorithms."
 bibtex: |
-  @article{somvanshi2025comprehensive,
-      title={A Comprehensive Survey on Bio-Inspired Algorithms: Taxonomy, Applications, and Future Directions},
-      author={Somvanshi, Shriyank and Islam, Md Monzurul and Javed, Syed Aaqib and Chhetri, Gaurab and Islam, Kazi Sifatul and Chowdhury, Tausif Islam and Polock, Sazzad Bin Bashar and Dutta, Anandi and Das, Subasish},
-      journal={arXiv preprint arXiv:2506.04238},
-      year={2025}
+  @article{somvanshi2025bioinspired,
+    author = {Somvanshi, Shriyank and Islam, Md Monzurul and Javed, Syed Aaqib and Chhetri, Gaurab and Islam, Kazi Sifatul and Chowdhury, Tausif Islam and Polock, Sazzad Bin Bashar and Dutta, Anandi and Das, Subasish},
+    title = {A Review on Influx of Bio-Inspired Algorithms: Critique and Improvement Needs},
+    journal = {arXiv preprint arXiv:2506.04238},
+    year = {2025},
+    doi = {10.48550/arXiv.2506.04238},
+    url = {https://arxiv.org/abs/2506.04238}
   }
 ---
 
-## Bio-Inspired Algorithm Taxonomy
+Gradient-based solvers struggle when a problem is non-differentiable, combinatorial or full of local optima. Bio-inspired algorithms (BIAs) fill that gap: stochastic, population-based searches that need no gradient. The first ones, genetic algorithms in 1975 and ant colony and particle swarm optimization in the 1990s, gave the field real tools. Then came wolves, whales, bats, fireflies, salps, dragonflies and grasshoppers, each sold as a new algorithm. We wrote this review to separate the methods that introduced new search mechanics from the ones that only introduced new names, and to say what the field has to fix.
 
-Bio-Inspired Algorithms (BIAs) represent a class of metaheuristic methods inspired by biological and natural processes, designed to solve complex, nonlinear, high-dimensional optimization problems. These algorithms emulate strategies from evolution, swarm behavior, foraging, and immune response systems, offering robust and flexible problem-solving mechanisms.
+![Taxonomy chart of bio-inspired algorithms in eight groups: evolution-based (GA, GP, DE, ES, AIS), swarm intelligence-based (ACO, PSO and others), ecosystem or plant-based, predator-prey and foraging, physics-based, human-inspired, neural-inspired and hybrid models such as PSO-NN, GA-SVM and NEAT.](/images/story/bia-taxonomy.webp)
+_Figure 1: Our taxonomy of bio-inspired algorithms in eight groups, from evolution-based and swarm methods to hybrid models._
 
-The fundamental strength of BIAs lies in their ability to traverse vast and complex search spaces efficiently through stochastic, population-based, and adaptive approaches. Unlike classical optimization methods that require gradient information and struggle with local optima, BIAs maintain solution diversity through mechanisms such as mutation, self-organization, and decentralized coordination.
+## What the foundational operators do
 
-![Bio-Inspired Algorithm Evolution](/images/story/evolution_bia.webp)
-_Figure 1: Evolutionary motivation and lineage of major bio-inspired algorithms_
+Every BIA keeps a population of candidate solutions and refines it without gradients, trading exploration of new regions against exploitation of good ones. The foundational methods each contributed a distinct way to do that.
 
-## 🌱 Eight Categories of Bio-Inspired Algorithms
+A genetic algorithm recombines parents through crossover and perturbs children through mutation, often Gaussian: $x_i' = x_i + \delta$, with $\delta \sim \mathcal{N}(0, \sigma^2)$. Evolution strategies use the same kind of mutation but let the step size $\sigma$ evolve along with the solution. Differential evolution builds a mutant from the scaled difference of two other members:
 
-This comprehensive survey categorizes bio-inspired algorithms into eight distinct groups, each inspired by different natural phenomena and exhibiting unique characteristics:
+$$
+v_i = x_{r1} + F \cdot (x_{r2} - x_{r3})
+$$
 
-### 1. **Evolutionary Algorithms**
+That single differencing operator is why DE remains a baseline for continuous optimization.
 
-- **Genetic Algorithms (GA)**: Inspired by natural selection and genetic inheritance
-- **Differential Evolution (DE)**: Based on vector differences for population evolution
-- **Evolutionary Programming**: Focuses on behavioral evolution rather than genetic structure
-- **Evolution Strategies**: Emphasizes mutation and selection in continuous optimization
+Particle swarm optimization moves each particle with a velocity pulled toward its own best position $p_i$ and the swarm's best $g$:
 
-### 2. **Swarm Intelligence**
+$$
+v_i^{t+1} = w v_i^t + c_1 r_1 (p_i - x_i^t) + c_2 r_2 (g - x_i^t), \qquad x_i^{t+1} = x_i^t + v_i^{t+1}
+$$
 
-- **Particle Swarm Optimization (PSO)**: Models social behavior of bird flocking and fish schooling
-- **Ant Colony Optimization (ACO)**: Inspired by ant foraging behavior and pheromone trails
-- **Artificial Bee Colony (ABC)**: Based on honey bee foraging behavior
-- **Firefly Algorithm**: Models flashing behavior and attraction of fireflies
+Ant colony optimization picks the next step of a path with probability proportional to pheromone $\tau_{ij}$ and a heuristic desirability $\eta_{ij}$, weighted by exponents $\alpha$ and $\beta$. Artificial bee colony splits the population into employed, onlooker and scout bees. These methods have been analyzed with schema theory, Markov chains and Lyapunov stability, and benchmarked for decades.
 
-### 3. **Physics-Inspired**
+## The metaphor problem
 
-- **Simulated Annealing**: Based on annealing process in metallurgy
-- **Gravitational Search Algorithm**: Inspired by gravitational forces between masses
-- **Harmony Search**: Models musical improvisation process
-- **Big Bang-Big Crunch**: Based on cosmological theories
+Most later algorithms do not survive the same scrutiny. When analysts strip away the biological language, the update rules turn out to be ones we already had.
 
-### 4. **Ecosystem and Plant-Based**
+| Algorithm | Year | What later analysis found |
+| --- | --- | --- |
+| Cuckoo Search | 2009 | Functionally equivalent to DE and ES |
+| Bat Algorithm | 2010 | A stochastic reformulation of PSO and GA without unique operators |
+| Grey Wolf Optimizer | 2014 | Leader-follower dynamics that overlap with PSO; originality questioned |
+| Whale Optimization | 2016 | Spiral encircling framed as new, with no independent theory |
+| Dragonfly Algorithm | 2016 | Alignment, cohesion and separation rules with incremental differences over PSO |
+| Salp Swarm Algorithm | 2017 | Not shift invariant, and worse than random search in some cases |
 
-- **Invasive Weed Optimization**: Inspired by weed colonization and growth
-- **Flower Pollination Algorithm**: Models flower pollination process
-- **Artificial Plant Optimization**: Based on plant growth and adaptation
-- **Photosynthetic Algorithm**: Inspired by photosynthesis process
+Grasshopper Optimization reduces to PSO with reinterpreted parameters, and Harmony Search has been formally proven to reduce to existing evolutionary strategies. Firefly and Bat restate the attraction and movement rules of PSO and DE. Molina et al. found that over a third of published bio-inspired solvers are versions of classical algorithms. Some of these methods did lead to useful hybrids and tuning ideas, so we do not dismiss the whole wave. But naming a new animal is not an algorithmic contribution, and the flood of such papers has fragmented the field and hurt its credibility.
 
-### 5. **Predator-Prey**
+![Lineage diagram linking major bio-inspired algorithms. Arrows run from Genetic Algorithm, Particle Swarm Optimization and Ant Colony Optimization to later methods such as Artificial Bee Colony, Cuckoo Search, Grey Wolf Optimizer, Whale Optimization, Salp Swarm and Bat Algorithm, and many arrows converge on hybrid BIAs for feature selection.](/images/story/evolution_bia.webp)
+_Figure 2: Evolutionary motivation and lineage of major bio-inspired algorithms. Later methods draw on a few foundational ones, and many feed into hybrids for feature selection._
 
-- **Wolf Pack Algorithm**: Models wolf hunting behavior
-- **Lion Optimization Algorithm**: Based on lion pride behavior
-- **Whale Optimization Algorithm**: Inspired by humpback whale hunting
-- **Grey Wolf Optimizer**: Models grey wolf hunting hierarchy
+## Where the evidence holds up
 
-### 6. **Neural-Inspired**
+Across engineering, computer science, robotics, bioinformatics and networking, the validated applications rest on the same few algorithms. GA and DE are well tested for truss and frame topology optimization. PSO and GA dominate feature selection. ACO is the most consistently validated method for routing in mobile ad hoc and wireless sensor networks, including quantum-inspired ACO. Binary PSO variants (BPSO, EBPSO) select compact gene subsets for genomic prediction. Grey Wolf and Whale papers appear in energy dispatch, image segmentation and IoT scheduling, but usually without fair comparison to established baselines.
 
-- **Artificial Immune Systems**: Based on human immune system response
-- **Neural Evolution**: Combines neural networks with evolutionary principles
-- **Spiking Neural Networks**: Models biological neuron behavior
-- **Cellular Neural Networks**: Inspired by cellular automata
+Hybrids are the constructive part of the story. GA-PSO beats GA and PSO alone in load dispatch, PID tuning and cloud scheduling. pGWO-CSA stabilizes Grey Wolf's weak operators with CSA's hypermutation to improve path planning. WOA-DE converges better in power grid optimization and biomedical signal processing. In each case the gain comes from recombining operators, which suggests the original metaphors contributed little.
 
-### 7. **Human-Inspired**
+Benchmarking practice is part of the problem. Much of the literature tests on a handful of low-dimensional functions such as Sphere, Rastrigin and Ackley, with varied stopping criteria and best-run reporting. Many claimed improvements disappear under proper statistical testing. Meanwhile CMA-ES, Bayesian optimization and hybrid machine learning solvers have taken over much of mainstream optimization, which partly explains the decline of stand-alone BIAs.
 
-- **Teaching-Learning-Based Optimization**: Models classroom teaching process
-- **Imperialist Competitive Algorithm**: Based on imperialistic competition
-- **Social Spider Optimization**: Inspired by social spider behavior
-- **League Championship Algorithm**: Models sports league competition
+## Resources
 
-### 8. **Hybrid Approaches**
-
-- **PSO-GA Hybrid**: Combines particle swarm with genetic algorithms
-- **ACO-SA Hybrid**: Integrates ant colony with simulated annealing
-- **Multi-objective BIAs**: Addresses multiple conflicting objectives
-- **Adaptive BIAs**: Self-tuning parameter control mechanisms
+The video below walks through the review.
 
 <YouTube id="BnftNTFpJMc" />
-
-## 📈 Applications Across Domains
-
-Bio-inspired algorithms have demonstrated remarkable versatility across diverse application domains:
-
-### **Machine Learning & AI**
-
-- **Neural Network Training**: Optimizing weights and architectures
-- **Feature Selection**: Identifying optimal feature subsets
-- **Hyperparameter Tuning**: Automating model configuration
-- **Clustering**: Unsupervised pattern recognition
-
-### **Engineering Design**
-
-- **Structural Optimization**: Truss design, mechanical components
-- **Electrical Engineering**: Circuit design, antenna optimization
-- **Control Systems**: PID tuning, robust control design
-- **Manufacturing**: Production scheduling, resource allocation
-
-### **Bioinformatics & Healthcare**
-
-- **Protein Structure Prediction**: Molecular docking simulations
-- **Drug Discovery**: Molecular design and optimization
-- **Medical Image Processing**: Segmentation and classification
-- **Genomic Analysis**: Sequence alignment and pattern recognition
-
-### **Intelligent Systems**
-
-- **Robotics**: Path planning, swarm robotics
-- **Internet of Things (IoT)**: Network optimization, routing
-- **Smart Grids**: Energy distribution optimization
-- **Autonomous Vehicles**: Trajectory planning, control systems
-
-## 🔬 Recent Advances & Future Directions
-
-### **Hybridization Strategies**
-
-Recent research has focused on combining multiple bio-inspired approaches to leverage their complementary strengths. Hybrid algorithms often achieve superior performance by balancing exploration and exploitation capabilities.
-
-### **Parameter Tuning & Adaptation**
-
-- **Self-adaptive mechanisms**: Algorithms that automatically adjust their parameters
-- **Reinforcement learning integration**: Using RL for parameter control
-- **Multi-population approaches**: Maintaining diversity through multiple sub-populations
-
-### **Dynamic Optimization**
-
-- **Time-varying environments**: Adapting to changing problem landscapes
-- **Memory mechanisms**: Preserving useful information across generations
-- **Prediction models**: Anticipating future changes in the environment
-
-### **Open Challenges**
-
-1. **Scalability**: Performance degradation in high-dimensional spaces
-2. **Convergence**: Balancing exploration vs. exploitation
-3. **Reliability**: Ensuring consistent performance across different problems
-4. **Interpretability**: Understanding algorithm behavior and decisions
-5. **Benchmarking**: Standardized evaluation frameworks
-6. **Theoretical Foundations**: Mathematical analysis of convergence properties

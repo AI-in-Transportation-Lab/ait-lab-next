@@ -1,5 +1,6 @@
 ---
 title: "Realism and Causality in Synthetic Data Generation: A Survey"
+short_title: "Realistic synthetic data"
 authors:
   - name: "Gaurab Chhetri"
     profile: "https://scholar.google.com/citations?user=NRzdAVEAAAAJ&hl=en"
@@ -25,70 +26,162 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2025
+publication_date: "2025-10-31"
 category: "SSRN working paper"
+doi: "10.2139/ssrn.5679762"
 abstract: "Synthetic Data Generation (SDG) often appears adequate by distributional tests yet fails under domain shift, privacy audits, or safety analyses because measurement physics and causal structure are absent. This survey introduces Realistic Artificial Data (RAD), also known as Realistic Synthetic Data (RSD), a causally grounded subset of SDG that encodes data-generating processes and measurement systems to support evaluation of fidelity, causal recoverability, stability, and sim-to-real transfer. We synthesize recurring SDG failures (mode collapse, privacy leakage, correlation distortion, sensor mismatch) and emerging solutions: physics-calibrated rendering, causal simulators and digital twins, constraint-aware tabular generators, and LLM-guided synthesis with domain constraints. We consolidate evaluation frameworks around fidelity-utility-causality-stability reporting and identify promising RAD applications in safety-critical domains (autonomy, healthcare) alongside critical gaps in standardization and governance."
 keywords:
   [
     "Synthetic data generation",
     "Realistic artificial data",
     "Causal inference",
-    "Generative modeling",
+    "Generative models",
     "Simulation",
-    "Privacy-preserving ML",
-    "Data-centric AI",
-    "Distribution shift",
-    "Evaluation metrics",
+    "Privacy-preserving machine learning",
+    "Benchmarking and evaluation frameworks",
   ]
-description: "Survey of realism and causality in synthetic data generation, covering RAD-style evaluation, generative and simulators, and trustworthy deployment."
+description: "Our survey of synthetic data that has to hold up under shift, audits and safety analysis: seven generator families, why distribution-matching is not enough, and what Realistic Artificial Data (RAD) adds."
+tldr: "Synthetic data that looks right can still fail. Building in causal structure and sensor physics fixes that."
 featured_image: "/images/story/rad-sdg-diff.webp"
-featured_image_alt: "Traffic-intersection metaphor contrasting real versus synthetic agents across representative, realistic, novel, and coherence dimensions for SDG evaluation."
+featured_image_alt: "Traffic intersections with real and synthetic road users, contrasting representative and unrepresentative, realistic and unrealistic, novel and non-novel synthetic data, beside hourly activity curves for real, coherent and incoherent data."
+stats:
+  - value: 185
+    label: "references"
+  - value: 7
+    label: "generator families compared"
+  - value: 6
+    label: "evaluation dimensions"
+  - value: 4
+    label: "recurring failure modes"
+takeaways:
+  - "Matching the distribution is not enough. It fails on causal recoverability, measurement realism and edge-case safety, through four recurring failures: mode collapse and memorization, correlation distortion, privacy leakage, and sensor or sampling mismatch."
+  - "Realism pays off in measurable ways. Modeling lens and sensor artifacts lifted segmentation trained only on synthetic images from about 40% to 48% mIoU, while unconstrained GAN and VAE tabular generators violated logical or physical rules in over 90% of cases."
+  - "No single score works. We recommend reporting fidelity, diversity, utility, privacy, robustness and cost together, for example a train-synthetic-test-real gap within 1 to 5 points and membership-inference AUC near 0.5."
+timeline:
+  - year: 1989
+    label: "ALVINN"
+    note: "The first use of synthetic road imagery to train a neural network for vehicle navigation."
+  - year: 2016
+    label: "Virtual KITTI, SYNTHIA"
+    note: "Photorealistic urban simulation, alongside early RAD foundations such as the AADG generator."
+  - year: 2017
+    label: "Domain randomization"
+    note: "Randomized textures, lighting and physics, CycleGAN translation and the CARLA simulator narrow the sim-to-real gap."
+  - year: 2020
+    label: "DDPM"
+    note: "Denoising diffusion and StyleGAN2 arrive, and diffusion starts feeding simulation pipelines."
+  - year: 2021
+    label: "DECAF, PrivSyn"
+    note: "Fairness- and privacy-aware generators, plus RAD for energy systems and smart grids."
+  - year: 2023
+    label: "Causal RAD"
+    note: "Digital twins, patient-trajectory generators and FHWA's MIMIC embed explicit cause-effect structure."
+  - year: 2024
+    label: "DREDGE, FedTabDiff"
+    note: "Calibrated crash-scenario synthesis for transportation safety, and federated diffusion for tabular data."
+  - year: 2025
+    label: "SyntheRela, TabStruct, SynthRO"
+    note: "Evaluation benchmarks, dashboards and governance guidance start to standardize practice."
+taxonomy:
+  title: "Seven families of synthetic data generators"
+  groups:
+    - name: "Rule- and simulation-based"
+      summary: "Encode domain knowledge or physics in rules and engines. Full control and precise labels for rare or dangerous events, at the cost of expert calibration and a sim-to-real gap."
+      items: ["CARLA", "Unity", "Gazebo", "MuJoCo", "DataSynthesizer", "Agent-based simulators"]
+    - name: "Classical statistical"
+      summary: "Estimate a joint distribution and sample from it. Interpretable and easy to combine with differential privacy, and still competitive on small or moderate tables, but they struggle with highly non-linear dependence."
+      items: ["Gaussian mixture models", "Bayesian networks", "Copulas"]
+    - name: "Variational autoencoders"
+      summary: "Encode data into a latent distribution and decode samples from it. Stable training and tractable densities, but isotropic priors can blur detail and thin out the tails."
+      items: ["TVAE", "CVAE", "NVAE"]
+    - name: "Normalizing flows"
+      summary: "Chain invertible transformations to get exact likelihoods. Useful when density evaluation matters, at higher compute and memory cost, and hard to scale to very high dimensions."
+      items: ["RealNVP", "Glow", "Neural ODE flows"]
+    - name: "GANs"
+      summary: "A generator trained against a discriminator. High fidelity across images, sequences and tables, but prone to mode collapse, tuning-sensitive, and a privacy risk without safeguards."
+      items: ["DCGAN", "StyleGAN", "CycleGAN", "TimeGAN", "CTGAN", "CopulaGAN", "DP-GAN"]
+    - name: "Diffusion models"
+      summary: "Learn to denoise random noise into data. Stable training and broad coverage, and on tables they beat CTGAN and TVAE on fidelity and diversity, but sampling is slow and compute-heavy."
+      items: ["DDPM", "Score SDE", "Stable Diffusion", "FedTabDiff"]
+    - name: "Autoregressive and LLM-driven"
+      summary: "Factorize data into a sequence of conditionals, now mostly through large language models prompted or fine-tuned to produce datasets. Fast and flexible, with risks of hallucination, bias and memorization."
+      items: ["GPT-4", "PaLM", "PixelCNN", "LLM + CTGAN hybrids"]
+open_problems:
+  - title: "Model collapse"
+    text: "Models trained repeatedly on their own synthetic output lose quality and diversity, with test error growing across generations. Accumulating real data helps, but we still need theoretical limits and automatic detection of synthetic contamination."
+  - title: "Scaling laws for synthetic data"
+    text: "Optimal training strategies differ from real data. Open questions include synthetic-specific scaling laws and the right real-to-synthetic mixing ratio."
+  - title: "Causal and cross-modal consistency"
+    text: "Most generators capture correlations, not causes, and treat each modality separately. Scaling causal models to high dimensions, handling unmeasured confounders and keeping vision, text and time series coherent remain open."
+  - title: "Privacy, federation and regulation"
+    text: "Federated synthesis still struggles to balance utility and privacy, and the law is unclear on when synthetic data counts as personal data. Risk models, certification and harmonized policy are needed."
+  - title: "Shared benchmarks"
+    text: "SDG has no equivalent of ImageNet or GLUE. SDGym, SyntheRela, TabStruct and SynthRO are first steps toward shared metrics, reference datasets and privacy risk assessment."
 buttons:
-  - text: "SSRN"
+  - text: "Read the paper"
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5679762"
     icon: "file"
     variant: "default"
   - text: "GitHub"
-    url: "https://github.com/gauravfs-14/awesome-sdg-rad"
+    url: "https://github.com/AI-in-Transportation-Lab/awesome-sdg-rad"
     icon: "github"
     variant: "secondary"
 bibtex: |
   @misc{chhetri2025realism,
     title = {Realism and Causality in Synthetic Data Generation: A Survey},
-    author = {Chhetri, Gaurab and Somvanshi, Shriyank and Sultana Mimi, Mahmuda and Ansari, Mohammed Wasim and Islam, Md Monzurul and Barua, Swastika and Das, Subasish},
+    author = {Chhetri, Gaurab and Somvanshi, Shriyank and Mimi, Mahmuda Sultana and Ansari, Mohammed Wasim and Islam, Md Monzurul and Barua, Swastika and Das, Subasish},
     year = {2025},
     month = oct,
     doi = {10.2139/ssrn.5679762},
     url = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5679762},
     publisher = {SSRN},
-    note = {SSRN Electronic Journal}
+    note = {SSRN working paper}
   }
 ---
 
-## Why realism and causality matter
+Synthetic data is how many teams get around a shortage of real data. It fills in rare classes, stands in for records that cannot be shared, and produces crash scenarios no one would stage on a real road. The usual check is whether the synthetic set matches the real one statistically.
 
-**Synthetic data** is used to protect privacy, balance rare classes, and scale training when collection is expensive or risky. Classical SDG often optimizes for **marginal or joint resemblance** to a reference corpus. That can suffice for some tasks—but models and regulators increasingly ask whether synthetic records **behave** like real data under **interventions**, **constraints**, and **shift**. This survey argues for placing **realism** (plausible mechanisms and consistency) and **causality** (structure that supports counterfactual and interventional reasoning) at the center of how we design and evaluate generators.
+That check is not enough. A dataset can pass it and then fail when a model trained on it meets a new domain, when a privacy audit probes it for leaked records, or when a safety analysis asks how a system behaves in rare conditions. The failures are systematic. Standard generators learn what the data looks like and ignore the processes that generate and measure it. We wrote this survey to name that gap, sort the methods that try to close it, and propose how to evaluate them.
 
-## RAD-style evaluation: more than “looks real”
+## Background
 
-The figure below uses a **traffic intersection** metaphor to separate **positive** and **failure** modes of synthetic data:
+We separate three levels. Real data are direct observations. Synthetic data are algorithmic statistical matches to real data. Realistic Artificial Data (RAD), also called Realistic Synthetic Data, is the subset of synthetic data that embeds the generating mechanism, the causal structure and the measurement physics, through simulation, behavioral models or digital twins.
 
-- **Representative** synthetic samples cover the diversity of the real distribution; **unrepresentative** data collapses modes or omits subgroups.
-- **Realistic** placements respect scene logic and constraints; **unrealistic** samples violate physics or context.
-- **Novel** yet valid scenarios extend beyond memorized training points; **non-novel** outputs simply replay or overlay training exemplars.
-- **Internal structure** (for example, temporal activity) should be **coherent** with real dynamics; **incoherent** series miss peaks, trends, or causal timing.
+![Real and synthetic road users at an intersection, contrasting high- and low-RAD synthesis on representativeness, realism, novelty and internal structure](/images/story/rad-sdg-diff.webp)
+_Figure 1: Comparison of high- and low-RAD synthesis. High-RAD data encode the data-generating and measurement processes, which supports causal recovery, safety analysis and cross-domain transfer. Low-RAD data match surface statistics but ignore mechanisms, so models trained on them are brittle._
 
-![RAD and SDG evaluation dimensions using a real-versus-synthetic traffic scene metaphor](/images/story/rad-sdg-diff.webp)
+Transportation safety has some of the clearest examples. The Federal Highway Administration's MIMIC study generated crash frequencies from hierarchical Poisson models with known cause-effect structure, then scored models equally on prediction accuracy and on whether they recovered the true effects. Later work packaged this into reproducible crash-data generators such as DREDGE and showed that model rankings on RAD data line up with rankings on observed crash data. Because the generating graph is known, causal claims can be checked directly, which real data never allows.
 
-_Figure 1: Contrasting real (baseline) and synthetic agents across representativeness, realism, novelty, and temporal coherence—visual shorthand for evaluation criteria discussed in the survey._
+## How the field got here
 
-## From mimicry to Realistic Artificial Data (RAD)
+![Timeline of synthetic data and RAD milestones from 2016 to 2025, with synthetic data generation milestones above the axis and RAD advances below it](/images/story/sdg-rad-timeline.webp)
+_Figure 2: A unified timeline of synthetic data generation and RAD developments from 2016 to 2025, contrasting key synthetic data milestones with the corresponding advances in RAD._
 
-**Realistic Artificial Data (RAD)** highlights generation that is **causally aware**, **physically consistent**, and **privacy-safe**, often via **simulation**, **domain models**, or **hybrid** pipelines that tie generative networks to explicit structure. The survey maps how the field moves from **statistical mimicry** and **deep generative models** toward **simulator-in-the-loop**, **physics-informed**, and **structural causal** approaches where assumptions are explicit enough to audit.
+The field moved from resemblance and scale, to realism through sensor and physics modeling, to mechanism-aware generation that produces data ready for interventions. Only recently has evaluation started to report fidelity, utility, causality and stability together. The roots go back further: ALVINN trained a driving network on synthetic road scenes in 1989.
 
-## Methods, evaluation, and deployment
+## Where realism pays off
 
-Methodologically, the paper threads together **GANs, VAEs, diffusion and flow models**, **tabular and sequence synthesizers**, **LLM-driven generation**, and **agent- or rule-based simulators**, with attention to **identifiability** and **verification**. On evaluation, it stresses **multi-criteria** assessment—fidelity, utility, fairness and coverage, robustness, and leakage risk—rather than a single score. Deployment discussions connect to **privacy accounting**, **governance**, and **domain standards** (health, mobility, finance, and beyond).
+The clearest evidence comes from vision. Hagn and Grau modeled lens and sensor artifacts in a CGI pipeline and tuned them to minimize the Wasserstein distance to real images. Semantic segmentation trained only on the improved synthetic images rose from about 40% to 48% mean IoU. Pretraining on SYNTHIA and fine-tuning on Cityscapes gives 5 to 8 points of mean IoU over real-only training. A sensor-realistic engine for HDR photography showed the same pattern: networks transferred better to real devices when the synthetic data modeled exposure, color response and noise.
 
-## Resources and citation
+Tables show what happens without realism. Stoian et al. found that leading GAN and VAE tabular synthesizers violate logical or physical constraints in more than 90% of cases. Their constraint-aware C-DGM fixes this without losing diversity. On small tabular datasets, tree-based models and Bayesian networks can beat GANs on fidelity and utility, so the newest model is not always the right one.
 
-The full survey is available on [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5679762) (DOI [10.2139/ssrn.5679762](https://doi.org/10.2139/ssrn.5679762)). For a living bibliography of tools, datasets, papers, and implementations aligned with SDG and RAD, see the curated [**awesome-sdg-rad**](https://github.com/gauravfs-14/awesome-sdg-rad) repository.
+The practical pattern across domains is hybrid. Pretrain on synthetic data for coverage of rare cases, fine-tune on real data to anchor the model to deployment conditions, and select models only on real validation sets.
+
+## How to evaluate synthetic data
+
+We group evaluation into six dimensions and suggest metrics and rough targets for each. The targets depend on domain and risk tolerance.
+
+| Dimension | Question | Typical metrics |
+| --- | --- | --- |
+| Fidelity | Do marginals and dependencies match? | MMD, FID, alpha-precision, authenticity |
+| Diversity | Are the main modes covered? | beta-recall, precision-recall curves |
+| Utility | Do models trained on synthetic data work on real data? | Train-synthetic-test-real gap, often within 1 to 5 points |
+| Privacy | Is disclosure risk low? | Differential privacy budget, membership-inference AUC near 0.5, distance to closest record |
+| Robustness | Is performance stable under noise, shift and attack? | Calibration error, corruption tests, FGSM and PGD accuracy drop |
+| Cost | Is generation affordable? | GPU hours, cost per sample, energy |
+
+Most published work still reports only a few of these, and under-reports compute, preprocessing and sampling budgets. We propose a minimal reporting checklist, standard privacy threat models, and fairness and domain-validity cards, so results can be compared across papers.
+
+## Resources
+
+We keep a curated list of tools, datasets, papers and implementations on synthetic data and RAD in the [awesome-sdg-rad](https://github.com/AI-in-Transportation-Lab/awesome-sdg-rad) repository.

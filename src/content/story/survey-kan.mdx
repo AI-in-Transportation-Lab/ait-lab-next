@@ -1,5 +1,6 @@
 ---
-title: "A Survey on Kolmogorov-Arnold Networks"
+title: "A Survey on Kolmogorov-Arnold Network"
+short_title: "KAN"
 authors:
   - name: "Shriyank Somvanshi"
     profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
@@ -19,21 +20,90 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2025
+publication_date: "2025-09-10"
 category: "ACM Computing Surveys"
-abstract: "This review study explores the theoretical foundations, evolution, applications, and future potential of Kolmogorov-Arnold Networks (KAN), a neural network model inspired by the Kolmogorov-Arnold representation theorem. KANs set themselves apart from traditional neural networks by employing learnable, spline-parameterized functions rather than fixed activation functions, allowing for flexible and interpretable representations of high-dimensional functions. The review explores Kan's architectural strengths, including adaptive edge-based activation functions that enhance parameter efficiency and scalability across varied applications such as time series forecasting, computational biomedicine, and graph learning. Key advancements including Temporal-KAN (T-KAN), FastKAN, and Partial Differential Equation (PDE) KAN illustrate KAN's growing applicability in dynamic environments, significantly improving interpretability, computational efficiency, and adaptability for complex function approximation tasks. Moreover, the paper discusses KANs integration with other architectures, such as convolutional, recurrent, and transformer-based models, showcasing its versatility in complementing established neural networks for tasks that require hybrid approaches. Despite its strengths, KAN faces computational challenges in high-dimensional and noisy data settings, sparking continued research into optimization strategies, regularization techniques, and hybrid models. This paper highlights KANs expanding role in modern neural architectures and outlines future directions to enhance its computational efficiency, interpretability, and scalability in data-intensive applications."
-keywords: ["Computing methodologies", "Machine learning", "Deep learning theory", "Kolmogorov Arnold Networks (KAN)", "Model interpretability", "Applied computing", "Predictive analytics"]
-description: "Comprehensive survey of Kolmogorov-Arnold Networks (KAN) exploring theoretical foundations, evolution, applications, and future potential in neural network architectures."
+doi: "10.1145/3743128"
+keywords: ["Kolmogorov-Arnold Network", "KAN", "Learnable activation functions", "B-splines", "Interpretability", "Time series forecasting", "Graph learning", "Physics-informed neural networks"]
+description: "A survey of Kolmogorov-Arnold Networks: the theorem behind them, how spline activations on edges work, the variants built in 2024, and where KANs beat or trail MLPs, CNNs and RNNs."
+tldr: "KANs learn the activation on each edge. They are accurate and readable, but struggle with noisy, high-dimensional data."
 featured_image: "/images/story/kan_arch.webp"
+featured_image_alt: "Schematic of a Kolmogorov-Arnold Network: inputs x1 to xn0 pass through layers of learnable univariate functions on every edge, which are summed at each node and combined by outer functions into the output f(x)."
+stats:
+  - value: 57
+    label: "KAN variants from April to October 2024"
+  - value: "3.3"
+    suffix: "x"
+    label: "FastKAN speedup over the original KAN"
+  - value: 139
+    label: "references"
+takeaways:
+  - "A KAN replaces each fixed weight with a learnable univariate function, usually a B-spline, and each node only sums its inputs. That makes every input's contribution something you can plot, and lets KANs match larger MLPs with fewer parameters."
+  - "Variants arrived within months of the original paper: FastKAN swaps B-splines for Gaussian RBFs and runs 3.3x faster, Wav-KAN uses wavelets for hyperspectral data, T-KAN and MT-KAN handle time series, GKAN works on graphs, and PDE-KAN and KINN solve differential equations."
+  - "The costs are real. KANs train slower than MLPs, spline interpolation scales badly in high dimensions, noise degrades them, and on FPGAs they use substantially more hardware than MLPs. Their best results are on low-dimensional, structured and scientific problems."
+timeline:
+  - year: 1957
+    label: "Kolmogorov-Arnold theorem"
+    note: "Any continuous multivariate function is a finite superposition of continuous univariate functions."
+  - year: 2024
+    label: "KAN"
+    note: "Liu et al. turn the theorem into deep networks with learnable spline activations on edges (April)."
+  - year: 2024
+    label: "FastKAN"
+    note: "Gaussian radial basis functions approximate the B-splines, 3.3x faster (May)."
+  - year: 2024
+    label: "Wav-KAN"
+    note: "Wavelet activations for multi-resolution analysis (May)."
+  - year: 2024
+    label: "GKAN"
+    note: "Learnable edge functions replace fixed GCN filters for node classification (June)."
+  - year: 2024
+    label: "MultKAN"
+    note: "KAN 2.0 adds multiplication nodes so products like xy need one node instead of several (August)."
+  - year: 2024
+    label: "KAN-ODE"
+    note: "KANs inside neural ODEs for interpretable dynamical systems (September)."
+taxonomy:
+  title: "How the KAN family has grown"
+  groups:
+    - name: "Alternative basis functions"
+      summary: "Variants that keep the KAN structure but swap the B-spline for another function family, trading spline flexibility for speed, sharper peaks or multi-scale detail."
+      items: ["FastKAN", "Chebyshev KAN", "rKAN", "Wav-KAN", "fKAN", "BSRBF-KAN", "FourierKAN-GCF"]
+    - name: "Time series"
+      summary: "KANs that model dependencies between time steps, add LSTM-style memory or path signatures, and in some cases track concept drift."
+      items: ["T-KAN", "MT-KAN", "TKAN", "SigKAN", "TKAT", "HiPPO-KAN"]
+    - name: "Graph learning"
+      summary: "KAN layers placed before or after neighborhood aggregation in place of MLPs or fixed convolutional filters, for node classification, link prediction and graph regression."
+      items: ["GKAN", "GraphKAN", "KAGIN", "KAGCN", "KA-GNN"]
+    - name: "Physics-informed and scientific computing"
+      summary: "KANs trained with physics-based losses to solve PDEs and ODEs. They converge faster and more accurately than MLP-based PINNs in many cases but can struggle with complex boundary conditions."
+      items: ["PDE-KAN", "KINN", "PIKANs", "cPIKAN", "DeepOKANs", "KAN-ODE"]
+    - name: "Hybrids with convolutional and vision models"
+      summary: "KAN layers combined with convolutions, encoders or transformers for images, segmentation and 3D data. Convolutional KANs match CNN accuracy with far fewer parameters."
+      items: ["C-KAN", "KANICE", "RKAN", "U-KAN", "KAN-Mixer", "SCKansformer"]
+    - name: "Structure, regularization and uncertainty"
+      summary: "Variants that add multiplication nodes, smoothness and domain structure, dropout-style masking or Bayesian layers to improve interpretability, generalization or calibrated predictions."
+      items: ["MultKAN", "SKAN", "S-KAN", "DropKAN", "Bayesian KAN", "CoxKAN"]
+open_problems:
+  - title: "Scalability"
+    text: "Spline-based layers raise compute and training time in high-dimensional settings. Real-time, large-scale use in healthcare, finance and environmental science depends on fixing this."
+  - title: "Standard benchmarks"
+    text: "KANs have no standardized benchmarks, which makes cross-field comparisons unreliable. Benchmarks for complex and noisy data are a priority."
+  - title: "Noise robustness"
+    text: "Noise degrades KAN accuracy, and current fixes such as kernel filtering and oversampling add more compute."
+  - title: "Integration with other architectures"
+    text: "KANs have been combined with CNNs and PINNs, but deeper integration with GNNs, reinforcement learning and RNNs for graph analysis and sequential decision-making remains a gap."
+  - title: "Optimization and training"
+    text: "Adaptive gradient clipping, entropy-based regularization, modular layers, residual connections and multi-task training are candidates for better convergence and generalization."
 buttons:
-  - text: "ACM Digital Library"
+  - text: "Read the paper"
     url: "https://doi.org/10.1145/3743128"
     icon: "file"
     variant: "default"
-  - text: "ArXiv Preprint"
+  - text: "arXiv preprint"
     url: "https://arxiv.org/abs/2411.06078"
     icon: "globe"
     variant: "secondary"
-  - text: "Watch Video"
+  - text: "Watch video"
     url: "https://youtu.be/-vw9-gHQ7Jw"
     icon: "play"
     variant: "secondary"
@@ -41,56 +111,84 @@ buttons:
     url: "https://github.com/Xatta-Trone/awesome-kan"
     icon: "github"
     variant: "secondary"
-  - text: "Kudos Story"
+  - text: "Kudos story"
     url: "https://www.growkudos.com/publications/10.1145%25252F3743128/reader"
     icon: "star"
     variant: "secondary"
+abstract: "This review study explores the theoretical foundations, evolution, applications, and future potential of Kolmogorov-Arnold Networks (KAN), a neural network model inspired by the Kolmogorov-Arnold representation theorem. KANs set themselves apart from traditional neural networks by employing learnable, spline-parameterized functions rather than fixed activation functions, allowing for flexible and interpretable representations of high-dimensional functions. The review explores Kan's architectural strengths, including adaptive edge-based activation functions that enhance parameter efficiency and scalability across varied applications such as time series forecasting, computational biomedicine, and graph learning. Key advancements including Temporal-KAN (T-KAN), FastKAN, and Partial Differential Equation (PDE) KAN illustrate KAN's growing applicability in dynamic environments, significantly improving interpretability, computational efficiency, and adaptability for complex function approximation tasks. Moreover, the article discusses KANs integration with other architectures, such as convolutional, recurrent, and transformer-based models, showcasing its versatility in complementing established neural networks for tasks that require hybrid approaches. Despite its strengths, KAN faces computational challenges in high-dimensional and noisy data settings, sparking continued research into optimization strategies, regularization techniques, and hybrid models. This article highlights KANs expanding role in modern neural architectures and outlines future directions to enhance its computational efficiency, interpretability, and scalability in data-intensive applications."
 bibtex: |
-  @article{10.1145/3743128,
-        author = {Somvanshi, Shriyank and Javed, Syed Aaqib and Islam, Md Monzurul and Pandit, Diwas and Das, Subasish},
-        title = {A Survey on Kolmogorov-Arnold Network},
-        year = {2025},
-        publisher = {Association for Computing Machinery},
-        address = {New York, NY, USA},
-        issn = {0360-0300},
-        url = {https://doi.org/10.1145/3743128},
-        doi = {10.1145/3743128},
-        note = {Just Accepted},
-        journal = {ACM Comput. Surv.},
-        month = jun,
-        keywords = {Kolmogorov-Arnold Network}
-    }
+  @article{somvanshi2025kan,
+    author = {Somvanshi, Shriyank and Javed, Syed Aaqib and Islam, Md Monzurul and Pandit, Diwas and Das, Subasish},
+    title = {A Survey on Kolmogorov-Arnold Network},
+    journal = {ACM Computing Surveys},
+    year = {2025},
+    volume = {58},
+    number = {2},
+    pages = {1--35},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    issn = {0360-0300},
+    doi = {10.1145/3743128},
+    url = {https://doi.org/10.1145/3743128}
+  }
 ---
 
-## KAN Architecture
+In April 2024, Liu and colleagues proposed Kolmogorov-Arnold Networks as an alternative to the multilayer perceptron. By October, we had counted 57 KAN-based models for time series, graphs, PDEs, images, molecules and quantum circuits. Few of them had been tested against each other on common benchmarks. We wrote this survey to explain the idea in one place, sort the variants, and be honest about where KANs fall short.
 
-Kolmogorov-Arnold Networks (KANs) introduce a novel edge-based approach where learnable spline functions replace traditional fixed activation functions. Instead of applying non-linearities at nodes (like ReLU), each edge in a KAN applies a parameterized transformation $\phi_{ij}(x)$, typically modeled using B-splines.
+## The idea: learn the activation, not the weight
 
-This design enables adaptive, interpretable, and compositional learning, inspired by the Kolmogorov–Arnold representation theorem. It enhances both model flexibility and explainability by learning customized activation behavior along each connection.
+The Kolmogorov-Arnold representation theorem, from 1957, says any continuous function of $n$ variables can be written as a finite sum of continuous functions of one variable:
 
-![Kolmogorov-Arnold Network Architecture](/images/story/kan_arch.webp)
+$$
+f(x_1, \dots, x_n) = \sum_{q=1}^{2n+1} \Phi_q\!\left(\sum_{p=1}^{n} \varphi_{q,p}(x_p)\right)
+$$
 
-*Figure 1: Schematic representation of the KAN architecture. Each layer applies learnable univariate spline functions along the edges (between nodes), enabling edge-based transformations rather than traditional node-based activations. While the classical Kolmogorov-Arnold formulation applied outer functions only at the final stage, modern deep KAN architectures generalize this by applying spline-based transformations at every layer, ensuring compositional and interpretable modeling across the network.*
+An MLP puts a fixed nonlinearity such as ReLU on each node and learns linear weights on the edges. A KAN does the reverse. Every edge carries its own learnable univariate function $\phi_{l,j,i}$, and a node only adds up what arrives:
 
-## 🌱 Key Variants of KAN
+$$
+x_{l+1,j} = \sum_{i=1}^{n_l} \phi_{l,j,i}(x_{l,i})
+$$
 
-Since its introduction, the Kolmogorov-Arnold Network (KAN) has inspired several powerful architectural variants. Each is tailored to specific tasks or computational challenges, while preserving the core idea of edge-based, learnable spline activations.
+Liu et al. extended this to networks of any depth, described by a width array $[n_0, n_1, \dots, n_L]$, so a full network is a composition of function matrices $\Phi_{L-1} \circ \dots \circ \Phi_0$.
 
-- **FastKAN**: An optimized version of KAN that replaces B-splines with Gaussian RBFs for faster computation and improved scalability.
-- **T-KAN**: A time-aware extension of KAN that incorporates temporal patterns, designed for sequence and time-series modeling.
-- **PDE-KAN**: Combines KAN with physics-informed learning to solve partial differential equations, enforcing domain constraints through regularization.
-- **Wav-KAN**: Integrates wavelet transformations into KAN, enhancing signal decomposition and localized feature extraction.
-- **SigKAN**: Uses signature transforms to model temporal dynamics in continuous streams, improving interpretability in time-series data.
-- **GKAN**: Adapts KAN to graph-structured data, supporting node-level and graph-level tasks via spline-transformed edge weights.
+Each edge function is parameterized as a B-spline, a piecewise polynomial with local control points, so training can reshape one region of the input range without disturbing others. To help convergence, the original KAN adds a fixed base activation to each spline:
 
-These variants demonstrate KAN's adaptability across domains such as physics, time-series analysis, graph learning, and signal processing.
+$$
+\phi(x) = w_b \, b(x) + w_s \, \mathrm{spline}(x)
+$$
+
+where $b(x)$ is usually SiLU. During training the spline grid itself is updated, moving knot locations as the network learns.
+
+![Schematic of a Kolmogorov-Arnold Network. Inputs on the right pass through layers of learnable univariate functions, one per edge, which are summed at nodes and combined by outer functions into f(x) on the left.](/images/story/kan_arch.webp)
+_Figure 1: The schematic of a Kolmogorov-Arnold Network. Each box is a learnable univariate function on an edge; nodes sum their inputs._
+
+The payoff is interpretability. Every edge function can be plotted, and can often be replaced with a symbolic formula. MultKAN (KAN 2.0) shows why structure matters here: trained on $f(x,y) = xy$, a plain KAN needs two addition nodes to express the product as $\tfrac{(x+y)^2 - (x-y)^2}{4}$, while MultKAN uses a single multiplication node.
+
+## How KANs differ from CNNs and RNNs
+
+We compared the optimization choices of the three families.
+
+| | KAN | CNN | RNN |
+| --- | --- | --- | --- |
+| Weights | Learnable spline functions | Fixed linear weights | Fixed linear weights |
+| Activations | Splines on edges | Fixed nonlinearity on nodes (e.g. ReLU) | Nonlinearities with gates |
+| Initialization | Variance-preserving, on spline grids | Random | Orthogonal or identity |
+| Residual paths | Base activation plus spline | Common (ResNets) | Less common, mostly LSTMs |
+| Cost | Efficient with spline optimizations such as FastKAN | Moderate, needs large networks | High, backpropagation through time |
+
+Training KANs brings its own problems. Spline parameters make the loss surface nonlinear and sensitive to initialization, and convergence slows as dimensions grow. Papers in our review used Adam or SGD with momentum, L-BFGS for faster convergence, early stopping, dropout, L2 penalties on weights, and sparsity terms that also make the learned network easier to read.
+
+## What the results show
+
+The evidence favors KANs on small, structured and scientific problems. KANs beat random forests and MLPs at predicting pressure and flow in electrohydrodynamic pumps, with lower error and an interpretable formula as output. Convolutional KANs reach CNN-level accuracy on MNIST and Fashion-MNIST with far fewer parameters. KAN-Mixer often matches ResNet-18 on MNIST and CIFAR-10. GKAN outperforms standard GCNs for semi-supervised node classification on Cora. KINN beats MLPs on accuracy and convergence speed when solving PDEs, but simpler MLPs do better when boundary conditions get complicated. Theory supports this pattern: KANs have lower generalization bounds and better scaling laws than MLPs on low-dimensional tasks with compositional structure.
+
+The picture changes with scale and noise. KANs train more slowly than MLPs on graph tasks. Spline interpolation limits them in high-dimensional molecular dynamics. Noise degrades accuracy, and the remedies (kernel filtering, oversampling) add more compute. On FPGA hardware, KANs consume substantially more resources than MLPs on high-dimensional classification. A benchmark on real-world tabular data found KANs more accurate and interpretable than MLPs but more expensive to run. One result cuts the other way: KANs have lower Lipschitz constants than MLPs, which makes them harder to fool with adversarial perturbations.
+
+![Timeline of KAN-based models from April to October 2024. KAN appears in April; FastKAN, Wav-KAN, T-KAN and SKAN in May; over twenty models including GKAN, KINN and PDE-KAN in June; DropKAN and PIKAN in July; MultKAN and S-KAN in August; KAN-ODE in September; and a large group including RKAN, KA-GNN and QKAN in October.](/images/story/kan-timeline-2024.webp)
+_Figure 2: Progression of KAN-based models in 2024, from the original KAN in April to the October releases._
+
+## Resources
+
+We maintain the [awesome-kan repository](https://github.com/Xatta-Trone/awesome-kan), a curated list of KAN libraries, projects, tutorials and papers. The video below walks through the survey.
 
 <YouTube id="-vw9-gHQ7Jw" />
-
-## 📈 Research Impact & Community Engagement
-
-This comprehensive survey has been officially published in **ACM Computing Surveys**, one of the most prestigious journals in computer science, reflecting its significance and contribution to the field. The work has garnered significant attention within the machine learning community, contributing to the growing understanding and adoption of Kolmogorov-Arnold Networks.
-
-Beyond the academic publication, our research has fostered a vibrant community ecosystem. We maintain an [**awesome KAN repository**](https://github.com/Xatta-Trone/awesome-kan) - a curated collection of KAN (Kolmogorov-Arnold Network) resources including libraries, projects, tutorials, papers, and more, specifically designed for researchers and developers working in this exciting field. This repository serves as a comprehensive hub for anyone looking to explore, implement, or contribute to KAN-related research.
-
-The work has been featured in various academic platforms and has sparked discussions about the future of interpretable neural architectures. To learn more about the broader impact of this research and its implications for the field, you can explore our [publication story on Kudos](https://www.growkudos.com/publications/10.1145%25252F3743128/reader), which provides additional insights into the research journey, community reception, and potential applications of KAN architectures.

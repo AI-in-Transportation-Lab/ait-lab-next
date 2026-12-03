@@ -266,6 +266,18 @@
   );
 }
 
+/* The same paint run vertically: the lane line down the paper stories list. */
+@utility centerline-vertical {
+  width: 4px;
+  background-image: linear-gradient(
+    180deg,
+    var(--centerline-color, var(--line-strong)) 0 16px,
+    transparent 16px 28px
+  );
+  background-size: 4px 28px;
+  background-repeat: repeat-y;
+}
+
 @utility ease-road {
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }

@@ -1,0 +1,151 @@
+---
+title: "From Control Theory to Reinforcement Learning and Language Models: A Survey on Safe Path Planning for Autonomous Systems"
+short_title: "Safe path planning"
+authors:
+  - name: "Amir Rafe, Ph.D."
+    profile: "https://scholar.google.com/citations?hl=en&user=IUVLrp9PgFEC"
+    affiliation: "Texas State University, USA"
+  - name: "Shamyo Brotee"
+    profile: "https://scholar.google.com/citations?hl=en&user=2jHz2x0AAAAJ"
+    affiliation: "Texas State University, USA"
+  - name: "Gaurab Chhetri"
+    profile: "https://scholar.google.com/citations?user=NRzdAVEAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+  - name: "Venkata Surya Bellamkonda"
+    affiliation: "Texas State University, USA"
+  - name: "Subasish Das, Ph.D."
+    profile: "https://scholar.google.com/citations?user=qK-YgxAAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+affiliations:
+  - "Texas State University, USA"
+year: 2026
+publication_date: "2026-05-09"
+category: "SSRN working paper"
+doi: "10.2139/ssrn.6675901"
+keywords:
+  [
+    "Safe Path Planning",
+    "Multi-Agent Reinforcement Learning",
+    "Control Barrier Functions",
+    "Large Language Model",
+    "Autonomous Driving",
+    "Foundation Models",
+  ]
+description: "A survey of safe path planning for autonomous vehicles, drones and robot fleets across three eras: control barrier functions and MPC, multi-agent reinforcement learning, and LLM, VLM and diffusion planners."
+tldr: "No single planning paradigm is safe on its own. Safety comes from hybrid planners tested on rare events."
+featured_image: "/images/story/safe-path-planning-timeline.webp"
+featured_image_alt: "Timeline from before 2015 to 2024 in three lanes. The top lane lists simulators, datasets and competitions such as the DARPA challenges, CARLA, SMARTS and Waymax. The middle lane shows the shift from perception, planning and control pipelines to data-driven methods, RL, multi-agent RL and LLMs and VLMs. The bottom lane lists representative algorithms from Q-learning and DDPG to QMIX, MAPPO and CAVMARL."
+stats:
+  - value: 3
+    label: "planning eras"
+  - value: 6
+    label: "prior surveys compared"
+  - value: 124
+    label: "references"
+timeline:
+  - year: 1980
+    label: "Classical control era"
+    note: "A* search, potential fields, roadmaps and RRTs compute collision-free paths with provable guarantees in modeled environments."
+  - year: 1989
+    label: "Q-learning"
+    note: "Early value-based RL, later used by SOREO to steer drone fleets around urban obstacles."
+  - year: 2007
+    label: "DARPA Urban Challenge"
+    note: "A competition milestone on the simulators, datasets and competitions track of our timeline."
+  - year: 2017
+    label: "CARLA"
+    note: "The driving simulator in which DriveMLM later reported closed-loop results."
+  - year: 2018
+    label: "QMIX"
+    note: "With MAPPO, MADDPG, VDN and COMA, it popularized centralized training with decentralized execution."
+  - year: 2023
+    label: "Foundation-model era"
+    note: "LLMs, VLMs and diffusion models start to serve as planners and trajectory generators."
+takeaways:
+  - "Safety does not come from one paradigm. It comes from hybrids such as shielded MARL, generative planners whose proposals pass a formal filter, and end-to-end stacks validated in closed loop."
+  - "Formal methods scale badly in crowds: pairwise CBF constraints grow as O(N²) with N agents. Compositional designs help; SN-CBF, trained with as few as six obstacles, generalizes to obstacle densities two orders of magnitude higher."
+  - "Evaluation is the bottleneck. Safety metrics differ from benchmark to benchmark, open-loop scores hide failures that only appear in closed loop, and rare-event and adversarial testing remain underdeveloped."
+taxonomy:
+  title: "Three eras of safe path planning"
+  groups:
+    - name: "Classical and hybrid control (1980s to early 2010s)"
+      summary: "Safety is a constraint on an explicit model: a forward-invariant safe set or a constraint inside an optimizer. Guarantees and interpretability are strong; scalability and robustness to model mismatch are weak."
+      items: ["Control barrier functions", "Model predictive control", "RRT and RRT*", "Lattice planners", "Potential fields", "SN-CBF", "LNS2+RL"]
+    - name: "Multi-agent reinforcement learning (2010s to present)"
+      summary: "Agents learn coordination, communication and heterogeneous roles from interaction data. Adaptable and scalable, but safety must be added through Lagrangian constraints, shields or safe exploration."
+      items: ["MAPPO", "MADDPG", "QMIX", "InforMARL", "HetGPPO", "Scal-MAPPO-L", "Def-MARL", "MBDS"]
+    - name: "Foundation and generative planning (2023 to present)"
+      summary: "LLMs, VLMs, diffusion models and world models bring semantic reasoning and diverse trajectory proposals. Their stochastic, black-box outputs still need downstream checks."
+      items: ["DriveMLM", "LMDrive", "GPT-Driver", "DriveLM", "MotionDiffuser", "PRESTO", "GAIA-1", "DeepFleet"]
+    - name: "Benchmarks and simulation platforms"
+      summary: "From logged real-world scenarios to synthetic adversarial cases, and from open-loop replay to closed-loop simulation. No single suite covers every safety dimension."
+      items: ["nuPlan", "Waymax", "ScenarioNet", "POGEMA", "IntersectionZoo", "SafeBench", "Bench2Drive"]
+open_problems:
+  - title: "Sim-to-real as safety validation"
+    text: "Transfer should be treated as a safety problem, not only a performance one, with explicit safety envelopes, uncertainty from modeling error, and runtime monitors that can fall back when risk rises."
+  - title: "Guarantees for generative planners"
+    text: "Preference alignment such as DriveDPO reduces unsafe outputs empirically but proves nothing. We call for frameworks that separate high-level reasoning from low-level safety enforcement."
+  - title: "Safety in dense multi-agent scenes"
+    text: "CBF constraints grow quadratically with agents and reachability analysis grows exponentially. New abstractions must balance local reasoning with global safety and cope with human drivers who break assumed models."
+  - title: "Benchmarks for foundation-model planners"
+    text: "Current benchmarks miss hallucinated actions, prompt sensitivity and inconsistent long-horizon reasoning. They need closed-loop interaction, adversarial scenarios, failure taxonomies and reporting of compute cost."
+buttons:
+  - text: "Read the paper"
+    url: "https://doi.org/10.2139/ssrn.6675901"
+    icon: "file"
+    variant: "default"
+abstract: "Safe path planning for autonomous systems now spans formal control, multi-agent learning, and generative foundation models. This survey organizes recent work across three connected paradigms: control barrier functions (CBFs) and model predictive control (MPC) for verifiable safety; multi-agent reinforcement learning (MARL) for communication, coordination, and heterogeneous interaction; and large language models (LLMs), vision-language models (VLMs), and diffusion models for semantic and trajectory-level planning. The review highlights how these approaches trade formal guarantees, scalability, adaptability, and interpretability. It concludes that dependable open-world autonomy will require hybrid planning architectures and evaluation protocols that combine closed-loop simulation, rare-event stress testing, and standardized safety metrics."
+bibtex: |
+  @misc{rafe2026safepath,
+    author = {Rafe, Amir and Brotee, Shamyo and Chhetri, Gaurab and Bellamkonda, Venkata Surya and Das, Subasish},
+    title = {From Control Theory to Reinforcement Learning and Language Models: A Survey on Safe Path Planning for Autonomous Systems},
+    year = {2026},
+    publisher = {SSRN},
+    doi = {10.2139/ssrn.6675901},
+    url = {https://ssrn.com/abstract=6675901},
+    note = {SSRN working paper}
+  }
+---
+
+Computing a collision-free path is a solved problem in structured settings. Doing it safely in the real world is not. A connected vehicle in dense traffic, a drone inspecting power lines and a warehouse robot sharing a floor with hundreds of others all face partial observability, unpredictable agents, sensor noise and latency. Safety here also means following traffic rules, staying predictable to people and degrading gracefully under uncertainty.
+
+Existing surveys go deep on one layer. Paden et al. cover classical motion planning before learned multi-agent policies existed. Zhang et al. and Hua et al. cover MARL for driving but leave formal safety filters and foundation-model planners at the edges. Yang et al. cover LLMs for driving but do not connect them to formal assurance. A practitioner who wants to know whether a learned policy should be shielded by a CBF, corrected by MPC or paired with an LLM planner has to stitch those literatures together. We treat safe path planning as an interface problem instead: the question is how safety responsibilities are split among model-based constraints, learned coordination, generative proposals and closed-loop validation.
+
+Our search covered IEEE Xplore, the ACM Digital Library, Scopus, Google Scholar and arXiv, focused on work from 2020 onward, with older seminal papers kept for context.
+
+![Timeline from before 2015 to 2024 in three lanes. The top lane lists simulators, datasets and competitions such as the DARPA challenges, CARLA, SMARTS and Waymax. The middle lane shows the shift from perception, planning and control pipelines to data-driven methods, RL, multi-agent RL and LLMs and VLMs. The bottom lane lists representative algorithms from Q-learning and DDPG to QMIX, MAPPO and CAVMARL.](/images/story/safe-path-planning-timeline.webp)
+_Figure 1: Three lanes of progress in safe path planning: benchmarks and simulators, method families, and representative algorithms._
+
+## Where the guarantees come from
+
+Methods in all three eras call themselves safe, but they mean different things. The table sorts some of the methods we review by the kind of assurance they actually provide.
+
+| Method | Era | Mechanism | Strength of the safety claim |
+| --- | --- | --- | --- |
+| CBF safety filter | Control | Keeps the state inside a forward-invariant safe set, stepping in only when a nominal action would violate it | Formal, given an accurate model |
+| Input-to-state safety CBFs | Control | Puts disturbance into the barrier condition | Formal, degrades gracefully as disturbance grows |
+| MBDS shields | MARL | Distributed shields correct unsafe actions using approximate world models | Formal with high probability |
+| MASE | MARL | Restricts exploration to conservative safe action sets from uncertainty estimates | Probabilistic: violations stay below a threshold |
+| Def-MARL | MARL | Epigraph reformulation of the constrained MDP, executed in a distributed way | Empirical: zero violations on its benchmark tasks |
+| DriveDPO | Foundation | Safety preferences added to policy optimization | Empirical alignment, no proof |
+| Diffusion guidance | Foundation | Biases sampling toward task objectives | None by itself: guidance shifts the distribution, it does not check constraints |
+
+The pattern explains the hybrid designs we see across the field. In PRESTO, a pre-trained diffusion model supplies seed trajectories and a classical optimizer enforces the constraints. In LNS2+RL, MARL replans inside neighborhoods chosen by large neighborhood search early on, then hands over to prioritized planning once few conflicts remain. DriveMLM maps multimodal tokens into structured speed and path commands for an existing motion planner, so the language model never drives the actuators directly. In each case the generative or learned part proposes and a part with clearer guarantees decides.
+
+The same split runs through MARL communication. MBC agents broadcast only when a learned estimate of their message drifts past an error threshold. DCMAC sends small messages first to learn what teammates need, then sends full messages only to the teammates that need them. These protocols cut bandwidth, but none of them adds a safety guarantee on its own.
+
+## What the benchmarks can and cannot show
+
+Planning is closed loop: each decision changes the next state. Open-loop benchmarks that compare predicted trajectories with logged expert driving miss collisions, near misses and rule violations that only emerge over long-horizon interaction with other agents. Logged real-world data gives realistic interactions but few dangerous scenarios. Synthetic benchmarks can build adversarial cases on demand at some cost to realism.
+
+| Benchmark | Key feature | Primary focus |
+| --- | --- | --- |
+| nuPlan | 1,282 hours of real-world driving | ML-based planning in diverse urban scenarios |
+| Waymax | TPU and GPU accelerated | Data-driven driving simulation for planning research |
+| ScenarioNet | Unified scenario format | Digital twins from Waymo, nuScenes and other datasets |
+| POGEMA | Grid-based MARL | Cooperative pathfinding and fair comparison |
+| IntersectionZoo | 16,334 signalized intersections | Eco-driving and contextual RL |
+
+The line between benchmark and simulator is fading. Waymax and nuPlan both ship standardized scenarios and closed-loop simulation in one framework, so we treat interactivity as a continuum. Metrics are the weaker link. Hard metrics count collisions and off-road events, near-miss metrics such as time-to-collision give early warning, and rule compliance, comfort and robustness to shift add further axes. Each benchmark picks its own mix, which makes results hard to compare across papers. Planners built on language, long-horizon reasoning or learned world models also fit poorly into suites designed for deterministic policies.
+
+Our own scope has limits. We focus on planning, so perception and prediction uncertainty get only partial treatment, and work on foundation models in control loops is moving fast enough that some recent results will be missing.

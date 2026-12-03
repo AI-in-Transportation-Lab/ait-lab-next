@@ -1,5 +1,6 @@
 ---
 title: "Machine Unlearning in the Era of Foundation Models: Taxonomy, Methods, and Guarantees"
+short_title: "Machine unlearning"
 authors:
   - name: "Gaurab Chhetri"
     profile: "https://scholar.google.com/citations?user=NRzdAVEAAAAJ&hl=en"
@@ -29,25 +30,52 @@ affiliations:
   - "Texas State University, USA"
   - "University of Ha'il, Saudi Arabia"
 year: 2026
+publication_date: "2026-01-06"
 category: "SSRN working paper"
+doi: "10.2139/ssrn.5968054"
 abstract: "Machine unlearning aims to selectively remove data-dependent influence from trained machine learning models to meet privacy, safety, and regulatory requirements. As contemporary learning systems evolve toward foundation models, distributed and federated training, and large-scale generative architectures, unlearning has expanded beyond naive retraining-based deletion to encompass approximate, certified, and representation-level interventions. This survey provides a comprehensive synthesis of machine unlearning through a four-dimensional taxonomy, Intent, Mechanism, Guarantee, and Context (IMGC), that explicitly displays what is forgotten, how forgetting is operationalized, what level of assurance is provided, and where unlearning is applied within the system stack. We systematically review exact and approximate unlearning techniques, including retraining-based methods, influence-function approaches, parameter manipulation, and certified and differentially private unlearning, and examine their instantiations in large language models, federated learning, graph neural networks (GNNs), and generative models. Across these settings, we highlight how architectural, statistical, and deployment constraints fundamentally shape achievable unlearning guarantees. Beyond algorithmic methods, the survey analyzes evaluation protocols, verification and auditing practices, security and privacy threats, and deployment considerations, clarifying key trade-offs, limitations, and open challenges in designing reliable, auditable, and policy-aligned unlearning systems."
 keywords:
   [
     "Machine unlearning",
     "Foundation models",
     "Large language models",
-    "Privacy",
+    "Federated learning",
+    "Graph neural networks",
+    "Certified unlearning",
+    "Differential privacy",
     "Right to be forgotten",
-    "Model editing",
-    "Evaluation metrics",
-    "Robustness",
     "Taxonomy",
   ]
-description: "Survey of machine unlearning for foundation models and LLMs: taxonomy, methods, guarantees, interfaces, and verification."
+description: "Our survey of machine unlearning for foundation models, organized by the IMGC taxonomy: what is forgotten, how, with what guarantee, and where in the system."
+tldr: "How much a model can truly forget depends on the model and where it runs, not just the unlearning method."
 featured_image: "/images/story/wf-and-prob-mul.webp"
-featured_image_alt: "Workflow from released LLM and unlearning UI through unlearning process to unlearned model, with problem clusters for submission, process, and verification."
+featured_image_alt: "Workflow in which a model builder releases an LLM with a public unlearning interface, users submit requests, the model is unlearned and released again, with open questions under each stage."
+stats:
+  - value: 4
+    label: "taxonomy dimensions (IMGC)"
+  - value: 4
+    label: "settings examined"
+takeaways:
+  - "Describing an unlearning method takes four answers, which our IMGC taxonomy asks for: what is forgotten (Intent), how forgetting is done (Mechanism), what assurance it carries (Guarantee) and where in the system stack it happens (Context)."
+  - "Methods range from exact retraining to approximate influence-function and parameter-manipulation updates, up to certified and differentially private unlearning with formal guarantees."
+  - "Architecture, data statistics and deployment shape what can be guaranteed. The same goal plays out differently in LLMs, federated learning, graph neural networks and generative models."
+taxonomy:
+  title: "The IMGC taxonomy"
+  groups:
+    - name: "Intent"
+      summary: "What is forgotten. Unlearning removes the influence of selected data from a trained model, for reasons of privacy, safety or regulation."
+      items: ["Privacy", "Safety", "Regulatory requirements"]
+    - name: "Mechanism"
+      summary: "How forgetting is carried out, from rerunning training without the data to editing the trained model directly."
+      items: ["Retraining-based methods", "Influence-function approaches", "Parameter manipulation", "Representation-level interventions"]
+    - name: "Guarantee"
+      summary: "What level of assurance the method gives that the data's influence is gone."
+      items: ["Exact unlearning", "Approximate unlearning", "Certified unlearning", "Differentially private unlearning"]
+    - name: "Context"
+      summary: "Where in the system stack unlearning is applied. Each setting brings its own architectural, statistical and deployment constraints."
+      items: ["Large language models", "Federated learning", "Graph neural networks", "Generative models"]
 buttons:
-  - text: "SSRN"
+  - text: "Read the paper"
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5968054"
     icon: "file"
     variant: "default"
@@ -59,30 +87,23 @@ bibtex: |
     doi = {10.2139/ssrn.5968054},
     url = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5968054},
     publisher = {SSRN},
-    note = {SSRN Electronic Journal}
+    note = {SSRN working paper}
   }
 ---
 
-## Unlearning when models are huge and always on
+Once a model has learned from a piece of data, deleting the file does not delete what the model learned. Privacy law can require that a person's data be forgotten. A safety team may need a model to lose a dangerous capability. Machine unlearning is the set of techniques for removing that learned influence from a trained model.
 
-**Foundation models** and **LLMs** complicate the simple story of “delete the row, retrain the table.” Retraining from scratch is often infeasible; **machine unlearning** instead seeks procedures that **remove influence** of designated data or concepts while **preserving** acceptable behavior on the rest. In product settings, providers may ship a model plus an **unlearning interface**—so users can request forgetting—then **re-release** an updated checkpoint. That pipeline raises distinct research problems at **submission**, **execution**, and **release**.
+The reliable answer used to be retraining from scratch without the data. That is exact, and for a foundation model it is out of reach: the training run is too expensive to repeat for every request. Training is also spread out. Federated learning keeps data on clients the server never sees, and generative models can reproduce what they learned in forms that are hard to trace back to a training example. So the field has moved to approximate, certified and representation-level methods, and the question of what a given method actually guarantees has become harder to answer. We wrote this survey to make that question answerable.
 
-![Workflow for an LLM unlearning service and grouped research problems](/images/story/wf-and-prob-mul.webp)
+## Background
 
-_Figure 1: End-to-end view from model release and public unlearning UI through the unlearning process to a re-released model, with problem clusters for submission and interface design, the unlearning algorithm itself, and verification or metrics at release._
+Exact unlearning means the model after unlearning is the model you would have gotten by training without the forgotten data. Retraining achieves this by construction. Approximate methods aim to get close at a fraction of the cost. Influence-function approaches estimate how much each training example moved the parameters and undo that change. Parameter manipulation edits the weights directly. Certified unlearning puts a bound on how far the result can be from a retrained model, and differentially private unlearning states that bound in the language of differential privacy, so that an observer cannot reliably tell whether the data was ever used.
 
-## Submission and interface
+These categories describe how unlearning works, but not what it is for or where it runs. A method that comes with a strong guarantee for a small classifier may offer no guarantee at all once it is applied to a large language model or across a federation of clients. Our IMGC taxonomy asks for all four answers: what is forgotten, how, with what assurance, and in what context.
 
-The survey discusses **what** should be unlearned—**concepts**, **documents**, **entities**, or **behaviors**—and how to represent requests without admitting **poisoned** or adversarial evidence. **Sequential** or **repeated** unlearning interacts with stability and capacity limits; interfaces must balance usability with safety.
+## Unlearning as a service
 
-## Unlearning process
+![A model builder releases an LLM with an unlearning interface, users submit requests, the model is unlearned and released again, with open questions at each stage](/images/story/wf-and-prob-mul.webp)
+_Figure 1: Unlearning as an ongoing service. A provider releases a model with a public interface for unlearning requests, runs unlearning, and releases the updated model. Each stage raises its own questions: what users may submit and how to keep poisoned requests out, how to remove data while preserving utility, and how to verify that the data is gone._
 
-Method sections typically contrast **data-centric** approaches (filtering, influence-based updates), **parameter-centric** edits (fine-tuning, gradient steps, sparse updates), and **hybrid** or **architecture-aware** strategies suited to large transformers. Core tensions include **how complete** removal can be in practice, **how to choose a retaining set** that preserves utility, and how approximate methods relate to formal **guarantees**.
-
-## Verification and release
-
-After unlearning, stakeholders ask whether the model **actually forgot**—which **metrics** (membership inference–style probes, behavioral tests, knowledge checks) are appropriate, and whether effectiveness holds under **adaptive** or **distribution-shift** evaluation. The survey connects these questions to **robustness** of claimed unlearning and responsible **release** practices.
-
-## Citation
-
-Full text and updates are available on [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5968054) ([DOI 10.2139/ssrn.5968054](https://doi.org/10.2139/ssrn.5968054)).
+Once a provider offers unlearning to users, it stops being a one-time fix and becomes a recurring process. Requests arrive in sequence, and each one changes the model the next request acts on. That is why our survey goes beyond algorithms to evaluation protocols, verification and auditing, and security and privacy threats. Unlearning can itself be attacked, and a claim that data was forgotten is only as good as the test that checks it. We close with the trade-offs and open challenges in building unlearning systems that are reliable, auditable and aligned with policy.
