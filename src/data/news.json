@@ -61,18 +61,6 @@
   },
   {
     "title": "New Paper Published",
-    "description": "WISE: Web Information Satire and Fakeness Evaluation accepted at Web&Graph Workshop @ WSDM 2026 - Gaurab Chhetri, Tausif Islam Chowdhury, Subasish Das",
-    "date": "May 5, 2026",
-    "link": "https://doi.org/10.1145/3779211.3793174"
-  },
-  {
-    "title": "New Paper Published",
-    "description": "SPARK: Search Personalization via Agent Driven Retrieval and Knowledge Sharing accepted at Web&Graph Workshop @ WSDM 2026 - Gaurab Chhetri, Tausif Islam Chowdhury, Subasish Das",
-    "date": "May 5, 2026",
-    "link": "https://doi.org/10.1145/3779211.3793173"
-  },
-  {
-    "title": "New Paper Published",
     "description": "Policy Implications from Trend Mining of Ramp related Fatal Crashes accepted at Case Studies on Transport Policy - Arka Chakraborty, Sharif Ahmed Rafat, Sawgat Ahmed Shuvo, Subasish Das",
     "date": "May 4, 2026",
     "link": "https://doi.org/10.1016/j.cstp.2026.101834"
@@ -80,12 +68,6 @@
   {
     "title": "Student Achievement",
     "description": "Radha Yadav presented her poster \"Evaluating Context's Impact on Hallucinations in Large Language Models\" at the Texas State University Undergraduate Research Conference.",
-    "date": "April 22, 2026",
-    "link": ""
-  },
-  {
-    "title": "Student Achievement",
-    "description": "Gaurab Chhetri presented his poster \"WISE: Web Information Satire and Fakeness Evaluation\" at the Texas State University Undergraduate Research Conference.",
     "date": "April 22, 2026",
     "link": ""
   },

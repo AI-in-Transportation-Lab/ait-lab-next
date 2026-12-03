@@ -104,7 +104,7 @@ function build(): NewsItem[] {
 let cache: NewsItem[] | undefined;
 const all = () => (cache ??= build());
 
-/** All 96 items, newest first. */
+/** All items, newest first. */
 export function getNews(): NewsItem[] {
   return all();
 }
