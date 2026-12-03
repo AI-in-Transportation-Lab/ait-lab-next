@@ -94,6 +94,12 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
               <p className="meta text-ink-2">{KIND_LABEL[p.kind]}</p>
               <h1 className="mt-3 type-h1 text-ink [overflow-wrap:anywhere]">{p.name}</h1>
               <p className="mt-5 max-w-[48ch] type-lead">{p.label}</p>
+              {p.currentPosition ? (
+                <p className="mt-4 max-w-[48ch] text-body text-ink [overflow-wrap:anywhere]">
+                  <span className="block text-meta text-ink-3">Current position</span>
+                  {p.currentPosition}
+                </p>
+              ) : null}
               {links.length || websites.length ? (
                 <ul className="mt-8 flex flex-wrap gap-3" aria-label={`Links for ${p.name}`}>
                   {links.map(({ key, label, href, Icon }) => (

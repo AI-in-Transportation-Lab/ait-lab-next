@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
+import { TextLink } from "@/components/ui/text-link";
 import { WorkWithLab } from "@/components/about/work-with-lab";
 import { AlumniList } from "@/components/team/alumni-list";
 import { PersonCard } from "@/components/team/person-card";
@@ -147,12 +148,15 @@ export default function TeamPage() {
 
       <Section spacing="page" id="fellows" labelledBy="fellows-h2" className="scroll-mt-20">
         <Container>
-          <div className="mb-10 flex items-baseline gap-4">
+          <div className="mb-3 flex items-baseline gap-4">
             <h2 id="fellows-h2" className="type-h2 text-ink">
               Fellows
             </h2>
             <span className="meta">{fellowCount}</span>
           </div>
+          <p className="mb-10 text-small text-ink-2">
+            Current positions are from <TextLink href="/DasCV.pdf">Dr. Das’s CV</TextLink>, dated September 15, 2026.
+          </p>
           <Groups groups={fellows} size="sm" />
         </Container>
       </Section>

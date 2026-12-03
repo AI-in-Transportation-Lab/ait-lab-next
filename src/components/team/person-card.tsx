@@ -60,6 +60,12 @@ export function PersonCard({
       <p title={person.label} className="mt-2 text-small text-ink-2 clamp-3 sm:clamp-2">
         {person.label}
       </p>
+      {person.currentPosition ? (
+        <p className="mt-3 text-small text-ink [overflow-wrap:anywhere]">
+          <span className="block text-meta text-ink-3">Current position</span>
+          {person.currentPosition}
+        </p>
+      ) : null}
       <div className="pt-3" />
       <PersonLinkRow person={person} />
     </Card>
