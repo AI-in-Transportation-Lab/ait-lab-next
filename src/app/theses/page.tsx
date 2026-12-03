@@ -18,7 +18,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 /**
- * Reference page for builders: PageHeader, BigStat, Section, Container, Figure via ThesisEntry, a GuideSign,
+ * Reference page for the design system: PageHeader, BigStat, Section, Container, Figure via ThesisEntry, a GuideSign,
  * buildMetadata and a JsonLd breadcrumb. Inner-page density.
  */
 export default function ThesesPage() {

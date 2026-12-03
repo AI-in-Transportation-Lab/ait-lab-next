@@ -64,7 +64,7 @@ export interface Project {
   /** Public path of the optimized image, if the data has one. */
   image?: string;
   imageSize?: { width: number; height: number };
-  /** Always false. The data does not say which images are generated; the builder decides. */
+  /** Always false. The data does not say which images are generated. */
   imageIsGenerated: boolean;
   /** Problems found in the source record that the loader did not change. */
   warnings: string[];

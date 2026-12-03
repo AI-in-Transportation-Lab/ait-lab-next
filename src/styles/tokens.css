@@ -115,6 +115,12 @@
   --color-device-bezel: var(--device-bezel);
   --color-device-body: var(--device-body);
   --color-device-edge: var(--device-edge);
+  /* Brand file colours (public/brand). Fixed in both themes: the /brand page shows each logo on the
+     background it is made for. */
+  --color-brand-ink: #15171a;
+  --color-brand-paper: #f4f5f3;
+  --color-brand-yellow: #f5c400;
+  --color-brand-white: #ffffff;
 
   --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
