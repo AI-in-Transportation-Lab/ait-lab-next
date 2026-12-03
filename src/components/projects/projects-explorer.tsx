@@ -9,12 +9,21 @@ import { roleSlug, type ProjectListItem } from "./project-meta";
 import { SORTS, SORT_DEFAULT } from "./project-sorts";
 import { slugValue, unlessAll, useLegacyParams } from "../legacy-params";
 
+/** NCHRP projects are listed under the National Academies now; old links to the NCHRP filter land there. */
+const SPONSOR_ALIASES: Record<string, string> = { nchrp: "national-academies" };
+const sponsorValue = (v: string) =>
+  v
+    .split(",")
+    .map((s) => SPONSOR_ALIASES[slugValue(s)] ?? slugValue(s))
+    .filter(Boolean)
+    .join(",");
+
 /** The previous site: search, sponsor (name), status, role, year, page. */
 const LEGACY = [
   { from: "search", to: "q" },
   { from: "status", to: "status", map: unlessAll((v) => v.trim().toLowerCase()) },
   { from: "role", to: "role", map: unlessAll((v) => (v === "pi-copi" ? "" : v)) },
-  { from: "sponsor", to: "sponsor", map: unlessAll(slugValue) },
+  { from: "sponsor", to: "sponsor", map: unlessAll(sponsorValue) },
   { from: "year" },
   { from: "page" },
 ];

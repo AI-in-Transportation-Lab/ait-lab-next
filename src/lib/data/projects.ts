@@ -77,7 +77,8 @@ type RawProject = (typeof raw)[number] & { links?: { label: string; url: string 
 const SPONSOR_NAMES: Record<string, string> = {
   "TxDOT": "TxDOT",
   "FHWA": "FHWA",
-  "NCHRP": "NCHRP",
+  // NCHRP is a program of the National Academies, so its projects count under them.
+  "NCHRP": "National Academies",
   "SafeD UTC": "SafeD UTC",
   "FRA": "FRA",
   "USDOT": "USDOT",
@@ -101,7 +102,7 @@ const SPONSOR_NAMES: Record<string, string> = {
 const DESCRIPTION_SPONSORS: [RegExp, string][] = [
   [/\bTxDOT Project\b/, "TxDOT"],
   [/\bFHWA Project\b/, "FHWA"],
-  [/\bNCHRP Project\b/, "NCHRP"],
+  [/\bNCHRP Project\b/, "National Academies"],
   [/\bFRA Project\b/, "FRA"],
   [/\bUSDOT Project\b/, "USDOT"],
   [/\bNSF Project\b/, "NSF"],
