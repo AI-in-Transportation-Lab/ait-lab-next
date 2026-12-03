@@ -14,7 +14,7 @@
    "type": "journal",
    "url": "https://doi.org/10.1016/j.softx.2026.103258",
    "doi": "10.1016/j.softx.2026.103258",
-   "citations": 5000,
+   "citations": 0,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S235271102600748X/pdf",
    "abstract": "Advanced Visualization and Intelligent System for Tabular Analytics (AVISTA) is a domain-independent desktop platform for developing, evaluating, and documenting tabular machine learning workflows. The software provides a graphical, project-based environment for dataset import, feature and target configuration, preprocessing, data splitting, class-imbalance handling, model training, performance evaluation, and…",
    "source": "openalex",
