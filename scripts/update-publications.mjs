@@ -4,6 +4,7 @@
  *
  *   node scripts/update-publications.mjs           write the file and print what changed
  *   node scripts/update-publications.mjs --check   print the report only, write nothing
+ *   node scripts/update-publications.mjs --force   write even when a safety check fails (after reading why)
  *
  * Sources
  * - OpenAlex works linked to Dr. Das's ORCID, plus works on the extra "Subasish Das" author profiles OpenAlex
@@ -15,8 +16,9 @@
  * Set OPENALEX_API_KEY to use a free OpenAlex key (https://openalex.org/settings/api). Without one, requests share
  * a small daily budget with everyone on the same IP address, which is fine locally but not on a shared CI runner.
  *
- * The script refuses to write when the result looks broken (fewer than 80% of the previous items, or any request
- * failed), so a bad day at OpenAlex never empties the page.
+ * The script refuses to write when the result looks broken (a request failed, an item has no title or link, more
+ * than 5% fewer items or 15 papers gone at once, or total citations down by more than 3%), so a bad day at OpenAlex
+ * never reaches the live site. .github/workflows/update-publications.yml runs it every week.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -142,10 +144,22 @@ function fromOpenAlex(w) {
     url: doi ? `https://doi.org/${doi}` : landing || w.id,
     doi,
     citations: w.cited_by_count ?? 0,
+    oaUrl: oaLink(w),
     source: "openalex",
   };
 }
 
+/** A link where anyone can read the paper for free: the open access PDF, else its open access page. */
+function oaLink(w) {
+  if (!w.open_access?.is_oa) return undefined;
+  const loc = w.best_oa_location;
+  return loc?.pdf_url || loc?.landing_page_url || w.open_access.oa_url || undefined;
+}
+
+/** Hand-kept items on arXiv, SSRN or ROSA P are free to read at their own link. */
+const FREE_HOSTS = /^https?:\/\/([a-z]+\.)?(arxiv\.org|ssrn\.com|papers\.ssrn\.com|rosap\.ntl\.bts\.gov)\//i;
+
+const TYPES = new Set(["journal", "conference", "report", "book", "preprint", "other"]);
 const RANK = { journal: 5, conference: 4, report: 4, book: 4, other: 2, preprint: 1 };
 const isBrief = (p) => /\]$/.test(p.title);
 const better = (a, b) =>
@@ -189,7 +203,7 @@ items = items.filter((p) => {
   return true;
 });
 
-for (const e of extras) items.push({ ...e, source: "extra" });
+for (const e of extras) items.push({ ...e, ...(FREE_HOSTS.test(e.url ?? "") && !e.oaUrl ? { oaUrl: e.url } : {}), source: "extra" });
 
 // One record per title: the published version over a preprint, then the one with a DOI, then more citations.
 const byTitle = new Map();
@@ -240,10 +254,38 @@ if (previous.items.length) {
   console.log(`Removed since last run: ${removed.length}${removed.length ? "\n" + removed.map((p) => `  - ${p.year} ${p.title.slice(0, 100)}`).join("\n") : ""}`);
 }
 
+/* ---------- safety checks ---------- */
+
+// Anything here means OpenAlex returned something odd. The file on disk stays as it is, the scheduled job fails
+// and GitHub emails the repository owners, and the live site keeps showing the last good list.
+const problems = [];
+const FORCE = process.argv.includes("--force");
+const bad = items.filter((p) => !p.title || !p.url || !/^https?:\/\//.test(p.url) || !TYPES.has(p.type));
+if (bad.length) problems.push(`${bad.length} items have no title, no web link or an unknown type: ${bad.slice(0, 5).map((p) => p.id).join(", ")}`);
+const ids = new Set();
+for (const p of items) {
+  if (ids.has(p.id)) problems.push(`Duplicate id ${p.id}`);
+  ids.add(p.id);
+}
+if (previous.items.length) {
+  if (items.length < previous.items.length * 0.95)
+    problems.push(`${items.length} items is more than 5% fewer than the ${previous.items.length} on file.`);
+  if (removed.length > 15) problems.push(`${removed.length} papers would disappear at once (more than 15).`);
+  const total = (list) => list.filter((p) => p.source === "openalex").reduce((n, p) => n + (p.citations ?? 0), 0);
+  const before = total(previous.items);
+  const after = total(items);
+  if (before && after < before * 0.97) problems.push(`Citations fell from ${before} to ${after}, more than 3%.`);
+}
+if (problems.length) {
+  console.error(`\nRefusing to write${FORCE ? " (overridden by --force)" : ""}:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
+  if (!FORCE) process.exit(1);
+}
+
 if (CHECK) process.exit(0);
-if (previous.items.length && items.length < previous.items.length * 0.8) {
-  console.error(`Refusing to write: ${items.length} items is far fewer than the ${previous.items.length} on file.`);
-  process.exit(1);
+// Nothing changed: leave the file (and its date) alone, so the weekly job makes no empty commit.
+if (JSON.stringify(previous.items) === JSON.stringify(items)) {
+  console.log("No changes since the last run.");
+  process.exit(0);
 }
 writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), source: "OpenAlex", items }, null, 1) + "\n");
 console.log(`Wrote ${path.relative(ROOT, OUT)}`);

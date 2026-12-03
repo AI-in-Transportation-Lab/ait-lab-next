@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T04:16:51.504Z",
+ "updated": "2026-12-03T17:12:52.512Z",
  "source": "OpenAlex",
  "items": [
   {
@@ -15,6 +15,7 @@
    "url": "https://doi.org/10.1016/j.softx.2026.103258",
    "doi": "10.1016/j.softx.2026.103258",
    "citations": 0,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S235271102600748X/pdf",
    "source": "openalex"
   },
   {
@@ -30,6 +31,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2026.11.002",
    "doi": "10.1016/j.iatssr.2026.11.002",
    "citations": 0,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111226000622/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -62,6 +64,7 @@
    "url": "https://doi.org/10.48550/arxiv.2611.16947",
    "doi": "10.48550/arxiv.2611.16947",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2611.16947",
    "source": "openalex"
   },
   {
@@ -108,6 +111,7 @@
    "url": "https://doi.org/10.1007/s42421-026-00184-2",
    "doi": "10.1007/s42421-026-00184-2",
    "citations": 0,
+   "oaUrl": "https://link.springer.com/content/pdf/10.1007/s42421-026-00184-2.pdf",
    "source": "openalex"
   },
   {
@@ -138,6 +142,7 @@
    "url": "https://doi.org/10.1007/s42421-026-00180-6",
    "doi": "10.1007/s42421-026-00180-6",
    "citations": 0,
+   "oaUrl": "https://link.springer.com/content/pdf/10.1007/s42421-026-00180-6.pdf",
    "source": "openalex"
   },
   {
@@ -153,6 +158,7 @@
    "url": "https://doi.org/10.1145/3807777",
    "doi": "10.1145/3807777",
    "citations": 21,
+   "oaUrl": "https://doi.org/10.1145/3807777",
    "source": "openalex",
    "impactFactor": 23.8
   },
@@ -169,6 +175,7 @@
    "url": "https://doi.org/10.48550/arxiv.2610.10321",
    "doi": "10.48550/arxiv.2610.10321",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2610.10321",
    "source": "openalex"
   },
   {
@@ -184,6 +191,7 @@
    "url": "https://doi.org/10.1038/s41598-026-74874-w",
    "doi": "10.1038/s41598-026-74874-w",
    "citations": 0,
+   "oaUrl": "https://www.nature.com/articles/s41598-026-74874-w_reference.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -200,6 +208,7 @@
    "url": "https://doi.org/10.48550/arxiv.2610.00346",
    "doi": "10.48550/arxiv.2610.00346",
    "citations": 27,
+   "oaUrl": "https://arxiv.org/pdf/2610.00346",
    "source": "openalex"
   },
   {
@@ -214,7 +223,8 @@
    "type": "preprint",
    "url": "https://doi.org/10.48550/arxiv.2609.24052",
    "doi": "10.48550/arxiv.2609.24052",
-   "citations": 15,
+   "citations": 16,
+   "oaUrl": "https://arxiv.org/pdf/2609.24052",
    "source": "openalex"
   },
   {
@@ -230,6 +240,7 @@
    "url": "https://doi.org/10.48550/arxiv.2610.00213",
    "doi": "10.48550/arxiv.2610.00213",
    "citations": 1,
+   "oaUrl": "https://arxiv.org/pdf/2610.00213",
    "source": "openalex"
   },
   {
@@ -245,6 +256,7 @@
    "url": "https://doi.org/10.48550/arxiv.2609.22696",
    "doi": "10.48550/arxiv.2609.22696",
    "citations": 1,
+   "oaUrl": "https://arxiv.org/pdf/2609.22696",
    "source": "openalex"
   },
   {
@@ -260,6 +272,7 @@
    "url": "https://doi.org/10.48550/arxiv.2609.22694",
    "doi": "10.48550/arxiv.2609.22694",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2609.22694",
    "source": "openalex"
   },
   {
@@ -307,6 +320,7 @@
    "url": "https://doi.org/10.48550/arxiv.2609.11592",
    "doi": "10.48550/arxiv.2609.11592",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2609.11592",
    "source": "openalex"
   },
   {
@@ -322,6 +336,7 @@
    "url": "https://doi.org/10.1016/j.trd.2026.105602",
    "doi": "10.1016/j.trd.2026.105602",
    "citations": 1,
+   "oaUrl": "https://doi.org/10.2139/ssrn.7032498",
    "source": "openalex",
    "impactFactor": 7.3
   },
@@ -338,6 +353,7 @@
    "url": "https://doi.org/10.48550/arxiv.2609.11611",
    "doi": "10.48550/arxiv.2609.11611",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2609.11611",
    "source": "openalex"
   },
   {
@@ -352,6 +368,7 @@
    "url": "https://doi.org/10.21203/rs.3.rs-10819066/v1",
    "doi": "10.21203/rs.3.rs-10819066/v1",
    "citations": 0,
+   "oaUrl": "https://www.researchsquare.com/article/rs-10819066/latest.pdf",
    "source": "openalex"
   },
   {
@@ -366,6 +383,7 @@
    "url": "https://doi.org/10.21203/rs.3.rs-10818817/v1",
    "doi": "10.21203/rs.3.rs-10818817/v1",
    "citations": 0,
+   "oaUrl": "https://www.researchsquare.com/article/rs-10818817/latest.pdf",
    "source": "openalex"
   },
   {
@@ -396,6 +414,7 @@
    "url": "https://doi.org/10.21203/rs.3.rs-10732123/v1",
    "doi": "10.21203/rs.3.rs-10732123/v1",
    "citations": 0,
+   "oaUrl": "https://www.researchsquare.com/article/rs-10732123/latest.pdf",
    "source": "openalex"
   },
   {
@@ -407,6 +426,7 @@
    "type": "preprint",
    "month": 9,
    "url": "https://arxiv.org/abs/2609.11592",
+   "oaUrl": "https://arxiv.org/abs/2609.11592",
    "source": "extra"
   },
   {
@@ -438,6 +458,7 @@
    "url": "https://doi.org/10.48550/arxiv.2608.17823",
    "doi": "10.48550/arxiv.2608.17823",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2608.17823",
    "source": "openalex"
   },
   {
@@ -469,6 +490,7 @@
    "url": "https://doi.org/10.1007/s42421-026-00171-7",
    "doi": "10.1007/s42421-026-00171-7",
    "citations": 0,
+   "oaUrl": "https://link.springer.com/content/pdf/10.1007/s42421-026-00171-7.pdf",
    "source": "openalex"
   },
   {
@@ -500,6 +522,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2026.01.005",
    "doi": "10.1016/j.ijtst.2026.01.005",
    "citations": 0,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043026001103/pdf",
    "source": "openalex"
   },
   {
@@ -515,6 +538,7 @@
    "url": "https://doi.org/10.1038/s41598-026-64387-x",
    "doi": "10.1038/s41598-026-64387-x",
    "citations": 0,
+   "oaUrl": "https://www.nature.com/articles/s41598-026-64387-x_reference.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -562,6 +586,7 @@
    "url": "https://doi.org/10.1007/s42421-026-00163-7",
    "doi": "10.1007/s42421-026-00163-7",
    "citations": 4,
+   "oaUrl": "https://link.springer.com/content/pdf/10.1007/s42421-026-00163-7.pdf",
    "source": "openalex"
   },
   {
@@ -593,6 +618,7 @@
    "url": "https://doi.org/10.1038/s41598-026-60571-1",
    "doi": "10.1038/s41598-026-60571-1",
    "citations": 0,
+   "oaUrl": "https://www.nature.com/articles/s41598-026-60571-1_reference.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -609,6 +635,7 @@
    "url": "https://doi.org/10.48550/arxiv.2607.20505",
    "doi": "10.48550/arxiv.2607.20505",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2607.20505",
    "source": "openalex"
   },
   {
@@ -635,6 +662,7 @@
    "url": "https://doi.org/10.21203/rs.3.rs-9973892/v1",
    "doi": "10.21203/rs.3.rs-9973892/v1",
    "citations": 0,
+   "oaUrl": "https://www.researchsquare.com/article/rs-9973892/latest.pdf",
    "source": "openalex"
   },
   {
@@ -737,6 +765,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2026.06.001",
    "doi": "10.1016/j.iatssr.2026.06.001",
    "citations": 1,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2026.06.001",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -753,6 +782,7 @@
    "url": "https://doi.org/10.1038/s41598-026-55936-5",
    "doi": "10.1038/s41598-026-55936-5",
    "citations": 0,
+   "oaUrl": "https://www.nature.com/articles/s41598-026-55936-5.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -769,6 +799,7 @@
    "url": "https://doi.org/10.1007/s42421-026-00162-8",
    "doi": "10.1007/s42421-026-00162-8",
    "citations": 2,
+   "oaUrl": "https://link.springer.com/content/pdf/10.1007/s42421-026-00162-8.pdf",
    "source": "openalex"
   },
   {
@@ -784,6 +815,7 @@
    "url": "https://doi.org/10.1016/j.trf.2026.103678",
    "doi": "10.1016/j.trf.2026.103678",
    "citations": 3,
+   "oaUrl": "https://arxiv.org/pdf/2503.05762",
    "source": "openalex",
    "impactFactor": 3.5
   },
@@ -800,6 +832,7 @@
    "url": "https://doi.org/10.1038/s41598-026-56530-5",
    "doi": "10.1038/s41598-026-56530-5",
    "citations": 0,
+   "oaUrl": "https://www.nature.com/articles/s41598-026-56530-5_reference.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -861,6 +894,7 @@
    "url": "https://doi.org/10.1177/03611981261425972",
    "doi": "10.1177/03611981261425972",
    "citations": 1,
+   "oaUrl": "https://doi.org/10.1177/03611981261425972",
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -892,6 +926,7 @@
    "url": "https://doi.org/10.48550/arxiv.2605.05562",
    "doi": "10.48550/arxiv.2605.05562",
    "citations": 4,
+   "oaUrl": "https://arxiv.org/pdf/2605.05562",
    "source": "openalex"
   },
   {
@@ -907,6 +942,7 @@
    "url": "https://doi.org/10.48550/arxiv.2605.04194",
    "doi": "10.48550/arxiv.2605.04194",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2605.04194",
    "source": "openalex"
   },
   {
@@ -922,6 +958,7 @@
    "url": "https://doi.org/10.48550/arxiv.2605.04191",
    "doi": "10.48550/arxiv.2605.04191",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2605.04191",
    "source": "openalex"
   },
   {
@@ -953,6 +990,7 @@
    "url": "https://doi.org/10.1016/j.cities.2026.107038",
    "doi": "10.1016/j.cities.2026.107038",
    "citations": 2,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5489583",
    "source": "openalex",
    "impactFactor": 6
   },
@@ -985,6 +1023,7 @@
    "url": "https://doi.org/10.48550/arxiv.2604.04775",
    "doi": "10.48550/arxiv.2604.04775",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2604.04775",
    "source": "openalex"
   },
   {
@@ -1000,6 +1039,7 @@
    "url": "https://doi.org/10.48550/arxiv.2604.04849",
    "doi": "10.48550/arxiv.2604.04849",
    "citations": 0,
+   "oaUrl": "https://arxiv.org/pdf/2604.04849",
    "source": "openalex"
   },
   {
@@ -1011,6 +1051,7 @@
    "type": "preprint",
    "month": 4,
    "url": "https://arxiv.org/abs/2604.28065",
+   "oaUrl": "https://arxiv.org/abs/2604.28065",
    "source": "extra"
   },
   {
@@ -1069,6 +1110,7 @@
    "url": "https://doi.org/10.1038/s41598-026-42745-z",
    "doi": "10.1038/s41598-026-42745-z",
    "citations": 1,
+   "oaUrl": "https://www.nature.com/articles/s41598-026-42745-z_reference.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -1085,6 +1127,7 @@
    "url": "https://doi.org/10.1038/s41598-026-40755-5",
    "doi": "10.1038/s41598-026-40755-5",
    "citations": 3,
+   "oaUrl": "https://www.nature.com/articles/s41598-026-40755-5_reference.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -1112,6 +1155,7 @@
    "url": "https://doi.org/10.1145/3779211.3793173",
    "doi": "10.1145/3779211.3793173",
    "citations": 3,
+   "oaUrl": "https://doi.org/10.1145/3779211.3793173",
    "source": "openalex"
   },
   {
@@ -1126,6 +1170,7 @@
    "url": "https://doi.org/10.1145/3779211.3793174",
    "doi": "10.1145/3779211.3793174",
    "citations": 2,
+   "oaUrl": "https://doi.org/10.1145/3779211.3793174",
    "source": "openalex"
   },
   {
@@ -1141,6 +1186,7 @@
    "url": "https://doi.org/10.1109/southeastcon63549.2026.11476300",
    "doi": "10.1109/southeastcon63549.2026.11476300",
    "citations": 2,
+   "oaUrl": "https://arxiv.org/pdf/2603.02223",
    "source": "openalex"
   },
   {
@@ -1171,6 +1217,7 @@
    "url": "https://doi.org/10.1109/tits.2026.3662626",
    "doi": "10.1109/tits.2026.3662626",
    "citations": 13,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5141686",
    "source": "openalex",
    "impactFactor": 7.9
   },
@@ -1202,7 +1249,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1145/3787104",
    "doi": "10.1145/3787104",
-   "citations": 57,
+   "citations": 58,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5345552",
    "source": "openalex",
    "impactFactor": 23.8
   },
@@ -1233,7 +1281,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1007/s13177-025-00624-3",
    "doi": "10.1007/s13177-025-00624-3",
-   "citations": 5,
+   "citations": 6,
+   "oaUrl": "https://link.springer.com/content/pdf/10.1007/s13177-025-00624-3.pdf",
    "source": "openalex"
   },
   {
@@ -1280,6 +1329,7 @@
    "url": "https://doi.org/10.24251/hicss.2026.173",
    "doi": "10.24251/hicss.2026.173",
    "citations": 1,
+   "oaUrl": "https://scholarspace.manoa.hawaii.edu/bitstreams/b76c42b0-b907-4a0a-abad-d113f245da48/download",
    "source": "openalex"
   },
   {
@@ -1295,6 +1345,7 @@
    "url": "https://doi.org/10.2139/ssrn.7387960",
    "doi": "10.2139/ssrn.7387960",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.7387960",
    "source": "openalex"
   },
   {
@@ -1308,6 +1359,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/89290",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/89290/dot_89290_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -1323,6 +1375,7 @@
    "url": "https://doi.org/10.2139/ssrn.6045495",
    "doi": "10.2139/ssrn.6045495",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.6045495",
    "source": "openalex"
   },
   {
@@ -1338,6 +1391,7 @@
    "url": "https://doi.org/10.24251/hicss.2026.364",
    "doi": "10.24251/hicss.2026.364",
    "citations": 5,
+   "oaUrl": "https://arxiv.org/pdf/2509.11444",
    "source": "openalex"
   },
   {
@@ -1353,6 +1407,7 @@
    "url": "https://doi.org/10.2139/ssrn.6223475",
    "doi": "10.2139/ssrn.6223475",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.6223475",
    "source": "openalex"
   },
   {
@@ -1368,6 +1423,7 @@
    "url": "https://doi.org/10.2139/ssrn.7662402",
    "doi": "10.2139/ssrn.7662402",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.7662402",
    "source": "openalex"
   },
   {
@@ -1381,6 +1437,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/88899",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/88899/dot_88899_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -1396,6 +1453,7 @@
    "url": "https://doi.org/10.2139/ssrn.6675901",
    "doi": "10.2139/ssrn.6675901",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.6675901",
    "source": "openalex"
   },
   {
@@ -1411,6 +1469,7 @@
    "url": "https://doi.org/10.2139/ssrn.7169738",
    "doi": "10.2139/ssrn.7169738",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.7169738",
    "source": "openalex"
   },
   {
@@ -1426,6 +1485,7 @@
    "url": "https://doi.org/10.1109/access.2026.3667075",
    "doi": "10.1109/access.2026.3667075",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.1109/access.2026.3667075",
    "source": "openalex"
   },
   {
@@ -1441,6 +1501,7 @@
    "url": "https://doi.org/10.2139/ssrn.6993652",
    "doi": "10.2139/ssrn.6993652",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.6993652",
    "source": "openalex"
   },
   {
@@ -1456,6 +1517,7 @@
    "url": "https://doi.org/10.2139/ssrn.5968054",
    "doi": "10.2139/ssrn.5968054",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5968054",
    "source": "openalex"
   },
   {
@@ -1471,6 +1533,7 @@
    "url": "https://doi.org/10.2139/ssrn.7139498",
    "doi": "10.2139/ssrn.7139498",
    "citations": 1,
+   "oaUrl": "https://doi.org/10.2139/ssrn.7139498",
    "source": "openalex"
   },
   {
@@ -1486,6 +1549,7 @@
    "url": "https://doi.org/10.2139/ssrn.7233299",
    "doi": "10.2139/ssrn.7233299",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.7233299",
    "source": "openalex"
   },
   {
@@ -1501,6 +1565,7 @@
    "url": "https://doi.org/10.2139/ssrn.6697441",
    "doi": "10.2139/ssrn.6697441",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.6697441",
    "source": "openalex"
   },
   {
@@ -1516,6 +1581,7 @@
    "url": "https://doi.org/10.2139/ssrn.6986004",
    "doi": "10.2139/ssrn.6986004",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.6986004",
    "source": "openalex"
   },
   {
@@ -1531,6 +1597,7 @@
    "url": "https://doi.org/10.2139/ssrn.6752129",
    "doi": "10.2139/ssrn.6752129",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.6752129",
    "source": "openalex"
   },
   {
@@ -1546,6 +1613,7 @@
    "url": "https://doi.org/10.2139/ssrn.7102560",
    "doi": "10.2139/ssrn.7102560",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.7102560",
    "source": "openalex"
   },
   {
@@ -1558,6 +1626,7 @@
    "month": 1,
    "url": "https://arxiv.org/abs/2601.03173",
    "citations": 1,
+   "oaUrl": "https://arxiv.org/abs/2601.03173",
    "source": "extra"
   },
   {
@@ -1588,6 +1657,7 @@
    "url": "https://doi.org/10.1145/3776588",
    "doi": "10.1145/3776588",
    "citations": 142,
+   "oaUrl": "https://dl.acm.org/doi/pdf/10.1145/3776588",
    "source": "openalex",
    "impactFactor": 23.8
   },
@@ -1620,6 +1690,7 @@
    "url": "https://doi.org/10.1016/j.cities.2025.106748",
    "doi": "10.1016/j.cities.2025.106748",
    "citations": 6,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5387446",
    "source": "openalex",
    "impactFactor": 6
   },
@@ -1635,6 +1706,7 @@
    "url": "https://doi.org/10.1109/icmla66185.2025.00062",
    "doi": "10.1109/icmla66185.2025.00062",
    "citations": 2,
+   "oaUrl": "https://arxiv.org/pdf/2509.11443",
    "source": "openalex"
   },
   {
@@ -1649,6 +1721,7 @@
    "url": "https://doi.org/10.1109/icmla66185.2025.00222",
    "doi": "10.1109/icmla66185.2025.00222",
    "citations": 4,
+   "oaUrl": "https://arxiv.org/pdf/2509.11449",
    "source": "openalex"
   },
   {
@@ -1691,6 +1764,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2025.11.002",
    "doi": "10.1016/j.iatssr.2025.11.002",
    "citations": 7,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2025.11.002",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -1754,6 +1828,7 @@
    "url": "https://doi.org/10.1145/3764924.3770894",
    "doi": "10.1145/3764924.3770894",
    "citations": 7,
+   "oaUrl": "https://arxiv.org/pdf/2506.08051",
    "source": "openalex"
   },
   {
@@ -1809,6 +1884,7 @@
    "url": "https://doi.org/10.48550/arxiv.2510.10436",
    "doi": "10.48550/arxiv.2510.10436",
    "citations": 46,
+   "oaUrl": "https://arxiv.org/pdf/2510.10436",
    "source": "openalex"
   },
   {
@@ -1821,6 +1897,7 @@
    "month": 10,
    "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5679762",
    "citations": 3,
+   "oaUrl": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5679762",
    "source": "extra"
   },
   {
@@ -1851,6 +1928,7 @@
    "url": "https://doi.org/10.1145/3720553.3746685",
    "doi": "10.1145/3720553.3746685",
    "citations": 2,
+   "oaUrl": "https://arxiv.org/pdf/2507.04160",
    "source": "openalex"
   },
   {
@@ -1897,7 +1975,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1145/3743128",
    "doi": "10.1145/3743128",
-   "citations": 397,
+   "citations": 400,
+   "oaUrl": "https://dl.acm.org/doi/pdf/10.1145/3743128",
    "source": "openalex",
    "impactFactor": 23.8
   },
@@ -1914,6 +1993,7 @@
    "url": "https://doi.org/10.1038/s41598-025-16762-3",
    "doi": "10.1038/s41598-025-16762-3",
    "citations": 6,
+   "oaUrl": "https://www.nature.com/articles/s41598-025-16762-3.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -1943,6 +2023,7 @@
    "month": 8,
    "url": "https://arxiv.org/abs/2508.19239",
    "citations": 10,
+   "oaUrl": "https://arxiv.org/abs/2508.19239",
    "source": "extra"
   },
   {
@@ -2021,6 +2102,7 @@
    "url": "https://doi.org/10.1016/j.jtte.2024.01.004",
    "doi": "10.1016/j.jtte.2024.01.004",
    "citations": 7,
+   "oaUrl": "https://doi.org/10.1016/j.jtte.2024.01.004",
    "source": "openalex"
   },
   {
@@ -2052,6 +2134,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2025.06.001",
    "doi": "10.1016/j.iatssr.2025.06.001",
    "citations": 10,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2025.06.001",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -2098,7 +2181,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1093/tse/tdaf039",
    "doi": "10.1093/tse/tdaf039",
-   "citations": 4,
+   "citations": 5,
+   "oaUrl": "https://academic.oup.com/tse/advance-article-pdf/doi/10.1093/tse/tdaf039/63441489/tdaf039.pdf",
    "source": "openalex"
   },
   {
@@ -2160,6 +2244,7 @@
    "url": "https://doi.org/10.48550/arxiv.2506.04238",
    "doi": "10.48550/arxiv.2506.04238",
    "citations": 13,
+   "oaUrl": "https://arxiv.org/pdf/2506.04238",
    "source": "openalex"
   },
   {
@@ -2175,6 +2260,7 @@
    "url": "https://doi.org/10.48550/arxiv.2506.03160",
    "doi": "10.48550/arxiv.2506.03160",
    "citations": 4,
+   "oaUrl": "https://arxiv.org/pdf/2506.03160",
    "source": "openalex"
   },
   {
@@ -2206,6 +2292,7 @@
    "url": "https://doi.org/10.1016/j.sftr.2025.100718",
    "doi": "10.1016/j.sftr.2025.100718",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.1016/j.sftr.2025.100718",
    "source": "openalex",
    "impactFactor": 3.3
   },
@@ -2282,6 +2369,7 @@
    "url": "https://doi.org/10.1109/cai64502.2025.00177",
    "doi": "10.1109/cai64502.2025.00177",
    "citations": 8,
+   "oaUrl": "https://arxiv.org/pdf/2503.10474",
    "source": "openalex"
   },
   {
@@ -2310,6 +2398,7 @@
    "url": "https://doi.org/10.1109/cai64502.2025.00146",
    "doi": "10.1109/cai64502.2025.00146",
    "citations": 3,
+   "oaUrl": "https://arxiv.org/pdf/2503.11003",
    "source": "openalex"
   },
   {
@@ -2336,6 +2425,7 @@
    "month": 5,
    "url": "https://arxiv.org/abs/2506.04238",
    "citations": 9,
+   "oaUrl": "https://arxiv.org/abs/2506.04238",
    "source": "extra"
   },
   {
@@ -2363,6 +2453,7 @@
    "url": "https://doi.org/10.1016/j.aap.2025.108066",
    "doi": "10.1016/j.aap.2025.108066",
    "citations": 6,
+   "oaUrl": "http://dx.doi.org/10.2139/ssrn.4937707",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -2395,6 +2486,7 @@
    "url": "https://doi.org/10.1038/s41598-025-97972-7",
    "doi": "10.1038/s41598-025-97972-7",
    "citations": 18,
+   "oaUrl": "https://www.nature.com/articles/s41598-025-97972-7.pdf",
    "source": "openalex",
    "impactFactor": 3.8
   },
@@ -2458,6 +2550,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2025.03.004",
    "doi": "10.1016/j.iatssr.2025.03.004",
    "citations": 26,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2025.03.004",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -2506,6 +2599,7 @@
    "url": "https://doi.org/10.1353/tap.2025.a957549",
    "doi": "10.1353/tap.2025.a957549",
    "citations": 3,
+   "oaUrl": "https://www.ncbi.nlm.nih.gov/pmc/articles/12707421",
    "source": "openalex"
   },
   {
@@ -2518,6 +2612,7 @@
    "month": 3,
    "url": "https://arxiv.org/abs/2503.18970",
    "citations": 64,
+   "oaUrl": "https://arxiv.org/abs/2503.18970",
    "source": "extra"
   },
   {
@@ -2529,6 +2624,7 @@
    "type": "preprint",
    "month": 2,
    "url": "https://arxiv.org/abs/2502.12556",
+   "oaUrl": "https://arxiv.org/abs/2502.12556",
    "source": "extra"
   },
   {
@@ -2576,6 +2672,7 @@
    "url": "https://doi.org/10.1016/j.multra.2025.100197",
    "doi": "10.1016/j.multra.2025.100197",
    "citations": 18,
+   "oaUrl": "https://doi.org/10.1016/j.multra.2025.100197",
    "source": "openalex"
   },
   {
@@ -2591,6 +2688,7 @@
    "url": "https://doi.org/10.1016/j.geits.2025.100255",
    "doi": "10.1016/j.geits.2025.100255",
    "citations": 26,
+   "oaUrl": "https://doi.org/10.1016/j.geits.2025.100255",
    "source": "openalex"
   },
   {
@@ -2606,6 +2704,7 @@
    "url": "https://doi.org/10.2139/ssrn.5387394",
    "doi": "10.2139/ssrn.5387394",
    "citations": 2,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5387394",
    "source": "openalex"
   },
   {
@@ -2621,6 +2720,7 @@
    "url": "https://doi.org/10.2139/ssrn.5772122",
    "doi": "10.2139/ssrn.5772122",
    "citations": 5,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5772122",
    "source": "openalex"
   },
   {
@@ -2636,6 +2736,7 @@
    "url": "https://doi.org/10.2139/ssrn.5089636",
    "doi": "10.2139/ssrn.5089636",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5089636",
    "source": "openalex"
   },
   {
@@ -2651,6 +2752,7 @@
    "url": "https://doi.org/10.2139/ssrn.5337078",
    "doi": "10.2139/ssrn.5337078",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5337078",
    "source": "openalex"
   },
   {
@@ -2664,6 +2766,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/86026",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/86026/dot_86026_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -2679,6 +2782,7 @@
    "url": "https://doi.org/10.2139/ssrn.5352250",
    "doi": "10.2139/ssrn.5352250",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5352250",
    "source": "openalex"
   },
   {
@@ -2694,6 +2798,7 @@
    "url": "https://doi.org/10.2139/ssrn.5049928",
    "doi": "10.2139/ssrn.5049928",
    "citations": 6,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5049928",
    "source": "openalex"
   },
   {
@@ -2709,6 +2814,7 @@
    "url": "https://doi.org/10.2139/ssrn.5049945",
    "doi": "10.2139/ssrn.5049945",
    "citations": 1,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5049945",
    "source": "openalex"
   },
   {
@@ -2722,6 +2828,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/86090",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/86090/dot_86090_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -2736,6 +2843,7 @@
    "url": "https://doi.org/10.21203/rs.3.rs-9374992/v1",
    "doi": "10.21203/rs.3.rs-9374992/v1",
    "citations": 1,
+   "oaUrl": "https://www.researchsquare.com/article/rs-9374992/latest.pdf",
    "source": "openalex"
   },
   {
@@ -2751,6 +2859,7 @@
    "url": "https://doi.org/10.2139/ssrn.5408388",
    "doi": "10.2139/ssrn.5408388",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5408388",
    "source": "openalex"
   },
   {
@@ -2766,6 +2875,7 @@
    "url": "https://doi.org/10.2139/ssrn.5321004",
    "doi": "10.2139/ssrn.5321004",
    "citations": 1,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5321004",
    "source": "openalex"
   },
   {
@@ -2781,6 +2891,7 @@
    "url": "https://doi.org/10.2139/ssrn.5109488",
    "doi": "10.2139/ssrn.5109488",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.2139/ssrn.5109488",
    "source": "openalex"
   },
   {
@@ -3021,6 +3132,7 @@
    "url": "https://doi.org/10.48550/arxiv.2410.12034",
    "doi": "10.48550/arxiv.2410.12034",
    "citations": 100,
+   "oaUrl": "https://arxiv.org/pdf/2410.12034",
    "source": "openalex"
   },
   {
@@ -3051,6 +3163,7 @@
    "url": "https://doi.org/10.1016/j.jtte.2023.12.001",
    "doi": "10.1016/j.jtte.2023.12.001",
    "citations": 27,
+   "oaUrl": "https://doi.org/10.1016/j.jtte.2023.12.001",
    "source": "openalex"
   },
   {
@@ -3097,6 +3210,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2024.08.001",
    "doi": "10.1016/j.iatssr.2024.08.001",
    "citations": 37,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2024.08.001",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -3112,7 +3226,7 @@
    "type": "journal",
    "url": "https://doi.org/10.1177/03611981241270161",
    "doi": "10.1177/03611981241270161",
-   "citations": 3,
+   "citations": 4,
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -3145,6 +3259,7 @@
    "url": "https://doi.org/10.1080/23249935.2024.2388617",
    "doi": "10.1080/23249935.2024.2388617",
    "citations": 34,
+   "oaUrl": "http://dx.doi.org/10.2139/ssrn.4726586",
    "source": "openalex",
    "impactFactor": 3.6
   },
@@ -3192,6 +3307,7 @@
    "url": "https://doi.org/10.1016/j.aap.2024.107711",
    "doi": "10.1016/j.aap.2024.107711",
    "citations": 36,
+   "oaUrl": "https://doi.org/10.2139/ssrn.4802924",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -3208,6 +3324,7 @@
    "url": "https://doi.org/10.1016/j.aap.2024.107713",
    "doi": "10.1016/j.aap.2024.107713",
    "citations": 18,
+   "oaUrl": "https://doi.org/10.2139/ssrn.4791005",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -3224,6 +3341,7 @@
    "url": "https://doi.org/10.1080/23249935.2024.2379948",
    "doi": "10.1080/23249935.2024.2379948",
    "citations": 18,
+   "oaUrl": "https://doi.org/10.2139/ssrn.4683552",
    "source": "openalex",
    "impactFactor": 3.6
   },
@@ -3254,6 +3372,7 @@
    "url": "https://doi.org/10.21203/rs.3.rs-4530893/v1",
    "doi": "10.21203/rs.3.rs-4530893/v1",
    "citations": 4,
+   "oaUrl": "https://www.researchsquare.com/article/rs-4530893/latest.pdf",
    "source": "openalex"
   },
   {
@@ -3369,6 +3488,7 @@
    "url": "https://doi.org/10.1080/23249935.2024.2362362",
    "doi": "10.1080/23249935.2024.2362362",
    "citations": 21,
+   "oaUrl": "https://doi.org/10.2139/ssrn.4567090",
    "source": "openalex",
    "impactFactor": 3.6
   },
@@ -3400,7 +3520,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1016/s0140-6736(24)00685-8",
    "doi": "10.1016/s0140-6736(24)00685-8",
-   "citations": 1440,
+   "citations": 1443,
+   "oaUrl": "https://doi.org/10.1016/s0140-6736(24)00685-8",
    "source": "openalex"
   },
   {
@@ -3415,7 +3536,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1016/s0140-6736(24)00933-4",
    "doi": "10.1016/s0140-6736(24)00933-4",
-   "citations": 3853,
+   "citations": 3870,
+   "oaUrl": "https://doi.org/10.1016/s0140-6736(24)00933-4",
    "source": "openalex"
   },
   {
@@ -3478,7 +3600,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1016/s0140-6736(24)00367-2",
    "doi": "10.1016/s0140-6736(24)00367-2",
-   "citations": 3770,
+   "citations": 3780,
+   "oaUrl": "https://doi.org/10.1016/s0140-6736(24)00367-2",
    "source": "openalex"
   },
   {
@@ -3490,6 +3613,7 @@
    "type": "report",
    "month": 4,
    "url": "https://rosap.ntl.bts.gov/view/dot/74591",
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/74591",
    "source": "extra"
   },
   {
@@ -3504,7 +3628,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1016/s1474-4422(24)00038-3",
    "doi": "10.1016/s1474-4422(24)00038-3",
-   "citations": 2857,
+   "citations": 2860,
+   "oaUrl": "https://www.thelancet.com/article/S1474442224000383/pdf",
    "source": "openalex"
   },
   {
@@ -3519,7 +3644,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1038/s41433-024-02961-1",
    "doi": "10.1038/s41433-024-02961-1",
-   "citations": 262,
+   "citations": 264,
+   "oaUrl": "https://www.nature.com/articles/s41433-024-02961-1.pdf",
    "source": "openalex"
   },
   {
@@ -3535,6 +3661,7 @@
    "url": "https://doi.org/10.48165/jiafm.2024.46.1.16",
    "doi": "10.48165/jiafm.2024.46.1.16",
    "citations": 6,
+   "oaUrl": "https://jiafm.in/index.php/jiafm/article/download/607/569",
    "source": "openalex"
   },
   {
@@ -3566,6 +3693,7 @@
    "url": "https://doi.org/10.1016/j.aap.2024.107503",
    "doi": "10.1016/j.aap.2024.107503",
    "citations": 39,
+   "oaUrl": "https://doi.org/10.2139/ssrn.4649205",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -3594,7 +3722,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1115/1.4064449",
    "doi": "10.1115/1.4064449",
-   "citations": 488,
+   "citations": 490,
+   "oaUrl": "https://doi.org/10.1115/1.4064449",
    "source": "openalex"
   },
   {
@@ -3626,6 +3755,7 @@
    "url": "https://doi.org/10.1016/j.jcmr.2024.100012",
    "doi": "10.1016/j.jcmr.2024.100012",
    "citations": 4,
+   "oaUrl": "https://doi.org/10.1016/j.jcmr.2024.100012",
    "source": "openalex"
   },
   {
@@ -3639,6 +3769,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/86027",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/86027/dot_86027_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -3652,6 +3783,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/75516",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/75516/dot_75516_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -3665,6 +3797,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/75517",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/75517/dot_75517_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -3680,6 +3813,7 @@
    "url": "https://doi.org/10.1177/03611981231209031",
    "doi": "10.1177/03611981231209031",
    "citations": 24,
+   "oaUrl": "https://figshare.com/articles/conference_contribution/Crash_Contributing_Factors_and_Patterns_Associated_with_Fatal_Truck-involved_Crashes_in_Bangladesh_Findings_from_Text_Mining_Approach/21937229",
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -3695,7 +3829,8 @@
    "type": "journal",
    "url": "https://doi.org/10.1016/j.jacc.2023.11.007",
    "doi": "10.1016/j.jacc.2023.11.007",
-   "citations": 2235,
+   "citations": 2244,
+   "oaUrl": "https://doi.org/10.1016/j.jacc.2023.11.007",
    "source": "openalex"
   },
   {
@@ -3711,6 +3846,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2023.11.003",
    "doi": "10.1016/j.iatssr.2023.11.003",
    "citations": 29,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2023.11.003",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -3742,6 +3878,7 @@
    "url": "https://doi.org/10.1016/j.aap.2023.107411",
    "doi": "10.1016/j.aap.2023.107411",
    "citations": 13,
+   "oaUrl": "https://doi.org/10.2139/ssrn.4379772",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -3758,6 +3895,7 @@
    "url": "https://doi.org/10.1016/s2214-109x(23)00432-1",
    "doi": "10.1016/s2214-109x(23)00432-1",
    "citations": 108,
+   "oaUrl": "https://www.thelancet.com/article/S2214109X23004321/pdf",
    "source": "openalex"
   },
   {
@@ -3805,6 +3943,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2023.10.005",
    "doi": "10.1016/j.ijtst.2023.10.005",
    "citations": 16,
+   "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.10.005",
    "source": "openalex"
   },
   {
@@ -3836,6 +3975,7 @@
    "url": "https://doi.org/10.1016/s2468-2667(23)00185-8",
    "doi": "10.1016/s2468-2667(23)00185-8",
    "citations": 116,
+   "oaUrl": "https://www.thelancet.com/article/S2468266723001858/pdf",
    "source": "openalex"
   },
   {
@@ -3851,6 +3991,7 @@
    "url": "https://doi.org/10.1051/e3sconf/202342703014",
    "doi": "10.1051/e3sconf/202342703014",
    "citations": 2,
+   "oaUrl": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2023/64/e3sconf_icgee2023_03014.pdf",
    "source": "openalex"
   },
   {
@@ -3866,6 +4007,7 @@
    "url": "https://doi.org/10.1088/1755-1315/1232/1/012058",
    "doi": "10.1088/1755-1315/1232/1/012058",
    "citations": 0,
+   "oaUrl": "https://doi.org/10.1088/1755-1315/1232/1/012058",
    "source": "openalex"
   },
   {
@@ -3928,6 +4070,7 @@
    "url": "https://doi.org/10.1177/03611981231186987",
    "doi": "10.1177/03611981231186987",
    "citations": 8,
+   "oaUrl": "https://repository.tudelft.nl/file/File_0a644519-57c2-45a9-9f76-24aa631db377",
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -3992,6 +4135,7 @@
    "url": "https://doi.org/10.1080/21650020.2023.2233597",
    "doi": "10.1080/21650020.2023.2233597",
    "citations": 6,
+   "oaUrl": "https://www.tandfonline.com/doi/pdf/10.1080/21650020.2023.2233597?needAccess=true&role=button",
    "source": "openalex"
   },
   {
@@ -4038,6 +4182,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2023.06.002",
    "doi": "10.1016/j.ijtst.2023.06.002",
    "citations": 8,
+   "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.06.002",
    "source": "openalex"
   },
   {
@@ -4081,6 +4226,7 @@
    "url": "https://doi.org/10.1177/03611981231172946",
    "doi": "10.1177/03611981231172946",
    "citations": 10,
+   "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10261955/pdf/10.1177_03611981231172946.pdf",
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -4097,6 +4243,7 @@
    "url": "https://doi.org/10.1177/03611981231169283",
    "doi": "10.1177/03611981231169283",
    "citations": 4,
+   "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10183334/pdf/10.1177_03611981231169283.pdf",
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -4161,6 +4308,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2023.04.005",
    "doi": "10.1016/j.ijtst.2023.04.005",
    "citations": 55,
+   "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.04.005",
    "source": "openalex"
   },
   {
@@ -4176,6 +4324,7 @@
    "url": "https://doi.org/10.1016/j.nlp.2023.100007",
    "doi": "10.1016/j.nlp.2023.100007",
    "citations": 78,
+   "oaUrl": "https://doi.org/10.1016/j.nlp.2023.100007",
    "source": "openalex",
    "impactFactor": 2.3
   },
@@ -4208,6 +4357,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2023.03.002",
    "doi": "10.1016/j.iatssr.2023.03.002",
    "citations": 28,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2023.03.002",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -4224,6 +4374,7 @@
    "url": "https://doi.org/10.30772/qjes.v16i1.870",
    "doi": "10.30772/qjes.v16i1.870",
    "citations": 4,
+   "oaUrl": "https://qjes.qu.edu.iq/article_179013_7250ae71e4723bad9608b9dc54714822.pdf",
    "source": "openalex"
   },
   {
@@ -4271,6 +4422,7 @@
    "url": "https://doi.org/10.48550/arxiv.2303.11158",
    "doi": "10.48550/arxiv.2303.11158",
    "citations": 7,
+   "oaUrl": "https://arxiv.org/pdf/2303.11158",
    "source": "openalex"
   },
   {
@@ -4350,6 +4502,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2023.02.001",
    "doi": "10.1016/j.ijtst.2023.02.001",
    "citations": 26,
+   "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.02.001",
    "source": "openalex"
   },
   {
@@ -4379,6 +4532,7 @@
    "url": "https://doi.org/10.1016/j.jtte.2021.07.006",
    "doi": "10.1016/j.jtte.2021.07.006",
    "citations": 13,
+   "oaUrl": "https://doi.org/10.1016/j.jtte.2021.07.006",
    "source": "openalex"
   },
   {
@@ -4394,6 +4548,7 @@
    "url": "https://doi.org/10.2139/ssrn.4329120",
    "doi": "10.2139/ssrn.4329120",
    "citations": 33,
+   "oaUrl": "https://doi.org/10.2139/ssrn.4329120",
    "source": "openalex"
   },
   {
@@ -4407,6 +4562,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/73307",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/73307/dot_73307_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -4420,6 +4576,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/72330",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/72330/dot_72330_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -4433,6 +4590,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/72322",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/72322/dot_72322_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -4446,6 +4604,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/66941",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/66941/dot_66941_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -4484,6 +4643,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2022.12.002",
    "doi": "10.1016/j.ijtst.2022.12.002",
    "citations": 42,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043022001022/pdf",
    "source": "openalex"
   },
   {
@@ -4621,6 +4781,7 @@
    "url": "https://doi.org/10.1177/03611981221121261",
    "doi": "10.1177/03611981221121261",
    "citations": 20,
+   "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9482885/pdf/10.1177_03611981221121261.pdf",
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -4716,7 +4877,7 @@
    "type": "journal",
    "url": "https://doi.org/10.1080/19439962.2022.2098442",
    "doi": "10.1080/19439962.2022.2098442",
-   "citations": 25,
+   "citations": 27,
    "source": "openalex",
    "impactFactor": 2.4
   },
@@ -4837,6 +4998,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2022.04.002",
    "doi": "10.1016/j.ijtst.2022.04.002",
    "citations": 26,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S204604302200034X/pdf",
    "source": "openalex"
   },
   {
@@ -4852,6 +5014,7 @@
    "url": "https://doi.org/10.1016/j.cstp.2022.04.002",
    "doi": "10.1016/j.cstp.2022.04.002",
    "citations": 106,
+   "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8985448/pdf/",
    "source": "openalex"
   },
   {
@@ -4894,6 +5057,7 @@
    "url": "https://doi.org/10.1016/j.aap.2022.106638",
    "doi": "10.1016/j.aap.2022.106638",
    "citations": 41,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/62519/dot_62519_DS1.pdf",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -4970,6 +5134,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/64569",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/64569/dot_64569_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -4983,6 +5148,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/65821",
    "citations": 3,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/65821/dot_65821_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -4996,6 +5162,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/59936",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/59936/dot_59936_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -5132,6 +5299,7 @@
    "url": "https://doi.org/10.1177/03611981211036380",
    "doi": "10.1177/03611981211036380",
    "citations": 5,
+   "oaUrl": "https://journals.sagepub.com/doi/pdf/10.1177/03611981211036380",
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -5163,6 +5331,7 @@
    "url": "https://doi.org/10.1016/j.aap.2021.106346",
    "doi": "10.1016/j.aap.2021.106346",
    "citations": 24,
+   "oaUrl": "https://arxiv.org/pdf/2201.06523",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -5297,6 +5466,7 @@
    "url": "https://doi.org/10.1088/1742-6596/1895/1/012032",
    "doi": "10.1088/1742-6596/1895/1/012032",
    "citations": 12,
+   "oaUrl": "https://iopscience.iop.org/article/10.1088/1742-6596/1895/1/012032/pdf",
    "source": "openalex"
   },
   {
@@ -5343,6 +5513,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2021.03.002",
    "doi": "10.1016/j.ijtst.2021.03.002",
    "citations": 31,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043021000095/pdf",
    "source": "openalex"
   },
   {
@@ -5358,6 +5529,7 @@
    "url": "https://doi.org/10.1016/j.aap.2021.106103",
    "doi": "10.1016/j.aap.2021.106103",
    "citations": 33,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/60348/dot_60348_DS1.pdf",
    "source": "openalex",
    "impactFactor": 5.7
   },
@@ -5390,6 +5562,7 @@
    "url": "https://doi.org/10.1016/j.trip.2021.100360",
    "doi": "10.1016/j.trip.2021.100360",
    "citations": 9,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2590198221000671/pdf",
    "source": "openalex"
   },
   {
@@ -5453,6 +5626,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2021.02.004",
    "doi": "10.1016/j.iatssr.2021.02.004",
    "citations": 18,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111221000091/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -5501,6 +5675,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2021.01.001",
    "doi": "10.1016/j.iatssr.2021.01.001",
    "citations": 45,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111221000017/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -5517,6 +5692,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2020.12.007",
    "doi": "10.1016/j.iatssr.2020.12.007",
    "citations": 12,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111221000029/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -5560,6 +5736,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/60135",
    "citations": 1,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/60135/dot_60135_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -5586,6 +5763,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/74592",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/74592/dot_74592_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -5599,6 +5777,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/61208",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/61208/dot_61208_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -5715,6 +5894,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2020.12.003",
    "doi": "10.1016/j.ijtst.2020.12.003",
    "citations": 40,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043020300800/pdf",
    "source": "openalex"
   },
   {
@@ -5792,6 +5972,7 @@
    "url": "https://doi.org/10.48550/arxiv.2011.02277",
    "doi": "10.48550/arxiv.2011.02277",
    "citations": 3,
+   "oaUrl": "https://arxiv.org/pdf/2011.02277",
    "source": "openalex"
   },
   {
@@ -5873,6 +6054,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2020.08.001",
    "doi": "10.1016/j.ijtst.2020.08.001",
    "citations": 17,
+   "oaUrl": "https://doi.org/10.1016/j.ijtst.2020.08.001",
    "source": "openalex"
   },
   {
@@ -5995,7 +6177,7 @@
    "type": "journal",
    "url": "https://doi.org/10.1177/0361198120929334",
    "doi": "10.1177/0361198120929334",
-   "citations": 20,
+   "citations": 21,
    "source": "openalex",
    "impactFactor": 1.6
   },
@@ -6012,6 +6194,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2020.05.001",
    "doi": "10.1016/j.iatssr.2020.05.001",
    "citations": 34,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111220300583/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -6044,6 +6227,7 @@
    "url": "https://doi.org/10.1016/j.trip.2020.100176",
    "doi": "10.1016/j.trip.2020.100176",
    "citations": 22,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2590198220300877/pdf",
    "source": "openalex"
   },
   {
@@ -6075,6 +6259,7 @@
    "url": "https://doi.org/10.1093/tse/tdaa010",
    "doi": "10.1093/tse/tdaa010",
    "citations": 62,
+   "oaUrl": "https://academic.oup.com/tse/article-pdf/2/2/106/34059555/tdaa010.pdf",
    "source": "openalex"
   },
   {
@@ -6119,6 +6304,7 @@
    "type": "report",
    "url": "http://hdl.handle.net/10919/98795",
    "citations": 13,
+   "oaUrl": "http://hdl.handle.net/10919/98795",
    "source": "openalex"
   },
   {
@@ -6149,6 +6335,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2020.03.001",
    "doi": "10.1016/j.iatssr.2020.03.001",
    "citations": 93,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111220300467/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -6163,6 +6350,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/55555",
    "citations": 9,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/55555/dot_55555_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6192,6 +6380,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/48840",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/48840/dot_48840_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6206,6 +6395,7 @@
    "type": "conference",
    "url": "https://ceur-ws.org/Vol-2557/paper-08.pdf",
    "citations": 0,
+   "oaUrl": "https://ceur-ws.org/Vol-2557/paper-08.pdf",
    "source": "openalex"
   },
   {
@@ -6221,6 +6411,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2020.01.003",
    "doi": "10.1016/j.iatssr.2020.01.003",
    "citations": 23,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2020.01.003",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -6235,6 +6426,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/91956",
    "citations": 2,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/91956/dot_91956_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6250,6 +6442,7 @@
    "url": "https://doi.org/10.1016/j.softx.2020.100493",
    "doi": "10.1016/j.softx.2020.100493",
    "citations": 6,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2352711019303553/pdf",
    "source": "openalex"
   },
   {
@@ -6263,6 +6456,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/64275",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/64275/dot_64275_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6277,6 +6471,7 @@
    "url": "https://doi.org/10.15787/vtt1/hmqzoe",
    "doi": "10.15787/vtt1/hmqzoe",
    "citations": 1,
+   "oaUrl": "http://hdl.handle.net/10919/103081",
    "source": "openalex"
   },
   {
@@ -6358,6 +6553,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2019.09.004",
    "doi": "10.1016/j.ijtst.2019.09.004",
    "citations": 84,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043019301108/pdf",
    "source": "openalex"
   },
   {
@@ -6428,6 +6624,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2019.08.001",
    "doi": "10.1016/j.iatssr.2019.08.001",
    "citations": 7,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111218301596/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -6490,6 +6687,7 @@
    "url": "https://doi.org/10.1080/15389588.2019.1599873",
    "doi": "10.1080/15389588.2019.1599873",
    "citations": 11,
+   "oaUrl": "https://figshare.com/articles/A_semi-automated_tool_for_identifying_agricultural_roadway_crashes_in_crash_narratives/8109134",
    "source": "openalex",
    "impactFactor": 2.3
   },
@@ -6615,6 +6813,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/44342",
    "citations": 15,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/44342/dot_44342_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6628,6 +6827,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/60218",
    "citations": 1,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/60218/dot_60218_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6654,6 +6854,7 @@
    "type": "report",
    "url": "http://hdl.handle.net/10919/89097",
    "citations": 4,
+   "oaUrl": "https://vtechworks.lib.vt.edu/bitstreams/fe529a3b-460d-41b7-bb49-af96f5f41a18/download",
    "source": "openalex"
   },
   {
@@ -6688,6 +6889,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/62064",
    "citations": 12,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/62064/dot_62064_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6703,6 +6905,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2018.11.001",
    "doi": "10.1016/j.ijtst.2018.11.001",
    "citations": 20,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043018300716/pdf",
    "source": "openalex"
   },
   {
@@ -6716,6 +6919,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/64536",
    "citations": 18,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/64536/dot_64536_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6745,6 +6949,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2018.09.002",
    "doi": "10.1016/j.iatssr.2018.09.002",
    "citations": 67,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S038611121730211X/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -6793,6 +6998,7 @@
    "url": "https://doi.org/10.1016/j.jtte.2017.11.002",
    "doi": "10.1016/j.jtte.2017.11.002",
    "citations": 8,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2095756417302520/pdf",
    "source": "openalex"
   },
   {
@@ -6806,6 +7012,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/43673",
    "citations": 34,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/43673/dot_43673_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6821,6 +7028,7 @@
    "url": "https://doi.org/10.1016/j.ijtst.2018.02.001",
    "doi": "10.1016/j.ijtst.2018.02.001",
    "citations": 87,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043017301028/pdf",
    "source": "openalex"
   },
   {
@@ -6862,6 +7070,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/64537",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/64537/dot_64537_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6875,6 +7084,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/64554",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/64554/dot_64554_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -6983,6 +7193,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2017.10.003",
    "doi": "10.1016/j.iatssr.2017.10.003",
    "citations": 41,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111216300681/pdf",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -6997,6 +7208,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/32135",
    "citations": 17,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/32135/dot_32135_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -7036,6 +7248,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/36098",
    "citations": 65,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/36098/dot_36098_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -7113,6 +7326,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/31413",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/31413/dot_31413_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -7137,6 +7351,7 @@
    "type": "report",
    "url": "http://urn.kb.se/resolve?urn=urn:nbn:se:vti:diva-10572",
    "citations": 4,
+   "oaUrl": "http://urn.kb.se/resolve?urn=urn:nbn:se:vti:diva-10572",
    "source": "openalex"
   },
   {
@@ -7181,6 +7396,7 @@
    "url": "https://doi.org/10.1016/j.iatssr.2015.07.001",
    "doi": "10.1016/j.iatssr.2015.07.001",
    "citations": 107,
+   "oaUrl": "https://doi.org/10.1016/j.iatssr.2015.07.001",
    "source": "openalex",
    "impactFactor": 2.8
   },
@@ -7195,6 +7411,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/29681",
    "citations": 17,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/29681/dot_29681_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -7221,6 +7438,7 @@
    "url": "https://doi.org/10.1016/j.jtte.2015.03.003",
    "doi": "10.1016/j.jtte.2015.03.003",
    "citations": 63,
+   "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2095756415000252/pdf",
    "source": "openalex"
   },
   {
@@ -7236,6 +7454,7 @@
    "url": "https://doi.org/10.17265/2328-2142/2015.01.004",
    "doi": "10.17265/2328-2142/2015.01.004",
    "citations": 1,
+   "oaUrl": "https://www.davidpublisher.org/Public/uploads/Contribute/551108f471581.pdf",
    "source": "openalex"
   },
   {
@@ -7280,6 +7499,7 @@
    "url": "https://doi.org/10.4236/jtts.2015.52007",
    "doi": "10.4236/jtts.2015.52007",
    "citations": 33,
+   "oaUrl": "https://content.scirp.org/pdf/jtts_2015033116191493.pdf",
    "source": "openalex"
   },
   {
@@ -7321,6 +7541,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/27322",
    "citations": 4,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/27322/dot_27322_DS1.pdf",
    "source": "openalex"
   },
   {
@@ -7336,6 +7557,7 @@
    "url": "https://doi.org/10.4236/jtts.2014.41009",
    "doi": "10.4236/jtts.2014.41009",
    "citations": 6,
+   "oaUrl": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=42482",
    "source": "openalex"
   },
   {
@@ -7417,6 +7639,7 @@
    "type": "report",
    "url": "http://urn.kb.se/resolve?urn=urn:nbn:se:vti:diva-7341",
    "citations": 1,
+   "oaUrl": "http://urn.kb.se/resolve?urn=urn:nbn:se:vti:diva-7341",
    "source": "openalex"
   },
   {
@@ -7483,6 +7706,7 @@
    "type": "report",
    "url": "https://rosap.ntl.bts.gov/view/dot/24250",
    "citations": 0,
+   "oaUrl": "https://rosap.ntl.bts.gov/view/dot/24250/dot_24250_DS1.pdf",
    "source": "openalex"
   },
   {

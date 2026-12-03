@@ -1,0 +1,46 @@
+# Refreshes src/data/publications.json from OpenAlex every Monday and commits it when it changed.
+# The commit to main makes Vercel rebuild the site, so new papers and citation counts go live on their own.
+#
+# Safe by design: scripts/update-publications.mjs refuses to write when OpenAlex returns something odd (missing
+# fields, papers vanishing, citations dropping). The job then fails, GitHub emails the repository owners, and the
+# site keeps the last good list. Run it by hand from the Actions tab ("Run workflow") at any time.
+#
+# Optional secret OPENALEX_API_KEY (free, https://openalex.org/settings/api) gives the job its own daily budget.
+name: Update publications
+
+on:
+  schedule:
+    - cron: "17 9 * * 1" # Mondays, 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch from OpenAlex
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: node scripts/update-publications.mjs | tee report.txt
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- src/data/publications.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/publications.json
+          git commit -m "Publications: weekly update from OpenAlex" -m "$(grep -E '^(Items|Total citations|Added|Removed)' report.txt)"
+          git push
