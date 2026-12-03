@@ -1,5 +1,6 @@
 ---
 title: "Post-Quantum Cryptography and Quantum-Safe Security: A Comprehensive Survey"
+short_title: "Post-quantum crypto"
 authors:
   - name: "Gaurab Chhetri"
     profile: "https://scholar.google.com/citations?user=NRzdAVEAAAAJ&hl=en"
@@ -19,6 +20,7 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2025
+publication_date: "2025-10-12"
 category: "arXiv preprint"
 abstract: "Post-quantum cryptography (PQC) is moving from evaluation to deployment as NIST finalizes standards for ML-KEM, ML-DSA, and SLH-DSA. This survey maps the space from foundations to practice. We first develop a taxonomy across lattice-, code-, hash-, multivariate-, isogeny-, and MPC-in-the-Head families, summarizing security assumptions, cryptanalysis, and standardization status. We then compare performance and communication costs using representative, implementation-grounded measurements, and review hardware acceleration (AVX2, FPGA/ASIC) and implementation security with a focus on side-channel resistance. Building upward, we examine protocol integration (TLS, DNSSEC), PKI and certificate hygiene, and deployment in constrained and high-assurance environments (IoT, cloud, finance, blockchain). We also discuss complementarity with quantum technologies (QKD, QRNGs) and the limits of near-term quantum computing. Throughout, we emphasize crypto-agility, hybrid migration, and evidence-based guidance for operators. We conclude with open problems spanning parameter agility, leakage-resilient implementations, and domain-specific rollout playbooks. This survey aims to be a practical reference for researchers and practitioners planning quantum-safe systems, bridging standards, engineering, and operations."
 keywords:
@@ -35,11 +37,76 @@ keywords:
     "Side-channel resistance",
     "Hybrid migration",
   ]
-description: "Comprehensive survey of post-quantum cryptography from algorithm families and NIST standards through implementation, protocols, and deployment for quantum-safe systems."
-featured_image: "/images/story/ml-dsa-pqc.webp"
-featured_image_alt: "Digital signature flow: hash message, sign with private key and nonce, verify with public key—conceptual fit for module-lattice schemes such as ML-DSA."
+description: "Our survey of post-quantum cryptography, from the six algorithm families and NIST's first standards to TLS, PKI, hardware and sector-by-sector migration."
+tldr: "Lattice schemes should carry most post-quantum migrations, with code- and hash-based schemes ready as fallbacks."
+featured_image: "/images/story/pqc-families.webp"
+featured_image_alt: "Six post-quantum cryptography families arranged around a target: lattice-based, code-based, hash-based, multivariate, isogeny-based and MPC-in-the-Head, each with a one-line description."
+stats:
+  - value: 6
+    label: "algorithm families compared"
+  - value: 3
+    label: "NIST FIPS standards"
+  - value: 14
+    label: "more signature candidates"
+  - value: 96
+    label: "references"
+takeaways:
+  - "Lattice schemes lead: ML-KEM runs every operation in well under a millisecond at all three security levels, and lattice KEMs add less than 35% to TLS handshake cost."
+  - "Size, not speed, is the main deployment cost. SLH-DSA-128s signatures are 7,856 bytes and hash-based signatures inflate handshakes by 245% to 890%, while Classic McEliece public keys exceed a megabyte."
+  - "Breaks shape the map. A classical attack recovers SIKE keys in about an hour, and the rectangular MinRank attack broke Rainbow, so we treat isogeny and multivariate schemes as research, not deployment options."
+timeline:
+  - year: 1978
+    label: "McEliece"
+    note: "The first code-based cryptosystem; its decoding problem still resists attack."
+  - year: 2005
+    label: "Learning with errors"
+    note: "Regev introduces LWE, the base of most efficient lattice schemes."
+  - year: 2016
+    label: "NIST PQC process"
+    note: "NIST opens its post-quantum standardization initiative."
+  - year: 2022
+    label: "SIDH/SIKE broken"
+    note: "A classical attack using auxiliary point information recovers keys in about an hour."
+  - year: 2024
+    label: "FIPS 203, 204, 205"
+    note: "ML-KEM, ML-DSA and SLH-DSA become federal standards."
+  - year: 2025
+    label: "HQC advances"
+    note: "The code-based KEM moves toward standardization as a fallback to lattices."
+taxonomy:
+  title: "Six families of post-quantum schemes"
+  groups:
+    - name: "Lattice-based"
+      summary: "Security rests on LWE, module-LWE and NTRU problems with worst-case to average-case reductions. Fast and versatile, with medium key sizes, but implementations leak through side channels if not hardened."
+      items: ["ML-KEM (Kyber)", "ML-DSA (Dilithium)", "FN-DSA (Falcon)"]
+    - name: "Code-based"
+      summary: "Security rests on decoding random linear codes, studied for over 45 years. An independent assumption and a long record, paid for with very large public keys."
+      items: ["Classic McEliece", "HQC", "BIKE"]
+    - name: "Hash-based"
+      summary: "Security needs only preimage and collision resistance of a hash function, the smallest assumption set of any family. Signatures run 8 to 30 KB and signing is slow."
+      items: ["SPHINCS+ (SLH-DSA)", "XMSS", "WOTS+", "FORS"]
+    - name: "Multivariate"
+      summary: "Security rests on solving multivariate quadratic equations over finite fields. Compact signatures and fast verification, but algebraic attacks have repeatedly reset safe parameters."
+      items: ["UOV", "MAYO", "Rainbow (broken)", "MQOM", "SNOVA"]
+    - name: "Isogeny-based"
+      summary: "Security rests on computing isogenies between supersingular elliptic curves. SIKE's public keys were under 600 bytes, but the 2022 break removed it from the NIST process."
+      items: ["SIKE (broken)", "SIDH (broken)", "CSIDH", "SQIsign"]
+    - name: "MPC-in-the-Head"
+      summary: "Signatures built from zero-knowledge proofs over symmetric primitives, avoiding algebraic structure. Flexible assumptions, but signatures run from several to hundreds of kilobytes."
+      items: ["Picnic", "SDitH", "MiRitH", "PERK", "RYDE"]
+open_problems:
+  - title: "Long-term cryptanalytic confidence"
+    text: "Lattice schemes dominate, but advances in lattice reduction or quantum algorithms could weaken them. The breaks of other families argue for diversifying assumptions."
+  - title: "Side-channel and fault resistance"
+    text: "Even Dilithium has fallen to side-channel and fault-injection attacks when deployed carelessly. Lightweight, provably secure countermeasures are still missing for accelerators and embedded chips."
+  - title: "Crypto-agility and migration paths"
+    text: "Large TLS, PKI and financial systems need phased, hybrid rollouts that avoid misconfiguration, certificate bloat and downgrade attacks."
+  - title: "Sector-specific playbooks"
+    text: "IoT, finance and CBDCs, and blockchain each need their own benchmarks, compliance frameworks and hardware-software co-design."
+  - title: "PQC with QKD, measured in the field"
+    text: "Hybrid trust models that pair PQC's scale with QKD's assurance are underexplored, and most benchmarks still come from lab settings rather than large heterogeneous testbeds."
 buttons:
-  - text: "arXiv"
+  - text: "arXiv preprint"
     url: "https://arxiv.org/abs/2510.10436"
     icon: "globe"
     variant: "default"
@@ -56,44 +123,54 @@ bibtex: |
     archivePrefix = {arXiv},
     primaryClass = {cs.CR},
     doi = {10.48550/arXiv.2510.10436},
-    url = {https://arxiv.org/abs/2510.10436},
-    note = {Preprint under active peer review for ACM Computing Surveys}
+    url = {https://arxiv.org/abs/2510.10436}
   }
 ---
 
-## Motivation: from evaluation to deployment
+RSA and elliptic curve cryptography protect most of today's public-key infrastructure, and a large enough quantum computer would break both. That machine does not exist yet, but the threat is already live. An adversary can record encrypted traffic now and decrypt it later, once the hardware arrives. For defense, finance and health records that have to stay secret for decades, "harvest now, decrypt later" makes migration a present-day problem.
 
-Public-key infrastructure today rests largely on problems that **large-scale quantum computers could undermine** (for example, integer factorization and discrete logarithms). **Post-quantum cryptography (PQC)** replaces those assumptions with alternatives believed to resist both classical and known quantum attacks. As NIST advances **ML-KEM** (key encapsulation), **ML-DSA** (module-lattice signatures, formerly Dilithium), and **SLH-DSA** (stateless hash-based signatures), organizations must move from “watching the standards” to **concrete migration plans**—without breaking interoperability, performance, or assurance.
+NIST started its post-quantum standardization process in 2016 and approved three algorithms as federal standards in 2024: ML-KEM (from CRYSTALS-Kyber) for key encapsulation, and ML-DSA (from CRYSTALS-Dilithium) and SLH-DSA (from SPHINCS+) for signatures. With standards in hand, the hard part has moved from choosing algorithms to fitting them into protocols, hardware, certificate chains and operations. We wrote this survey to cover both halves: the mathematics of each family, and what happens when the schemes meet real systems.
 
-This survey is written for **researchers and operators** who need a single thread from **mathematical families** through **implementations**, **protocols**, and **rollout**.
+![Six post-quantum cryptography families arranged around a target: lattice-based, code-based, hash-based, multivariate, isogeny-based and MPC-in-the-Head, each with a one-line description.](/images/story/pqc-families.webp)
+_Figure 1: The six families of post-quantum cryptography covered in the survey._
 
-![Digital signature workflow illustrating sign and verify paths relevant to ML-DSA and PQC](/images/story/ml-dsa-pqc.webp)
+## The hard problems underneath
 
-_Figure 1: Canonical digital signature flow—hash the message, sign with a private key (and fresh randomness), transmit the message and signature, verify with the public key. ML-DSA instantiates the sign/verify primitives using module-lattice structures designed for quantum-safe security._
+Every family bets on a different problem staying hard for quantum computers. For lattices, the problem is learning with errors (LWE), introduced by Regev in 2005. Given a secret $\mathbf{s} \in \mathbb{Z}_q^n$ and a small error $e$ drawn from a distribution $\chi$, the task is to tell samples $(\mathbf{a}, \langle \mathbf{a}, \mathbf{s} \rangle + e)$ apart from uniformly random pairs. LWE has a worst-case to average-case reduction: breaking random instances would mean solving the hardest lattice problems. ML-KEM and ML-DSA use the module variant, where $\mathbf{b} = A\mathbf{s} + \mathbf{e}$ over the polynomial ring $R_q = \mathbb{Z}_q[X]/(X^n + 1)$, which keeps the security argument and makes keys and operations much smaller.
 
-## Taxonomy of PQC families
+Code-based schemes rest on syndrome decoding: given a parity-check matrix $H$ and a syndrome $s$, find an error vector $e$ with $He^\top = s^\top$ and weight at most $t$. McEliece proposed this in 1978 and it has held up ever since. Hash-based signatures need nothing beyond a hash function: any forgery turns into a preimage or collision attack on the hash. Multivariate schemes rely on solving systems of quadratic equations over finite fields, which is NP-hard in general but has proven easy to get wrong in specific constructions.
 
-The paper organizes candidate constructions by underlying hardness:
+## What the numbers show
 
-- **Lattices** — including Kyber/ML-KEM-style KEMs and Dilithium/ML-DSA-style signatures; central to the first wave of NIST standards.
-- **Codes**, **hashes**, **multivariate systems**, **isogenies**, and **MPC-in-the-Head** — each with distinct keys, ciphertext/signature sizes, performance profiles, and cryptanalytic history.
+We collected implementation measurements for the standardized and leading schemes. Times are in milliseconds and sizes in bytes.
 
-For each family, the survey ties **assumptions**, **attacks**, and **standardization status** together so readers can compare options on security grounds, not marketing claims.
+| Scheme | Level | Key gen | Encaps / sign | Decaps / verify | Public key | Ciphertext / signature |
+| --- | --- | --- | --- | --- | --- | --- |
+| ML-KEM-768 | L3 | 0.354 | 0.095 | 0.118 | 1,184 | 1,088 |
+| ML-DSA-65 | L3 | 0.392 | 1.205 | 0.398 | 1,952 | 3,293 |
+| FALCON-512 | L1 | 8.64 | 0.168 | 0.036 | 897 | 666 |
+| SLH-DSA-128s | L1 | 0.032 | 120.5 | 1.45 | 32 | 7,856 |
+| HQC-128 | L1 | 2.84 | 4.12 | 8.95 | 2,249 | 4,433 |
 
-## Performance, hardware, and implementation security
+The table shows the trade each family makes. ML-KEM is fast at every level and its keys and ciphertexts stay near a kilobyte. Falcon has the smallest signatures of the group and very fast verification, but slow key generation and a dependence on floating-point Gaussian sampling that is hard to implement safely. SLH-DSA has a 32-byte public key and the most conservative security argument, and pays for it with signatures near 8 KB and signing about a hundred times slower than ML-DSA-65. At level 5, SLH-DSA-256s signing takes about 650 ms. HQC gives a lattice-independent KEM with keys of a few kilobytes.
 
-Benchmarks in the literature vary widely; this work emphasizes **implementation-grounded** comparisons of **compute cost** and **bandwidth**, then surveys **acceleration** (e.g. SIMD, dedicated hardware) and **side-channel resistance**—because a standard on paper is only as trustworthy as the constant-time, leakage-aware code that ships.
+Hardware changes the picture. AVX2 vector code speeds up lattice schemes by 3 to 6 times. On an Artix-7 FPGA, the SPHINCSLET design runs SHAKE256-based SLH-DSA-128s in 10.8K lookup tables with 2.5 to 5 times the throughput of software-assisted designs.
 
-## Protocols, PKI, and real deployments
+Size matters most on the wire. Lattice KEMs raise TLS handshake cost by under 35%. Large signatures spread across several packets, and once packet loss passes 3 to 5%, schemes that fragment messages degrade noticeably. Hash-based signatures push handshake overhead to 245% to 890% of the classical baseline. DNSSEC is especially tight, since post-quantum signatures can exceed typical UDP response limits. That is where Falcon's 666-byte signatures earn their implementation cost.
 
-Building upward, the survey covers **TLS**, **DNSSEC**, **certificate chains**, and hygiene in **PKI**; **constrained devices** and **IoT**; **cloud** and **financial** stacks; and **blockchain** settings where long-lived keys and forks complicate upgrades. Themes include **hybrid** classical+PQC handshakes during transition, **crypto-agility** for future algorithm swaps, and **evidence-based** guidance rather than one-size-fits-all checklists.
+## Migration in practice
 
-## Quantum technologies alongside PQC
+The web went first. Google and Cloudflare ran large trials that put CRYSTALS-Kyber into TLS handshakes. Cloudflare protected the browser connection, its internal backbone, its tunnels and the edge-to-origin link.
 
-**QKD** and **QRNGs** appear in operational discussions; the survey clarifies how they **complement** PQC (and where they do not replace sound key agreement or authentication). It also situates expectations relative to **near-term quantum computing** capabilities versus the threat models that motivate migration today.
+![Cloudflare's post-quantum deployment: a browser connects to Cloudflare's network over TLS 1.3 with PQC, internal links between the FRA and SFO data centers use PQC, a Cloudflare Tunnel with PQC reaches the origin server in a data center or public cloud](/images/story/pqc-cloudflare.webp)
+_Figure 2: Cloudflare's experimental PQC deployment across the browser connection (1), internal backbone links (2), Cloudflare Tunnels (3) and edge-to-origin connections (4)._
 
-## Open problems and impact
+The trials showed that hybrid key exchange can ship without breaking compatibility. They also showed larger certificate chains and worse user experience on high-latency links. Two answers to certificate bloat are KEMTLS, which authenticates with KEMs instead of handshake signatures, and TLS 1.3 hybrids that pair a classical key exchange with ML-KEM. The hybrids add resilience now, at the price of more complex endpoints and PKI.
 
-Closing sections highlight **parameter agility**, **leakage-resilient** implementations, and **domain-specific playbooks** for migration. The preprint is under active peer review for **ACM Computing Surveys**; see [arXiv:2510.10436](https://arxiv.org/abs/2510.10436) for the latest version.
+Other sectors face different constraints. IoT and industrial devices stay in service for decades with tight memory and energy budgets, so many will remain quantum-vulnerable long after the standards exist. Blockchains depend on ECDSA and EdDSA for consensus and identity, and their slow governance makes upgrades hard even when the technology is ready. Cloud providers and banks control their own infrastructure and are best placed to lead. Our view is that migration is as much a policy and governance problem as a technical one.
 
-We also maintain [**awesome-pqc**](https://github.com/gauravfs-14/awesome-pqc)—a curated list of PQC papers, tools, implementations, and tutorials aligned with the survey’s themes (NIST standards, implementation security, hybrid migration, and deployment).
+Quantum technologies sit beside PQC rather than replacing it. QKD gives confidentiality grounded in physics, and twin-field QKD has stretched links past 500 km of fiber. It still needs special hardware and mostly works point to point. We see the two as layers: QKD for keys on links where the physical layer can be controlled, PQC for authentication and scale everywhere else. Quantum hardware also needs a reality check. Current noisy devices cannot run 100-qubit algorithms at full scale, and IBM's cloud service costs about $1.60 per second, over 2,300 times the price of comparable GPU time.
+
+## Resources
+
+We keep [awesome-pqc](https://github.com/gauravfs-14/awesome-pqc), a curated list of PQC papers, libraries, implementations and tools that tracks the topics in this survey.

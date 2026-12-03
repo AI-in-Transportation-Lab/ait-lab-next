@@ -1,5 +1,6 @@
 ---
 title: "Bridging the Black Box: A Survey on Mechanistic Interpretability in AI"
+short_title: "Mechanistic interpretability"
 authors:
   - name: "Shriyank Somvanshi"
     profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
@@ -24,7 +25,7 @@ authors:
     affiliation: "Texas State University, USA"
   - name: "Nawaf Alnawmasi"
     profile: ""
-    affiliation: "Texas A&M University, USA"
+    affiliation: "University of Ha'il, Saudi Arabia"
   - name: "Anandi Dutta, Ph.D."
     profile: "https://scholar.google.com/citations?hl=en&user=x55wcQIAAAAJ"
     affiliation: "Texas State University, USA"
@@ -33,10 +34,12 @@ authors:
     affiliation: "Texas State University, USA"
 affiliations:
   - "Texas State University, USA"
-  - "Texas A&M University, USA"
+  - "University of Ha'il, Saudi Arabia"
 year: 2026
+publication_date: "2026-02-04"
+doi: "10.1145/3787104"
 category: "ACM Computing Surveys"
-abstract: "Mechanistic interpretability seeks to reverse-engineer the internal logic of neural networks by uncovering human-understandable circuits, algorithms, and causal structures that drive model behavior. Unlike post hoc explanations that describe what models do, this paradigm focuses on why and how they compute, tracing information flow through neurons, attention heads, and activation pathways. This survey provides a high-level synthesis of the field—highlighting its motivation, conceptual foundations, and methodological taxonomy rather than enumerating individual techniques. We organize mechanistic interpretability across three abstraction layers—neurons, circuits, and algorithms—and three evaluation perspectives: behavioral, counterfactual, and causal. We further discuss representative approaches and toolchains that enable structural analysis of modern AI systems, outlining how mechanistic interpretability bridges theoretical insights with practical transparency. Despite rapid progress, challenges persist in scaling these analyses to frontier models, resolving polysemantic representations, and establishing standardized causal benchmarks. By connecting historical evolution, current methodologies, and emerging research directions, this survey aims to provide an integrative framework for understanding how mechanistic interpretability can support transparency, reliability, and governance in large-scale AI."
+abstract: "Mechanistic interpretability seeks to reverse-engineer the internal logic of neural networks by uncovering human-understandable circuits, algorithms, and causal structures that drive model behavior. Unlike post hoc explanations that describe what models do, this paradigm focuses on why and how they compute, tracing information flow through neurons, attention heads, and activation pathways. This survey provides a high-level synthesis of the field-highlighting its motivation, conceptual foundations, and methodological taxonomy rather than enumerating individual techniques. We organize mechanistic interpretability across three abstraction layers—neurons, circuits, and algorithms—and three evaluation perspectives: behavioral, counterfactual, and causal. We further discuss representative approaches and toolchains that enable structural analysis of modern AI systems, outlining how mechanistic interpretability bridges theoretical insights with practical transparency. Despite rapid progress, challenges persist in scaling these analyses to frontier models, resolving polysemantic representations, and establishing standardized causal benchmarks. By connecting historical evolution, current methodologies, and emerging research directions, this survey aims to provide an integrative framework for understanding how mechanistic interpretability can support transparency, reliability, and governance in large-scale AI."
 keywords:
   [
     "Mechanistic interpretability",
@@ -49,14 +52,86 @@ keywords:
     "Sparse autoencoders",
     "Post hoc interpretability",
   ]
-description: "ACM Computing Surveys article surveying mechanistic interpretability: neurons, circuits, algorithms, and behavioral, counterfactual, and causal evaluation."
+description: "Our ACM Computing Surveys article on mechanistic interpretability: how researchers reverse-engineer neural networks into features, circuits and algorithms, and why it is still hard at scale."
+tldr: "Mechanistic interpretability gives causal answers about what models compute, but it does not yet scale to frontier models."
 featured_image: "/images/story/tax-interpret.webp"
-featured_image_alt: "Taxonomy comparing post hoc interpretability, explainable-by-design models, and mechanistic interpretability on access, explanation origin, causal insight, and scalability."
+featured_image_alt: "Taxonomy comparing post hoc interpretability, explainable-by-design models and mechanistic interpretability on access, nature of explanation, representative techniques, explanation origin, causal insight and scalability."
+stats:
+  - value: 3
+    label: "abstraction layers"
+  - value: 3
+    label: "evaluation lenses"
+  - value: 5
+    label: "toolkits compared"
+  - value: 128
+    label: "references"
+takeaways:
+  - "Mechanistic interpretability needs white-box access and gives the highest causal insight of the three paradigms we compare, at the lowest scalability. Post hoc tools like SHAP and LIME suit auditing, mechanistic work suits safety analysis and model editing."
+  - "Activation patching tests whether a component is sufficient for a behavior and ablation tests whether it is necessary. Together they isolated the indirect object identification circuit in GPT-2 Small, a small set of named attention-head classes."
+  - "Sparse autoencoders split polysemantic neurons into more monosemantic features, but they have failure modes of their own, such as feature absorption, where a specific latent swallows its parent concept and stops firing where it should."
+timeline:
+  - year: 1975
+    label: "MYCIN"
+    note: "A rule-based expert system that could list the rules behind each recommendation."
+  - year: 1986
+    label: "ID3"
+    note: "Decision-tree induction with human-inspectable if-then hierarchies."
+  - year: 2016
+    label: "LIME"
+    note: "Model-agnostic local surrogates, a staple of post hoc XAI."
+  - year: 2020
+    label: "Circuits"
+    note: "Olah and colleagues trace curve detectors and other circuits in InceptionV1."
+  - year: 2021
+    label: "Transformer circuits"
+    note: "A mathematical framework for decomposing transformer computation into circuits."
+  - year: 2022
+    label: "Induction heads"
+    note: "Attention heads that copy repeated tokens, linked to in-context learning."
+  - year: 2023
+    label: "IOI and ACDC"
+    note: "A hand-traced circuit in GPT-2 Small and an algorithm that automates circuit search."
+  - year: 2024
+    label: "Sparse autoencoders"
+    note: "SAEs recover interpretable features from language-model activations."
+taxonomy:
+  title: "The methods toolbox"
+  groups:
+    - name: "Manual circuit tracing"
+      summary: "Pick a behavior, read attention patterns and activations, hypothesize which heads do the work, then validate by ablation. Labor-intensive, but it produced the first readable algorithms inside large networks."
+      items: ["Attention-flow tracing", "Head labeling", "IOI circuit", "Curve detectors"]
+    - name: "Intervention-based techniques"
+      summary: "Change internal activations and measure the effect on the output, usually as a logit difference. Patching tests sufficiency, ablation tests necessity. Precise, but many forward passes make it expensive."
+      items: ["Activation patching", "Causal tracing", "Head and neuron ablation", "Path patching", "Causal scrubbing", "ACDC"]
+    - name: "Representation analysis"
+      summary: "Read what a layer encodes without changing it. Cheap and good for forming hypotheses, but correlational, so findings need interventional checks."
+      items: ["Logit lens", "Tuned lens", "Activation lens", "Integrated Gradients", "Attention flow", "Logit attribution"]
+    - name: "Feature decomposition"
+      summary: "Re-express activations in a sparse, overcomplete basis so each direction means one thing. The main answer to superposition, though results depend on the chosen basis."
+      items: ["Sparse autoencoders", "Dictionary learning", "NMF", "Transcoders", "Crosscoders"]
+    - name: "Toy models and synthetic tasks"
+      summary: "Small networks trained on tasks with known answers, so tools can be checked against ground truth. They work as unit tests but miss what only appears at frontier scale."
+      items: ["Toy Models of Superposition", "Modular addition", "Group composition", "Transformer Programs", "Tracr"]
+open_problems:
+  - title: "Automated circuit discovery"
+    text: "Pipelines that combine feature decomposition, causal tracing and clustering, plus models that label and validate the circuits they find."
+  - title: "Scaling to frontier and vision models"
+    text: "Methods that work on GPT-2 break on GPT-4-scale models and on CLIP-style architectures because of memory limits and dense superposition."
+  - title: "Multimodal and generative models"
+    text: "Diffusion and decoder pipelines spread computation across sampling steps, so we call for time-indexed interventions, multimodal SAEs and synthetic multimodal benchmarks."
+  - title: "Shared benchmarks"
+    text: "Tracr and RAVEL are a start, but the field has not agreed whether success means recovering circuits, predicting interventions or matching human intuition."
+  - title: "Interpretable by construction"
+    text: "Training-time sparsity, modularity and causal regularizers that make networks easier to read from the start, informed by neuroscience and cognitive science."
 buttons:
-  - text: "ACM Digital Library"
-    url: "https://dl.acm.org/doi/full/10.1145/3787104"
+  - text: "Read the paper"
+    url: "https://doi.org/10.1145/3787104"
     icon: "file"
     variant: "default"
+  - text: "SSRN preprint"
+    url: "https://doi.org/10.2139/ssrn.5345552"
+    icon: "globe"
+    variant: "secondary"
   - text: "GitHub"
     url: "https://github.com/gauravfs-14/awesome-mechanistic-interpretability"
     icon: "github"
@@ -65,36 +140,64 @@ bibtex: |
   @article{somvanshi2026bridging,
     author = {Somvanshi, Shriyank and Islam, Md Monzurul and Rafe, Amir and Tusti, Anannya Ghosh and Chakraborty, Arka and Baitullah, Anika and Chowdhury, Tausif Islam and Alnawmasi, Nawaf and Dutta, Anandi and Das, Subasish},
     title = {Bridging the Black Box: A Survey on Mechanistic Interpretability in {AI}},
+    journal = {ACM Computing Surveys},
     year = {2026},
-    publisher = {Association for Computing Machinery},
-    address = {New York, NY, USA},
+    month = feb,
     volume = {58},
     number = {8},
-    pages = {1--35},
+    articleno = {210},
+    numpages = {35},
+    pages = {210:1--210:35},
     issn = {0360-0300},
-    url = {https://doi.org/10.1145/3787104},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
     doi = {10.1145/3787104},
-    journal = {ACM Comput. Surv.},
-    month = feb
+    url = {https://doi.org/10.1145/3787104}
   }
 ---
 
-## Where mechanistic interpretability sits
+Deep networks now make decisions in medicine, finance and criminal justice, and the people affected reasonably ask why. Most explainable-AI tools answer from the outside. LIME fits a simple surrogate around one prediction, and SHAP assigns each input feature a Shapley value. Both are useful for audits. Both describe correlations between inputs and outputs and say nothing about the computation in between.
 
-Interpretability is not one technique but a **family of goals and access patterns**. The figure below contrasts three paradigms: **post hoc** methods that explain a trained black box from the outside (feature attribution, saliency, surrogates), **explainable-by-design** models whose structure is intended to be read directly (trees, rules, symbolic components), and **mechanistic interpretability**—often grouped under post hoc in surveys, but requiring **white-box** access to recover **internal** structure such as circuits, subspaces, and causal pathways.
+Mechanistic interpretability works from the inside. It treats a trained network like a compiled program and tries to decompile it, finding the neurons, attention heads and pathways that cause a behavior and checking that claim by intervening on them. The work has spread across many venues, and earlier surveys each took one angle: transformer language models, AI safety, multimodal models or generative AI. We wanted one map that runs from language to vision to multimodal models, connects the methods to the tools people actually use, and says plainly where the field is still weak.
 
-![Taxonomy of interpretability paradigms: post hoc, explainable-by-design, and mechanistic](/images/story/tax-interpret.webp)
+![Taxonomy comparing post hoc interpretability, explainable-by-design models and mechanistic interpretability on access, nature of explanation, representative techniques, explanation origin, causal insight and scalability.](/images/story/tax-interpret.webp)
+_Figure 1: How mechanistic interpretability differs from post hoc explanation and explainable-by-design models._
 
-_Figure 1: Comparison of access (black-box vs white-box), where explanations come from (external vs inherent vs internal), example techniques, and trade-offs between causal insight and scalability._
+## Features, circuits and algorithms
 
-## Layers and lenses in the survey
+We organize the field into three layers. The smallest unit is a **feature**, a direction $\mathbf{v}$ in activation space. Its strength at a layer is the projection $a = \mathbf{v}^\top \mathbf{h}$ of that layer's activation $\mathbf{h}$. In a self-driving car's vision model, one direction might track lane markings, and the projection drops as the car reaches a faded lane.
 
-The **ACM Computing Surveys** article synthesizes mechanistic interpretability at three abstraction layers—**neurons**, **circuits**, and **algorithms**—and discusses evaluation from **behavioral**, **counterfactual**, and **causal** angles. That structure helps readers move from local probes (what activates?) to compositional hypotheses (which subgraph implements a subtask?) without losing sight of validation discipline.
+Features rarely line up with single neurons. If a layer has $d$ dimensions but the network needs $k > d$ features, it stores them as overlapping directions, $\mathbf{h} = \sum_{i=1}^{k} a_i \mathbf{v}_i$. This is **superposition**, and it makes neurons **polysemantic**: one vision neuron may fire for both dog faces and car wheels. Sparse dictionary learning tries to undo this by factoring the activation matrix as $H \approx AB$, where the rows of $B$ are candidate feature directions and $A$ is sparse.
 
-## Tooling, scale, and open challenges
+A **circuit** is a subgraph of neurons and weights that implements a function. In InceptionV1, curve detectors excite neighbors tuned to similar orientations and inhibit those tuned to opposite ones. The canonical transformer example is the induction head. When the query at position $i$ matches the key at an earlier position $j$ holding the same token, the head attends there and copies the token from $j+1$ forward. The same motifs, such as equality checks, positional tracking and syntactic dependency, keep showing up across models trained on similar data. We call this universality.
 
-Modern work combines **activation patching**, **causal tracing**, **sparse autoencoders**, and related toolchains to make internal features more legible—especially in **transformers** and **LLMs**. The survey emphasizes that progress must be weighed against **scaling** to frontier models, **polysemantic** units, and the need for **standardized** causal and robustness benchmarks so claims about “what the model is doing” can be compared across studies.
+At the top are whole **algorithms**. In small transformers trained on modular addition, the learned solution turns out to be Fourier multiplication through rotation-like embeddings. The same models show grokking, where test accuracy jumps long after training loss is low. Progress measures show the jump is gradual underneath: the generalizing circuit forms slowly and then outcompetes memorization, in three phases of memorization, circuit formation and cleanup.
+
+We sort the ways of checking these claims into behavioral, counterfactual and causal evaluation. Behavioral checks watch outputs across prompt variants. Counterfactual checks swap activations between inputs. Causal checks patch or ablate components to test whether they are sufficient or necessary. One counterfactual metric is intervention interchange accuracy. Swap the plurality feature from "The cats run" into "The cat runs", and if the model now predicts "run", that feature is doing the work.
+
+## The IOI circuit
+
+The clearest case study is indirect object identification in GPT-2 Small. Given "When Rohit and Aaqib went to the store, Aaqib gave a drink to", the model should say "Rohit". Researchers found the algorithm by hand-tracing attention, then confirmed it with activation patching and ablation: find the names, drop the one that appears twice, output the other.
+
+![Indirect object identification circuit in GPT-2 Small: tokens flow into previous token heads and duplicate token heads, which feed S-inhibition heads, which in turn feed negative name mover, negative mover and backup name mover heads, each box labeled with its layer.head indices](/images/story/mech-interp-ioi-circuit.webp)
+_Figure 2: The IOI circuit in GPT-2 Small, adapted from Wang et al. Each box is a class of attention heads, labeled by layer and head._
+
+The circuit also complicates the tidy picture. Several heads are polysemantic, the circuit includes backup name mover heads, and some heads contribute negatively to the right answer. Applying SAEs to GPT-2's attention outputs showed that single heads carry several separable roles, such as long-range context and local syntax.
+
+## Tools and trade-offs
+
+Most of this work runs on a handful of libraries. We compared five:
+
+| Tool | What it does | Open source | Compute |
+| --- | --- | --- | --- |
+| TransformerLens | Hooks every activation in GPT-style models for caching, patching and ablation | Yes | Moderate, GPU for patching |
+| CircuitsVis | Interactive attention and circuit plots from tensors of any model | Yes | Low |
+| Neuroscope | Browses each neuron's top-activating dataset examples | Yes | Low |
+| SAIL | SAE-based pipeline for feature extraction, patching and visualization | No | High |
+| SAELens | Visualizes and analyzes sparse autoencoder features | Yes | Low |
+
+Scale is where our conclusions get sober. Workflows that handle a 6- or 12-layer model become impractical at hundreds of layers, and one forward pass through GPT-4 produces billions of activations. Attempts to trace circuits in the 70B-parameter Chinchilla could causally validate only a small fraction of the computation and were sensitive to formatting changes. Interpretation also still depends on human judgment, and without ground truth it is easy to tell a persuasive story that is wrong. Wei et al. found that safety-critical behavior in aligned language models sits in about 3% of the weights, and pruning that region breaks safety while leaving utility mostly intact. Findings like that are why we think mechanistic methods matter for safety, and why they need to scale.
 
 ## Resources
 
-The definitive reference is the journal version on the [ACM Digital Library](https://dl.acm.org/doi/full/10.1145/3787104) ([DOI 10.1145/3787104](https://doi.org/10.1145/3787104)). For papers, libraries, and tutorials that track the field, see [**awesome-mechanistic-interpretability**](https://github.com/gauravfs-14/awesome-mechanistic-interpretability).
+We maintain [awesome-mechanistic-interpretability](https://github.com/gauravfs-14/awesome-mechanistic-interpretability), a curated list of papers, libraries and tutorials that follows the field.

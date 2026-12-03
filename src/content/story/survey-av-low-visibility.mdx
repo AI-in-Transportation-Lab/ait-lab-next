@@ -1,0 +1,103 @@
+---
+title: "Automated Driving Under Infrastructure Limits: A Survey of Readiness, Sensing, Localization, and Connectivity"
+short_title: "AVs beyond the highway"
+authors:
+  - name: "Shriyank Somvanshi"
+    profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+  - name: "Rahul Sheley"
+    affiliation: "Texas State University, USA"
+  - name: "Sawgat Ahmed Shuvo"
+    profile: "https://scholar.google.com/citations?user=ngoAdDkAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+  - name: "Amir Rafe, Ph.D."
+    profile: "https://scholar.google.com/citations?hl=en&user=IUVLrp9PgFEC"
+    affiliation: "Texas State University, USA"
+  - name: "Subasish Das, Ph.D."
+    profile: "https://scholar.google.com/citations?user=qK-YgxAAAAAJ&hl=en"
+    affiliation: "Texas State University, USA"
+affiliations:
+  - "Texas State University, USA"
+year: 2025
+publication_date: "2025-08-12"
+category: "SSRN working paper"
+doi: "10.2139/ssrn.5387394"
+keywords:
+  [
+    "Automated vehicles",
+    "Computer vision",
+    "Infrastructure-limited roads",
+    "Low visibility",
+    "Localization",
+    "V2X connectivity",
+    "Operational design domain",
+    "Rural deployment",
+  ]
+description: "A survey of automated driving on rural, local and infrastructure-limited roads in low visibility: road readiness, sensing, map-light localization, connectivity, ODD limits, fallback and validation."
+tldr: "On rural, poorly lit and unmapped roads, automated driving is held back less by sensors than by missing validation and data."
+stats:
+  - value: 10
+    label: "evidence areas synthesized"
+  - value: "2–4"
+    label: "SAE automation levels in scope"
+  - value: 117
+    label: "references"
+takeaways:
+  - "Rural, local and low-volume roads stack several problems at once: faded lane markings, weak road edges, inconsistent signs, poor lighting, unpaved or low-friction surfaces, incomplete HD maps, degraded GNSS and little V2X coverage."
+  - "Our central contribution is a cross-layer failure framework. It traces how roadway and visibility deficiencies create uncertainty in vehicle subsystems, push the vehicle out of its operational design domain, trigger fallback, and expose validation gaps."
+  - "Multimodal sensing, adverse-weather perception, SLAM and LiDAR-inertial localization, low-connectivity operation and ODD-aware fallback are the most promising paths. The weak point is evidence: datasets, readiness metrics and testing lag behind."
+taxonomy:
+  title: "The cross-layer failure framework"
+  groups:
+    - name: "Roadway and visibility deficiencies"
+      summary: "The conditions on local, rural and low-volume roads that start the chain. They often occur together on the same road."
+      items: ["Missing or degraded lane markings", "Weak road-edge definition", "Inconsistent signage", "Poor lighting", "Unpaved or low-friction surfaces", "Incomplete HD maps", "Degraded GNSS", "Limited V2X connectivity"]
+    - name: "Subsystem-level uncertainty"
+      summary: "The vehicle functions that lose confidence when the roadway and visibility layer degrades, and where recent advances offer partial fixes."
+      items: ["Perception and sensing", "Localization and map-light operation", "Digital connectivity", "Planning and control"]
+    - name: "ODD exits and fallback"
+      summary: "When uncertainty grows, the vehicle leaves its operational design domain and needs a fallback strategy."
+      items: ["Operational design domain limits", "Fallback strategies", "ODD-aware fallback"]
+    - name: "Validation gaps"
+      summary: "The evidence needed to show that a system copes with all of the above, which is the least mature layer today."
+      items: ["Datasets", "Validation frameworks", "Public-road validation", "Rural ADS deployment"]
+open_problems:
+  - title: "Public-road validation"
+    text: "Too little evidence comes from public roads under the degraded conditions the survey covers."
+  - title: "Infrastructure-readiness metrics"
+    text: "There is no standard way to measure whether a road is ready for automated driving."
+  - title: "Rural and local-road datasets"
+    text: "Datasets rarely cover rural and local roads, which limits training and testing for the settings where help is most needed."
+  - title: "Joint testing frameworks"
+    text: "Testing frameworks need to capture roadway degradation, weak connectivity, adverse visibility and fallback behavior together, not one at a time."
+buttons:
+  - text: "Read the paper"
+    url: "https://doi.org/10.2139/ssrn.5387394"
+    icon: "file"
+    variant: "default"
+abstract: "Automated vehicles (AVs) have demonstrated promising capabilities in structured and well-mapped environments, yet operation on local, rural, low-volume, and infrastructure-limited roads remains less mature. These environments often combine missing or degraded lane markings, weak road-edge definition, inconsistent signage, poor lighting, unpaved or low-friction surfaces, incomplete high-definition (HD) maps, degraded global navigation satellite system (GNSS) signals, and limited vehicle-to-everything (V2X) connectivity. This paper presents a structured thematic review of the technical, infrastructural, and operational challenges affecting automated driving systems (ADS), particularly Society of Automotive Engineers (SAE) Levels 2–4, under infrastructure-limited and low-visibility conditions. The review synthesizes evidence across road readiness, perception and sensing, localization and map-light operation, digital connectivity, planning and control, operational design domain (ODD) limits, fallback strategies, datasets, validation frameworks, and rural ADS deployment. The central synthesis is a cross-layer failure framework that links roadway and visibility deficiencies to subsystem-level uncertainty, ODD exits, fallback needs, and validation gaps. Recent advances in multimodal sensing, adverse-weather perception, SLAM and LiDAR-inertial localization, low-connectivity operation, and ODD-aware fallback provide important pathways for improving ADS robustness. However, persistent gaps remain in public-road validation, standardized infrastructure-readiness metrics, rural/local-road datasets, and testing frameworks that jointly capture roadway degradation, weak connectivity, adverse visibility, and fallback behavior. This survey highlights the need for resilient, map-light AV systems and integrated validation approaches to support safer and more equitable deployment beyond well-structured urban and highway corridors."
+bibtex: |
+  @article{somvanshi2025infrastructure,
+    author = {Somvanshi, Shriyank and Sheley, Rahul and Shuvo, Sawgat Ahmed and Rafe, Amir and Das, Subasish},
+    title = {Automated Driving Under Infrastructure Limits: A Survey of Readiness, Sensing, Localization, and Connectivity},
+    journal = {SSRN Electronic Journal},
+    year = {2025},
+    publisher = {Elsevier BV},
+    doi = {10.2139/ssrn.5387394},
+    url = {https://doi.org/10.2139/ssrn.5387394}
+  }
+---
+
+Most of what automated vehicles can do today was shown on well-mapped city streets and highways. Many roads look nothing like that. Local, rural and low-volume roads may have faded markings, no clear edge, sparse signs and no lighting, and the vehicle may not have an HD map, a clean satellite fix or a network connection to fall back on. These problems tend to arrive together, and that shaped how we wrote this survey.
+
+## Why one weak layer is not the whole story
+
+On a well-built road, a gap in one input can often be covered by another. On an infrastructure-limited road at night or in bad weather, several inputs can degrade at the same time. That is why we did not review sensing, localization and connectivity as independent topics. We organized the evidence as a chain of failures that cross layers.
+
+The chain begins with roadway and visibility deficiencies. Those raise uncertainty in individual subsystems: perception, localization, connectivity, and planning and control. When the uncertainty grows past what the system was designed for, the vehicle exits its operational design domain and needs a fallback. Each step then exposes a validation gap, because current testing rarely reproduces the combination of conditions that caused it.
+
+## Where progress is coming from
+
+The review covers SAE Levels 2 to 4 and synthesizes evidence across ten areas, from road readiness through datasets and rural deployment. Five lines of work stand out as practical ways forward. Multimodal sensing and adverse-weather perception address the visibility end of the chain. SLAM and LiDAR-inertial localization support map-light operation when HD maps are incomplete and GNSS is degraded. Low-connectivity operation reduces dependence on V2X coverage that rural roads may not have. ODD-aware fallback gives the vehicle a planned response when conditions move outside its design limits.
+
+Our conclusion is that these advances point toward map-light systems that hold up under degraded conditions, paired with validation methods that test the whole chain at once. Both are needed for automated driving to reach beyond well-structured urban and highway corridors in a way that is safer and more equitable.

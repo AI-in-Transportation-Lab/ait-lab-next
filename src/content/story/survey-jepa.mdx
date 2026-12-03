@@ -1,5 +1,6 @@
 ---
 title: "A Survey on Joint Embedding Predictive Architectures and World Models"
+short_title: "JEPA and world models"
 authors:
   - name: "Shamyo Brotee"
     profile: "https://scholar.google.com/citations?hl=en&user=2jHz2x0AAAAJ"
@@ -22,26 +23,95 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2025
+publication_date: "2025-11-22"
 category: "SSRN working paper"
+doi: "10.2139/ssrn.5772122"
 abstract: "Joint Embedding Predictive Architectures (JEPAs) and World Models have emerged as foundational paradigms advancing autonomous artificial intelligence (AI). This survey provides an integrated account of their theoretical foundations, methodological innovations, and empirical evidence. We synthesize how JEPAs leverage self-supervised latent prediction to learn semantic, transferable representations across modalities, while World Models construct internal simulations for planning and control via action-conditioned dynamics. By mapping architectural convergences, benchmarking performance, and analyzing deployment trends, we highlight the growing alignment between representation learning for perception and predictive modeling for sequential decision-making. The discussion spans JEPA variants and modern world models, showing open challenges in stability, uncertainty, and scalability, and identifies hybrid designs that unify perception and control. Overall, this work offers a comprehensive framework and critical outlook on integrating JEPAs and World Models as complementary substrates for general, robust, and efficient AI."
 keywords:
   [
     "Joint embedding predictive architecture",
     "JEPA",
-    "Self-supervised learning",
     "World models",
-    "Representation learning",
-    "Video understanding",
-    "Multimodal learning",
+    "Self-supervised learning",
+    "Model-based reinforcement learning",
     "Latent prediction",
     "I-JEPA",
     "V-JEPA",
   ]
-description: "Survey of Joint Embedding Predictive Architectures and their role as world models across vision, video, audio, 3D, and multimodal learning."
+description: "A survey of Joint Embedding Predictive Architectures and world models: how JEPAs learn by predicting in latent space, how world models plan with action-conditioned dynamics, and why the two are converging."
+tldr: "JEPAs learn what a scene holds, world models learn how it changes. Hybrids of the two look most promising."
 featured_image: "/images/story/jepa-timeline.webp"
-featured_image_alt: "Timeline of JEPA milestones from 2022 conceptual foundation through I-JEPA, video and point-cloud variants, multimodal TI-JEPA, V-JEPA 2, and LLM-JEPA."
+featured_image_alt: "Timeline of JEPA milestones from the 2022 conceptual foundation through I-JEPA, A-JEPA, V-JEPA, Point-JEPA, C-JEPA, TI-JEPA, V-JEPA 2 and LLM-JEPA, to Point-JEPA for robotic grasping in 2025."
+stats:
+  - value: 21
+    label: "JEPA variants in our taxonomy"
+  - value: 11
+    label: "taxonomy axes"
+  - value: 93
+    label: "references"
+takeaways:
+  - "A JEPA predicts the embedding of a masked region from the visible context, against a stop-gradient target, instead of rebuilding pixels. That lets it ignore unpredictable texture, and it is cheap: I-JEPA trains a ViT-H/14 on ImageNet in under 72 hours on 16 A100 GPUs."
+  - "JEPAs model what will occur and world models model how it evolves under actions. We recommend JEPAs for perception-centric work such as segmentation and multimodal representation, and world models such as Dreamer and MuZero for control, navigation and long-horizon planning."
+  - "The two lines are meeting. V-JEPA 2 pretrains on more than a million hours of video, then adds an action-conditioned head trained on under 62 hours of robot data and plans robot actions zero-shot in latent space."
+timeline:
+  - year: 2022
+    label: "Conceptual foundation"
+    note: "LeCun proposes a predictive world model architecture and the hierarchical H-JEPA."
+  - year: 2023
+    label: "I-JEPA"
+    note: "The first image JEPA shows that latent-space prediction learns semantic features without augmentations."
+  - year: 2023
+    label: "A-JEPA"
+    note: "Masks patches of audio spectrograms in time and frequency, with a curriculum masking schedule."
+  - year: 2024
+    label: "V-JEPA"
+    note: "Applies JEPA to video and reaches state-of-the-art results on motion-sensitive tasks."
+  - year: 2024
+    label: "Point-JEPA"
+    note: "Extends JEPA to unordered 3D point clouds."
+  - year: 2024
+    label: "C-JEPA"
+    note: "Adds VICReg regularization to enforce variance and speed up convergence."
+  - year: 2025
+    label: "V-JEPA 2"
+    note: "An internet-scale video model that plans robot actions zero-shot."
+  - year: 2025
+    label: "LLM-JEPA"
+    note: "Brings embedding-space prediction to language and code models."
+taxonomy:
+  title: "JEPA variants by modality"
+  groups:
+    - name: "Images"
+      summary: "Context encoder, momentum target encoder and predictor over masked image blocks. Later variants recover the fine spatial detail that I-JEPA tends to miss, or swap in convolutional backbones."
+      items: ["I-JEPA", "Dense-JEPA", "CNN-JEPA", "C-JEPA", "Discrete-JEPA"]
+    - name: "Video"
+      summary: "Masks spatio-temporal tubes so the model must infer motion and scene continuity. Variance-covariance regularization keeps temporal features from collapsing, and V-JEPA 2 scales the recipe to planning."
+      items: ["V-JEPA", "VJ-VCR", "V-JEPA 2", "MC-JEPA"]
+    - name: "Audio and language"
+      summary: "The same predict-the-embedding objective applied to spectrogram patches and to masked text or code, without token-level generation."
+      items: ["A-JEPA", "LLM-JEPA"]
+    - name: "3D, graphs and driving"
+      summary: "Geometric and relational data: masked point subsets, masked subgraphs and bird's-eye-view embeddings from LiDAR."
+      items: ["Point-JEPA", "Graph-JEPA", "AD-L-JEPA"]
+    - name: "Tabular, trajectory and brain signals"
+      summary: "Structured and sequential data where hand-built augmentations are hard to define, from mixed tabular features to urban trajectories and fMRI."
+      items: ["T-JEPA (tabular)", "T-JEPA (trajectory)", "HiT-JEPA", "Brain-JEPA"]
+    - name: "Control and hybrids"
+      summary: "Variants that predict future states from actions, join JEPA with diffusion, or read user-interface interactions."
+      items: ["JEPA-RL", "D-JEPA", "UI-JEPA"]
+open_problems:
+  - title: "A theory of collapse and identifiability"
+    text: "Variance-covariance penalties, predictor asymmetry and stop-gradient work in practice, but no unified convergence theory covers JEPA, redundancy reduction and contrastive objectives, and latent factors are not identifiable without extra signals."
+  - title: "Uncertainty in JEPAs"
+    text: "Standard JEPAs predict one deterministic embedding, so they cannot represent several possible futures. Ensembles, stochastic targets or denoising hybrids such as D-JEPA are candidate fixes."
+  - title: "Compounding error in long rollouts"
+    text: "Small prediction errors in world models build up over long imagined trajectories and degrade planning. Short rollouts anchored in real data and ensembles limit the damage but do not remove it."
+  - title: "Shared evaluation and reporting"
+    text: "Results use inconsistent protocols. We propose a reporting card covering taxonomy position, objective, uncertainty method, evaluation suites and known failure modes."
+  - title: "JEPA-informed world models"
+    text: "Coupling JEPA encoders with action-conditioned dynamics, and tying the JEPA objective to reward or value signals, is the direction we single out for agents that both perceive and plan."
 buttons:
-  - text: "SSRN"
+  - text: "Read the paper"
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5772122"
     icon: "file"
     variant: "default"
@@ -54,31 +124,46 @@ bibtex: |
     title = {A Survey on Joint Embedding Predictive Architectures and World Models},
     author = {Brotee, Shamyo and Chhetri, Gaurab and Polock, Sazzad Bin Bashar and Bellamkonda, Venkata Surya and Rafe, Amir and Das, Subasish},
     year = {2025},
-    doi = {10.2139/ssrn.5772122},
-    url = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5772122},
     publisher = {SSRN},
-    note = {SSRN Electronic Journal}
+    howpublished = {SSRN preprint},
+    doi = {10.2139/ssrn.5772122},
+    url = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5772122}
   }
 ---
 
-## Prediction in latent space, not in pixels
+Two lines of research have been chasing the same goal from different sides. Self-supervised vision work produced the Joint Embedding Predictive Architecture, which learns by predicting the representation of hidden content. Model-based reinforcement learning produced world models such as PlaNet, Dreamer and MuZero, which learn how an environment changes when an agent acts. Both learn predictive latent representations, yet the literature usually treats them separately. We put them in one frame, covering work from 2018 to 2025 across vision, audio, language, robotics and driving.
 
-**Joint-Embedding Predictive Architectures (JEPAs)** learn by predicting **representations** of masked or future content from representations of visible context. That design sidesteps full **generative reconstruction** of high-dimensional signals while still encouraging models to internalize **structure, dynamics, and semantics**—a natural fit for **world-model** narratives in which an agent tracks how states evolve.
+## Background
 
-The figure below sketches how the field has **branched by modality and objective** after the early conceptual and image-focused work.
+A JEPA has a context encoder, a target encoder and a small predictor. For an image $x$ with a mask $m$ and a set of target patches $B$, the loss is
 
-![Timeline of JEPA variants and milestones from 2022 through 2025](/images/story/jepa-timeline.webp)
+$$\mathcal{L}_{\text{JEPA}} = \frac{1}{N_c} \sum \left\| h_{\text{pred}}\big(z_c(x, m), B\big) - \operatorname{sg}\big(z_t(x)\big) \right\|_2^2$$
 
-_Figure 1: Chronological overview from the predictive world-model framing and hierarchical JEPA ideas through image (I-JEPA), stacked and audio variants, video and 3D instantiations, multimodal text–image JEPA, large-scale video world models, LLM-oriented JEPA, and robotics-flavored point-cloud applications._
+where $\operatorname{sg}$ stops gradients through the target. Nothing is decoded back to pixels. The model only has to match embeddings, so it can drop details that cannot be predicted, such as texture and noise, and keep geometry, object identity and relations. Masked autoencoders and BEiT do the opposite: they reconstruct pixels, which suits dense tasks but can overfit to texture and background.
 
-## Taxonomy and world models
+The danger is collapse. If both encoders output a constant, the loss is zero and nothing has been learned. LeCun's formulation guards against this by keeping each embedding informative about its input and limiting how much information the predictor's latent variable carries. In practice many variants add VICReg-style terms: a variance penalty keeps each embedding dimension's spread above a threshold, and a covariance penalty decorrelates dimensions.
 
-The survey maps **architectures** (encoders, predictors, targets, stop-gradient and EMA teachers where used), **modalities** (image, video, audio spectrograms and waveforms, points, text-image, language), and **objectives** (pure latent prediction vs. combinations with variance–invariance–covariance style regularizers, masked targets, distillation, or discriminative side tasks). A recurring theme is **what** should be predicted in embedding space so that downstream **planning, control, or retrieval** benefits without paying the cost of pixel- or token-level decoding at scale.
+![Timeline of JEPA variants from the 2022 conceptual foundation to 2025, including I-JEPA, A-JEPA, V-JEPA, JEP-KD, Point-JEPA, DMT-JEPA, C-JEPA, S-JEPA, TI-JEPA, V-JEPA 2, LLM-JEPA and Point-JEPA for robotics](/images/story/jepa-timeline.webp)
+_Figure 1: Key milestones in JEPA research, from early image models to audio, language and robotics variants._
 
-## Practice and open directions
+## JEPAs and world models side by side
 
-Implementation choices—**masking strategies**, **multi-scale hierarchy**, **dataset scale**, and **evaluation protocols**—strongly affect whether representations transfer to **segmentation, action recognition, robotics, or clinical** pipelines. Open problems include tighter **theory** for what latent prediction implies about **causality and identifiability**, best practices for **multimodal** JEPA, and fair **benchmarking** against contrastive and masked-autoencoder baselines.
+| | JEPA | Latent world model |
+| --- | --- | --- |
+| Predicts | Embeddings of masked or future content | Next latent state, often reward and value |
+| Uses actions | No | Yes, transitions are action-conditioned |
+| Uncertainty | Implicit, by mapping outcomes to similar embeddings | Explicit, through stochastic latents (RSSM) or ensembles |
+| Typical objective | Squared distance to a stop-gradient target | ELBO with reconstruction and KL terms (Dreamer) |
+| Best suited to | Recognition, segmentation, cross-modal representation | Policy learning, navigation, long-horizon planning |
+
+The difference comes down to agency. A JEPA passively models the structure of what it sees. A world model simulates futures it can steer. The two are moving toward each other. V-JEPA adds temporal masking and latent forecasting, which brings it closer to a world model, while simulators such as NVIDIA's Cosmos push world models toward large-scale, physics-aware perception. MuDreamer gives a Dreamer-style agent a JEPA-style objective that forecasts rewards, terminations and actions. It matches DreamerV3 and holds up better under visual noise.
+
+## What the variants show
+
+The efficiency case is consistent across modalities. CNN-JEPA cuts pretraining time by up to 35% compared with contrastive CNN methods. AD-L-JEPA predicts bird's-eye-view embeddings from LiDAR and reports a 5x speedup over Occupancy-MAE. T-JEPA learns tabular representations without hand-built augmentations, which matters where good augmentations are hard to define.
+
+The weaknesses are just as consistent. Performance depends heavily on how masks are sampled. I-JEPA degrades when context blocks are too large or too uniform, and V-JEPA suffers when temporal masks miss the regions with motion. Skipping reconstruction also costs fine detail, which hurts precise localization. On the world-model side, the main failure is compounding error: small mistakes in each predicted step build up over long rollouts. MBPO limits this with short rollouts anchored in real data, and PETS with probabilistic ensembles.
 
 ## Resources
 
-The paper is on [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5772122) ([DOI 10.2139/ssrn.5772122](https://doi.org/10.2139/ssrn.5772122)). For a curated, updated list of papers, code, and tutorials, see [**awesome-jepa**](https://github.com/gauravfs-14/awesome-jepa).
+Our [awesome-jepa](https://github.com/gauravfs-14/awesome-jepa) repository collects papers, datasets, tools and open implementations, organized along the taxonomy used in the survey.

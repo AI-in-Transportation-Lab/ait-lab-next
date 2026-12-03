@@ -1,5 +1,6 @@
 ---
 title: "Quantum Computing in Transportation Engineering: A Survey"
+short_title: "Quantum in transport"
 authors:
   - name: "Shriyank Somvanshi"
     profile: "https://scholar.google.com/citations?user=JecpxeUAAAAJ&hl=en"
@@ -22,7 +23,9 @@ authors:
 affiliations:
   - "Texas State University, USA"
 year: 2026
-category: "IEEE T-ITS"
+publication_date: "2026-02-12"
+category: "IEEE Transactions on Intelligent Transportation Systems"
+doi: "10.1109/TITS.2026.3662626"
 abstract: "Quantum computing introduces powerful computational paradigms capable of addressing optimization and machine learning challenges that are increasingly critical in transportation engineering. This paper presents a comprehensive survey of how quantum algorithms and models are being applied across transportation domains, including intelligent transportation systems, traffic management, vehicle routing, logistics, and autonomous systems. Unlike prior reviews that primarily introduce quantum theory, we systematically connect fundamental quantum principles-qubits, superposition, entanglement, and quantum gates-with specific transportation use cases. We synthesize recent findings showing that the Quantum Approximate Optimization Algorithm, Grover’s search, and hybrid quantum–classical solvers can improve performance in combinatorial problems such as vehicle routing and dynamic traffic signal control, while quantum machine learning models (e.g., Quantum Convolutional Neural Networks, Quantum Generative Adversarial Networks, and clustering algorithms) demonstrate promise in traffic prediction, anomaly detection, and autonomous vehicle perception. Our review highlights that although quantum hardware limitations (noise, scalability, connectivity) remain significant, empirical studies already suggest measurable improvements in solution quality and computational efficiency when compared to classical heuristics. The key contribution of this survey is to map the landscape of quantum computing in transportation engineering, identify application-specific advantages and current bottlenecks, and outline future research directions toward scalable, domain-specific quantum algorithms. By doing so, we provide transportation researchers and practitioners with a structured foundation to integrate quantum approaches into emerging mobility systems, with implications for efficiency, safety, sustainability, and equity."
 keywords:
   [
@@ -37,17 +40,73 @@ keywords:
     "Traffic management",
     "Vehicle routing",
   ]
-description: "Survey of quantum computing methods mapped to transportation engineering and intelligent transportation systems, covering optimization, learning, and deployment challenges."
+description: "Our survey of quantum computing for transportation: the algorithms, how they map onto signal control, routing, ITS analytics and sustainability, what the evidence shows against classical baselines, and how to test them fairly."
+tldr: "Quantum methods show gains on small routing and signal problems, but no standalone quantum advantage yet."
 featured_image: "/images/story/evolution-qc.webp"
-featured_image_alt: "Flowchart of quantum computing eras from foundations through NISQ and quantum ML, linking capabilities and constraints to transportation applications."
+featured_image_alt: "Flowchart of five eras of quantum computing, from foundations in the 1980s to quantum machine learning after 2018, feeding a box of capabilities and constraints and a mapping to routing, traffic control, ITS analytics and autonomy support."
+stats:
+  - value: 83
+    label: "references"
+  - value: 4
+    label: "application domains reviewed"
+  - value: 3
+    label: "challenge areas"
+  - value: 5
+    label: "targeted future directions"
+takeaways:
+  - "The strongest results are in signal control. D-Wave annealing on a 50 x 50 urban grid beat local control and simulated annealing on average delay and queues, and a two-stage QUBO controller cut congestion against fixed-cycle timing at a real intersection."
+  - "QUBO and annealing formulations win on native constraint embedding rather than raw speed, Grover-based routing is still theoretical under current hardware, and QPSO signal control adapts better than rule-based timing without a demonstrated quantum advantage."
+  - "Most studies use toy networks and weak baselines. We set out a test protocol: digital twins, public benchmarks such as CVRPLIB, TSPLIB, METR-LA and PEMS-BAY, and classical baselines like OR-Tools LNS, MILP and max-pressure control under equal time budgets."
+timeline:
+  - year: "1980s"
+    label: "Foundations"
+    note: "Qubits, superposition, entanglement and the circuit model give quantum computing a formal model."
+  - year: 1994
+    label: "Algorithmic milestones"
+    note: "Shor's factoring algorithm, Grover's square-root search speedup and error-correction foundations follow through 2001."
+  - year: 2014
+    label: "Optimization turn"
+    note: "QAOA, quantum annealing heuristics and Ising/QUBO encodings frame quantum methods for combinatorial optimization."
+  - year: 2017
+    label: "NISQ era"
+    note: "Noisy, shallow circuits push the field toward variational and hybrid quantum-classical loops, and the first transportation trials."
+  - year: 2018
+    label: "Quantum ML"
+    note: "Feature maps, quantum kernels, variational classifiers, QCNNs and QGANs bring learning alongside optimization."
+taxonomy:
+  title: "Quantum methods and where transportation uses them"
+  groups:
+    - name: "Gate-model algorithms"
+      summary: "Circuit algorithms with proven speedups that need deep, low-noise circuits. Grover's search is proposed for route search and real-time ITS queries. Shor's algorithm matters because it breaks the RSA and ECC encryption used in V2V and V2I links. Quantum random walks can reach target nodes exponentially faster on some graphs."
+      items: ["Grover's search", "Grover adaptive search", "Shor's algorithm", "Quantum random walks", "Quantum amplitude estimation"]
+    - name: "Quantum optimization"
+      summary: "Problems written as QUBO or Ising models and solved by annealing or variational circuits. The main tool for vehicle routing, signal timing, bike-share rebalancing and EV charging station placement. Results depend on encoding quality and how well the problem embeds on the hardware."
+      items: ["Quantum annealing", "QUBO formulations", "QAOA", "Quantum Path Integral Approach (QPIA)", "Two-stage G-QUBO / L-QUBO"]
+    - name: "Quantum machine learning"
+      summary: "Quantum models for traffic prediction, anomaly detection, perception and scenario generation. Noise and shallow circuits limit model capacity, so compact ansatze and data re-uploading matter."
+      items: ["QCNN", "QSVM", "QNN", "TS-QGCNN", "Quantum LSTM", "QGAN", "Quantum clustering"]
+    - name: "Quantum-inspired metaheuristics"
+      summary: "Classical metaheuristics that borrow quantum ideas, or hybrid ones with a quantum step. A stepping stone toward fully quantum optimization, used mostly for traffic signal timing and forecasting."
+      items: ["QPSO", "Quantum genetic algorithm (GA-QMO)", "Quantum-inspired firefly algorithm"]
+open_problems:
+  - title: "Hardware at transport scale"
+    text: "Coherence, two-qubit fidelity near 99%, connectivity and fast classical feedback cap problem size. We propose milestones such as beating OR-Tools LNS, minor-embedding ratios below 2x on instances above 10^4 variables, and sub-100 ms control latency in SUMO."
+  - title: "Error mitigation under NISQ noise"
+    text: "Zero-noise extrapolation, probabilistic error cancellation, dynamical decoupling and calibrated chain strengths should cut run-to-run variance by 20% or more, with standardized reporting of shots, depth and embedding size."
+  - title: "Domain-aware algorithms"
+    text: "Most formulations are adapted from generic templates. Warm-start QAOA, constraint-preserving mixers for time windows, divide-and-conquer embeddings and compact QCNNs for traffic cameras would build transportation constraints in from the start."
+  - title: "Benchmarks and reporting standards"
+    text: "Studies need public datasets and simulators paired with strong classical baselines under identical runtime and energy budgets, and should report backend, circuit depth, shots, optimizer and energy cost."
+  - title: "Digital twins, equity and sustainability"
+    text: "City-scale digital twins offer a safe path to staged pilots in signal control, routing and secure V2X links. Equity and sustainability remain peripheral in the literature and should be part of algorithm design."
 buttons:
-  - text: "IEEE Xplore"
-    url: "https://ieeexplore.ieee.org/document/11395309"
+  - text: "Read the paper"
+    url: "https://doi.org/10.1109/TITS.2026.3662626"
     icon: "file"
     variant: "default"
-  - text: "SSRN Preprint"
+  - text: "SSRN preprint"
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5141686"
-    icon: "book"
+    icon: "globe"
     variant: "secondary"
 bibtex: |
   @article{somvanshi2026quantum,
@@ -55,66 +114,65 @@ bibtex: |
     title = {Quantum Computing in Transportation Engineering: A Survey},
     journal = {IEEE Transactions on Intelligent Transportation Systems},
     year = {2026},
-    pages = {1--18},
+    month = jul,
+    volume = {27},
+    number = {7},
+    pages = {7332--7349},
     doi = {10.1109/TITS.2026.3662626},
-    url = {https://ieeexplore.ieee.org/document/11395309}
+    url = {https://doi.org/10.1109/TITS.2026.3662626}
   }
 ---
 
-## Motivation and scope
+Transportation engineering runs on hard computation. Signal timing across a corridor, routing a fleet with time windows, forecasting congestion from thousands of sensors: each one strains classical solvers as networks grow and decisions have to be made in real time. Quantum computing has drawn interest for exactly these tasks, and the literature has grown quickly. It is also scattered. Earlier reviews either explained quantum theory in general or covered one slice, such as routing, anomaly detection or secure communication. None looked across transportation as a whole.
 
-Transportation systems combine **physical infrastructure**, **human behavior**, and **algorithmic decision-making** at enormous scale. Planning and operations routinely rely on **combinatorial optimization** (routing, timetabling, resource allocation), **control** (signals, congestion management), and **machine learning** (forecasting, detection, decision support). Classical methods excel in many settings, but problem size, real-time constraints, and multi-objective structure continue to push the community toward new computational tools.
+We wrote this survey to connect the two sides. We start from the basic quantum ideas, walk through the algorithms that matter for transportation, sort the applications by domain, and then ask a blunt question of the evidence: what has actually been shown, against which baselines?
 
-**Quantum computing** introduces a different set of primitives—superposition, interference, and entangled state manipulation—that can change the cost of specific subroutines, and **quantum annealing** offers a direct hook from discrete optimization to energy minimization. This survey organizes the literature for **transportation engineering and intelligent transportation systems (ITS)** audiences: what quantum models exist, how they map to mobility problems, and what barriers matter for credible evaluation.
+## Background
 
-![Evolution of quantum computing and its application to transportation](/images/story/evolution-qc.webp)
+A qubit is a superposition of two basis states, $|\psi\rangle = \alpha|0\rangle + \beta|1\rangle$ with $|\alpha|^2 + |\beta|^2 = 1$. Measuring it returns 0 or 1 with those probabilities. Entanglement correlates qubits so that measuring one fixes the others. Gates are unitary operations that rotate and entangle qubits. Gate-model machines run circuits of them, and that is where Grover's and Shor's algorithms live.
 
-_Figure 1: Evolution of quantum computing from foundational concepts through algorithmic milestones, the optimization turn, the NISQ era, and quantum ML, with capabilities versus constraints and a mapping to transportation tasks (routing, traffic control, ITS analytics, autonomy support)._
+Most transportation work uses the other paradigm, quantum annealing. The machine starts in the known ground state of a simple Hamiltonian and slowly morphs into one that encodes the problem,
 
-## From quantum building blocks to transportation problems
+$$H(t) = A(t)\,H_{\text{initial}} + B(t)\,H_{\text{final}},$$
 
-The survey connects standard quantum concepts to the kinds of models transportation researchers already use:
+so that, if the change is slow enough, it ends near the lowest-energy state, which is the best solution. The standard way to write a routing or timing problem for an annealer is a quadratic unconstrained binary optimization (QUBO):
 
-- **Qubits, gates, and circuits** underpin gate-model algorithms that aim to prepare useful state distributions or expectation values for objective functions derived from routing, scheduling, or network design.
-- **Grover-style search** is relevant when the discussion turns to **structured search** over large but finite configuration spaces, with practical caveats about constant factors, oracle construction, and competition with classical heuristics.
-- **QAOA and variational quantum eigensolver (VQE)-style** workflows target **combinatorial cost landscapes** that resemble integer programs or relaxed graph problems common in logistics and traffic engineering.
-- **Quantum annealing and QUBO formulations** align naturally with **Ising-energy** views of discrete choices, an entry point used in several transportation-flavored optimization studies.
+$$\min_{x \in \{0,1\}^n} \; x^\top M x + c.$$
 
-Framing matters: the contribution of a survey is not to claim universal speedups, but to clarify **which problem encodings** appear in the literature and **what assumptions** each approach requires.
+Constraints become penalty terms in $M$, and the QUBO maps to an Ising model the hardware can run. The catch is embedding. Real annealers have sparse qubit connections, so one logical variable often needs a chain of physical qubits. Long chains and limited coefficient precision cost solution quality, which is why most practical work wraps the quantum step in classical pre- and post-processing.
 
-## Application threads in mobility and ITS
+## How the field got here
 
-Across the transportation quantum literature, recurring application threads include:
+![Five eras of quantum computing, the capabilities and constraints they produced, and how each maps to transportation problems](/images/story/evolution-qc.webp)
+_Figure 1: The evolution of quantum computing from foundational theory to the NISQ era and quantum machine learning, showing why hybrid quantum-classical workflows dominate near-term practice. The bottom row maps optimization- and learning-oriented methods to transportation problem classes._
 
-### **Network-level and flow-oriented optimization**
+The famous algorithms assume large, error-corrected machines. The machines that exist are noisy intermediate-scale quantum (NISQ) devices. Superconducting qubits hold their state for tens of microseconds. One study we cite reports $T_1 = 30\,\mu s$ and $T_2 = 60\,\mu s$, and that caps circuit depth. Surface-code error correction works, but it needs many physical qubits per logical qubit. So the practical emphasis moved from exact algorithms to heuristics and then to hybrid loops in which a quantum device handles one piece of the problem and a classical optimizer does the rest.
 
-Managing congestion, reallocating capacity, or coordinating subnetworks often leads to **large discrete decision spaces**. Quantum and hybrid methods are explored as alternatives or supplements to classical decomposition, metaheuristics, and commercial solvers—typically at **proof-of-concept** scale first.
+## Signal control, a worked example
 
-### **Routing and logistics**
+Signal timing is where the applications are most concrete. Quantum particle swarm optimization (QPSO) encodes every phase duration at every intersection as one vector and searches over it. Phases at each intersection follow a fixed cyclic order, and QPSO only tunes how long each lasts.
 
-**Traveling salesman**, **vehicle routing**, and rich variants with time windows and capacity constraints are canonical NP-hard structures. Surveys emphasize **QUBO encodings**, annealing demonstrations, and variational approaches, alongside the importance of **constraint handling** and **feasibility** when moving from toy instances to operational settings.
+![Two intersections in a downtown street grid, each with its phase durations written into one decision vector, beside the QPSO encoding and optimization loop](/images/story/quantum-qpso-signal-timing.webp)
+_Figure 2: Traffic light scheduling with QPSO, adapted from Hu et al. Phases follow a fixed cyclic sequence, and QPSO optimizes their durations across intersections under synchronization and safety constraints._
 
-### **Signal control and coordination**
+A second design, from Singh et al., uses annealing directly. A global QUBO picks the preferred green phase for the network, then a local QUBO refines the choice so that one heavy approach cannot keep winning under unbalanced demand. Green time is 40 s when the two agree and 20 s otherwise, with a fixed 5 s yellow. Fairness lives inside the QUBO coefficients, not in an outside rule.
 
-Adaptive signals and corridor coordination can be cast as **sequential decision** or **combinatorial timing** problems. Quantum proposals must be judged against mature classical adaptive control and reinforcement-learning baselines, including latency and safety requirements.
+## What the evidence shows
 
-### **Learning-centric ITS tasks**
+Our comparison of representative studies:
 
-**Quantum machine learning** proposals touch traffic prediction, pattern analysis, and anomaly detection. A survey-level takeaway is methodological: claims of advantage should be read alongside issues such as **data loading**, **trainability**, **noise**, and comparisons to **strong classical models** already deployed in ITS.
+| Problem and method | Observed result | What it means |
+| --- | --- | --- |
+| Signal control with QPSO | Lower average delay than fixed-time control under changing demand | More adaptive than rule-based timing; no demonstrated quantum advantage |
+| Traffic assignment with annealing and QUBO | Solution quality comparable to classical heuristics on benchmarks | The strength is native constraint embedding, not speed |
+| Vehicle routing with Grover adaptive search | Theoretical complexity reduction for structured VRP instances | Limited by circuit depth and scale |
+| Vehicle routing with Q-GAT plus deep RL | Faster convergence and fewer parameters than classical GNNs | Hybrid learning works under NISQ limits |
+| Traffic flow prediction with QNNs | Competitive accuracy on spatiotemporal datasets | Early; gains depend on hardware |
 
-## Hybrid workflows and near-term reality
+Some studies report specific numbers. D-Wave annealing on a 50 x 50 urban grid beat local control and simulated annealing on delay and queue length. A quantum deep CNN ran at 0.0049 s per frame for a perception task, against 0.03 s for thresholding and 1.47 s for chromaticity methods, and held up better in rain. Hybrid forecasting models with data re-uploading reported up to about 5% higher accuracy than deep learning baselines in fewer epochs. On IBM hardware, QAOA produced feasible VRP tours under noise, but quality was sensitive to penalty scaling and circuit depth.
 
-Most practical roadmaps assume **hybrid quantum–classical** computation: classical outer loops handle decomposition, preprocessing, constraint repair, and learning, while quantum subroutines tackle selected subproblems or surrogate objectives. This division matches current hardware limits and encourages **problem-first** benchmarking rather than hardware demonstrations alone.
+Our conclusion is that near-term progress comes from structure-aware hybrid methods, not from standalone quantum advantage. We also found that most studies use toy networks and rarely compare against strong classical heuristics. That gap is why the paper ends with a test protocol: city-scale digital twins for safe iteration, public benchmarks (CVRPLIB and TSPLIB for routing, METR-LA and PEMS-BAY for prediction, SUMO corridors for signals), baselines such as OR-Tools LNS, MILP and max-pressure control under equal time budgets, and full reporting of backend, circuit depth, shots and embedding statistics.
 
-## Challenges and research directions
+## Resources
 
-Credible progress in this space depends on addressing:
-
-- **Hardware noise and scale** relative to graph size in real transportation networks.
-- **Encoding overhead** when mapping operational constraints into quantum-native forms.
-- **Benchmarking discipline**—explicit classical baselines, realistic data, and reporting of instance sizes and failure modes.
-- **Interdisciplinary integration** of domain constraints (safety, equity, institutional rules) with algorithm design.
-
-## Research impact
-
-Published in the **IEEE Transactions on Intelligent Transportation Systems**, this survey offers a structured entry point for **transportation researchers**, **ITS practitioners**, and **quantum computing specialists** who need a shared vocabulary and a map of methods, use cases, and open gaps.
+An earlier version of this survey is available as an [SSRN preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5141686). The published version in IEEE Transactions on Intelligent Transportation Systems is the one to cite.
