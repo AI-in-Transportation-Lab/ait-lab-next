@@ -28,6 +28,19 @@
   --menu-shadow: 0 8px 24px rgb(16 17 19 / 0.14);
   --selection: #ffc72c;
   --selection-ink: #101113;
+  /* Device frame (LaptopFrame): screen bezel, aluminium body and its shaded edge. Daylight is silver. */
+  --device-bezel: #121316;
+  --device-body: #d3d5d9;
+  --device-edge: #a7abb2;
+  /* Light catching the screen glass on hover (LaptopFrame). White in both themes. */
+  --device-sheen: rgb(255 255 255 / 0.5);
+  /* Stage tones behind a LaptopFrame: one muted family (sage, sand, slate, clay, mist, concrete). */
+  --stage-0: #dfe6e1;
+  --stage-1: #ece5d6;
+  --stage-2: #dde3ec;
+  --stage-3: #eddfd6;
+  --stage-4: #d8e6e7;
+  --stage-5: #e6e4de;
 }
 
 .dark {
@@ -49,6 +62,17 @@
   --menu-shadow: none;
   --selection: #ffc72c;
   --selection-ink: #101113;
+  /* Night is space grey. */
+  --device-bezel: #050506;
+  --device-body: #3b3e44;
+  --device-edge: #24262a;
+  --device-sheen: rgb(255 255 255 / 0.32);
+  --stage-0: #213029;
+  --stage-1: #312a1f;
+  --stage-2: #202937;
+  --stage-3: #33251f;
+  --stage-4: #1c2e31;
+  --stage-5: #292927;
 }
 
 /* Inside a sign band (Section tone="sign") every text role is re-pointed at the sign. */
@@ -88,6 +112,9 @@
   --color-sign-ink: var(--sign-ink);
   --color-ongoing: var(--ongoing);
   --color-completed: var(--completed);
+  --color-device-bezel: var(--device-bezel);
+  --color-device-body: var(--device-body);
+  --color-device-edge: var(--device-edge);
 
   --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
