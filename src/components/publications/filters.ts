@@ -3,7 +3,7 @@ import type { Publication, PublicationType } from "@/lib/data/publications";
 /** The fields the list needs. Abstracts and Scholar ids stay on the server. */
 export type PublicationRow = Pick<
   Publication,
-  "id" | "title" | "authors" | "venue" | "year" | "type" | "url" | "citations" | "impactFactor" | "oaUrl" | "areas"
+  "id" | "title" | "authors" | "venue" | "year" | "type" | "url" | "citations" | "impactFactor" | "oaUrl" | "areas" | "abstract" | "doi"
 >;
 
 export const TYPE_LABEL: Record<PublicationType, string> = {

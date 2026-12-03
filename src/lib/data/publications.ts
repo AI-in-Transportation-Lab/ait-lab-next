@@ -22,6 +22,8 @@ export interface Publication {
   url: string;
   doi?: string;
   citations?: number;
+  /** The first ~420 characters of the abstract (OpenAlex), for the drawn title page. */
+  abstract?: string;
   /** Where anyone can read the paper for free (open access PDF or page), when there is one. */
   oaUrl?: string;
   /** Research area slugs whose paper keywords match the title, most specific first (src/lib/research-areas.ts). */

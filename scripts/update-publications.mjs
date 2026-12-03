@@ -145,8 +145,23 @@ function fromOpenAlex(w) {
     doi,
     citations: w.cited_by_count ?? 0,
     oaUrl: oaLink(w),
+    abstract: abstractStart(w.abstract_inverted_index),
     source: "openalex",
   };
+}
+
+/**
+ * The first ~420 characters of the abstract, rebuilt from OpenAlex's word index, cut at a word. Only the start is
+ * kept: it fills the drawn title page on /publications and keeps the bundled file small.
+ */
+function abstractStart(index, max = 420) {
+  if (!index) return undefined;
+  const words = [];
+  for (const [word, positions] of Object.entries(index)) for (const i of positions) words[i] = word;
+  let text = clean(words.filter(Boolean).join(" ")).replace(/^(abstract|summary)[:.\s]+/i, "");
+  if (text.length < 80) return undefined;
+  if (text.length > max) text = text.slice(0, max).replace(/\s+\S*$/, "") + "…";
+  return text;
 }
 
 /** A link where anyone can read the paper for free: the open access PDF, else its open access page. */

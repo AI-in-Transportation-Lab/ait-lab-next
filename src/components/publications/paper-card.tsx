@@ -4,13 +4,13 @@ import { PaperCover } from "./paper-cover";
 import { TYPE_LABEL, type PublicationRow } from "./filters";
 
 /**
- * One paper as a card: a drawn cover, type and year, the title (the whole card links to the paper), authors,
+ * One paper as a card: its typeset title page, type and year, the title (the whole card links to the paper), authors,
  * venue, then citations, impact factor and a free-to-read link pinned to the bottom so cards in a row line up.
  * No hooks, so the server fallback and the client grid render the same thing.
  */
 export function PaperCard({ pub, as = "li" }: { pub: PublicationRow; as?: "li" | "div" }) {
   return (
-    <Card as={as} interactive media={<PaperCover id={pub.id} area={pub.areas[0]} />}>
+    <Card as={as} interactive media={<PaperCover paper={pub} />}>
       <p className="meta">{[TYPE_LABEL[pub.type], pub.year || null].filter(Boolean).join(" · ")}</p>
       <h3 className="clamp-3 mt-2 text-body font-semibold leading-snug text-ink">
         <CardLink href={pub.url}>{pub.title}</CardLink>

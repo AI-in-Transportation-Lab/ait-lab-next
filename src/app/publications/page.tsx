@@ -58,6 +58,8 @@ export default async function PublicationsPage() {
       impactFactor: p.impactFactor,
       oaUrl: p.oaUrl,
       areas: p.areas,
+      abstract: p.abstract,
+      doi: p.doi,
     }));
     const years = rows.map((r) => r.year).filter((y) => y > 0);
     const first = Math.min(...years);
