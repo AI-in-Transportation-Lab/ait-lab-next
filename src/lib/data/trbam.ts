@@ -1,6 +1,7 @@
 import raw2026 from "@/data/trbam2026.json";
 import raw2027 from "@/data/trbam2027.json";
-import { clean } from "./util";
+import posters2027 from "@/data/trbam2027-posters.json";
+import { clean, img } from "./util";
 
 /** Meetings with a schedule in `src/data/trbam<year>.json`. */
 export type TrbamYear = 2026 | 2027;
@@ -44,6 +45,31 @@ export interface TrbamPaper {
   note?: string;
   location: string;
   authors: TrbamAuthor[];
+  /** The poster, when its PDF has been published: a preview image for the page and the PDF to download. */
+  poster?: TrbamPoster;
+}
+
+export interface TrbamPoster {
+  /** Preview of the poster under /public. */
+  image: string;
+  width: number;
+  height: number;
+  /** The PDF, hosted as a GitHub release asset so it stays out of the repository. */
+  pdf: string;
+  /** PDF size in bytes. */
+  bytes: number;
+}
+
+/** Posters with a published PDF, by paper number. Previews live in public/images/trbam<year>/posters/<id>.avif. */
+const POSTERS: Partial<Record<TrbamYear, Record<string, { pdf: string; bytes: number }>>> = { 2027: posters2027 };
+
+function posterFor(year: TrbamYear, id: string): TrbamPoster | undefined {
+  const p = POSTERS[year]?.[id];
+  if (!p) return undefined;
+  const image = `/images/trbam${year}/posters/${id}.avif`;
+  const size = img(image);
+  if (!size || !("width" in size) || !size.width || !size.height) return undefined;
+  return { image, width: size.width, height: size.height, pdf: p.pdf, bytes: p.bytes };
 }
 
 export interface TrbamDay {
@@ -80,6 +106,7 @@ export function getTrbamPapers(year: TrbamYear = 2026): TrbamPaper[] {
       note: r.note ? clean(r.note) : undefined,
       location: clean(r.location),
       authors: r.authors.map((a) => ({ name: clean(a.name), affiliation: clean(a.affiliation) })),
+      poster: posterFor(year, r.id),
     }))
     .sort((a, b) => a.date.localeCompare(b.date) || minutes(a.start) - minutes(b.start) || a.title.localeCompare(b.title));
 }
