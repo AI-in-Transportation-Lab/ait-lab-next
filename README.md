@@ -7,9 +7,9 @@
   </a>
 </p>
 
-# AIT Lab website
-
-[![Update publications](https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml/badge.svg)](https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml)
+<p align="center">
+  <a href="https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml"><img src="https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml/badge.svg" alt="Update publications"></a>
+</p>
 
 Source code for the website of the Artificial Intelligence in Transportation (AIT) Lab at Texas State University: **[www.ait-lab.org](https://www.ait-lab.org)**.
 
