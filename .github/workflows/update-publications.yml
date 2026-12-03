@@ -38,7 +38,10 @@ jobs:
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           MISSING_IF_REPORT: missing-impact-factors.md
-        run: node scripts/update-publications.mjs | tee report.txt
+        # pipefail: without it the step takes tee's exit code, and a refused update would pass as green.
+        run: |
+          set -o pipefail
+          node scripts/update-publications.mjs | tee report.txt
       - name: Commit if changed
         run: |
           if git diff --quiet -- src/data/publications.json; then
