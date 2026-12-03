@@ -9,6 +9,7 @@ import { ArrivalSign } from "@/components/site/arrival-sign";
 import { INTRO_GATE_SCRIPT } from "@/components/home/intro-gate";
 import { DEFAULT_HERO } from "@/components/home/heroes/choice";
 import { SiteFooter } from "@/components/site/site-footer";
+import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { JsonLd } from "@/components/ui/json-ld";
 import { organization } from "@/lib/seo/jsonld";
 import { siteDescription, siteName, siteUrl, siteNoindex } from "@/lib/seo/site";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <SiteFooter />
+          <ScrollToTop />
           <Suspense fallback={null}>
             <RouteSign />
           </Suspense>

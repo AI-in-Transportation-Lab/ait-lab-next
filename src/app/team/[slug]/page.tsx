@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Globe } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, Globe, Medal } from "@phosphor-icons/react/dist/ssr";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Centerline } from "@/components/ui/centerline";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Prose } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
@@ -16,6 +15,7 @@ import { PersonPublications } from "@/components/team/person-publications";
 import { publicationsFor } from "@/lib/data/person-publications";
 import { getPublications } from "@/lib/data/publications";
 import { getPerson, getPersonSlugs } from "@/lib/data/team";
+import { sortedAwards } from "@/lib/data/awards";
 import { breadcrumbList, person as personJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -172,13 +172,20 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
             </h2>
             <div className="min-w-0 lg:col-span-8">
               {paragraphs.length ? (
-                <Prose>
+                <div className="max-w-[68ch] space-y-5">
                   {paragraphs.map((para, i) => (
-                    <p key={i} className="whitespace-pre-line">
+                    <p
+                      key={i}
+                      className={
+                        i === 0 && paragraphs.length > 1
+                          ? "text-[1.1875rem] leading-[1.55] text-ink sm:text-[1.3125rem] [text-wrap:pretty]"
+                          : "text-body leading-relaxed text-ink-2 [text-wrap:pretty]"
+                      }
+                    >
                       {para}
                     </p>
                   ))}
-                </Prose>
+                </div>
               ) : (
                 <p className="text-body text-ink-2">No biography has been added yet.</p>
               )}
@@ -210,10 +217,26 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
               <h2 id="awards-h2" className="type-h2 text-ink lg:col-span-4">
                 Awards
               </h2>
-              <ul className="border-t-2 border-line-strong lg:col-span-8">
-                {p.awards.map((a) => (
-                  <li key={a} className="border-b border-line py-4 text-body text-ink [overflow-wrap:anywhere]">
-                    {a}
+              <ul className="m-0 list-none border-t-2 border-line-strong p-0 lg:col-span-8">
+                {sortedAwards(p.awards).map((a, i) => (
+                  <li
+                    key={`${a.title}-${i}`}
+                    className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 border-b border-line py-3 sm:grid-cols-[1.25rem_minmax(0,1fr)_6rem] sm:gap-x-5"
+                  >
+                    <Medal size={18} aria-hidden="true" className="mt-0.5 text-paint-ink" />
+                    <div className="min-w-0">
+                      <p className="text-body font-semibold leading-snug text-ink [overflow-wrap:anywhere] [text-wrap:pretty]">{a.title}</p>
+                      {a.when || a.note ? (
+                        <p className="mt-0.5 text-small leading-snug text-ink-2 [text-wrap:pretty]">
+                          {a.when ? <span className="font-mono text-meta tabular text-ink-3">{a.when}</span> : null}
+                          {a.when && a.note ? <span aria-hidden="true" className="px-1.5 text-ink-3">·</span> : null}
+                          {a.note}
+                        </p>
+                      ) : null}
+                    </div>
+                    <p className="whitespace-nowrap text-right font-mono text-body font-medium leading-snug tabular text-ink">
+                      {a.amount ?? null}
+                    </p>
                   </li>
                 ))}
               </ul>

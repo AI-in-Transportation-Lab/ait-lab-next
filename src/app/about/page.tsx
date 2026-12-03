@@ -105,7 +105,16 @@ export default function AboutPage() {
           <div className="mt-14 grid gap-x-12 gap-y-6 border-t border-line pt-14 lg:grid-cols-12">
             <h2 className="type-h2 text-ink lg:col-span-4">Biography</h2>
             <div className="min-w-0 lg:col-span-8">
-              <p className="max-w-[68ch] text-body text-ink">{d.bio}</p>
+              <div className="max-w-[68ch] space-y-5">
+                {d.bio
+                  .split(/\n{2,}/)
+                  .filter((t) => t.trim())
+                  .map((t) => (
+                    <p key={t.slice(0, 40)} className="text-body leading-relaxed text-ink [text-wrap:pretty]">
+                      {t}
+                    </p>
+                  ))}
+              </div>
             </div>
           </div>
           <div className="mt-14 grid gap-x-12 gap-y-6 border-t border-line pt-14 lg:grid-cols-12">
