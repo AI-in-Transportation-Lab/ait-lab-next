@@ -45,3 +45,18 @@ export function parseAward(line: string): AwardParts {
   const ended = note && /[.!?”"]$/.test(note) ? note : note ? `${note}.` : undefined;
   return { title, amount, when, ...(ended ? { note: ended } : {}) };
 }
+
+/** Latest year an award line mentions in its date, or 0 when it has none. */
+function latestYear(a: AwardParts): number {
+  const years = (a.when ?? "").match(/\b(?:19|20)\d{2}\b/g);
+  return years ? Math.max(...years.map(Number)) : 0;
+}
+
+/** Parsed awards, newest first. Awards without a year keep their order at the end. */
+export function sortedAwards(lines: string[]): AwardParts[] {
+  return lines
+    .map(parseAward)
+    .map((a, i) => ({ a, i, y: latestYear(a) }))
+    .sort((x, y) => (y.y || -1) - (x.y || -1) || x.i - y.i)
+    .map((x) => x.a);
+}

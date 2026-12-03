@@ -15,7 +15,7 @@ import { PersonPublications } from "@/components/team/person-publications";
 import { publicationsFor } from "@/lib/data/person-publications";
 import { getPublications } from "@/lib/data/publications";
 import { getPerson, getPersonSlugs } from "@/lib/data/team";
-import { parseAward } from "@/lib/data/awards";
+import { sortedAwards } from "@/lib/data/awards";
 import { breadcrumbList, person as personJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -218,22 +218,25 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
                 Awards
               </h2>
               <ul className="m-0 list-none border-t-2 border-line-strong p-0 lg:col-span-8">
-                {p.awards.map(parseAward).map((a, i) => (
+                {sortedAwards(p.awards).map((a, i) => (
                   <li
                     key={`${a.title}-${i}`}
-                    className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 border-b border-line py-3 sm:grid-cols-[1.25rem_minmax(0,1fr)_auto] sm:gap-x-5"
+                    className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 border-b border-line py-3 sm:grid-cols-[1.25rem_minmax(0,1fr)_6rem] sm:gap-x-5"
                   >
                     <Medal size={18} aria-hidden="true" className="mt-0.5 text-paint-ink" />
                     <div className="min-w-0">
                       <p className="text-body font-semibold leading-snug text-ink [overflow-wrap:anywhere] [text-wrap:pretty]">{a.title}</p>
-                      {a.note ? <p className="mt-0.5 text-small leading-snug text-ink-2 [text-wrap:pretty]">{a.note}</p> : null}
+                      {a.when || a.note ? (
+                        <p className="mt-0.5 text-small leading-snug text-ink-2 [text-wrap:pretty]">
+                          {a.when ? <span className="font-mono text-meta tabular text-ink-3">{a.when}</span> : null}
+                          {a.when && a.note ? <span aria-hidden="true" className="px-1.5 text-ink-3">·</span> : null}
+                          {a.note}
+                        </p>
+                      ) : null}
                     </div>
-                    {a.amount || a.when ? (
-                      <p className="col-start-2 mt-1 flex items-baseline gap-x-3 whitespace-nowrap sm:col-start-3 sm:mt-0 sm:justify-end">
-                        {a.when ? <span className="meta">{a.when}</span> : null}
-                        {a.amount ? <span className="font-mono text-body font-medium tabular text-ink">{a.amount}</span> : null}
-                      </p>
-                    ) : null}
+                    <p className="whitespace-nowrap text-right font-mono text-body font-medium leading-snug tabular text-ink">
+                      {a.amount ?? null}
+                    </p>
                   </li>
                 ))}
               </ul>
