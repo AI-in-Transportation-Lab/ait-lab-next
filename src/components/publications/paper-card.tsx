@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
@@ -82,8 +82,8 @@ export function PaperCard({ pub, as = "li" }: { pub: PublicationRow; as?: "li" |
 }
 
 /**
- * Open access mark pinned to the cover's top-left corner, like the project shield on tool cards: just an open
- * book on a small solid plate. "Open access" is its tooltip and accessible name. It opens the free copy.
+ * Open access mark pinned to the cover's top-left corner, like the project shield on tool cards: the standard
+ * open access symbol on a small solid plate. "Open access" is its tooltip and accessible name. It opens the free copy.
  */
 function OpenAccessBadge({ href, title }: { href: string; title: string }) {
   return (
@@ -96,11 +96,26 @@ function OpenAccessBadge({ href, title }: { href: string; title: string }) {
     >
       {/* 36px plate inside a 44px touch target. */}
       <span className="flex size-9 items-center justify-center rounded border border-line bg-bg text-paint-ink transition-colors duration-150 ease-road group-hover/oa:border-line-strong group-hover/oa:bg-raised">
-        <BookOpen size={20} weight="bold" aria-hidden="true" />
+        <OpenAccessIcon className="h-5 w-auto" />
       </span>
       <span className="sr-only">Open access: free copy of {title}</span>
       <NewTabNote />
     </a>
+  );
+}
+
+/**
+ * The open access symbol (the PLOS open padlock, public domain): a round lock body with a keyhole dot and a tall
+ * shackle that stands open on the right. Drawn in the accent colour rather than its usual orange, since the site
+ * has one accent.
+ */
+function OpenAccessIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 100" aria-hidden="true" className={className} fill="none" stroke="currentColor">
+      <path d="M17 58V30a15 15 0 0 1 30 0v8" strokeWidth={11} />
+      <circle cx={32} cy={70} r={20} strokeWidth={11} />
+      <circle cx={32} cy={70} r={6} fill="currentColor" stroke="none" />
+    </svg>
   );
 }
 
