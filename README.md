@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://www.ait-lab.org">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-full-white.svg">
+      <img src="public/brand/logo-full.svg" alt="AIT Lab" width="320">
+    </picture>
+  </a>
+</p>
+
 # AIT Lab website
 
 [![Update publications](https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml/badge.svg)](https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml)
@@ -5,6 +14,17 @@
 Source code for the website of the Artificial Intelligence in Transportation (AIT) Lab at Texas State University: **[www.ait-lab.org](https://www.ait-lab.org)**.
 
 The site presents the lab's research areas, funded projects, software tools, publications, paper stories, theses, team, courses and news. All content lives in this repository and every page is prerendered at build time. The publication list is refreshed weekly from [OpenAlex](https://openalex.org) by a scheduled GitHub Action.
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/home.webp" alt="Home page with the intersection scene"></td>
+    <td><img src="docs/screenshots/publications.webp" alt="Publications page with paper cards"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/projects.webp" alt="Projects page with sponsors and filters"></td>
+    <td><img src="docs/screenshots/tools.webp" alt="Tools page with laptop previews"></td>
+  </tr>
+</table>
 
 ## Contents
 
@@ -16,6 +36,7 @@ The site presents the lab's research areas, funded projects, software tools, pub
 - [Project structure](#project-structure)
 - [Design system](#design-system)
 - [Contributing](#contributing)
+- [Brand](#brand)
 - [Credits](#credits)
 
 ## Tech stack
@@ -24,7 +45,7 @@ The site presents the lab's research areas, funded projects, software tools, pub
 |---|---|
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components, Turbopack) |
 | UI | React 19, TypeScript, Tailwind CSS 4 |
-| 3D | three.js through React Three Fiber (home page scene) |
+| Graphics | WebGL scenes drawn in code for the home page |
 | Content | JSON, Markdown and MDX in the repository; no CMS or database |
 | Hosting | [Vercel](https://vercel.com) |
 | Automation | GitHub Actions (weekly publication update) |
@@ -110,7 +131,7 @@ src/
     ui/            shared components
     site/          navigation, footer, theme toggle
     search/        site search (Cmd+K)
-    hero3d/        home page 3D scene
+    hero3d/        3D highway scene (not currently shown)
     visuals/       charts and timelines
     ...            page sections
   lib/
@@ -120,8 +141,9 @@ src/
   content/         news articles (Markdown) and paper stories (MDX)
   data/            JSON content
   styles/          design tokens
-public/            images, 3D models, brand assets, documents
-scripts/           publication update, image processing, data checks
+public/            images, logo files, documents
+scripts/           publication update, logo exports, image processing, data checks
+docs/screenshots/  images for this README
 ```
 
 ## Design system
@@ -134,6 +156,10 @@ scripts/           publication update, image processing, data checks
 - **Propose a change:** open a pull request against `main`. Run `npm run lint` and `npm run build` first, and check both themes at phone and desktop widths.
 - **Old links:** `node scripts/check-legacy-urls.mjs http://localhost:3000` checks that every URL from the previous site still resolves.
 
+## Brand
+
+The lab's logo files (SVG and PNG, for light and dark backgrounds) are on the [Brand page](https://www.ait-lab.org/brand) and in [`public/brand/`](public/brand/). After editing an SVG there, run `node scripts/brand-assets.mjs` to rebuild the PNGs and the ZIP.
+
 ## Credits
 
-Typefaces, icons and image sources are listed on the site's [Credits page](https://www.ait-lab.org/credits). 3D models are by Quaternius (CC0), Muhammad Reyhan and J-Toastie (CC BY 3.0), via Poly Pizza; see [`public/models/LICENSE.md`](public/models/LICENSE.md). Publication data is from OpenAlex (CC0).
+Typefaces, icons and image sources are listed on the site's [Credits page](https://www.ait-lab.org/credits). Publication data is from OpenAlex (CC0).
