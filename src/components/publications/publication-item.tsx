@@ -39,7 +39,7 @@ export function PublicationItem({ pub }: { pub: PublicationRow }) {
         {pub.year ? pub.year : <span className="text-ink-3 text-body font-sans">No year</span>}
       </p>
       <div className="min-w-0">
-        <h3 className="text-body font-semibold leading-snug text-ink [overflow-wrap:anywhere]">
+        <h3 className="text-body font-semibold leading-snug text-ink [overflow-wrap:anywhere] [text-wrap:pretty]">
           {pub.url ? (
             // Stretched over the whole row, so the row is the click target (as on the project rows).
             <a
