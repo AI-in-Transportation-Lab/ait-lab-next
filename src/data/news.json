@@ -1,5 +1,309 @@
 [
   {
+    "title": "Student Achievement",
+    "description": "Samia Sahid and Mohammad Shazidur Rahman were selected as finalists in the 2026 ISOE Shark Tank Competition for Silent Hotspots. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Anika Baitullah received the 2026 Bangladesh Association of San Antonio (BASA) Award and a Graduate Merit Fellowship of $1,285. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Anika Baitullah and Arka Chakraborty received the Makerspace Digital Twin Project Award of $7,000. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Arka Chakraborty received the 2026-2027 Graduate Merit Fellowship of $1,000 and the ASHE Texas Graduate Fellowship Award of $1,000. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Anika Baitullah, Gaurab Chhetri, and Sawgat Ahmed Shuvo received Scholarly Travel Activity and Research (S.T.A.R.) Grants to attend the 2027 TRB Annual Meeting. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Gaurab Chhetri received the First Generation Academic Engagement award of $500 to attend the 2027 TRB Annual Meeting. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Gaurab Chhetri and team placed second overall at the 2026 HSI Battle of the Brains, $5,000. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Radha Yadav received the Bobcat LEAD Emerging Leader Award and was recognized as an Outstanding International Student Ambassador at Texas State University. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Radha Yadav received the Computer Science Scholarship of $1,100, the Jo Anne J. Trow Scholarship of $1,000, and the 2026-2027 Alpha Lambda Delta Chapter Scholarship of $1,000. Congrats!",
+    "date": "December 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Sawgat Ahmed Shuvo was selected as a finalist in the 2027 TRB Student Contest by the National Operations Center of Excellence (NOCoE). Congrats!",
+    "date": "December 1, 2026",
+    "link": "https://transportationops.org/2027-trb-student-contest"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Reporting Discordance and Narrative-Derived Behavioral Cues in Electric Scooter Injury Surveillance Under a Safe Systems Lens accepted at Safety Science - Amir Rafe, Subasish Das",
+    "date": "November 27, 2026",
+    "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Advancing Intelligent Sequence Modeling: Evolution, Trade-offs, and Applications of State-Space Architectures from S4 to Mamba accepted at Neurocomputing - Shriyank Somvanshi, Md Monzurul Islam, Mahmuda Sultana Mimi, Sazzad Bin Bashar Polock, Gaurab Chhetri, Anandi Dutta, Amir Rafe, Subasish Das",
+    "date": "November 26, 2026",
+    "link": "https://doi.org/10.1016/j.neucom.2026.135736"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "AVISTA: An Extensible Desktop Platform for Reproducible Tabular Machine Learning and Deep Learning Analytics accepted at SoftwareX - Md Monzurul Islam, Shriyank Somvanshi, Subasish Das",
+    "date": "November 26, 2026",
+    "link": "https://doi.org/10.1016/j.softx.2026.103258"
+  },
+  {
+    "title": "Lab Achievement",
+    "description": "Subasish Das and Amir Rafe signed a contract with Elsevier for the book Agentic AI in Civil Engineering: Foundations, Tools, and Infrastructure Applications.",
+    "date": "November 25, 2026",
+    "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Interpretable Tabular Deep Learning for Young Motorcyclist Crash Severity Prediction accepted at Data Science for Transportation - Shriyank Somvanshi, Anika Baitullah, Subasish Das",
+    "date": "November 25, 2026",
+    "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Implications of Driver Fatality and Severe Injury in Pedestrian Fatal Crashes for Safe System Implementation accepted at Transport Policy - Sharif Ahmed Rafat, Subasish Das",
+    "date": "November 25, 2026",
+    "link": "https://doi.org/10.1016/j.tranpol.2026.104577"
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Shriyank Somvanshi crossed 1,000 citations on Google Scholar, the second AIT Lab doctoral researcher to do so. Congrats!",
+    "date": "November 23, 2026",
+    "link": "https://scholar.google.com/citations?user=JecpxeUAAAAJ"
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Gaurab Chhetri and team won the SerpApi Bold in Search and Innovation Award at RiverHacks 2026, $5,000. Congrats!",
+    "date": "November 15, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Arka Chakraborty received the ITS Texas Graduate Scholarship of $1,500. Congrats!",
+    "date": "November 15, 2026",
+    "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "A Critical Survey of Bio-Inspired Algorithms: From Metaphorical Proliferation to Methodological Consolidation accepted at Soft Computing - Gaurab Chhetri, Shriyank Somvanshi, Md Monzurul Islam, Syed Aaqib Javed, Kazi Sifatul Islam, Tausif Islam Chowdhury, Sazzad Bin Bashar Polock, Subasish Das",
+    "date": "November 13, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Sharif Ahmed Rafat received the ASHE Central Texas Scholarship of $1,000. Congrats!",
+    "date": "November 11, 2026",
+    "link": ""
+  },
+  {
+    "title": "Lab Achievement",
+    "description": "NCHRP Synthesis 671: Traffic Analysis Practices for Non-Motorized Modes (Vulnerable Road Users) is published",
+    "date": "October 20, 2026",
+    "link": "",
+    "slug": "2026-nchrp-synthesis-671-published"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Can Small Language Models Be Trusted for Aviation Safety Analysis? A Benchmark Study Across Model Sizes Using Real-World Incident Narratives accepted at Advanced Engineering Informatics - Gaurab Chhetri, Subasish Das",
+    "date": "October 14, 2026",
+    "link": "https://doi.org/10.1016/j.aei.2026.105391"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Predicting Child-Bicyclist Crash Severity Under Severe Class Imbalance: A Benchmark of XGBoost and Tabular Deep Learning accepted at Data Science for Transportation - Shriyank Somvanshi, Subasish Das, Sazzad Bin Bashar Polock",
+    "date": "October 14, 2026",
+    "link": "https://doi.org/10.1007/s42421-026-00184-2"
+  },
+  {
+    "title": "Lab Achievement",
+    "description": "A Survey on Kolmogorov-Arnold Network wins the ACM Computing Surveys 2025 Outstanding Paper Award",
+    "date": "October 10, 2026",
+    "link": "",
+    "slug": "2026-acm-computing-surveys-outstanding-paper-award"
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Radha Yadav and Bidisha Shrestha each received an Undergraduate Research Fellowship (URF) of $1,000. Radha's project is \"Bridging Human and AI Priorities in Safety-Critical Driving: A Human-Centered Framework for Evaluating Vision-Language Models\". Congrats!",
+    "date": "October 8, 2026",
+    "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Multidimensional Analysis of E-Scooter Crash Severity Using Cluster Correspondence and Explainable AI accepted at Scientific Reports - Md Monzurul Islam, Sharif Ahmed Rafat, Tausif Islam Chowdhury, Kayvan Aghabayk, Subasish Das",
+    "date": "October 1, 2026",
+    "link": "https://doi.org/10.1038/s41598-026-74874-w"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Multiyear Pattern Discovery and Policy Implications of Transit Bus Involved Fatal Crashes accepted at Data Science for Transportation - Tausif Islam Chowdhury, Sharif Ahmed Rafat, Subasish Das",
+    "date": "September 24, 2026",
+    "link": "https://doi.org/10.1007/s42421-026-00180-6"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Mitigating High-Severity Injuries Among Young Motorcyclists: Evidence and Policy Pathways accepted at Transport Policy - Anannya Ghosh Tusti, Michael Starewich, Swastika Barua, Sazzad Bin Bashar Polock, Subasish Das",
+    "date": "September 13, 2026",
+    "link": "https://doi.org/10.1016/j.tranpol.2026.104429"
+  },
+  {
+    "title": "New Funding Alert",
+    "description": "CREATE University Transportation Center Year 2 project extending the lab's research to the Innovation Corridor. Sponsor: USDOT (CREATE University Transportation Center). Team: Amir Rafe, Subasish Das. Budget: $65,000.",
+    "date": "September 12, 2026",
+    "link": ""
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Radha Yadav received the 2026 Merry Kone FitzPatrick Endowed Scholarship of $3,000. Congrats!",
+    "date": "September 1, 2026",
+    "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Do Aviation Hazard Rankings Overlook Conservation-Concern Birds in U.S. Wildlife Strikes? accepted at Transportation Research Part D: Transport and Environment - Amir Rafe, Subasish Das",
+    "date": "August 28, 2026",
+    "link": "https://doi.org/10.1016/j.trd.2026.105602"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Analyzing Public Sentiment and Safety Concerns in Online Discourse on Robotaxi Deployment accepted at Transport Policy - Gaurab Chhetri, Tausif Islam Chowdhury, Swastika Barua, Subasish Das",
+    "date": "August 25, 2026",
+    "link": "https://doi.org/10.1016/j.tranpol.2026.104388"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Age-Specific Cannabis-Involved Fatal Crash Patterns in the United States: Policy Implications for Targeted Road Safety Interventions accepted at Transport Policy - Syed Aaqib Javed, Sazzad Bin Bashar Polock, Sawgat Ahmed Shuvo, Subasish Das",
+    "date": "August 23, 2026",
+    "link": "https://doi.org/10.1016/j.tranpol.2026.104383"
+  },
+  {
+    "title": "Lab Achievement",
+    "description": "NJDOT pavement marking study receives a 2026 AASHTO High Value Research Honorable Mention",
+    "date": "August 4, 2026",
+    "link": "",
+    "slug": "2026-aashto-high-value-research-honorable-mention"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Crash Severity in Automated Vehicle Collisions: A Texas-Based Investigation Across Automation Levels accepted at Data Science for Transportation - Gaurab Chhetri, Md Monzurul Islam, Subasish Das",
+    "date": "July 27, 2026",
+    "link": "https://doi.org/10.1007/s42421-026-00171-7"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Scalable Prediction of Local Road Traffic Volume via Macro-Level Indicators and Spatial Heterogeneity Modeling accepted at Scientific Reports - Jinli Liu, Subasish Das, Swastika Barua, Gaurab Chhetri",
+    "date": "July 24, 2026",
+    "link": "https://doi.org/10.1038/s41598-026-64387-x"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Temporal Dynamics of Hazard Duration Modeling of Emergency Medical Service in Interstate Crashes accepted at Transportmetrica B: Transport Dynamics - Subasish Das, Richard Dzinyela, Swastika Barua, Michael Starewich, M. Ashifur Rahman",
+    "date": "July 21, 2026",
+    "link": "https://doi.org/10.1080/21680566.2026.2709144"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Toward Safer Micromobility: Identifying Urban E-Scooter Crash Severity Factors Through Automated Machine Learning and Crash Narrative Analysis accepted at Cities - Jinli Liu, Swastika Barua, Rohit Chakraborty, Md Monzurul Islam, Subasish Das",
+    "date": "July 1, 2026",
+    "link": "https://doi.org/10.1016/j.cities.2026.107384"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Modeling Injury Severity in Embankment-Related Roadway Departure Crashes accepted at Scientific Reports - Sazzad Bin Bashar Polock, Michael Starewich, Tausif Islam Chowdhury, Subasish Das",
+    "date": "June 29, 2026",
+    "link": "https://doi.org/10.1038/s41598-026-60571-1"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Crash Risk Analysis of Non-Motorists Using Interpretable Tabular Deep Learning accepted at Transportation Research Record - Md Monzurul Islam, Anannya Ghosh Tusti, Mahmuda Sultana Mimi, Shriyank Somvanshi, Subasish Das",
+    "date": "June 26, 2026",
+    "link": "https://doi.org/10.1177/03611981261468749"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "A Novel Cluster-Based Multinomial Logit Modeling for Crash Severity Analysis in Collisions Involving Automated EV-Only Manufacturer (AEVOM) Vehicles accepted at Scientific Reports - Tausif Islam Chowdhury, Swastika Barua, Sharif Ahmed Rafat, Shriyank Somvanshi, Subasish Das",
+    "date": "June 26, 2026",
+    "link": "https://doi.org/10.1038/s41598-026-60266-7"
+  },
+  {
+    "title": "Student Achievement",
+    "description": "Shriyank Somvanshi defends his Ph.D. dissertation",
+    "date": "June 19, 2026",
+    "link": "",
+    "slug": "2026-shriyank-somvanshi-phd-defense"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Pedestrian Crash Patterns at Signalized and Unsignalized Intersections: Insights from Cluster Correspondence Analysis and Association Rule Mining accepted at IATSS Research - M. Ashifur Rahman, Nurul-Haq Mohammed, Mahmuda Sultana Mimi, Subasish Das, Milhan Moomen, Julius Codjoe",
+    "date": "June 15, 2026",
+    "link": "https://doi.org/10.1016/j.iatssr.2026.06.001"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Crash Severity Across Driving Automation Levels: Evidence from Automated Machine Learning and Crash Narratives accepted at Journal of Transportation Safety & Security - Jinli Liu, Rohit Chakraborty, Sazzad Bin Bashar Polock, Syed Aaqib Javed, Subasish Das",
+    "date": "June 15, 2026",
+    "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Decoding Pedestrian Severity at Crosswalks Using Hybrid Clustering and Random Parameter Models accepted at Scientific Reports - Swastika Barua, Michael Starewich, Tausif Islam Chowdhury, Amir Rafe, Subasish Das",
+    "date": "June 1, 2026",
+    "link": "https://doi.org/10.1038/s41598-026-56530-5"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Explainable AI-Driven Hybrid Modeling for Crash Severity Analysis Near Bus Stops in Urban Areas accepted at International Journal of Urban Sciences - Swastika Barua, Rohit Chakraborty, Jinli Liu, Mahmuda Sultana Mimi, Biplov Pandey, Subasish Das",
+    "date": "May 31, 2026",
+    "link": "https://doi.org/10.1080/12265934.2026.2686745"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Exploring Transit Bus Related Fatal Crash Patterns at Intersections and Roadway Segments Using Association Rule Mining accepted at International Journal of Urban Sciences - Syed Aaqib Javed, Sazzad Bin Bashar Polock, Anannya Ghosh Tusti, Tausif Islam Chowdhury, Subasish Das",
+    "date": "May 31, 2026",
+    "link": "https://doi.org/10.1080/12265934.2026.2684750"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Driving Education Advancements of Novice Drivers: A Review of Studies in the United States accepted at Transportation Research Part F: Traffic Psychology and Behaviour - Anannya Ghosh Tusti, Anandi Dutta, Syed Aaqib Javed, Subasish Das",
+    "date": "May 30, 2026",
+    "link": "https://doi.org/10.1016/j.trf.2026.103678"
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Behavioral and Temporal Dynamics of Child Pedestrian Crash Injury Patterns: Evidence from Random Parameter Modeling accepted at Scientific Reports - Sazzad Bin Bashar Polock, Michael Starewich, Swastika Barua, Anannya Ghosh Tusti, Shriyank Somvanshi, Tausif Islam Chowdhury, Nawaf Alnawmasi, Subasish Das",
+    "date": "May 27, 2026",
+    "link": "https://doi.org/10.1038/s41598-026-55936-5"
+  },
+  {
     "title": "New Funding Alert",
     "description": "0-7301: High Performance Waterborne Traffic Paint: Financial, Safety, and Durability Potential as Substitutes to Thermoplastic Pavement. Sponsor: TxDOT. PI: Adam Pike (TTI). TXST Budget: $110,000.",
     "date": "May 27, 2026",
@@ -10,6 +314,12 @@
     "description": "0-7289: Tracking Performance of Access Management Improvements. Sponsor: TxDOT. PI: Bahar Dadashova (TTI). TXST Budget: $70,000.",
     "date": "May 27, 2026",
     "link": ""
+  },
+  {
+    "title": "New Paper Published",
+    "description": "Classifying Crash Severity by SAE Automation Level Using Transformer Models: Insights for Automated Vehicle Policy accepted at Transport Policy - Mahmuda Sultana Mimi, Md Monzurul Islam, Swastika Barua, Tausif Islam Chowdhury, Anannya Ghosh Tusti, Gaurab Chhetri, Subasish Das",
+    "date": "May 25, 2026",
+    "link": "https://doi.org/10.1016/j.tranpol.2026.104222"
   },
   {
     "title": "New Paper Published",
@@ -90,13 +400,6 @@
     "link": ""
   },
   {
-    "title": "Lab Achievement",
-    "description": "AIT Lab Demonstrates Strong Research Leadership at TRB Annual Meeting 2026 in Washington, D.C.",
-    "date": "January 18, 2026",
-    "slug": "2026-ait-lab-trbam-representation",
-    "link": ""
-  },
-  {
     "title": "New Paper Published",
     "description": "A Survey on Tabular Data: From Tree-based Methods to Tabular Deep Learning accepted at ACM Computing Surveys - Shriyank Somvanshi, Subasish Das, Syed Aaqib Javed, Gian Antariksa, Ahmed Hossain",
     "date": "April 1, 2026",
@@ -161,6 +464,13 @@
     "description": "Quantum Computing in Transportation Engineering: A Survey accepted at IEEE Transactions on Intelligent Transportation Systems - Shriyank Somvanshi, Md Monzurul Islam, Sazzad Bin Bashar Polock, Darrell Anderson, Gaurab Chhetri, Subasish Das",
     "date": "February 4, 2026",
     "link": "https://doi.org/10.1109/TITS.2026.3662626"
+  },
+  {
+    "title": "Lab Achievement",
+    "description": "AIT Lab Demonstrates Strong Research Leadership at TRB Annual Meeting 2026 in Washington, D.C.",
+    "date": "January 18, 2026",
+    "slug": "2026-ait-lab-trbam-representation",
+    "link": ""
   },
   {
     "title": "Student Achievement",
