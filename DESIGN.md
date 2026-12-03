@@ -235,7 +235,7 @@ A compact sticky toolbar (sticks at `top-16`, solid backing with a hairline): se
 Real Interstate geometry (public domain): a rim, a top band and a body. Two fixed proportions only: standard 1:1 (up to 3 characters) and wide 1.25:1 (4 or more), scaled uniformly, never stretched. Long numbers break into two lines at a hyphen, slash, dot or space nearest the middle, each line auto-fitted. `band` is a short sponsor label (uppercase, up to 12 characters) on the yellow band. The accessible name is "Project 0-7301". When wrapped in a link, give the link the focus ring and hover state (the shield itself does not change).
 
 ### StatusTag, SponsorTag
-Fixed 24px height, 12px square swatch, text always visible. Ongoing is a filled green square, completed a hollow grey square.
+Fixed 24px height, 12px square swatch, text always visible. Ongoing is a filled green square, completed a grey check mark.
 
 ### LaptopFrame
 ```tsx

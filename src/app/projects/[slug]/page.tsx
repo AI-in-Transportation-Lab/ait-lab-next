@@ -265,7 +265,7 @@ async function ProjectView({ params }: Pick<PageProps<"/projects/[slug]">, "para
               </div>
             ) : null}
 
-            <aside aria-labelledby="facts-h2" className={cn("min-w-0", hasMain ? "lg:col-span-5" : "lg:col-span-12")}>
+            <aside aria-labelledby="facts-h2" className={cn("min-w-0", hasMain ? "lg:sticky lg:top-24 lg:col-span-5 lg:self-start" : "lg:col-span-12")}>
               <div className="rounded border border-line bg-surface p-5 sm:p-7">
                 <h2 id="facts-h2" className="type-h3">
                   Project facts
