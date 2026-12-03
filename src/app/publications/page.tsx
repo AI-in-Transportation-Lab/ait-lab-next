@@ -73,10 +73,20 @@ export default async function PublicationsPage() {
     const journals = new Set(rows.filter((r) => r.type === "journal" && r.venue).map((r) => r.venue.toLowerCase())).size;
     const citations = rows.reduce((n, r) => n + (r.citations ?? 0), 0);
     meta = (
-      <div className="grid grid-cols-[auto_max-content_auto] gap-x-8 text-left sm:gap-x-10 [&>*>p:first-child]:whitespace-nowrap">
-        <BigStat size="md" value={rows.length} label="publications" />
-        <BigStat size="md" value={citations} label="citations" />
-        <BigStat size="md" value={journals} label="journals" />
+      <div className="text-left">
+        <div className="grid grid-cols-[auto_max-content_auto] gap-x-8 sm:gap-x-10 [&>*>p:first-child]:whitespace-nowrap">
+          <BigStat size="md" value={rows.length} label="publications" />
+          <BigStat size="md" value={citations} label="citations" />
+          <BigStat size="md" value={journals} label="journals" />
+        </div>
+        {/* Where the numbers on the page come from; the details are on /credits. */}
+        <p className="mt-5 text-small text-ink-3">
+          Citations from <TextLink href="https://openalex.org">OpenAlex</TextLink>. Impact factors from{" "}
+          <TextLink href="https://jcr.clarivate.com/">
+            Clarivate JCR
+          </TextLink>{" "}
+          2025.
+        </p>
       </div>
     );
     // Consortium studies (OpenAlex cuts author lists over 100 names to "et al.") would fill this row with
