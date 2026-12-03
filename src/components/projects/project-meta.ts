@@ -96,6 +96,8 @@ export interface ProjectListItem {
   role: Project["PI_role"];
   /** Lowercase text the search box matches against. */
   haystack: string;
+  /** The same text with spaces and punctuation removed, so "17113" finds "NCHRP 17-113". */
+  compact: string;
 }
 
 export function toListItem(p: Project): ProjectListItem {
@@ -113,5 +115,6 @@ export function toListItem(p: Project): ProjectListItem {
     status: p.status,
     role: p.PI_role,
     haystack: [p.title, p.number ?? "", p.sponsor, ...p.investigators.map((i) => i.name)].join(" ").toLowerCase(),
+    compact: [p.number ?? "", p.title].join("").toLowerCase().replace(/[^a-z0-9]/g, ""),
   };
 }

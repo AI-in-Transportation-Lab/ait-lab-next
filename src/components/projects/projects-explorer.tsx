@@ -62,7 +62,11 @@ export function ProjectsExplorer({ projects, config }: { projects: ProjectListIt
         (!status || p.status === status) &&
         (!role || roleSlug(p.role) === role) &&
         (sponsors.length === 0 || sponsors.includes(p.sponsorKey)) &&
-        terms.every((t) => p.haystack.includes(t)),
+        terms.every((t) => {
+          if (p.haystack.includes(t)) return true;
+          const c = t.replace(/[^a-z0-9]/g, "");
+          return c.length > 0 && p.compact.includes(c);
+        }),
     )
     .sort(sort);
 
