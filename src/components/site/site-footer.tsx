@@ -5,7 +5,7 @@ import { Logo } from "./logo";
 import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { isFileHref } from "@/lib/links";
-import { address, contactEmail, copyrightYear, socialLinks, universityName, universityUrl } from "@/lib/seo/site";
+import { address, contactEmail, copyrightYear, reportProblemUrl, socialLinks, universityName, universityUrl } from "@/lib/seo/site";
 import { getAnnualReports, getEventSchedules } from "@/lib/data/resources";
 import { researchMenu, primaryLinks } from "./nav-data";
 import { signFrameClass } from "@/components/ui/guide-sign";
@@ -238,7 +238,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        {/* /credits says how the site's images were made and lists the type and icons, with their licenses. */}
+        {/* /credits says how the site's images were made and lists the type and icons, with their licenses. "Report a problem" opens the GitHub issue forms. */}
         <p className="meta w-full text-ink-3">
           Designed and built by{" "}
           <TextLink href="https://gaurabchhetri.com.np" className="whitespace-nowrap">
@@ -249,6 +249,12 @@ export function SiteFooter() {
           </span>
           <TextLink href="/credits" className="whitespace-nowrap">
             Credits
+          </TextLink>
+          <span aria-hidden="true" className="mx-2">
+            ·
+          </span>
+          <TextLink href={reportProblemUrl} className="whitespace-nowrap">
+            Report a problem
           </TextLink>
         </p>
       </div>

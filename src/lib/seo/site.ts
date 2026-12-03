@@ -66,3 +66,6 @@ export function absoluteUrl(path = "/"): string {
  * under Cache Components, so update this each January.
  */
 export const copyrightYear = 2026;
+
+/** Where visitors report a problem with the site: the repository's issue forms (.github/ISSUE_TEMPLATE). */
+export const reportProblemUrl = "https://github.com/AI-in-Transportation-Lab/ait-lab-next/issues/new/choose";

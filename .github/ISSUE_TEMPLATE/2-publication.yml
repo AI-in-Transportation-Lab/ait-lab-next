@@ -1,0 +1,38 @@
+name: A publication is missing or wrong
+description: A paper is missing, its details are wrong, it is listed twice, it is not ours, or its numbers look off.
+title: "Publication: "
+labels: [publications]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The publication list updates every week from OpenAlex, and impact factors come from Clarivate's Journal Citation Reports. A new paper can take a few weeks to appear. If something is still missing or wrong, tell us here.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - A paper is missing
+        - A paper's details are wrong (title, authors, journal, year, link)
+        - A paper is listed twice
+        - A paper is not ours
+        - The impact factor is missing or wrong
+        - The citation count looks wrong
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper
+      description: Its DOI or link, or its title.
+      placeholder: https://doi.org/10.1016/j.aap.2024.107518
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it say?
+      description: The correct details, and where they come from (for an impact factor, the journal's own page).
+    validations:
+      required: false
