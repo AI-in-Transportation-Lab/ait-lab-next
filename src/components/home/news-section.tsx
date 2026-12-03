@@ -1,14 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { stretchedRowLinkClass } from "@/components/ui/card";
-import { NewTabNote } from "@/components/ui/new-tab-note";
+import { Card, CardFooter, CardLink, stretchedRowLinkClass } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { KIND } from "@/components/news/timeline-view";
-import { getNews, getNewsArticles, type NewsItem } from "@/lib/data/news";
+import { getNews, getNewsArticles, type NewsItem, type NewsKind } from "@/lib/data/news";
 
 /** First paragraph of the article, plain text, cut at a word boundary. */
 function excerpt(item: NewsItem, max = 240): string {
@@ -23,14 +22,42 @@ function excerpt(item: NewsItem, max = 240): string {
   return `${cut}...`;
 }
 
-const ROW = "grid items-baseline gap-x-6 gap-y-1 py-5 sm:grid-cols-[9rem_minmax(0,1fr)] lg:grid-cols-[9rem_14rem_minmax(0,1fr)_1.5rem]";
+const KIND_ORDER: NewsKind[] = ["paper", "funding", "student", "lab"];
+
+/** One recent item as a card: type (and venue) on top, the heading, one detail line, then the date. */
+function RecentCard({ n }: { n: NewsItem }) {
+  const { label, Icon } = KIND[n.kind];
+  const { heading, venue, facts } = n.parts;
+  const budget = facts.find((f) => /budget/i.test(f.label));
+  const detail = venue ?? (budget ? `${budget.label} ${budget.value}` : undefined);
+  return (
+    <Card as="li" interactive={Boolean(n.link)}>
+      <p className="flex items-center gap-2 text-small text-ink-3">
+        <Icon size={16} aria-hidden="true" className="shrink-0 text-ink-2" />
+        {label}
+      </p>
+      <h4 className="mt-3 clamp-4 text-[1.0625rem] font-semibold leading-snug text-ink [text-wrap:pretty]">
+        {n.link ? <CardLink href={n.link}>{heading}</CardLink> : heading}
+      </h4>
+      {detail ? <p className="mt-2 clamp-fit-2 text-small font-medium text-ink-2">{detail}</p> : null}
+      <CardFooter className="justify-between">
+        <time dateTime={n.date} className="meta">
+          {n.dateLabel}
+        </time>
+        {n.link ? (
+          <ArrowUpRight size={18} weight="bold" aria-hidden="true" className="text-ink-3 transition-colors duration-150 ease-road group-hover:text-paint-ink" />
+        ) : null}
+      </CardFooter>
+    </Card>
+  );
+}
 
 /** Section 4. The latest article as a media-led lead, then five recent items on one column template. */
 export function NewsSection() {
   const lead = getNewsArticles()[0];
-  const recent = getNews()
-    .filter((n) => n.slug !== lead?.slug)
-    .slice(0, 5);
+  // The newest paper, funding award, student achievement and lab milestone, so one busy week does not fill the row.
+  const rest = getNews().filter((n) => n.slug !== lead?.slug);
+  const recent = KIND_ORDER.map((k) => rest.find((n) => n.kind === k)).filter((n): n is NewsItem => Boolean(n));
   // The first gallery photo is the group photo in the People section, so use the next one.
   const leadImage = lead?.gallery[1] ?? lead?.gallery[0];
   return (
@@ -83,38 +110,10 @@ export function NewsSection() {
         ) : null}
         <Reveal className="mt-16">
           <h3 className="type-h3 border-b-2 border-line-strong pb-3 text-ink">Recent items</h3>
-          <ul>
-            {recent.map((n) => {
-              const inner = (
-                <>
-                  <time dateTime={n.date} className="meta">
-                    {n.dateLabel}
-                  </time>
-                  <span className="hidden text-small text-ink-3 lg:block">{KIND[n.kind].label}</span>
-                  <span className="clamp-fit-3 min-w-0 text-body font-medium text-ink sm:col-start-2 lg:col-start-3">{n.parts.heading}</span>
-                  {n.link ? (
-                    <ArrowUpRight size={20} weight="bold" aria-hidden="true" className="hidden text-ink-3 transition-colors duration-150 ease-road group-hover/item:text-paint-ink lg:block" />
-                  ) : null}
-                </>
-              );
-              return (
-                <li key={n.slug} className="border-b border-line">
-                  {n.link ? (
-                    <a
-                      href={n.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`group/item block rounded transition-colors duration-150 ease-road hover:bg-surface ${ROW} lg:-mx-3 lg:px-3`}
-                    >
-                      {inner}
-                      <NewTabNote />
-                    </a>
-                  ) : (
-                    <div className={ROW}>{inner}</div>
-                  )}
-                </li>
-              );
-            })}
+          <ul className="mt-6 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
+            {recent.map((n) => (
+              <RecentCard key={n.slug} n={n} />
+            ))}
           </ul>
         </Reveal>
       </Container>
