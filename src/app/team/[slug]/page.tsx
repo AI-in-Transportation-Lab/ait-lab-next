@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Globe } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, Globe, Medal } from "@phosphor-icons/react/dist/ssr";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Centerline } from "@/components/ui/centerline";
@@ -15,6 +15,7 @@ import { PersonPublications } from "@/components/team/person-publications";
 import { publicationsFor } from "@/lib/data/person-publications";
 import { getPublications } from "@/lib/data/publications";
 import { getPerson, getPersonSlugs } from "@/lib/data/team";
+import { parseAward } from "@/lib/data/awards";
 import { breadcrumbList, person as personJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -216,10 +217,25 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
               <h2 id="awards-h2" className="type-h2 text-ink lg:col-span-4">
                 Awards
               </h2>
-              <ul className="border-t-2 border-line-strong lg:col-span-8">
-                {p.awards.map((a) => (
-                  <li key={a} className="border-b border-line py-4 text-body text-ink [overflow-wrap:anywhere]">
-                    {a}
+              <ul className="m-0 list-none border-t-2 border-line-strong p-0 lg:col-span-8">
+                {p.awards.map(parseAward).map((a, i) => (
+                  <li
+                    key={`${a.title}-${i}`}
+                    className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 border-b border-line py-5 sm:grid-cols-[1.5rem_minmax(0,1fr)_8.5rem] sm:gap-x-5"
+                  >
+                    <Medal size={20} aria-hidden="true" className="mt-0.5 text-paint-ink" />
+                    <div className="min-w-0">
+                      <p className="text-body font-semibold leading-snug text-ink [overflow-wrap:anywhere] [text-wrap:pretty]">{a.title}</p>
+                      {a.note ? <p className="mt-1.5 max-w-[62ch] text-small text-ink-2 [text-wrap:pretty]">{a.note}</p> : null}
+                    </div>
+                    {a.amount || a.when ? (
+                      <div className="col-start-2 mt-2 flex items-baseline gap-x-4 sm:col-start-3 sm:mt-0 sm:flex-col sm:items-end sm:gap-y-1 sm:text-right">
+                        {a.amount ? (
+                          <span className="font-display text-[1.5rem] font-semibold leading-none tabular text-ink">{a.amount}</span>
+                        ) : null}
+                        {a.when ? <span className="meta">{a.when}</span> : null}
+                      </div>
+                    ) : null}
                   </li>
                 ))}
               </ul>
