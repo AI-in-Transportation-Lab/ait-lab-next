@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:23:09.632Z",
+ "updated": "2026-11-26T09:17:00.000Z",
  "source": "OpenAlex",
  "items": [
   {
@@ -1315,7 +1315,7 @@
    "type": "journal",
    "url": "https://doi.org/10.1145/3787104",
    "doi": "10.1145/3787104",
-   "citations": 58,
+   "citations": 55,
    "oaUrl": "https://doi.org/10.2139/ssrn.5345552",
    "abstract": "Mechanistic interpretability seeks to reverse-engineer the internal logic of neural networks by uncovering human-understandable circuits, algorithms, and causal structures that drive model behavior. Unlike post hoc explanations that describe what models do, this paradigm focuses on why and how they compute, tracing information flow through neurons, attention heads, and activation pathways. This survey provides a…",
    "source": "openalex",
