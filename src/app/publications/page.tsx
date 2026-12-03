@@ -87,7 +87,7 @@ export default async function PublicationsPage() {
         <Container>
           <SectionHead
             title="Most cited"
-            intro="The three papers other researchers cite most, not counting large consortium studies with more than 100 authors."
+            intro="The three papers other researchers cite most, not counting large consortium studies."
           />
           <ol aria-label="Most cited papers" className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {topCited.map((p) => (
