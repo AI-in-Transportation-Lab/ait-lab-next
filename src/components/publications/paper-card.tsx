@@ -1,5 +1,6 @@
-import { ArrowUpRight, LockSimpleOpen } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, BookOpen } from "@phosphor-icons/react/dist/ssr";
 import { NewTabNote } from "@/components/ui/new-tab-note";
+import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PaperCover } from "./paper-cover";
@@ -52,24 +53,23 @@ export function PaperCard({ pub, as = "li" }: { pub: PublicationRow; as?: "li" |
       ) : null}
 
       <div className="mt-auto pt-5">
-        <dl className="grid grid-cols-2 border-y border-line">
+        {/* Journal articles show citations and the journal's impact factor side by side; other papers have no
+            impact factor, so citations take the full row instead of leaving an empty half. */}
+        <dl className={cn("grid border-y border-line", showImpact && "grid-cols-2")}>
           <div className="py-3 pr-3">
             <dt className="text-meta text-ink-3">Citations</dt>
             <dd className="mt-1 font-display text-[1.75rem] font-semibold leading-none tabular text-ink">
               {pub.citations !== undefined ? pub.citations.toLocaleString("en-US") : <NotAvailable />}
             </dd>
           </div>
-          {/* Impact factors belong to journals; for other papers the slot stays empty so the rows line up. */}
-          <div className="border-l border-line py-3 pl-4">
-            {showImpact ? (
-              <>
-                <dt className="text-meta text-ink-3">Impact factor</dt>
-                <dd className="mt-1 font-display text-[1.75rem] font-semibold leading-none tabular text-ink">
-                  {pub.impactFactor !== undefined ? pub.impactFactor.toFixed(1) : <NotAvailable label="Not listed" />}
-                </dd>
-              </>
-            ) : null}
-          </div>
+          {showImpact ? (
+            <div className="border-l border-line py-3 pl-4">
+              <dt className="text-meta text-ink-3">Impact factor</dt>
+              <dd className="mt-1 font-display text-[1.75rem] font-semibold leading-none tabular text-ink">
+                {pub.impactFactor !== undefined ? pub.impactFactor.toFixed(1) : <NotAvailable label="No impact factor" />}
+              </dd>
+            </div>
+          ) : null}
         </dl>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button href={pub.url} variant="secondary" iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}>
@@ -82,8 +82,8 @@ export function PaperCard({ pub, as = "li" }: { pub: PublicationRow; as?: "li" |
 }
 
 /**
- * "Open access" pinned to the cover, like the project shield on tool cards: a yellow pill that opens the free
- * copy (open access PDF or page). Sits above the cover link.
+ * Open access mark pinned to the cover's top-left corner, like the project shield on tool cards: just an open
+ * book on a small solid plate. "Open access" is its tooltip and accessible name. It opens the free copy.
  */
 function OpenAccessBadge({ href, title }: { href: string; title: string }) {
   return (
@@ -91,12 +91,14 @@ function OpenAccessBadge({ href, title }: { href: string; title: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      title="Free to read: open access copy"
-      className="relative z-10 inline-flex min-h-8 items-center gap-1.5 rounded-full bg-paint px-3 text-[13px] font-semibold text-on-paint transition-colors duration-150 ease-road hover:bg-paint-hover active:translate-y-px"
+      title="Open access: free to read"
+      className="group/oa relative z-10 -m-1 flex size-11 items-center justify-center rounded active:translate-y-px"
     >
-      <LockSimpleOpen size={14} weight="bold" aria-hidden="true" />
-      Open access
-      <span className="sr-only">: free copy of {title}</span>
+      {/* 36px plate inside a 44px touch target. */}
+      <span className="flex size-9 items-center justify-center rounded border border-line bg-bg text-paint-ink transition-colors duration-150 ease-road group-hover/oa:border-line-strong group-hover/oa:bg-raised">
+        <BookOpen size={20} weight="bold" aria-hidden="true" />
+      </span>
+      <span className="sr-only">Open access: free copy of {title}</span>
       <NewTabNote />
     </a>
   );

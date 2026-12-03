@@ -83,7 +83,7 @@ export default async function PublicationsPage() {
     const citations = rows.reduce((n, r) => n + (r.citations ?? 0), 0);
     updated = formatDate(result.fetchedAt);
     meta = (
-      <div className="grid grid-cols-2 gap-x-6 gap-y-6 text-left sm:grid-cols-3 sm:gap-x-10">
+      <div className="grid grid-cols-[auto_max-content_auto] gap-x-8 text-left sm:gap-x-10 [&>*>p:first-child]:whitespace-nowrap">
         <BigStat size="md" value={rows.length} label="papers and reports" />
         <BigStat size="md" value={citations} label="citations" />
         <BigStat size="md" value={journals} label="journals" />

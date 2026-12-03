@@ -39,7 +39,7 @@ export function PaperCover({ paper, badge, className }: { paper: CoverPaper; bad
       <div
         aria-hidden="true"
         className={cn(
-          "absolute inset-x-[10%] top-[12%] -bottom-[30%] rounded-[2px] border border-line px-[5.5cqw] pt-[4.5cqw]",
+          "absolute inset-x-[10%] top-[18%] -bottom-[30%] rounded-[2px] border border-line px-[5.5cqw] pt-[4.5cqw]",
           // Paper white: the white surface in light, the near-white ink in dark with dark text.
           "bg-raised text-ink dark:border-transparent dark:bg-ink dark:text-bg",
           "origin-top transition-transform duration-500 ease-road group-hover:scale-[1.03] motion-reduce:transition-none",
