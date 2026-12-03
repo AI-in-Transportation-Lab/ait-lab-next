@@ -265,6 +265,40 @@ console.log(`Items: ${items.length} (${JSON.stringify(count(items, (p) => p.type
 console.log(`Journal articles with an impact factor: ${journals.length - journals.filter((p) => p.impactFactor === undefined).length} of ${journals.length}`);
 console.log(`Total citations: ${items.reduce((n, p) => n + (p.citations ?? 0), 0)}`);
 if (missingIf.length) console.log(`Journals with no impact factor in the table:\n${missingIf.map(([v, n]) => `  ${n}  ${v}`).join("\n")}`);
+
+// For the weekly job: a Markdown list of journals without an impact factor, which it posts as a GitHub issue
+// (and closes the issue when the list is empty). Written only when MISSING_IF_REPORT names a file.
+if (process.env.MISSING_IF_REPORT) {
+  const rows = new Map();
+  for (const p of journals.filter((x) => x.impactFactor === undefined)) {
+    const r = rows.get(p.venue) ?? { venue: p.venue, issn: p.issn, papers: [] };
+    r.papers.push(p);
+    rows.set(p.venue, r);
+  }
+  const list = [...rows.values()].sort((a, b) => b.papers.length - a.papers.length || a.venue.localeCompare(b.venue));
+  const md = list.length
+    ? [
+        `${list.length} journals on the publications page have no impact factor, covering ${list.reduce((n, r) => n + r.papers.length, 0)} papers. Their cards show "No impact factor" until a value is added.`,
+        "",
+        "To fix one, add a row to `src/data/journal_impact_factors.json` with the journal name, a short name, its ISSN-L and the Journal Impact Factor from the journal's own website (Clarivate Journal Citation Reports), in the same shape as the existing rows:",
+        "",
+        "```json",
+        '{ "journal": "Accident Analysis & Prevention", "abbr": "AAP", "issn": "0001-4575", "impact_factor": 5.7 }',
+        "```",
+        "",
+        "If a journal has no impact factor at all, it can stay off the table. This list is rewritten by the weekly update job and the issue closes on its own once the list is empty.",
+        "",
+        "| Journal | ISSN-L | Papers | Latest paper |",
+        "|---|---|---|---|",
+        ...list.map((r) => {
+          const latest = r.papers[0];
+          return `| ${r.venue.replace(/\|/g, "/")} | ${r.issn ?? "unknown"} | ${r.papers.length} | [${latest.title.replace(/[[\]|]/g, " ").slice(0, 80)}](${latest.url}) (${latest.year}) |`;
+        }),
+        "",
+      ].join("\n")
+    : "";
+  writeFileSync(process.env.MISSING_IF_REPORT, md);
+}
 if (previous.items.length) {
   console.log(`Added since last run: ${added.length}${added.length ? "\n" + added.slice(0, 40).map((p) => `  + ${p.year} ${p.title.slice(0, 100)}`).join("\n") : ""}`);
   console.log(`Removed since last run: ${removed.length}${removed.length ? "\n" + removed.map((p) => `  - ${p.year} ${p.title.slice(0, 100)}`).join("\n") : ""}`);

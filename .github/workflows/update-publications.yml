@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: update-publications
@@ -32,6 +33,7 @@ jobs:
       - name: Fetch from OpenAlex
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          MISSING_IF_REPORT: missing-impact-factors.md
         run: node scripts/update-publications.mjs | tee report.txt
       - name: Commit if changed
         run: |
@@ -44,3 +46,21 @@ jobs:
           git add src/data/publications.json
           git commit -m "Publications: weekly update from OpenAlex" -m "$(grep -E '^(Items|Total citations|Added|Removed)' report.txt)"
           git push
+      # Keeps one open issue listing the journals whose papers show "No impact factor", and closes it when there
+      # are none. Runs after the commit so a failed issue call never holds back the data.
+      - name: List journals missing an impact factor
+        if: ${{ hashFiles('missing-impact-factors.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Journals missing an impact factor"
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -s missing-impact-factors.md ]; then
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file missing-impact-factors.md
+            else
+              gh issue create --title "$title" --body-file missing-impact-factors.md
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Every journal on the publications page now has an impact factor."
+          fi
