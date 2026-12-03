@@ -236,6 +236,12 @@ Real Interstate geometry (public domain): a rim, a top band and a body. Two fixe
 ### StatusTag, SponsorTag
 Fixed 24px height, 12px square swatch, text always visible. Ongoing is a filled green square, completed a hollow grey square.
 
+### LaptopFrame
+```tsx
+<Card interactive media={<LaptopFrame src={tool.image} alt="Screenshot of the X tool" tone={tool.tone} />}>
+```
+A drop-in for `CardMedia` when the image is a screenshot of software (tool cards). A laptop built in real CSS 3D (`preserve-3d`, perspective on the stage, seen from slightly above), sized in container units: a lid (even bezel, camera notch, 16:10 screen) reclined 6 degrees, and a base slab hinged to it with a flat top (keyboard well, trackpad), a front face and two side faces of the same thickness, over a flat ground shadow mixed from the bezel colour. At rest the laptop is turned 22 degrees on Y (right side receding). The 16:10 stage is one of six muted tones (`--stage-0` to `--stage-5`: sage, sand, slate, clay, mist, concrete), tuned per theme; `spreadTones()` in `src/components/tools/tool-item.ts` keeps touching cards from matching. Hover (inside a Card): the laptop turns square to the viewer (700ms, soft ease; the one sanctioned hover motion in the system, an exception to section 9), the screen wakes from slightly dimmed to full brightness, the stage deepens a step, and one band of light (`--device-sheen`) crosses the glass once. Reduced motion shows it square, with no turn and no sheen. Device colours are tokens: `device-bezel`, `device-body`, `device-edge` (silver in daylight, space grey at night). Props: `src?`, `alt?`, `width?`, `height?`, `sizes?`, `priority?`, `tone?`, `fallback?`, `badge?` (pinned to the stage's top-left corner, used for the project shield), `className?`. Not for photos or diagrams.
+
 ### Figure, Prose, Centerline, EmptyState, Skeleton, JsonLd
 `Figure` reads the real image size (`src`, `alt`, `caption?`). `Prose` styles Markdown output in both themes: 68ch, lead first paragraph, display headings with a dashed rule over each H2, centerline bullets, yellow-bar blockquote. `Centerline` (`tone`, `thick`). `EmptyState` (`title`, `description`, `action`). `Skeleton` is static, sized like the final content. `JsonLd` escapes `<`.
 

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { CaretDown } from "@phosphor-icons/react/dist/ssr";
 import { BigStat } from "@/components/ui/big-stat";
-import { Card, CardFooter, CardMedia, stretchedLinkClass } from "@/components/ui/card";
+import { Card, CardFooter, stretchedLinkClass } from "@/components/ui/card";
+import { LaptopFrame } from "@/components/ui/laptop-frame";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { Container } from "@/components/ui/container";
 import { RouteShield } from "@/components/ui/route-shield";
@@ -10,12 +11,15 @@ import { TextLink } from "@/components/ui/text-link";
 import { shortRange, sponsorInitials } from "@/components/projects/project-meta";
 import { cn } from "@/lib/cn";
 import type { Project } from "@/lib/data/projects";
-import type { Tool } from "@/lib/data/tools";
+import type { ToolItem } from "@/components/tools/tool-card";
+import { spreadTones } from "@/components/tools/tool-item";
 import type { Publication } from "@/lib/data/publications";
 import type { ResearchArea } from "@/lib/research-areas";
 import { sponsorBand } from "./sponsor-band";
 
 const VISIBLE_PROJECTS = 6;
+/** Tools shown per area: the newest ones that have a screenshot. The rest are one link away on /tools. */
+const VISIBLE_TOOLS = 4;
 
 export type AreaPaper = Pick<Publication, "id" | "title" | "url" | "venue" | "year">;
 
@@ -44,22 +48,32 @@ function ProjectTile({ project }: { project: Project }) {
   );
 }
 
-function ToolTile({ tool }: { tool: Tool }) {
+/** A tool in an area: its screenshot on the LaptopFrame (same stage tones and hover as /tools), kind and year, title. */
+function ToolTile({ tool }: { tool: ToolItem }) {
   return (
-    <Card as="li" interactive media={<CardMedia src={tool.image} alt="" aspect="16/10" width={tool.imageSize?.width} height={tool.imageSize?.height} sizes="(min-width: 1024px) 240px, 50vw" />}>
-      <h4 className="clamp-3 text-small font-semibold leading-snug text-ink">
-        <a
-          href={tool.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={tool.title}
-          className={stretchedLinkClass}
-        >
+    <Card
+      as="li"
+      interactive
+      media={
+        <LaptopFrame
+          src={tool.image}
+          alt=""
+          width={tool.imageSize?.width}
+          height={tool.imageSize?.height}
+          tone={tool.tone}
+          sizes="(min-width: 1280px) 220px, (min-width: 640px) 26vw, 40vw"
+        />
+      }
+    >
+      <p className="meta">
+        {tool.kindLabel} · {tool.year}
+      </p>
+      <h4 className="clamp-3 mt-2 text-small font-semibold leading-snug text-ink">
+        <a href={tool.url} target="_blank" rel="noopener noreferrer" title={tool.title} className={stretchedLinkClass}>
           {tool.title}
           <NewTabNote />
         </a>
       </h4>
-      <p className="meta mt-auto pt-2">{tool.kindLabel}</p>
     </Card>
   );
 }
@@ -77,10 +91,16 @@ function ChapterBody({
 }: {
   area: ResearchArea;
   projects: Project[];
-  tools: Tool[];
+  tools: ToolItem[];
   papers: AreaPaper[];
 }) {
   const head = projects.slice(0, VISIBLE_PROJECTS);
+  const shownTools = spreadTones(
+    tools
+      .filter((t) => t.image)
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, VISIBLE_TOOLS),
+  );
   const rest = projects.slice(VISIBLE_PROJECTS);
   const grid = "m-0 grid list-none gap-4 p-0 sm:grid-cols-2";
   return (
@@ -106,11 +126,18 @@ function ChapterBody({
         </details>
       ) : null}
 
-      {tools.length ? (
+      {shownTools.length ? (
         <div className="mt-12">
-          <Subhead>Related tools</Subhead>
-          <ul className="m-0 mt-5 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-3 xl:grid-cols-4">
-            {tools.map((t) => (
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <Subhead>Related tools</Subhead>
+            {tools.length > shownTools.length ? (
+              <TextLink href={`/tools?area=${area.slug}`} className="text-small">
+                {`All ${tools.length} tools in this area`}
+              </TextLink>
+            ) : null}
+          </div>
+          <ul className="m-0 mt-5 grid list-none grid-cols-2 gap-4 p-0 xl:grid-cols-4">
+            {shownTools.map((t) => (
               <ToolTile key={t.slug} tool={t} />
             ))}
           </ul>
@@ -151,7 +178,7 @@ export function AreaSection({
 }: {
   area: ResearchArea;
   projects: Project[];
-  tools: Tool[];
+  tools: ToolItem[];
   papers: AreaPaper[];
   side: "left" | "right";
 }) {

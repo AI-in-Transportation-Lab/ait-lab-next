@@ -24,6 +24,8 @@ export interface Tool {
   scale: ToolScale;
   /** Live tool URL. */
   url: string;
+  /** Public source repository (GitHub), when there is one. */
+  repo?: string;
   /** Extra versions of the tool, when the data lists them. */
   versions: { label: string; url: string }[];
   /** Public path of the optimized screenshot, if any (one tool has none). */
@@ -31,6 +33,10 @@ export interface Tool {
   imageSize?: { width: number; height: number };
   /** ISO date from the data ("2024-01-15"). */
   date: string;
+  /** Research area slugs tagged by hand in the data, added to the ones matched by rule (see research-areas.ts). */
+  areaTags: string[];
+  /** Year of `date`, for grouping. */
+  year: number;
   dateLabel: string;
   /** The "project" field verbatim ("TxDOT 0-7051 Project"), or null when empty. */
   projectLabel: string | null;
@@ -96,10 +102,13 @@ function build(): Tool[] {
       kindLabel: kind === "shiny" ? "Shiny app" : "Web tool",
       scale: SCALES[r.dataBranch.trim().toLowerCase()] ?? "resource",
       url: clean(r.latestProjectLink),
+      repo: ("repo" in r && r.repo ? clean(r.repo) : "") || undefined,
       versions: links,
       image,
       imageSize: im && "width" in im && im.width ? { width: im.width, height: im.height! } : undefined,
       date: parseLongDate(r.date),
+      year: Number(parseLongDate(r.date).slice(0, 4)),
+      areaTags: "areas" in r && Array.isArray(r.areas) ? r.areas.map(clean).filter(Boolean) : [],
       dateLabel: r.date,
       projectLabel: clean(r.project) || null,
       projectSlug: linkProject(r.title, r.project, aliases),

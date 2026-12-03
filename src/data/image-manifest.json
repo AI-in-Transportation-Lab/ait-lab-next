@@ -104,11 +104,6 @@
     "height": 777,
     "color": "#d8e1e8"
   },
-  "/images/lab_tools/last-leg-toolkit.webp": {
-    "width": 1600,
-    "height": 941,
-    "color": "#857b71"
-  },
   "/images/lab_tools/nbs.webp": {
     "width": 1600,
     "height": 777,
@@ -1118,5 +1113,90 @@
     "width": 800,
     "height": 1200,
     "color": "#857d62"
+  },
+  "/images/lab_tools/bts-50-lane-filtering.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#d9d3ce"
+  },
+  "/images/lab_tools/cocorridor-ai.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#232831"
+  },
+  "/images/lab_tools/crash-causal-explorer-lab.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#151816"
+  },
+  "/images/lab_tools/last-leg-impairment.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#d6cbca"
+  },
+  "/images/lab_tools/pedestrian-fatal-crash-observatory.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#201915"
+  },
+  "/images/lab_tools/signal-or-noise.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#f1ebe8"
+  },
+  "/images/lab_tools/tcrp-a-56.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#f6f4f2"
+  },
+  "/images/lab_tools/tcrp-b-58.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#f0e4de"
+  },
+  "/images/lab_tools/txdot-direction-atlas.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#dee0df"
+  },
+  "/images/lab_tools/txdot-intersection-atlas.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#bfd0cb"
+  },
+  "/images/lab_tools/emphasis-area-dashboard.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#d6d5ce"
+  },
+  "/images/lab_tools/av-arm.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#dae1d8"
+  },
+  "/images/lab_tools/robotaxi-discourse-atlas.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#a8aba9"
+  },
+  "/images/lab_tools/pedbikefatal-news-explorer.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#f8f7f7"
+  },
+  "/images/lab_tools/pedeval.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#f4f6f5"
+  },
+  "/images/lab_tools/texas-intersection-dashboard.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#f2f1f2"
+  },
+  "/images/lab_tools/cognitivesky.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#ced8e0"
   }
 }
