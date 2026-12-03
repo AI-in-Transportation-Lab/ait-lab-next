@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, FileText, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -13,7 +13,6 @@ import {
 import { ToolCard } from "@/components/tools/tool-card";
 import { toToolItem } from "@/components/tools/tool-item";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { Button } from "@/components/ui/button";
 import { Card, CardFooter, CardLink } from "@/components/ui/card";
 import { Centerline } from "@/components/ui/centerline";
 import { Container } from "@/components/ui/container";
@@ -26,6 +25,9 @@ import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { getProject, getProjectSlugs, getProjects } from "@/lib/data/projects";
 import { getToolsForProject } from "@/lib/data/tools";
+import { getPublications } from "@/lib/data/publications";
+import { PaperGrid } from "@/components/publications/paper-card";
+import { Figure } from "@/components/ui/figure";
 import { breadcrumbList, researchProject } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { shortRange } from "@/components/projects/project-meta";
@@ -92,14 +94,33 @@ async function ProjectView({ params }: Pick<PageProps<"/projects/[slug]">, "para
           )
           .slice(0, 4);
 
-  const links = project.links.map((l) => ({
-    url: l.url,
-    label: l.label && l.label !== l.url ? l.label : hostOf(l.url),
-  }));
-  const paragraphs = project.description.trim() ? project.description.split(/\n{2,}/) : [];
+  // The official record first, then the other links from the data, then the reports, without repeats.
+  const seen = new Set<string>();
+  const docs: { label: string; url: string; year?: number; kind: "record" | "link" | "report" }[] = [];
+  const addDoc = (label: string, url: string, kind: "record" | "link" | "report", year?: number) => {
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    docs.push({ label: label && label !== url ? label : hostOf(url), url, kind, year });
+  };
+  if (project.projectPage) addDoc(project.projectPage.label, project.projectPage.url, "record");
+  for (const r of project.reports) addDoc(r.label, r.url, "report", r.year);
+  for (const l of project.links) addDoc(l.label === "Project page" ? "Project page" : l.label, l.url, "link");
+  const links = docs;
+
+  const pubs = await getPublications();
+  const papers =
+    pubs.ok && project.paperDois.length
+      ? pubs.items.filter((p) => p.doi && project.paperDois.includes(p.doi.toLowerCase()))
+      : [];
+
+  const paragraphs = project.summary.length
+    ? project.summary
+    : project.description.trim()
+      ? project.description.split(/\n{2,}/)
+      : [];
   const t = project.title.length;
   const titleClass = t <= 40 ? "type-h1" : t <= 90 ? "type-h1-md" : "type-h2";
-  const hasMain = paragraphs.length > 0 || links.length > 0;
+  const hasMain = paragraphs.length > 0 || links.length > 0 || project.objectives.length > 0;
 
   return (
     <>
@@ -142,7 +163,7 @@ async function ProjectView({ params }: Pick<PageProps<"/projects/[slug]">, "para
               />
             </div>
             <div className="min-w-0">
-              <h1 className={cn(titleClass, "max-w-[26ch] text-ink [overflow-wrap:anywhere]")}>{project.title}</h1>
+              <h1 className={cn(titleClass, "text-ink [overflow-wrap:anywhere] [text-wrap:pretty]")}>{project.title}</h1>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <StatusTag status={project.status} />
                 <SponsorTag name={project.sponsor} colorKey={project.sponsorKey} />
@@ -153,6 +174,36 @@ async function ProjectView({ params }: Pick<PageProps<"/projects/[slug]">, "para
           <Centerline />
         </Container>
       </header>
+
+      {project.image ? (
+        <div className="pt-10 md:pt-14">
+          <Container>
+            <div className="relative">
+              <Figure
+                src={project.image}
+                alt={project.imageAlt ?? ""}
+                priority
+                sizes="(min-width: 1440px) 1376px, 100vw"
+                className="aspect-[16/9] overflow-hidden rounded sm:aspect-[3/1]"
+                imageClassName="h-full! w-full object-cover"
+              />
+              {project.imageIsGenerated ? (
+                <p className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded border border-line bg-bg px-2.5 py-1 text-meta text-ink-2">
+                  <Sparkle size={14} aria-hidden="true" />
+                  AI-generated image
+                </p>
+              ) : null}
+            </div>
+            {project.imageCredit ? (
+              <p className="meta mt-3">
+                Photo
+                {project.imageCredit.by ? ` by ${project.imageCredit.by}` : ""} on{" "}
+                <TextLink href={project.imageCredit.url}>{project.imageCredit.site}</TextLink>
+              </p>
+            ) : null}
+          </Container>
+        </div>
+      ) : null}
 
       <Section spacing="page" labelledBy="facts-h2">
         <Container>
@@ -169,25 +220,43 @@ async function ProjectView({ params }: Pick<PageProps<"/projects/[slug]">, "para
                     </div>
                   </>
                 ) : null}
-                {links.length ? (
+                {project.objectives.length ? (
                   <div className={paragraphs.length ? "mt-12" : undefined}>
-                    <h2 className="type-h3">Links and reports</h2>
-                    <ul className="m-0 mt-5 flex list-none flex-col items-start gap-3 p-0">
-                      {links.map((l, i) => (
-                        <li key={l.url} className="max-w-full">
-                          <Button
+                    <h2 className="type-h3">Objectives</h2>
+                    <ul className="m-0 mt-5 max-w-[68ch] list-none space-y-3 p-0">
+                      {project.objectives.map((o) => (
+                        <li key={o} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2 text-body text-ink-2">
+                          <span aria-hidden="true" className="mt-[0.7em] h-0.5 w-3 bg-paint" />
+                          <span>{o}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {links.length ? (
+                  <div className={paragraphs.length || project.objectives.length ? "mt-12" : undefined}>
+                    <h2 className="type-h3">Reports and links</h2>
+                    <ul className="m-0 mt-5 list-none border-t border-line p-0">
+                      {links.map((l) => (
+                        <li key={l.url} className="relative border-b border-line transition-colors duration-150 ease-road hover:bg-surface">
+                          <a
                             href={l.url}
-                            variant={i === 0 ? "primary" : "secondary"}
-                            iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
-                            className="h-auto max-w-full py-3 text-left [overflow-wrap:anywhere]"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="grid grid-cols-[1.5rem_minmax(0,1fr)_1.25rem] items-start gap-x-3 px-2 py-4"
                           >
-                            {l.label}
-                            {l.label !== hostOf(l.url) ? (
-                              <span className="ml-2 hidden font-mono text-meta font-normal opacity-70 sm:inline">
-                                {hostOf(l.url)}
+                            <FileText size={20} aria-hidden="true" className="mt-0.5 text-ink-2" />
+                            <span className="min-w-0">
+                              <span className="block text-body font-medium text-ink [overflow-wrap:anywhere]">{l.label}</span>
+                              <span className="meta mt-1 block">
+                                {[l.kind === "record" ? "Official project record" : l.kind === "report" ? "Report" : null, l.year, hostOf(l.url)]
+                                  .filter(Boolean)
+                                  .join(" · ")}
                               </span>
-                            ) : null}
-                          </Button>
+                            </span>
+                            <ArrowUpRight size={18} weight="bold" aria-hidden="true" className="mt-1 text-ink-3" />
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          </a>
                         </li>
                       ))}
                     </ul>
@@ -246,6 +315,19 @@ async function ProjectView({ params }: Pick<PageProps<"/projects/[slug]">, "para
           </div>
         </Container>
       </Section>
+
+      {papers.length ? (
+        <Section spacing="page" rule labelledBy="papers-h2">
+          <Container>
+            <h2 id="papers-h2" className="type-h2">
+              Papers from this project
+            </h2>
+            <div className="mt-8">
+              <PaperGrid items={papers} label={`Papers from ${crumb}`} />
+            </div>
+          </Container>
+        </Section>
+      ) : null}
 
       {tools.length ? (
         <Section spacing="page" tone="surface" labelledBy="tools-h2">
