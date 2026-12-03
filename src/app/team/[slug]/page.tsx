@@ -12,6 +12,9 @@ import { TextLink } from "@/components/ui/text-link";
 import { getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
 import { PersonPhoto } from "@/components/team/person-photo";
 import { OtherPeople } from "@/components/team/other-people";
+import { PersonPublications } from "@/components/team/person-publications";
+import { publicationsFor } from "@/lib/data/person-publications";
+import { getPublications } from "@/lib/data/publications";
 import { getPerson, getPersonSlugs } from "@/lib/data/team";
 import { breadcrumbList, person as personJsonLd } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/team/[slug]">): P
   if (!p) notFound();
   return buildMetadata({
     title: p.name,
-    description: `${p.name}, ${p.label}, at the AIT Lab at Texas State University. Biography, awards and links.`,
+    description: `${p.name}, ${p.label}, at the AIT Lab at Texas State University. Biography, publications, awards and links.`,
     path: `/team/${p.slug}`,
   });
 }
@@ -59,6 +62,27 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
   const path = `/team/${p.slug}`;
   const sameAs = [...links.filter((l) => l.external).map((l) => l.href), ...websites];
   const email = links.find((l) => l.key === "email");
+  const all = await getPublications();
+  // Dr. Das is on every paper; the About and Publications pages cover his list.
+  const pubs =
+    p.kind === "director" || !all.ok
+      ? []
+      : publicationsFor(p, all.items).map((x) => ({
+          id: x.id,
+          title: x.title,
+          authors: x.authors,
+          venue: x.venue,
+          year: x.year,
+          type: x.type,
+          url: x.url,
+          citations: x.citations,
+          impactFactor: x.impactFactor,
+          oaUrl: x.oaUrl,
+          areas: x.areas,
+          doi: x.doi,
+          abstract: x.abstract,
+          role: x.role,
+        }));
   const crumbs = [
     { name: "Team", path: "/team" },
     { name: p.name, path },
@@ -167,6 +191,17 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
           </div>
         </Container>
       </Section>
+
+      {pubs.length ? (
+        <Section spacing="page" rule labelledBy="pubs-h2">
+          <Container>
+            <h2 id="pubs-h2" className="mb-8 type-h2 text-ink">
+              Publications
+            </h2>
+            <PersonPublications rows={pubs} name={p.name} />
+          </Container>
+        </Section>
+      ) : null}
 
       {p.awards.length ? (
         <Section spacing="page" tone="surface" labelledBy="awards-h2">

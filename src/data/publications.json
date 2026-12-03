@@ -1205,38 +1205,6 @@
    "impactFactor": 4.9
   },
   {
-   "id": "W7131074337",
-   "title": "SPARK: Search Personalization via Agent-Driven Retrieval and Knowledge-sharing",
-   "authors": "Gaurab Chhetri, Subasish Das, Tausif Islam Chowdhury",
-   "venue": "ACM International Conference on Web Search and Data Mining (WSDM)",
-   "year": 2026,
-   "month": 2,
-   "day": 22,
-   "type": "conference",
-   "url": "https://doi.org/10.1145/3779211.3793173",
-   "doi": "10.1145/3779211.3793173",
-   "citations": 3,
-   "oaUrl": "https://doi.org/10.1145/3779211.3793173",
-   "abstract": "Personalized search demands the ability to model users' evolving, multi-dimensional information needs; a challenge for systems constrained by static profiles or monolithic retrieval pipelines. We present SPARK (Search Personalization via Agent-Driven Retrieval and Knowledge-sharing), a framework in which coordinated persona-based large language model (LLM) agents deliver task-specific retrieval and emergent…",
-   "source": "openalex"
-  },
-  {
-   "id": "W7131100000",
-   "title": "WISE: Web Information Satire and Fakeness Evaluation",
-   "authors": "Gaurab Chhetri, Subasish Das, Tausif Islam Chowdhury",
-   "venue": "ACM International Conference on Web Search and Data Mining (WSDM)",
-   "year": 2026,
-   "month": 2,
-   "day": 22,
-   "type": "conference",
-   "url": "https://doi.org/10.1145/3779211.3793174",
-   "doi": "10.1145/3779211.3793174",
-   "citations": 2,
-   "oaUrl": "https://doi.org/10.1145/3779211.3793174",
-   "abstract": "Distinguishing fake or untrue news from satire or humor poses a unique challenge due to their overlapping linguistic features and divergent intent. This study develops WISE (Web Information Satire and Fakeness Evaluation) framework, which benchmarks eight lightweight transformer models alongside two baseline models on a balanced dataset of 20,000 samples from Fakeddit, annotated as either fake news or satire. Using…",
-   "source": "openalex"
-  },
-  {
    "id": "W7154970663",
    "title": "Characterizing and Predicting Wildfire Evacuation Behavior: A Dual-Stage ML Approach",
    "authors": "Sazzad Bin Bashar Polock, Anandi K Dutta, Subasish Das",

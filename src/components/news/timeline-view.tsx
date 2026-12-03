@@ -1,12 +1,21 @@
+import type { ComponentType } from "react";
+import { Coins, FileText, Flag, Trophy } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { TextLink } from "@/components/ui/text-link";
-import type { NewsItem } from "@/lib/data/news";
+import type { NewsItem, NewsKind } from "@/lib/data/news";
 
 export type TimelineEntry = Pick<
   NewsItem,
-  "slug" | "title" | "description" | "date" | "dateLabel" | "year" | "link" | "hasArticle" | "category"
+  "slug" | "title" | "description" | "date" | "dateLabel" | "year" | "link" | "hasArticle" | "category" | "kind" | "parts"
 >;
+
+export const KIND: Record<NewsKind, { label: string; Icon: ComponentType<{ size?: number; "aria-hidden"?: "true"; className?: string }> }> = {
+  paper: { label: "Paper", Icon: FileText },
+  funding: { label: "New funding", Icon: Coins },
+  student: { label: "Student achievement", Icon: Trophy },
+  lab: { label: "Lab milestone", Icon: Flag },
+};
 
 function hostOf(url: string) {
   try {
@@ -16,18 +25,59 @@ function hostOf(url: string) {
   }
 }
 
-const linkClass = "inline-flex min-h-11 items-center";
+/** Link text that says where the link goes. */
+function linkLabel(url: string) {
+  const host = hostOf(url);
+  if (host === "doi.org" && url.includes("arxiv")) return "Read the preprint";
+  if (host === "doi.org" || host === "dl.acm.org") return "Read the paper";
+  if (host === "arxiv.org") return "Read the preprint";
+  if (host === "trid.trb.org") return "Project record on TRID";
+  if (host === "scholar.google.com") return "Google Scholar profile";
+  return host ? `Open the linked page on ${host}` : "Open the linked page";
+}
 
-/** One dated row: mono date, item type, description, then the links. Columns are fixed so rows align. */
+const linkClass = "inline-flex min-h-11 items-center text-small font-medium";
+
+/**
+ * One dated item. The type and, for papers, the venue sit on a quiet line above; the paper title, project or
+ * achievement is the heading; authors or the funding details follow in smaller text, then the links.
+ */
 function Entry({ item }: { item: TimelineEntry }) {
+  const { label, Icon } = KIND[item.kind];
+  const { heading, venue, authors, facts } = item.parts;
   return (
-    <li className="grid gap-x-8 gap-y-1 border-b border-line px-0 py-5 transition-colors duration-150 ease-road hover:bg-raised md:grid-cols-[7.5rem_minmax(0,1fr)] md:px-3">
-      <time dateTime={item.date} className="meta md:pt-1">
-        {item.dateLabel}
+    <li className="grid gap-x-8 gap-y-2 border-b border-line px-0 py-6 transition-colors duration-150 ease-road hover:bg-raised md:grid-cols-[7.5rem_minmax(0,1fr)] md:px-3">
+      {/* The year is the group heading, so the row shows month and day only. */}
+      <time dateTime={item.date} className="meta whitespace-nowrap md:pt-0.5">
+        {item.dateLabel.replace(/,\s*\d{4}$/, "")}
       </time>
       <div className="min-w-0">
-        <p className="text-body font-semibold text-ink">{item.title}</p>
-        <p className="mt-1 max-w-[68ch] text-body text-ink-2 [overflow-wrap:anywhere]">{item.description}</p>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-ink-3">
+          <Icon size={16} aria-hidden="true" className="shrink-0 text-ink-2" />
+          <span>{label}</span>
+          {venue ? (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-medium text-ink-2 [overflow-wrap:anywhere]">{venue}</span>
+            </>
+          ) : null}
+        </p>
+        <h3 className="mt-2 max-w-[72ch] text-[1.0625rem] font-semibold leading-snug text-ink [overflow-wrap:anywhere] [text-wrap:pretty] sm:text-[1.125rem]">
+          {heading}
+        </h3>
+        {authors ? <p className="mt-2 max-w-[72ch] text-small text-ink-2 [text-wrap:pretty]">{authors}</p> : null}
+        {facts.length ? (
+          <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-small">
+            {facts.map((f) => (
+              <div key={f.label} className="flex min-w-0 gap-1.5">
+                <dt className="shrink-0 text-ink-3">{f.label}</dt>
+                <dd className={/budget/i.test(f.label) ? "font-mono font-medium tabular text-ink" : "min-w-0 text-ink-2 [overflow-wrap:anywhere]"}>
+                  {f.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         {item.hasArticle || item.link ? (
           <div className="mt-1 flex flex-wrap gap-x-6">
             {item.hasArticle ? (
@@ -37,7 +87,7 @@ function Entry({ item }: { item: TimelineEntry }) {
             ) : null}
             {item.link ? (
               <TextLink href={item.link} className={linkClass}>
-                Open the linked page{hostOf(item.link) ? ` on ${hostOf(item.link)}` : ""}
+                {linkLabel(item.link)}
               </TextLink>
             ) : null}
           </div>
