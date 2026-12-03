@@ -76,7 +76,7 @@ export function WorkWithLab({
                             <span className="block text-body font-bold text-sign-ink underline decoration-transparent decoration-2 underline-offset-4 transition-[text-decoration-color] duration-150 ease-road group-hover/doc:decoration-sign-ink">
                               {d.label}
                             </span>
-                            <span className="block font-mono text-meta tabular text-sign-ink/80">
+                            <span className="block font-mono text-meta tabular text-sign-ink/90">
                               PDF{size ? `, ${size}` : ""}
                             </span>
                           </span>

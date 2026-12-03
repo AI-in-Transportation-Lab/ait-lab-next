@@ -20,9 +20,9 @@
   --paint-hover: #ffd75e;
   --on-paint: #101113;
   --paint-ink: #7a5b00;
-  --sign: #006b4c;
-  --sign-hover: #007a56;
-  --sign-ink: #ffffff;
+  --sign: #798e87;
+  --sign-hover: #899d96;
+  --sign-ink: #101113;
   --ongoing: #1f6b3a;
   --completed: #43474d;
   --menu-shadow: 0 8px 24px rgb(16 17 19 / 0.14);
@@ -44,9 +44,6 @@
   --paint-hover: #ffd75e;
   --on-paint: #101113;
   --paint-ink: #ffc72c;
-  --sign: #00694a;
-  --sign-hover: #00785a;
-  --sign-ink: #ffffff;
   --ongoing: #6fcf8f;
   --completed: #b3b6bb;
   --menu-shadow: none;
@@ -54,17 +51,17 @@
   --selection-ink: #101113;
 }
 
-/* Inside a green band (Section tone="sign") every text role is re-pointed at the sign. */
+/* Inside a sign band (Section tone="sign") every text role is re-pointed at the sign. */
 .sign-scope {
-  --bg: #006b4c;
-  --surface: #005c41;
-  --raised: #004d36;
-  --ink: #ffffff;
-  --ink-2: #e2f0ea;
-  --ink-3: #cfe4da;
-  --line: rgb(255 255 255 / 0.28);
-  --line-strong: rgb(255 255 255 / 0.7);
-  --paint-ink: #ffc72c;
+  --bg: var(--sign);
+  --surface: var(--sign-hover);
+  --raised: #a4b3ad;
+  --ink: var(--sign-ink);
+  --ink-2: #1b211f;
+  --ink-3: #222925;
+  --line: rgb(16 17 19 / 0.28);
+  --line-strong: rgb(16 17 19 / 0.7);
+  --paint-ink: var(--sign-ink);
   background-color: var(--sign);
   color: var(--sign-ink);
 }

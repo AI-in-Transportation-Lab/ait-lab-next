@@ -9,7 +9,7 @@ import { WIDTHS } from "./og-metrics";
 /* ------------------------------------------------------------------------------------------------
  * Social cards, 1200 x 630 PNG, "Highway at night".
  *   home     hero night scene, I-35 shield
- *   section  green guide sign, the section is the destination
+ *   section  sage guide sign, the section is the destination
  *   project  route shield, title, sponsor, dates, status
  *   story    paper title, authors, venue, framed figure
  *   news     headline, date, lead photo
@@ -29,7 +29,8 @@ const INK_3 = "#868B93";
 const LINE = "#2A2D32";
 const PAINT = "#FFC72C";
 const ON_PAINT = "#101113";
-const SIGN = "#00694A";
+const SIGN = "#798E87";
+const SIGN_INK = "#101113";
 const ONGOING = "#6FCF8F";
 
 const PAD = 64;
@@ -563,7 +564,7 @@ export async function renderSectionCard({ title, line, path }: SectionCardInput)
           style={{
             display: "flex",
             flex: 1,
-            border: "5px solid #FFFFFF",
+            border: `5px solid ${SIGN_INK}`,
             borderRadius: 8,
             padding: "0 52px",
             alignItems: "center",
@@ -580,7 +581,7 @@ export async function renderSectionCard({ title, line, path }: SectionCardInput)
                 fontSize: fit.size,
                 lineHeight: 0.92,
                 letterSpacing: "-0.005em",
-                color: "#FFFFFF",
+                color: SIGN_INK,
               }}
             >
               {title}
@@ -595,14 +596,14 @@ export async function renderSectionCard({ title, line, path }: SectionCardInput)
                   fontWeight: 700,
                   fontSize: lineSize,
                   lineHeight: 1.25,
-                  color: "#FFFFFF",
+                  color: SIGN_INK,
                 }}
               >
                 {line}
               </div>
             ) : null}
           </div>
-          <Arrow size={150} color="#FFFFFF" />
+          <Arrow size={150} color={SIGN_INK} />
         </div>
       </div>
       {/* Sign posts */}

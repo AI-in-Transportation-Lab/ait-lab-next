@@ -33,7 +33,7 @@ const signLink =
   "underline decoration-transparent decoration-2 underline-offset-4 transition-[background-color,text-decoration-color] duration-150 ease-road " +
   "hover:bg-sign-hover hover:decoration-sign-ink hover:[text-decoration-style:dashed] active:bg-sign-hover";
 
-/** One overhead guide sign: green panel, white inset border, destination title with an arrow, links inside. */
+/** One overhead guide sign: sage panel, dark inset border, destination title with an arrow, links inside. */
 function Sign({ title, label, children, last }: { title: string; label: string; children: ReactNode; last?: ReactNode }) {
   return (
     <nav aria-label={label} className="relative pt-7 md:pt-9">
