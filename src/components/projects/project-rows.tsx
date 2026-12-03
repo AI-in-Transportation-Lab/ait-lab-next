@@ -27,7 +27,7 @@ export function ProjectRow({ project }: { project: ProjectListItem }) {
       <div className="row-span-2 flex items-center lg:row-span-1">
         <RouteShield number={project.number} initials={project.initials} band={project.band} size="md" />
       </div>
-      <h3 className="min-w-0 text-body font-semibold leading-snug text-ink">
+      <h3 className="min-w-0 text-body font-semibold leading-snug text-ink [text-wrap:pretty]">
         <Link
           href={`/projects/${project.slug}`}
           title={project.title}
