@@ -59,7 +59,7 @@ export function PaperCard({ pub, as = "li" }: { pub: PublicationRow; as?: "li" |
           <div className="py-3 pr-3">
             <dt className="text-meta text-ink-3">Citations</dt>
             <dd className="mt-1 font-display text-[1.75rem] font-semibold leading-none tabular text-ink">
-              {pub.citations !== undefined ? pub.citations.toLocaleString("en-US") : <NotAvailable />}
+              {pub.citations ? pub.citations.toLocaleString("en-US") : <NotAvailable label={pub.citations === 0 ? "Not yet cited" : "Not counted"} />}
             </dd>
           </div>
           {showImpact ? (

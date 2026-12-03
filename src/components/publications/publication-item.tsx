@@ -26,7 +26,8 @@ function Num({ value, label }: { value: number | undefined; label: string }) {
 export function PublicationItem({ pub }: { pub: PublicationRow }) {
   const mobileFacts = [TYPE_LABEL[pub.type]];
   if (pub.impactFactor !== undefined) mobileFacts.push(`Impact factor ${pub.impactFactor}`);
-  if (pub.citations !== undefined) mobileFacts.push(`${pub.citations} ${pub.citations === 1 ? "citation" : "citations"}`);
+  if (pub.citations) mobileFacts.push(`${pub.citations} ${pub.citations === 1 ? "citation" : "citations"}`);
+  else if (pub.citations === 0) mobileFacts.push("Not yet cited");
   return (
     <li
       className={cn(
@@ -74,7 +75,11 @@ export function PublicationItem({ pub }: { pub: PublicationRow }) {
         <Num value={pub.impactFactor} label="impact factor" />
       </p>
       <p className="hidden text-right lg:block">
-        <Num value={pub.citations} label="citations" />
+        {pub.citations === 0 ? (
+          <span className="text-small font-medium text-ink-3">Not yet cited</span>
+        ) : (
+          <Num value={pub.citations} label="citations" />
+        )}
       </p>
     </li>
   );
