@@ -16,7 +16,8 @@
     "description": "Dr. Subasish Das is an Associate Professor of Civil Engineering Program in the Ingram School of Engineering at Texas State University. He is also involved with Texas A&M Transportation  Institute (TTI) as a part time Associate Research Scientist. Previously, he worked as a full-time Associate Research Scientist at TTI during 2015 to 2022. He has more than 13 years of experience related to roadway safety, traffic operation, and connected and automated vehicle (CAV) technologies. He is a Systems Engineer by training with hands on experience on Six Sigma and Lean Engineering. His major areas of expertise include database management, statistical analysis and machine learning with emphasis in safety and transportation operations, spatial analysis with modern web GIS tools, interactive data visualization, and deep learning tools for CAV technologies. Dr. Das is a prolific author. He has published more than 160 technical reports, and journal articles. He is the author of the book “Artificial Intelligence in Highway Safety,” which was published by CRC Press in 2022. The AASHTO Research Advisory Committee (RAC) awarded one of his research reports as 2014 AASHTO Sweet Sixteen High Value Research Project. Dr. Das is an active member of ITE, and ASCE. He is an Eno Fellow. He served as vice-president of membership of Young Professionals in Transportation Houston chapter. He is currently a member of three TRB Committees: Information and Knowledge Management (AJE45), Artificial Intelligence and Advanced Computing Applications (AED50), and Impairment in Transportation (ACS50).",
     "awards": [
       ""
-    ]
+    ],
+    "orcid": "https://orcid.org/0000-0002-1671-2753"
   },
   {
     "name": "Amir Rafe, Ph.D.",
@@ -27,7 +28,7 @@
     "image": "/images/team/portraits/amir.webp",
     "googleScholar": "https://scholar.google.com/citations?hl=en&user=IUVLrp9PgFEC&view_op=list_works",
     "researchGate": "https://www.researchgate.net/profile/Amir-Rafe",
-    "orcid": "",
+    "orcid": "https://orcid.org/0000-0002-4089-2088",
     "github": "https://github.com/pozapas",
     "twitter": "https://twitter.com/rafeamir",
     "websites": [
@@ -46,7 +47,7 @@
     "image": "/images/team/portraits/sawgat-v2.webp",
     "googleScholar": "https://scholar.google.com/citations?user=ngoAdDkAAAAJ&hl=en ",
     "researchGate": "",
-    "orcid": "https://orcid.org/my-orcid?orcid=0009-0007-0594-9863 ",
+    "orcid": "https://orcid.org/0009-0007-0594-9863",
     "github": "",
     "twitter": "",
     "websites": [],
@@ -65,7 +66,7 @@
     "email": "",
     "image": "/images/team/portraits/nixon-v2.webp",
     "googleScholar": "https://scholar.google.com/citations?user=oU1LwB4AAAAJ&hl=en",
-    "researchGate": "",
+    "researchGate": "https://www.researchgate.net/profile/Nixon-Deb-Pritom",
     "orcid": "https://orcid.org/0009-0005-5708-3833",
     "github": "",
     "twitter": "",
@@ -100,14 +101,16 @@
     "linkedin": "https://www.linkedin.com/in/tausif-islam-chowdhury-074013204",
     "email": "tausif.islam@txstate.edu",
     "image": "/images/team/portraits/tausif-v2.webp",
-    "googleScholar": "",
+    "googleScholar": "https://scholar.google.com/citations?user=CzZhaagAAAAJ",
     "github": "",
     "twitter": "",
     "websites": [],
     "description": "Tausif Islam Chowdhury is a Master's student in Civil Engineering (Transportation) at Texas State University, working under the guidance of Dr. Subasish Das. Currently serving as a Graduate Instructional Assistant at the Ingram School of Engineering. He joined the Artificial Intelligence in Transportation (AIT) Lab in Spring 2025. His research interests include transportation safety, infrastructure resilience, artificial intelligence applications in transportation, and sustainable urban mobility. He earned his bachelor's degree in Building Engineering and Construction Management from Khulna University of Engineering & Technology (KUET) in 2023. Tausif enjoys exploring emerging technologies, data science techniques, and creatively solving complex problems, while also having a passion for video games, cricket, and football.",
     "awards": [
       ""
-    ]
+    ],
+    "orcid": "https://orcid.org/0009-0008-2385-8719",
+    "researchGate": "https://www.researchgate.net/profile/Tausif-Islam-Chowdhury"
   },
   {
     "name": "Arka Chakraborty",
@@ -118,7 +121,7 @@
     "image": "/images/team/portraits/arka.webp",
     "googleScholar": "https://scholar.google.com/citations?user=thyttScAAAAJ&hl=en",
     "researchGate": "",
-    "orcid": "",
+    "orcid": "https://orcid.org/0000-0002-6315-2277",
     "github": "https://github.com/arka-chakraborty1998",
     "twitter": "",
     "websites": [],
@@ -161,7 +164,7 @@
     "image": "/images/team/portraits/anika.webp",
     "googleScholar": "https://scholar.google.com/citations?hl=en&view_op=list_works&gmla=AH8HC4yf_QrBk1ny1vpoRf9lwKJgVEacY38SQUWTYRbWLdRccoXKGFsJx7PnbgzIv_2kyIIecc5X_u5c3CA4UdoAbp7PNA5ca0YSd8BZRUI&user=tZFdqf0AAAAJ",
     "researchGate": "",
-    "orcid": "",
+    "orcid": "https://orcid.org/0009-0004-9714-0196",
     "github": "https://github.com/anikabaitullah",
     "twitter": "",
     "websites": [],
@@ -183,7 +186,7 @@
     "image": "/images/team/portraits/laboni.webp",
     "googleScholar": "",
     "researchGate": "",
-    "orcid": "",
+    "orcid": "https://orcid.org/0009-0004-5291-5787",
     "github": "",
     "twitter": "",
     "websites": [],
@@ -238,7 +241,7 @@
     "image": "/images/team/portraits/susmita.webp",
     "googleScholar": "https://scholar.google.com/citations?user=06bZOVEAAAAJ",
     "researchGate": "",
-    "orcid": "",
+    "orcid": "https://orcid.org/0009-0007-3123-0158",
     "github": "",
     "twitter": "",
     "websites": [
@@ -286,7 +289,7 @@
     "image": "/images/team/portraits/irfan.webp",
     "googleScholar": "",
     "researchGate": "",
-    "orcid": "",
+    "orcid": "https://orcid.org/0009-0001-2807-9887",
     "github": "",
     "twitter": "",
     "websites": [],
@@ -302,7 +305,7 @@
     "image": "/images/team/portraits/radha.webp",
     "googleScholar": "",
     "researchGate": "",
-    "orcid": "",
+    "orcid": "https://orcid.org/0009-0003-0976-7486",
     "github": "https://github.com/Radha7-alt",
     "twitter": "",
     "websites": [],
