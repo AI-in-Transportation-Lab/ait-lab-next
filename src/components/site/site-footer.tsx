@@ -253,6 +253,12 @@ export function SiteFooter() {
           <span aria-hidden="true" className="mx-2">
             ·
           </span>
+          <TextLink href="/brand" className="whitespace-nowrap">
+            Brand
+          </TextLink>
+          <span aria-hidden="true" className="mx-2">
+            ·
+          </span>
           <TextLink href={reportProblemUrl} className="whitespace-nowrap">
             Report a problem
           </TextLink>

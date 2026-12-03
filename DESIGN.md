@@ -43,6 +43,7 @@ Rules:
 - No gradients between hues, no glows, no colored shadows, no blur, no glass. Depth comes from surface steps and hairlines. The one shadow, `shadow-menu`, is empty in dark.
 - Sponsor colors appear only in charts and `SponsorTag`, next to a text label.
 - The site footer's asphalt and chalk colors are fixed hex values by design: the footer looks the same in both themes, so it does not use theme tokens.
+- Brand file colors (`brand-ink`, `brand-paper`, `brand-yellow`, `brand-white`) are fixed in both themes. They are only for showing the logo files on `/brand` on the background each file is made for.
 
 ### Contrast (WCAG AA, computed with a node script; text needs 4.5, UI parts 3)
 
