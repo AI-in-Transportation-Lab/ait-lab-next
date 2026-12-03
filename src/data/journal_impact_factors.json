@@ -1,116 +1,471 @@
 [
     {
-        "journal": "Accident Analysis & Prevention",
-        "abbr": "AAP",
-        "impact_factor": 5.7,
-        "issn": "0001-4575"
+        "journal": "The Lancet",
+        "abbr": "L",
+        "impact_factor": 109.0,
+        "jif_year": 2025,
+        "issn": [
+            "0140-6736",
+            "0099-5355"
+        ],
+        "source": "https://www.sciencedirect.com/journal/the-lancet/about/insights"
     },
     {
-        "journal": "Journal of Safety Research",
-        "abbr": "JOSR",
-        "impact_factor": 3.9,
-        "issn": "0022-4375"
-    },
-    {
-        "journal": "IATSS Research",
-        "abbr": "IATSS",
-        "impact_factor": 2.8,
-        "issn": "0386-1112"
+        "journal": "The Lancet Neurology",
+        "abbr": "LN",
+        "impact_factor": 54.6,
+        "jif_year": 2025,
+        "issn": "1474-4422",
+        "source": "https://www.sciencedirect.com/journal/the-lancet-neurology/about/insights"
     },
     {
         "journal": "ACM Computing Surveys",
         "abbr": "ACM CS",
-        "impact_factor": 23.8,
-        "issn": "0360-0300"
+        "impact_factor": 30.4,
+        "jif_year": 2025,
+        "issn": "0360-0300",
+        "source": "https://dl.acm.org/journal/csur"
     },
     {
-        "journal": "Transportmetrica A",
-        "abbr": "Trans-A",
-        "impact_factor": 3.6,
-        "issn": "2324-9935"
+        "journal": "The Lancet Public Health",
+        "abbr": "LPH",
+        "impact_factor": 26.5,
+        "jif_year": 2025,
+        "issn": "2468-2667",
+        "source": "https://www.sciencedirect.com/journal/the-lancet-public-health/about/insights"
     },
     {
-        "journal": "Transportation Research Part A: Policy and Practice",
-        "abbr": "TR-A",
-        "impact_factor": 6.3,
-        "issn": "0965-8564"
+        "journal": "The Lancet Global Health",
+        "abbr": "LGH",
+        "impact_factor": 22.5,
+        "jif_year": 2025,
+        "issn": "2214-109X",
+        "source": "https://www.sciencedirect.com/journal/the-lancet-global-health/about/insights"
     },
     {
-        "journal": "Transportation Research Part D: Transport and Environment",
-        "abbr": "TR-D",
-        "impact_factor": 7.3,
-        "issn": "1361-9209"
+        "journal": "Journal of the American College of Cardiology",
+        "abbr": "JACC",
+        "impact_factor": 22.3,
+        "jif_year": 2025,
+        "issn": "0735-1097",
+        "source": "https://www.sciencedirect.com/journal/jacc/about/insights"
     },
     {
-        "journal": "Transportation Research Part F: Traffic Psychology and Behaviour",
-        "abbr": "TR-F",
-        "impact_factor": 3.5,
-        "issn": "1369-8478"
+        "journal": "Green Energy and Intelligent Transportation",
+        "abbr": "GEIT",
+        "impact_factor": 21.5,
+        "jif_year": 2025,
+        "issn": "2773-1537",
+        "source": "https://www.sciencedirect.com/journal/green-energy-and-intelligent-transportation/about/insights"
     },
     {
-        "journal": "Cities",
-        "abbr": "Cities",
-        "impact_factor": 6,
-        "issn": "0264-2751"
+        "journal": "Advanced Engineering Informatics",
+        "abbr": "AEI",
+        "impact_factor": 11.5,
+        "jif_year": 2025,
+        "issn": "1474-0346",
+        "source": "https://www.sciencedirect.com/journal/advanced-engineering-informatics/about/insights"
     },
     {
-        "journal": "Journal of Transportation Safety & Security",
-        "abbr": "JTSS",
-        "impact_factor": 2.4,
-        "issn": "1943-9970"
-    },
-    {
-        "journal": "Transportmetrica B: Transport Dynamics",
-        "abbr": "Trans-B",
-        "impact_factor": 5.1,
-        "issn": "2168-0566"
-    },
-    {
-        "journal": "Transportation Research Record",
-        "abbr": "TRR",
-        "impact_factor": 1.6,
-        "issn": "0361-1981"
-    },
-    {
-        "journal": "Traffic Injury Prevention",
-        "abbr": "TIP",
-        "impact_factor": 2.3,
-        "issn": "1538-9588"
-    },
-    {
-        "journal": "Transport Policy",
-        "abbr": "TP",
-        "impact_factor": 6.3,
-        "issn": "0967-070X"
-    },
-    {
-        "journal": "Transport Letters: The International Journal of Transportation Research",
-        "abbr": "TL",
-        "impact_factor": 3.3,
-        "issn": "1942-7867"
-    },
-    {
-        "journal": "Natural Language Processing-related journal",
-        "abbr": "NLP",
-        "impact_factor": 2.3,
-        "issn": "2949-7191"
+        "journal": "Journal of Traffic and Transportation Engineering (English Edition)",
+        "abbr": "JTTEEE",
+        "impact_factor": 9.6,
+        "jif_year": 2025,
+        "issn": "2095-7564",
+        "source": "https://www.sciencedirect.com/journal/journal-of-traffic-and-transportation-engineering-english-edition/about/insights"
     },
     {
         "journal": "IEEE Transactions on Intelligent Transportation Systems",
         "abbr": "IEEE ITS",
-        "impact_factor": 7.9,
-        "issn": "1524-9050"
+        "impact_factor": 9.1,
+        "jif_year": 2025,
+        "issn": "1524-9050",
+        "source": "https://ieee-itss.org/pub/t-its/"
+    },
+    {
+        "journal": "Transportation Research Part D: Transport and Environment",
+        "abbr": "TR-D",
+        "impact_factor": 8.7,
+        "jif_year": 2025,
+        "issn": "1361-9209",
+        "source": "https://www.sciencedirect.com/journal/transportation-research-part-d-transport-and-environment/about/insights"
+    },
+    {
+        "journal": "Urban Forestry & Urban Greening",
+        "abbr": "UFUG",
+        "impact_factor": 8.2,
+        "jif_year": 2025,
+        "issn": "1618-8667",
+        "source": "https://www.sciencedirect.com/journal/urban-forestry-and-urban-greening/about/insights",
+        "aliases": [
+            "Urban Forestry & Urban Greening"
+        ]
+    },
+    {
+        "journal": "Accident Analysis & Prevention",
+        "abbr": "AAP",
+        "impact_factor": 7.4,
+        "jif_year": 2025,
+        "issn": "0001-4575",
+        "source": "https://www.sciencedirect.com/journal/accident-analysis-and-prevention/about/insights"
+    },
+    {
+        "journal": "Transportation Research Part A: Policy and Practice",
+        "abbr": "TR-A",
+        "impact_factor": 7.2,
+        "jif_year": 2025,
+        "issn": "0965-8564",
+        "source": "https://www.sciencedirect.com/journal/transportation-research-part-a-policy-and-practice/about/insights"
+    },
+    {
+        "journal": "Cities",
+        "abbr": "Cities",
+        "impact_factor": 7.0,
+        "jif_year": 2025,
+        "issn": "0264-2751",
+        "source": "https://www.sciencedirect.com/journal/cities/about/insights"
+    },
+    {
+        "journal": "Sustainable Futures",
+        "abbr": "Sus F",
+        "impact_factor": 6.7,
+        "jif_year": 2025,
+        "issn": "2666-1888",
+        "source": "https://www.sciencedirect.com/journal/sustainable-futures/about/insights"
+    },
+    {
+        "journal": "Safety Science",
+        "abbr": "SS",
+        "impact_factor": 6.2,
+        "jif_year": 2025,
+        "issn": "0925-7535",
+        "source": "https://www.sciencedirect.com/journal/safety-science/about/insights"
+    },
+    {
+        "journal": "Transport Policy",
+        "abbr": "TP",
+        "impact_factor": 6.2,
+        "jif_year": 2025,
+        "issn": "0967-070X",
+        "source": "https://www.sciencedirect.com/journal/transport-policy/about/insights"
+    },
+    {
+        "journal": "Robotics and Autonomous Systems",
+        "abbr": "RAS",
+        "impact_factor": 6.0,
+        "jif_year": 2025,
+        "issn": "0921-8890",
+        "source": "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems/about/insights"
+    },
+    {
+        "journal": "Travel Behaviour and Society",
+        "abbr": "TBS",
+        "impact_factor": 5.8,
+        "jif_year": 2025,
+        "issn": "2214-367X",
+        "source": "https://www.sciencedirect.com/journal/travel-behaviour-and-society/about/insights"
+    },
+    {
+        "journal": "International Journal of Transportation Science and Technology",
+        "abbr": "IJTST",
+        "impact_factor": 5.1,
+        "jif_year": 2025,
+        "issn": "2046-0430",
+        "source": "https://www.sciencedirect.com/journal/international-journal-of-transportation-science-and-technology/about/insights"
+    },
+    {
+        "journal": "Multimodal Transportation",
+        "abbr": "MT",
+        "impact_factor": 5.1,
+        "jif_year": 2025,
+        "issn": "2772-5863",
+        "source": "https://www.sciencedirect.com/journal/multimodal-transportation/about/insights"
+    },
+    {
+        "journal": "Transportation Research Part F: Traffic Psychology and Behaviour",
+        "abbr": "TR-F",
+        "impact_factor": 5.0,
+        "jif_year": 2025,
+        "issn": "1369-8478",
+        "source": "https://www.sciencedirect.com/journal/transportation-research-part-f-traffic-psychology-and-behaviour/about/insights"
     },
     {
         "journal": "Scientific Reports",
         "abbr": "Sc Rep",
-        "impact_factor": 3.8,
-        "issn": "2045-2322"
+        "impact_factor": 4.9,
+        "jif_year": 2025,
+        "issn": "2045-2322",
+        "source": "https://www.nature.com/srep/journal-impact"
     },
     {
-        "journal": "Sustainability Futures",
-        "abbr": "Sus F",
+        "journal": "Transportation Research Interdisciplinary Perspectives",
+        "abbr": "TRIP",
+        "impact_factor": 4.8,
+        "jif_year": 2025,
+        "issn": "2590-1982",
+        "source": "https://www.sciencedirect.com/journal/transportation-research-interdisciplinary-perspectives/about/insights"
+    },
+    {
+        "journal": "Eye",
+        "abbr": "E",
+        "impact_factor": 4.4,
+        "jif_year": 2025,
+        "issn": [
+            "0950-222X",
+            "0078-5334"
+        ],
+        "source": "https://www.nature.com/eye/journal-information"
+    },
+    {
+        "journal": "Journal of Safety Research",
+        "abbr": "JOSR",
+        "impact_factor": 4.3,
+        "jif_year": 2025,
+        "issn": "0022-4375",
+        "source": "https://www.sciencedirect.com/journal/journal-of-safety-research/about/insights"
+    },
+    {
+        "journal": "IEEE Access",
+        "abbr": "IA",
+        "impact_factor": 4.2,
+        "jif_year": 2025,
+        "issn": "2169-3536",
+        "source": "https://ieeeaccess.ieee.org/about/bibliometrics/"
+    },
+    {
+        "journal": "Journal of Adolescent Health",
+        "abbr": "JAH",
+        "impact_factor": 4.2,
+        "jif_year": 2025,
+        "issn": "1054-139X",
+        "source": "https://www.sciencedirect.com/journal/journal-of-adolescent-health/about/insights",
+        "aliases": [
+            "Journal of Adolescent Health"
+        ]
+    },
+    {
+        "journal": "Journal of Urban Technology",
+        "abbr": "JUT",
+        "impact_factor": 4.2,
+        "jif_year": 2025,
+        "issn": "1063-0732",
+        "source": "https://www.tandfonline.com/journals/cjut20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Transportmetrica B: Transport Dynamics",
+        "abbr": "Trans-B",
+        "impact_factor": 4.2,
+        "jif_year": 2025,
+        "issn": "2168-0566",
+        "source": "https://www.tandfonline.com/journals/ttrb20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Materials and Structures",
+        "abbr": "MS",
+        "impact_factor": 3.9,
+        "jif_year": 2025,
+        "issn": [
+            "1359-5997",
+            "0025-5432"
+        ],
+        "source": "https://link.springer.com/journal/11527"
+    },
+    {
+        "journal": "Transportmetrica A: Transport Science",
+        "abbr": "Trans-A",
+        "impact_factor": 3.9,
+        "jif_year": 2025,
+        "issn": "2324-9935",
+        "source": "https://www.tandfonline.com/journals/ttra21/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Journal of Computing and Information Science in Engineering",
+        "abbr": "JCISE",
+        "impact_factor": 3.7,
+        "jif_year": 2025,
+        "issn": "1530-9827",
+        "source": "https://asmedigitalcollection.asme.org/computingengineering/pages/about"
+    },
+    {
+        "journal": "Transportation Safety and Environment",
+        "abbr": "TSE",
+        "impact_factor": 3.5,
+        "jif_year": 2025,
+        "issn": "2631-4428",
+        "source": "https://academic.oup.com/tse"
+    },
+    {
+        "journal": "IATSS Research",
+        "abbr": "IATSS",
+        "impact_factor": 3.4,
+        "jif_year": 2025,
+        "issn": "0386-1112",
+        "source": "https://www.sciencedirect.com/journal/iatss-research/about/insights"
+    },
+    {
+        "journal": "Transportation Letters",
+        "abbr": "TL",
+        "impact_factor": 3.4,
+        "jif_year": 2025,
+        "issn": "1942-7867",
+        "source": "https://www.tandfonline.com/journals/ytrl20/about-this-journal#journal-metrics",
+        "aliases": [
+            "Transportation Letters: The International Journal of Transportation Research"
+        ]
+    },
+    {
+        "journal": "Case Studies on Transport Policy",
+        "abbr": "CSTP",
         "impact_factor": 3.3,
-        "issn": "2666-1888"
+        "jif_year": 2025,
+        "issn": "2213-624X",
+        "source": "https://www.sciencedirect.com/journal/case-studies-on-transport-policy/about/insights"
+    },
+    {
+        "journal": "Journal of Transport & Health",
+        "abbr": "JTH",
+        "impact_factor": 3.3,
+        "jif_year": 2025,
+        "issn": "2214-1405",
+        "source": "https://www.sciencedirect.com/journal/journal-of-transport-and-health/about/insights"
+    },
+    {
+        "journal": "Technology Analysis & Strategic Management",
+        "abbr": "TASM",
+        "impact_factor": 2.9,
+        "jif_year": 2025,
+        "issn": "0953-7325",
+        "source": "https://www.tandfonline.com/journals/ctas20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Journal of Transportation Safety & Security",
+        "abbr": "JTSS",
+        "impact_factor": 2.8,
+        "jif_year": 2025,
+        "issn": "1943-9970",
+        "source": "https://www.tandfonline.com/journals/utss20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "International Journal of Injury Control and Safety Promotion",
+        "abbr": "IJICSP",
+        "impact_factor": 2.7,
+        "jif_year": 2025,
+        "issn": "1745-7300",
+        "source": "https://www.tandfonline.com/journals/nics20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Journal of Applied Geophysics",
+        "abbr": "JAG",
+        "impact_factor": 2.6,
+        "jif_year": 2025,
+        "issn": "0926-9851",
+        "source": "https://www.sciencedirect.com/journal/journal-of-applied-geophysics/about/insights"
+    },
+    {
+        "journal": "Journal of Transportation Engineering, Part A: Systems",
+        "abbr": "JTEPAS",
+        "impact_factor": 2.5,
+        "jif_year": null,
+        "issn": "2473-2893",
+        "source": "https://ascelibrary.org/journal/jtepbs"
+    },
+    {
+        "journal": "Spatial Information Research",
+        "abbr": "SIR",
+        "impact_factor": 2.5,
+        "jif_year": 2025,
+        "issn": "2366-3294",
+        "source": "https://link.springer.com/journal/41324"
+    },
+    {
+        "journal": "Archives of Suicide Research",
+        "abbr": "ASR",
+        "impact_factor": 2.2,
+        "jif_year": 2025,
+        "issn": "1381-1118",
+        "source": "https://www.tandfonline.com/journals/usui20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "International Journal of Urban Sciences",
+        "abbr": "IJUS",
+        "impact_factor": 2.2,
+        "jif_year": 2025,
+        "issn": "1226-5934",
+        "source": "https://www.tandfonline.com/journals/rjus20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Transportation Research Record: Journal of the Transportation Research Board",
+        "abbr": "TRR",
+        "impact_factor": 2.2,
+        "jif_year": 2025,
+        "issn": "0361-1981",
+        "source": "https://journals.sagepub.com/home/trr",
+        "aliases": [
+            "Transportation Research Record"
+        ]
+    },
+    {
+        "journal": "Urban, Planning and Transport Research",
+        "abbr": "UPTR",
+        "impact_factor": 2.2,
+        "jif_year": 2025,
+        "issn": "2165-0020",
+        "source": "https://www.tandfonline.com/journals/rupt20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Traffic Injury Prevention",
+        "abbr": "TIP",
+        "impact_factor": 2.1,
+        "jif_year": 2025,
+        "issn": "1538-9588",
+        "source": "https://www.tandfonline.com/journals/gcpi20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Transportation Planning and Technology",
+        "abbr": "TPT",
+        "impact_factor": 2.1,
+        "jif_year": 2025,
+        "issn": "0308-1060",
+        "source": "https://www.tandfonline.com/journals/gtpt20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Applied Mobilities",
+        "abbr": "AM",
+        "impact_factor": 1.9,
+        "jif_year": 2025,
+        "issn": "2380-0127",
+        "source": "https://www.tandfonline.com/journals/rapm20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "International Journal of Intelligent Transportation Systems Research",
+        "abbr": "IJITSR",
+        "impact_factor": 1.9,
+        "jif_year": 2025,
+        "issn": "1348-8503",
+        "source": "https://link.springer.com/journal/13177"
+    },
+    {
+        "journal": "SoftwareX",
+        "abbr": "S",
+        "impact_factor": 1.9,
+        "jif_year": 2025,
+        "issn": "2352-7110",
+        "source": "https://www.sciencedirect.com/journal/softwarex/about/insights"
+    },
+    {
+        "journal": "Journal of Human Behavior in the Social Environment",
+        "abbr": "JHBSE",
+        "impact_factor": 1.8,
+        "jif_year": 2025,
+        "issn": "1091-1359",
+        "source": "https://www.tandfonline.com/journals/whum20/about-this-journal#journal-metrics"
+    },
+    {
+        "journal": "Journal of Substance Use",
+        "abbr": "JSU",
+        "impact_factor": 0.7,
+        "jif_year": 2025,
+        "issn": "1465-9891",
+        "source": "https://www.tandfonline.com/journals/ijsu20/about-this-journal#journal-metrics"
     }
 ]

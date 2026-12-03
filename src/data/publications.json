@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:43:29.126Z",
+ "updated": "2026-12-03T18:23:09.632Z",
  "source": "OpenAlex",
  "items": [
   {
@@ -17,7 +17,8 @@
    "citations": 0,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S235271102600748X/pdf",
    "abstract": "Advanced Visualization and Intelligent System for Tabular Analytics (AVISTA) is a domain-independent desktop platform for developing, evaluating, and documenting tabular machine learning workflows. The software provides a graphical, project-based environment for dataset import, feature and target configuration, preprocessing, data splitting, class-imbalance handling, model training, performance evaluation, and…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 1.9
   },
   {
    "id": "W7237096010",
@@ -35,7 +36,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111226000622/pdf",
    "abstract": "Pedestrian safety remains a major challenge in rapidly motorizing urban settings. This study examines how traffic safety professionals in a developing country prioritize context-specific interventions aligned with Vision Zero and the Safe System Approach. Responses from 423 professionals were analyzed using exploratory factor analysis and within-respondent ranking comparisons. Four study-specific constructs were…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W7236646414",
@@ -51,7 +52,7 @@
    "doi": "10.1016/j.tranpol.2026.104577",
    "citations": 0,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W7226000861",
@@ -85,7 +86,7 @@
    "citations": 0,
    "abstract": "Roadway and roadside design features play a critical role in influencing drivers’ behavior and safety outcomes. Nonetheless, some roadway and roadside design features show opposing influences on driver’s speed choice and crash risk in different land use contexts (e.g., urban, suburban, rural). This study quantifies how urban roadway and roadside design features affect crash frequency and operating speed, using…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W7225177529",
@@ -101,7 +102,8 @@
    "doi": "10.1080/17457300.2026.2742151",
    "citations": 0,
    "abstract": "Built environment features derived from Google Street View (GSV) images offer valuable insights into urban safety, yet their role in pedestrian injury outcomes within school zones remains underexplored. This study analyses four years (2018-2021) of police-reported pedestrian-vehicle crash data from Seoul, South Korea, combined with GSV-based built environment features extracted using deep learning, to examine the…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.7
   },
   {
    "id": "W7223961961",
@@ -133,7 +135,8 @@
    "url": "https://doi.org/10.1016/j.aei.2026.105391",
    "doi": "10.1016/j.aei.2026.105391",
    "citations": 0,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 11.5
   },
   {
    "id": "W7165854698",
@@ -168,7 +171,7 @@
    "oaUrl": "https://doi.org/10.1145/3807777",
    "abstract": "Tabular data remains one of the most challenging modalities for deep learning due to its heterogeneity, lack of spatial or sequential inductive bias, and small-sample regimes. Key complexities include mixed feature types, high-cardinality categoricals, missing or sparse entries, and weak or irregular feature interactions-conditions that make representation learning and generalization difficult for neural networks.…",
    "source": "openalex",
-   "impactFactor": 23.8
+   "impactFactor": 30.4
   },
   {
    "id": "W7220959715",
@@ -203,7 +206,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-026-74874-w_reference.pdf",
    "abstract": "The rapid expansion of electric scooters (e-scooters) in urban transportation networks has transformed personal mobility across U.S. cities, yet rising crash rates have raised critical safety concerns. This study investigates the factors contributing to e-scooter crash severity through a novel integration of Cluster Correspondence Analysis (CCA) and SHapley Additive exPlanations (SHAP), offering both structural and…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W7216480538",
@@ -304,7 +307,7 @@
    "doi": "10.1016/j.tranpol.2026.104429",
    "citations": 0,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W7212250772",
@@ -320,7 +323,7 @@
    "doi": "10.1016/j.trf.2026.103803",
    "citations": 0,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W7212313827",
@@ -354,7 +357,7 @@
    "citations": 1,
    "oaUrl": "https://doi.org/10.2139/ssrn.7032498",
    "source": "openalex",
-   "impactFactor": 7.3
+   "impactFactor": 8.7
   },
   {
    "id": "W7212260648",
@@ -419,7 +422,7 @@
    "doi": "10.1016/j.tranpol.2026.104388",
    "citations": 0,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W7204993926",
@@ -463,7 +466,7 @@
    "doi": "10.1016/j.tranpol.2026.104383",
    "citations": 0,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W7203776528",
@@ -497,7 +500,7 @@
    "citations": 0,
    "abstract": "The study investigates injury severity patterns among non-motorists (e.g., pedestrians and bicyclists) in Illinois using interpretable machine learning models applied to crash data from 2021 to 2023. The dataset included variables such as roadway design, environmental context, crash characteristics, and driver behavior. To address class imbalance in injury severity labels, synthetic oversampling was employed.…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W7172492174",
@@ -531,7 +534,7 @@
    "citations": 2,
    "abstract": "The standard negative binomial (NB) and negative binomial-Lindley (NBL) models may not completely capture variations associated with time and space. To address these limitations, this study derives an enhanced version of the NBL model that simultaneously incorporates spatiotemporal random parameters to account for three key factors: temporal variations, spatial variations, and datasets with a large amount of zero…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W7204443151",
@@ -548,7 +551,8 @@
    "citations": 0,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043026001103/pdf",
    "abstract": "Pavement marking visibility and retroreflectivity are critical indicators of roadway safety and operational efficiency, particularly for human drivers and automated systems alike. This study presents a comprehensive deep learning framework for classifying pavement marking conditions into good, medium, and poor using a dataset of 4 306 cropped images derived from mobile roadway video. The dataset was partitioned into…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W7171706191",
@@ -566,7 +570,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-026-64387-x_reference.pdf",
    "abstract": "Accurate estimation of Annual Average Daily Traffic (AADT) on local roads is essential for transportation planning, infrastructure management, and safety analysis, yet traffic count data on these facilities are often limited. Existing AADT prediction models are typically specified as global relationships and may not adequately capture the spatially varying associations between traffic volumes and the built…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W7171491045",
@@ -583,7 +587,7 @@
    "citations": 0,
    "abstract": "This study investigates emergency medical service response dynamics in interstate crashes using hazard-based duration models. Analyzing 6,415 crashes on Louisiana (2019–2021), it examines three critical intervals: arrival, on-scene, and transport times. Fully parametric models with random parameters assess the influence of crash type, roadway geometry, environmental, and temporal factors. Beyond identifying average…",
    "source": "openalex",
-   "impactFactor": 5.1
+   "impactFactor": 4.2
   },
   {
    "id": "W7169063833",
@@ -599,7 +603,8 @@
    "doi": "10.1080/12265934.2026.2686745",
    "citations": 0,
    "abstract": "Crashes near bus stops in urban areas present critical safety risks for pedestrians and vehicle occupants, especially in high-traffic areas with frequent transit activity. This study investigates crash severity patterns near Texas bus stops from 2017 to 2023 using a hybrid explainable AI framework. XGBoost and Random Forest models were applied, as part of feature selection process, to identify key contributing…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W7167628471",
@@ -632,7 +637,7 @@
    "doi": "10.1016/j.cities.2026.107384",
    "citations": 2,
    "source": "openalex",
-   "impactFactor": 6
+   "impactFactor": 7
   },
   {
    "id": "W7167339323",
@@ -650,7 +655,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-026-60571-1_reference.pdf",
    "abstract": "Embankment-related roadway departure crashes pose significant safety risks due to slope geometry, vehicle instability, and elevated impact forces, yet limited research addresses how injury mechanisms vary across roadway environments and over time. This study examines embankment-related crash severity using Texas Crash Records Information System (CRIS) data from 2021 to 2024, employing a hybrid framework combining…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W7170556219",
@@ -679,7 +684,7 @@
    "month": 7,
    "url": "https://www.nature.com/articles/s41598-026-60266-7",
    "source": "extra",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W7166527484",
@@ -742,7 +747,7 @@
    "citations": 0,
    "abstract": "Driving automation is increasingly being deployed in real-world traffic environments, yet empirical evidence on how automation engagement shapes crash severity remains limited. Using crash data from 2024 and 2025, this study examines factors associated with crash severity under different levels of driving automation. The dataset includes 18,413 automation-engaged crashes, with automation levels ranging from Society…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W7165946017",
@@ -788,7 +793,8 @@
    "doi": "10.1080/12265934.2026.2684750",
    "citations": 0,
    "abstract": "Transit buses are vital for safe, sustainable urban mobility, yet fatal crashes involving these vehicles remain a critical concern for city planners and policymakers. This study applies Association Rule Mining (ARM) with the Lift Increase Criterion (LIC) to examine multiyear patterns of fatal transit bus crashes in the United States from 2016 to 2023, using data from the Fatality Analysis Reporting System (FARS).…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W7164848107",
@@ -806,7 +812,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2026.06.001",
    "abstract": "Pedestrian safety at intersections remains a critical concern in urban transportation planning. This study aims to identify broad pedestrian crash patterns through CCA-based attribute clustering and determine the factors linked to crash severity, providing insights that can help inform the development of more effective safety measures. This study employs unsupervised machine learning to analyze crash patterns and…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W4413754295",
@@ -824,7 +830,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-026-55936-5.pdf",
    "abstract": "This study investigates the behavioral, environmental, and roadway-related determinants of injury severity in crashes involving child pedestrians (aged under 15), utilizing six years (2017-2022) of crash data from Texas. A random-parameter logit model is employed to account for unobserved heterogeneity in driver behavior, roadway context, temporal conditions, and environmental factors. The results reveal that higher…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W7163376789",
@@ -858,7 +864,7 @@
    "citations": 3,
    "oaUrl": "https://arxiv.org/pdf/2503.05762",
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W7163405762",
@@ -876,7 +882,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-026-56530-5_reference.pdf",
    "abstract": "Pedestrian crashes at crosswalks represent a critical safety concern due to their disproportionate contribution to severe injuries and fatalities relative to their overall frequency. This study analyzes pedestrian-involved crosswalk crashes reported in the Texas Crash Records Information System (CRIS) from 2017 to 2022 to examine context-specific determinants of injury severity. A two-stage analytical framework was…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "gs-U3qCfcK-7lkC",
@@ -889,7 +895,7 @@
    "url": "https://www.sciencedirect.com/science/article/pii/S0001457526000941",
    "citations": 4,
    "source": "extra",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W7162290067",
@@ -905,7 +911,7 @@
    "doi": "10.1016/j.tranpol.2026.104222",
    "citations": 1,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W7162087269",
@@ -922,7 +928,7 @@
    "citations": 1,
    "abstract": "Critical transportation infrastructure—central to societal well being and economic activity—is facing increasingly severe risks from coastal flooding intensified by climate change and sea-level rise. Although the vulnerability of low-lying transportation networks is widely recognized, existing research on their complex and often systemic failure mechanisms remains fragmented across disparate disciplines,…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W7161966382",
@@ -940,7 +946,7 @@
    "oaUrl": "https://doi.org/10.1177/03611981261425972",
    "abstract": "Distracted driving is a major concern for road safety in the U.S. as it is associated with thousands of fatal motor vehicle crashes. Many distraction-involved crashes turn into fatal crashes when the vehicle departs the roadway (run-off-road [ROR]). Although studies focusing on both distracted driving and ROR crashes are ample, there has yet to be much research on ROR crashes involving distracted driving (RORIDD).…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W7160771706",
@@ -955,7 +961,8 @@
    "url": "https://doi.org/10.1016/j.cstp.2026.101834",
    "doi": "10.1016/j.cstp.2026.101834",
    "citations": 0,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.3
   },
   {
    "id": "W7160645438",
@@ -1022,7 +1029,7 @@
    "doi": "10.1016/j.tranpol.2026.104187",
    "citations": 1,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W4414201927",
@@ -1039,7 +1046,7 @@
    "citations": 2,
    "oaUrl": "https://doi.org/10.2139/ssrn.5489583",
    "source": "openalex",
-   "impactFactor": 6
+   "impactFactor": 7
   },
   {
    "id": "W7153220760",
@@ -1056,7 +1063,7 @@
    "citations": 3,
    "abstract": "Motorcyclists aged 65 and older face a disproportionately high risk of severe injuries and fatalities in traffic crashes, largely due to age-related declines in physical and cognitive functions that impair reaction time. This study analyzes six years (2017–2022) of police-reported motorcycle crash data from the Texas Crash Records Information System (CRIS), focusing on 1,641 crashes involving older riders. A random…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W7151448635",
@@ -1130,7 +1137,7 @@
    "citations": 0,
    "abstract": "Pedestrian safety at urban shared-use path (SUP) crossings is a growing concern in expanding metros, where conflicts occur between motorised and non-motorised users. This study examines pedestrian crossing behaviours at SUP intersections in five Texas cities, Austin, Houston, Dallas, San Antonio, and El Paso, where high urban density and multimodal traffic increase crash risk. Traditional tools such as the…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W7141852514",
@@ -1147,7 +1154,7 @@
    "citations": 2,
    "abstract": "This study investigates pedestrian–vehicle crashes using explainable machine learning (ML) models and SHapley Additive exPlanations (SHAP) tool to understand the role of pedestrian actions in fatal/severe injury. The dataset consists of 4,343 at-fault pedestrian crashes (2017–2021) in Louisiana state, covering four types of pedestrian actions including crossing at intersection (1,592 crashes), crossing at midblock…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W7136247507",
@@ -1165,7 +1172,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-026-42745-z_reference.pdf",
    "abstract": "Sun glare during sunrise and sunset and headlight glare at night can temporarily reduce contrast sensitivity and hazard detection, creating high risk driving conditions that contribute to severe crashes on specific roadway and lighting contexts. This study develops a two-stage, cluster-driven discrete choice framework to examine unobserved heterogeneity in glare-induced crash severity using Texas police-reported…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W7133121677",
@@ -1183,7 +1190,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-026-40755-5_reference.pdf",
    "abstract": "Motorcycle crashes on rural undivided roads remain a significant safety concern due to the high incidence of severe injuries and fatalities. This study analyzes a comprehensive dataset of 12,753 motorcycle crashes from rural undivided roads in Texas. Employing a multi-method approach, the research first applies Cluster Correspondence Analysis (CCA) to identify underlying patterns in crash characteristics, followed…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "gs-QtA78RmWg5MC",
@@ -1195,7 +1202,7 @@
    "month": 3,
    "url": "https://www.nature.com/articles/s41598-026-45273-y",
    "source": "extra",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W7131074337",
@@ -1259,7 +1266,8 @@
    "url": "https://doi.org/10.1016/j.jth.2026.102279",
    "doi": "10.1016/j.jth.2026.102279",
    "citations": 1,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.3
   },
   {
    "id": "W7128698688",
@@ -1277,7 +1285,7 @@
    "oaUrl": "https://doi.org/10.2139/ssrn.5141686",
    "abstract": "Quantum computing introduces powerful computational paradigms capable of addressing optimization and machine learning challenges that are increasingly critical in transportation engineering. This paper presents a comprehensive survey of how quantum algorithms and models are being applied across transportation domains, including intelligent transportation systems, traffic management, vehicle routing, logistics, and…",
    "source": "openalex",
-   "impactFactor": 7.9
+   "impactFactor": 9.1
   },
   {
    "id": "W7128531882",
@@ -1293,7 +1301,7 @@
    "doi": "10.1016/j.trf.2026.103553",
    "citations": 2,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W7125584057",
@@ -1311,7 +1319,7 @@
    "oaUrl": "https://doi.org/10.2139/ssrn.5345552",
    "abstract": "Mechanistic interpretability seeks to reverse-engineer the internal logic of neural networks by uncovering human-understandable circuits, algorithms, and causal structures that drive model behavior. Unlike post hoc explanations that describe what models do, this paradigm focuses on why and how they compute, tracing information flow through neurons, attention heads, and activation pathways. This survey provides a…",
    "source": "openalex",
-   "impactFactor": 23.8
+   "impactFactor": 30.4
   },
   {
    "id": "W7124726512",
@@ -1343,7 +1351,8 @@
    "citations": 6,
    "oaUrl": "https://link.springer.com/content/pdf/10.1007/s13177-025-00624-3.pdf",
    "abstract": "This study leverages artificial intelligence (AI) to predict crash severity using naturalistic driving data (NDD) from the SHRP-2 dataset. It employs logistic regression and Recursive Feature Elimination (RFE) for feature selection, SHapley Additive exPlanations (SHAP) for model interpretation, and Feedforward Neural Networks (FNN) for prediction. The FNN models achieved high accuracy, correctly classifying severe…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 1.9
   },
   {
    "id": "W7118612531",
@@ -1359,7 +1368,8 @@
    "doi": "10.1080/12265934.2025.2612094",
    "citations": 1,
    "abstract": "Accurate estimation of Annual Average Daily Traffic (AADT) on local low-volume roadways remains a critical challenge due to data scarcity and the limitations of traditional approaches. Conventional methods often fail to capture the complex, nonlinear factors influencing traffic volumes, particularly on low-volume, under-monitored roads. This study utilizes a comprehensive dataset from the Smart Location Database…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W7117994958",
@@ -1375,7 +1385,7 @@
    "doi": "10.1016/j.aap.2025.108382",
    "citations": 2,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4415315999",
@@ -1552,7 +1562,8 @@
    "citations": 0,
    "oaUrl": "https://doi.org/10.1109/access.2026.3667075",
    "abstract": "Traffic safety is a critical issue in urban transportation systems, with crash severity predictions playing a key role in mitigating road traffic injuries and fatalities. This study addresses the research question: how can transforming tabular crash data into image-based representations using deep learning techniques improve the prediction of crash severity, while effectively managing class imbalances? For analysis,…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 4.2
   },
   {
    "id": "W7165755644",
@@ -1708,7 +1719,8 @@
    "url": "https://doi.org/10.1016/j.cstp.2025.101696",
    "doi": "10.1016/j.cstp.2025.101696",
    "citations": 1,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.3
   },
   {
    "id": "W4415164192",
@@ -1726,7 +1738,7 @@
    "oaUrl": "https://dl.acm.org/doi/pdf/10.1145/3776588",
    "abstract": "The rapid growth of edge devices has driven the demand for deploying artificial intelligence (AI) at the edge, giving rise to Tiny Machine Learning (TinyML) and its evolving counterpart, Tiny Deep Learning (TinyDL). While TinyML initially focused on enabling simple inference tasks on microcontrollers, the emergence of TinyDL marks a paradigm shift toward deploying deep learning models on severely…",
    "source": "openalex",
-   "impactFactor": 23.8
+   "impactFactor": 30.4
   },
   {
    "id": "W7116631899",
@@ -1742,7 +1754,7 @@
    "doi": "10.1016/j.jsr.2025.12.005",
    "citations": 4,
    "source": "openalex",
-   "impactFactor": 3.9
+   "impactFactor": 4.3
   },
   {
    "id": "W4417414696",
@@ -1759,7 +1771,7 @@
    "citations": 6,
    "oaUrl": "https://doi.org/10.2139/ssrn.5387446",
    "source": "openalex",
-   "impactFactor": 6
+   "impactFactor": 7
   },
   {
    "id": "W4414598892",
@@ -1819,7 +1831,7 @@
    "citations": 3,
    "abstract": "Ambulance-involved crashes are a major safety concern because they affect how fast emergency care can reach people. Few studies have compared the risks in single-vehicle and multi-vehicle ambulance crashes. This study uses Association Rules Mining (ARM) on six years of Texas crash data (2017–2022) to find common and strong patterns in these two crash types. The results show that single-vehicle ambulance crashes…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4416440518",
@@ -1837,7 +1849,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2025.11.002",
    "abstract": "School zones present critical challenges where vehicular traffic intersects with vulnerable pedestrians, especially children. While previous studies have examined school zone crash risk and countermeasures, few have investigated how injury severity risk factors change over time especially before and during the COVID-19 pandemic leaving a gap in understanding the temporal stability of these influences. This study…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W4416415904",
@@ -1854,7 +1866,7 @@
    "citations": 1,
    "abstract": "Pedestrian safety is a critical concern in urban environments, particularly with the increasing presence of automated vehicles (AVs) on the roads. Because of the unpredictable movement of pedestrians, a significant challenge lies in the limited understanding of factors contributing to pedestrian–AV collisions. This study addresses this gap by analyzing pedestrian crashes involving AVs using association rules mining…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4416165079",
@@ -1871,7 +1883,7 @@
    "citations": 0,
    "abstract": "U-turn crashes pose a significant safety concern, particularly in complex traffic environments where the interplay of roadway features, driver behaviors, and environmental conditions increases the risk of severe outcomes. This study examines U-turn crash patterns using 5 years (2017–2021) of crash data from Ohio, applying correspondence cluster analysis to identify latent risk profiles. The analysis revealed six…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4415939204",
@@ -1887,7 +1899,7 @@
    "doi": "10.1016/j.tranpol.2025.103894",
    "citations": 4,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W4415622881",
@@ -1915,7 +1927,7 @@
    "month": 11,
    "url": "https://www.sciencedirect.com/science/article/pii/S1369847825003110",
    "source": "extra",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "gs-j7XjBeKFbTsC",
@@ -1927,7 +1939,8 @@
    "month": 11,
    "url": "https://www.sciencedirect.com/science/article/pii/S1618866725005308",
    "citations": 5,
-   "source": "extra"
+   "source": "extra",
+   "impactFactor": 8.2
   },
   {
    "id": "W4415319677",
@@ -1943,7 +1956,7 @@
    "doi": "10.1016/j.jsr.2025.10.009",
    "citations": 3,
    "source": "openalex",
-   "impactFactor": 3.9
+   "impactFactor": 4.3
   },
   {
    "id": "W4417100539",
@@ -1990,7 +2003,7 @@
    "citations": 0,
    "abstract": "Closure of Safety Rest Areas (SRAs) increases the risk of fatigue-related crashes by reducing opportunities for long distance traveling drivers to rest, recover alertness, and access essential facilities that support safe driving. Utilizing Cluster Correspondence Analysis (CCA), this study aims to identify and analyze patterns and associations in crash data by examining changes in crash characteristics and severity,…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4413612771",
@@ -2023,7 +2036,7 @@
    "citations": 2,
    "abstract": "Young drivers (YDs) are particularly vulnerable to crashes owing to their limited driving experience. This study bridges the gap between YDs’ perceptions and empirical crash data to provide a comprehensive understanding of the factors influencing their crash involvement. A dual-method approach was employed, integrating structural equation modeling (SEM) based on crash data from Iran, with Q-methodology, which…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4414166955",
@@ -2039,7 +2052,7 @@
    "doi": "10.1016/j.aap.2025.108229",
    "citations": 3,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4411095744",
@@ -2057,7 +2070,7 @@
    "oaUrl": "https://dl.acm.org/doi/pdf/10.1145/3743128",
    "abstract": "This review study explores the theoretical foundations, evolution, applications, and future potential of Kolmogorov–Arnold Networks (KAN), a neural network model inspired by the Kolmogorov–Arnold representation theorem. KANs set themselves apart from traditional neural networks by employing learnable, spline-parameterized functions rather than fixed activation functions, allowing for flexible and interpretable…",
    "source": "openalex",
-   "impactFactor": 23.8
+   "impactFactor": 30.4
   },
   {
    "id": "W4413769181",
@@ -2075,7 +2088,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-025-16762-3.pdf",
    "abstract": "Arterial roads, while comprising a small percentage of total roadway mileage in the U.S., contribute disproportionately to pedestrian fatalities. Focusing on the behavioral and psychological dimensions of crash risk, this study analyzes 1722 pedestrian crashes on principal arterials and 1614 on minor arterials in Louisiana from 2017 to 2021. A Random Parameter Multinomial Logit Model with Heterogeneity in Means and…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W4412835774",
@@ -2092,7 +2105,7 @@
    "citations": 4,
    "abstract": "Traffic crashes involving elderly drivers (65 years old and over) present a significant safety concern, especially under varying lighting conditions. Understanding the factors contributing to crash severity among this demographic is crucial for improving road safety. This study analyzed crash data for two driver groups (65–74 years old as older and over 74 years old as elderly) under different lighting conditions:…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "gs-tgTmbKTkO1IC",
@@ -2122,7 +2135,7 @@
    "citations": 2,
    "abstract": "Using ambulance-involved crash data spanning 2019–2021 in Texas, this research employs a random parameters logit model with heterogeneity in means to evaluate crash injury severities categorised as fatal and severe injury, minor injury, and no injury. Separate yearly models were developed, and likelihood ratio tests were conducted to assess temporal stability, and the effectiveness of partially constrained versus…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4412409843",
@@ -2138,7 +2151,8 @@
    "doi": "10.1061/jtepbs.teeng-8910",
    "citations": 2,
    "abstract": "Global positioning systems (GPS) have revolutionized transportation by providing real-time location and navigation information. Although GPS technology has significantly enhanced mobility and efficiency, its potential role in traffic crashes remains understudied, partly due to a lack of information in the crash data that associates GPSs with crashes. However, growing concerns over distracted driving and navigation…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.5
   },
   {
    "id": "W4412123747",
@@ -2155,7 +2169,7 @@
    "citations": 0,
    "abstract": "Motorcycle safety has emerged as a pressing concern, particularly concerning roadway departure crashes, which often lead to severe outcomes. To address this issue comprehensively, this study utilized an extensive dataset comprising 4,470 records spanning seven years (2014–2020) in Louisiana, with a specific focus on roadway departure crashes involving motorcycles. The dataset encompasses a wide range of factors,…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4412124120",
@@ -2172,7 +2186,7 @@
    "citations": 2,
    "abstract": "Vehicle backing crashes pose unique safety challenges due to limited driver visibility and complex situational factors, yet research on specific factors influencing injury versus non-injury outcomes remains limited. This study applies an optimized Association Rule Mining (ARM) approach using Differential Evolution (DE) to identify key patterns in backing-related crashes in Louisiana (2018–2021). By refining rule…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4412084369",
@@ -2189,7 +2203,8 @@
    "citations": 7,
    "oaUrl": "https://doi.org/10.1016/j.jtte.2024.01.004",
    "abstract": "This research aims to analyze and compare the impact of U-left turn (ULT) and direct left turn (DLT) movements on safety and traffic flow using traffic conflict indices as a non-crash data methodology. The primary focus of this study is to assess the risks associated with left-turn movements at intersections controlled by traffic lights, providing a basis for evaluating the safety of DLT and ULT maneuvers. To…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 9.6
   },
   {
    "id": "W4411668432",
@@ -2206,7 +2221,7 @@
    "citations": 1,
    "abstract": "The number of highway crash fatalities increased significantly in 2020 compared to the previous year, coinciding with the unique traffic conditions brought about by the COVID-19 pandemic. This research investigates the hypothesis that increased speeds, influenced by various factors during the pandemic, may have contributed to the elevated fatality rates. Speed is widely recognized as a critical factor affecting…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4411299917",
@@ -2224,7 +2239,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2025.06.001",
    "abstract": "To create effective preventive measures and targeted interventions, it is crucial to comprehend the contributing factors to the crash and quantify how they affect the injury, especially in least-developed countries. However, highway and non-highway crashes are linked to having distinguished characteristics, road-specific interventions, and data granularity. Combining all sorts of crashes into a single model may…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W4411221597",
@@ -2241,7 +2256,7 @@
    "citations": 5,
    "abstract": "This study analyzed 3,234 motorcycle roadway‑departure crashes recorded in Louisiana from 2017 to 2021. The dataset spans crash, vehicle, environmental, and location variables, enabling a comprehensive assessment of factors shaping injury severity. We used a two‑stage hybrid approach: cluster correspondence analysis first reduces dimensionality and uncovers latent patterns, then random parameters ordered probit…",
    "source": "openalex",
-   "impactFactor": 3.3
+   "impactFactor": 3.4
   },
   {
    "id": "W4411106456",
@@ -2257,7 +2272,8 @@
    "doi": "10.1080/23800127.2025.2516284",
    "citations": 0,
    "abstract": "Sleeping while driving is a cognitive-based distracted driving caused by tiredness and drowsiness. The public considers sleeping while driving a dangerous act due to the driver’s inability to control the vehicle. In recent years, the advancement of technology has resulted in vehicles with different levels of autonomy that can perform various activities such as steering, changing lanes, braking and stopping. Such…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 1.9
   },
   {
    "id": "W4411046473",
@@ -2274,7 +2290,8 @@
    "citations": 5,
    "oaUrl": "https://academic.oup.com/tse/advance-article-pdf/doi/10.1093/tse/tdaf039/63441489/tdaf039.pdf",
    "abstract": "Walking is an active and sustainable mode of transportation with numerous health and environmental benefits. However, the growing concern over the increasing number of hit-and-run crashes involving pedestrians poses a significant threat to public health. This research investigates the various factors contributing to the severity of injuries sustained by pedestrians in hit-and-run crashes. By analysing data from…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.5
   },
   {
    "id": "W4410900552",
@@ -2306,7 +2323,7 @@
    "citations": 4,
    "abstract": "The rising number of pedestrian-vehicle collisions in the U.S. has become a significant safety concern. Pedestrians face a heightened risk of severe injuries because of their immediate exposure to collision forces. This research addresses the critical public health issue of pedestrian-involved collisions by examining factors contributing to injury severity, focusing on Louisiana State. Gathering 5 years of…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4410738748",
@@ -2322,7 +2339,7 @@
    "doi": "10.1016/j.trf.2025.05.014",
    "citations": 3,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W4414757706",
@@ -2372,7 +2389,7 @@
    "doi": "10.1016/j.aap.2025.108109",
    "citations": 7,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4410551574",
@@ -2390,7 +2407,7 @@
    "oaUrl": "https://doi.org/10.1016/j.sftr.2025.100718",
    "abstract": "Automated Vehicles (AVs) are becoming widespread and are expected to revolutionize transportation, yet the standards governing their usage remain underexplored, particularly regarding who should set these standards. While the federal and local governments have traditionally played a key role, this study investigates public and community perceptions of who should be responsible for setting AV standards. Using data…",
    "source": "openalex",
-   "impactFactor": 3.3
+   "impactFactor": 6.7
   },
   {
    "id": "W4410483437",
@@ -2405,7 +2422,8 @@
    "url": "https://doi.org/10.1016/j.tbs.2025.101055",
    "doi": "10.1016/j.tbs.2025.101055",
    "citations": 3,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.8
   },
   {
    "id": "W4410106758",
@@ -2421,7 +2439,7 @@
    "doi": "10.1016/j.aap.2025.108072",
    "citations": 17,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4410114527",
@@ -2438,7 +2456,7 @@
    "citations": 3,
    "abstract": "OBJECTIVE: This study aims to identify key contributing factors to driver ejection in vehicle crashes. By analyzing crash characteristics, restraint usage, and environmental conditions, the study provides data-driven insights to mitigate ejection risks and improve roadway safety interventions. METHOD: This study, utilizing comprehensive Texas crash data from 2017 to 2022; investigates this critical concern by…",
    "source": "openalex",
-   "impactFactor": 2.3
+   "impactFactor": 2.1
   },
   {
    "id": "W4412082116",
@@ -2557,7 +2575,7 @@
    "citations": 6,
    "oaUrl": "http://dx.doi.org/10.2139/ssrn.4937707",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4409574640",
@@ -2573,7 +2591,7 @@
    "doi": "10.1016/j.aap.2025.108048",
    "citations": 22,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4409512645",
@@ -2591,7 +2609,7 @@
    "oaUrl": "https://www.nature.com/articles/s41598-025-97972-7.pdf",
    "abstract": "Motorcyclists face an increased risk of injury severity at curved roadway segments due to a wide range of factors. Given the complex and evolving nature of factors influencing motorcyclist injury severity on curved roadway segments, there is a need for research that not only captures these contributing factors dynamics but also considers temporal variations and unobserved heterogeneity. The study used mixed logit…",
    "source": "openalex",
-   "impactFactor": 3.8
+   "impactFactor": 4.9
   },
   {
    "id": "W4409317999",
@@ -2607,7 +2625,7 @@
    "doi": "10.1016/j.aap.2025.108025",
    "citations": 7,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4409279212",
@@ -2623,7 +2641,7 @@
    "doi": "10.1016/j.cities.2025.105964",
    "citations": 1,
    "source": "openalex",
-   "impactFactor": 6
+   "impactFactor": 7
   },
   {
    "id": "W4409211374",
@@ -2638,7 +2656,8 @@
    "url": "https://doi.org/10.1016/j.jappgeo.2025.105723",
    "doi": "10.1016/j.jappgeo.2025.105723",
    "citations": 3,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.6
   },
   {
    "id": "W4409050984",
@@ -2656,7 +2675,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2025.03.004",
    "abstract": "The increasing use of e-scooters in urban areas has raised safety concerns, necessitating research for effective safety interventions. This study analyzes three years of e-scooter crash data from the United Kingdom using statistical and machine learning methods to identify key factors influencing crash severity. We employed a random parameters logit model and investigated several machine learning algorithms , with…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W4408893513",
@@ -2673,7 +2692,7 @@
    "citations": 10,
    "abstract": "This research addresses the critical need to investigate ambulance-involved person injuries by comparing the baseline (2017–2019) and pandemic era (2020–2022) periods. By using crash data from Texas State (8,859 crashes) and employing the Random Parameter Logit model with the Heterogeneity in Means (RPLHM) model, this study captures unobserved heterogeneity within the crash data. Several variables showed…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4408569567",
@@ -2689,7 +2708,7 @@
    "doi": "10.1016/j.trf.2025.03.008",
    "citations": 10,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W4409565916",
@@ -2748,7 +2767,7 @@
    "citations": 7,
    "abstract": "SUV-type vehicles (light trucks, minivans, vans, SUVs) pose significant risks to pedestrians due to their size and weight. This study analyzed pedestrian crashes involving SUVs using Louisiana traffic crash data (2017–2021) with a random parameter ordered probit model to account for unobserved heterogeneity. Factors linked to higher pedestrian injury severity include winter conditions, divided roads, midblock…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4406610771",
@@ -2765,7 +2784,7 @@
    "citations": 19,
    "abstract": "This study used a detailed explainable AI for automatic machine learning, AutoGluon, to predict pedestrian injury severity using data collected over five years (2016-2021) in Louisiana. The final dataset includes forty variables related to pedestrian characteristics, environmental circumstances, and vehicle specifications. Pedestrian injury severity was divided into three categories: fatal, injury, and no injury.…",
    "source": "openalex",
-   "impactFactor": 7.9
+   "impactFactor": 9.1
   },
   {
    "id": "W4406267654",
@@ -2782,7 +2801,8 @@
    "citations": 18,
    "oaUrl": "https://doi.org/10.1016/j.multra.2025.100197",
    "abstract": "Crashes involving motorcyclists account for a significant portion of traffic-related injuries and fatalities. Despite motorcycles making only three percent of all registered vehicles, motorcyclists account for 14 percent of all roadway fatalities. As the number of motorcyclists increase, there is an urgent need to understand the factors that affect the severity of injuries they sustain in crashes. In this paper, we…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W4406071987",
@@ -2799,7 +2819,8 @@
    "citations": 26,
    "oaUrl": "https://doi.org/10.1016/j.geits.2025.100255",
    "abstract": "Electric vehicles (EVs) are gaining popularity across the globe. Various initiatives are being implemented to ensure that most of the operating vehicles on public roadways are EVs by 2050. Such initiatives include the construction of charging stations to improve EV charging accessibility. The utilization of the charging stations has not been explored to a great extent, despite its importance in future installations…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 21.5
   },
   {
    "id": "W4413104526",
@@ -3087,7 +3108,7 @@
    "citations": 6,
    "abstract": "Roadside and median barriers have proven effective in preventing crashes; however, a significant number of crashes still occur that involve road barriers across United States. This study focuses on analyzing the factors related to barrier crashes across Texas. The dataset includes 63,475 crashes involving road barriers and covering six years of crash data (2017–2022). Using cluster correspondence analysis (CCA) data…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4405003096",
@@ -3104,7 +3125,7 @@
    "citations": 28,
    "abstract": "Understanding the impact of different weather conditions on crash frequency and crash severance is essential for developing effective strategies and interventions to mitigate road crashes. Extensive research has been conducted worldwide over the past few decades to investigate the relationship between weather conditions and traffic crashes. By synthesizing this collective body of work using the guidelines of…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4404965705",
@@ -3120,7 +3141,7 @@
    "doi": "10.1016/j.trd.2024.104538",
    "citations": 7,
    "source": "openalex",
-   "impactFactor": 7.3
+   "impactFactor": 8.7
   },
   {
    "id": "W4404875903",
@@ -3136,7 +3157,7 @@
    "doi": "10.1016/j.trf.2024.11.018",
    "citations": 5,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W4404450313",
@@ -3153,7 +3174,7 @@
    "citations": 8,
    "abstract": "Speeding has been distinguished as one of the most frequent and persistent contributing factors and is a critical contributing factor to the degree of injury severity. In the United States, at least a quarter of nationwide annual fatal crashes during the last decade involved speeding. There is still a need for an overarching look at crashes involving speeding by considering a wider set of crashes, roadway, driver,…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4404449690",
@@ -3170,7 +3191,7 @@
    "citations": 11,
    "abstract": "Previous research has demonstrated that crashes involving motorcycles and fixed objects often result in severe injuries. However, there is a scarcity of stand-alone studies examining the contributing factors related to this specific type of crash. This study sought to address this gap by analyzing a comprehensive dataset comprising 1,198 crash observations involving motorcycles and fixed objects over a 5-year period…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4404214359",
@@ -3186,7 +3207,7 @@
    "doi": "10.1016/j.tranpol.2024.10.038",
    "citations": 21,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W4404192025",
@@ -3203,7 +3224,7 @@
    "citations": 9,
    "abstract": "The present study investigates the efficacy of speed cameras in managing vehicle speeds and their influence on various driver demographics within the operational context of the cameras. The research, conducted as a case study in Iran, comprises both macroscopic and detailed analyses, quantifying vehicle speeds at different spatial points relative to the speed camera location—upstream, adjacent to, and downstream of…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4403888623",
@@ -3219,7 +3240,7 @@
    "doi": "10.1016/j.trf.2024.10.016",
    "citations": 6,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W4403666905",
@@ -3235,7 +3256,7 @@
    "doi": "10.1016/j.aap.2024.107815",
    "citations": 16,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4403577299",
@@ -3267,7 +3288,8 @@
    "url": "https://doi.org/10.1016/j.robot.2024.104831",
    "doi": "10.1016/j.robot.2024.104831",
    "citations": 5,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 6
   },
   {
    "id": "W4403097272",
@@ -3284,7 +3306,8 @@
    "citations": 27,
    "oaUrl": "https://doi.org/10.1016/j.jtte.2023.12.001",
    "abstract": "While pedestrian crashes on suburban roads have received more attention over recent years, the role of pedestrian crossing risk in areas adjacent to pedestrian crossing facilities, such as pedestrian overpasses , has been neglected. Most pedestrians in suburban areas tend to avoid pedestrian overpasses , exhibiting crossing behaviors that increase the likelihood of pedestrian-involving crashes. As a result of the…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 9.6
   },
   {
    "id": "W4402924173",
@@ -3301,7 +3324,7 @@
    "citations": 0,
    "abstract": "Frontage roads play a vital role in the U.S.’s highway system because they serve as critical access routes between principal arterials, freeways, and surrounding businesses. Despite their importance, there have been only limited studies conducting an in-depth analysis of frontage road safety. The limited availability of suitable data for frontage roads has been a significant barrier to conducting comprehensive…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4402480087",
@@ -3317,7 +3340,8 @@
    "doi": "10.1061/jtepbs.teeng-8395",
    "citations": 1,
    "abstract": "Preparing the Manual on Uniform Traffic Control Devices (MUTCD) involves gathering inputs from various public and the National Committee on Uniform Traffic Control Devices (NCUTCD) sponsoring agencies. The NCUTCD assists in developing standards, guidelines, and warrants for traffic control devices and practices employed to regulate, warn, and guide traffic flow on roadways. This organization advises the Federal…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.5
   },
   {
    "id": "W4401995607",
@@ -3335,7 +3359,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2024.08.001",
    "abstract": "This study examined the influential roadway and contextual factors affecting drivers' speed selection through a comprehensive investigation employing structural equation modeling . Roadway and contextual variables including road curvature, presence of roundabouts, adverse weather conditions, and access were investigated using infrared speed sensors. The analysis revealed that specific roadway and contextual factors…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W4401843951",
@@ -3352,7 +3376,7 @@
    "citations": 4,
    "abstract": "Ensuring the safety of work zones is a top priority for transportation agencies because of the dangers posed by vehicles changing lanes and paths within these areas. Recent statistics highlight the seriousness of this issue, showing a shocking 46% increase in fatal collisions within work zones in 2019 compared with 2011. Therefore, this study examined crashes related to intrusions or encroachments in work zones to…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4401723210",
@@ -3369,7 +3393,7 @@
    "citations": 2,
    "abstract": "Ambulance crashes constitute a matter of utmost concern within public health, posing potential risks to both patients and emergency responders. Despite this critical importance, investigating the underlying causes of these collisions is difficult because of the scarcity of comprehensive and relevant datasets. To bridge this research gap and gain valuable insights, the present study embarked on a mission to shed…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4401423317",
@@ -3387,7 +3411,7 @@
    "oaUrl": "http://dx.doi.org/10.2139/ssrn.4726586",
    "abstract": "This study aims to explore the phenomenon of pedestrian crash severity by investigating how pedestrian injury levels have evolved in incidents occurring prior to (2019), during (2020), and after (2021) the COVID-19 lockdowns. Using Louisiana crash data, distinct annual models for pedestrian injury severity (categorised as severe (fatal and severe), minor (moderate and minor), and no injury) were developed using a…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4401334865",
@@ -3403,7 +3427,8 @@
    "doi": "10.1061/jtepbs.teeng-8381",
    "citations": 0,
    "abstract": "The increased need for active transportation facilities coupled with the limited funding and space have influenced the prioritizing of shared-use paths (SUPs). Unlike other activity-specific facilities, the SUP can accommodate a wide range of users. With SUPs being relatively new facilities, less is known about the characteristics of the users and the key factors associated with the user type. This study explored…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.5
   },
   {
    "id": "W4401266616",
@@ -3420,7 +3445,7 @@
    "citations": 9,
    "abstract": "To accurately analyze and understand the causes of traffic crashes involving pedestrians and bicyclists, the Pedestrian and Bicycle Crash Analysis Tool (PBCAT) was developed. However, manual data entry in the tool is labor intensive. Thus, a more automated method is needed for large data sets. This study developed deep-learning models to automate the classification of crash types. Additionally, the PBCAT’s…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4401110226",
@@ -3437,7 +3462,7 @@
    "citations": 36,
    "oaUrl": "https://doi.org/10.2139/ssrn.4802924",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4400947694",
@@ -3454,7 +3479,7 @@
    "citations": 18,
    "oaUrl": "https://doi.org/10.2139/ssrn.4791005",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4400778051",
@@ -3472,7 +3497,7 @@
    "oaUrl": "https://doi.org/10.2139/ssrn.4683552",
    "abstract": "The current study investigated the contributing factors and temporal variation in pedestrian crashes at midblock, with a particular focus on the severity levels: fatal/severe, moderate injury, and minor/no injury. It used association rules mining to uncover patterns between crash-contributing factors. By generating, evaluating, and visualising association rules for each severity level within each cluster,…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4400556673",
@@ -3487,7 +3512,8 @@
    "url": "https://doi.org/10.1016/j.jth.2024.101873",
    "doi": "10.1016/j.jth.2024.101873",
    "citations": 3,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.3
   },
   {
    "id": "W4399146834",
@@ -3519,7 +3545,7 @@
    "doi": "10.1016/j.tranpol.2024.06.018",
    "citations": 8,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 6.2
   },
   {
    "id": "W4399608548",
@@ -3627,7 +3653,7 @@
    "oaUrl": "https://doi.org/10.2139/ssrn.4567090",
    "abstract": "Older drivers are often more susceptible to crashes due to age-related physical and cognitive limitations, particularly in complex driving environments. Considering the limited research in this area, this study focuses on investigating crashes involving older drivers on high-speed roadways (≥ 45 mph). The analysis is based on data collected from Louisiana State, encompassing 18,300 older driver-involved crashes…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4396642684",
@@ -3644,7 +3670,7 @@
    "citations": 14,
    "abstract": "Pedestrian-involved hit-and-run (PIHR) crashes represent a significant public health concern, and identifying patterns in these crashes can aid in developing effective countermeasures. Cluster correspondence analysis (CCA) is a multidimensional statistical technique that combines dimension reduction and clustering to identify patterns in categorical data. This method provides insights into underlying patterns and…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4396946178",
@@ -3661,7 +3687,8 @@
    "citations": 1443,
    "oaUrl": "https://doi.org/10.1016/s0140-6736(24)00685-8",
    "abstract": "BACKGROUND: Future trends in disease burden and drivers of health are of great interest to policy makers and the public at large. This information can be used for policy and long-term health investment, planning, and prioritisation. We have expanded and improved upon previous forecasts produced as part of the Global Burden of Diseases, Injuries, and Risk Factors Study (GBD) and provide a reference forecast (the most…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 109
   },
   {
    "id": "W4396946025",
@@ -3678,7 +3705,8 @@
    "citations": 3870,
    "oaUrl": "https://doi.org/10.1016/s0140-6736(24)00933-4",
    "abstract": "BACKGROUND: Understanding the health consequences associated with exposure to risk factors is necessary to inform public health policy and practice. To systematically quantify the contributions of risk factor exposures to specific health outcomes, the Global Burden of Diseases, Injuries, and Risk Factors Study (GBD) 2021 aims to provide comprehensive estimates of exposure levels, relative health risks, and…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 109
   },
   {
    "id": "W4395703369",
@@ -3694,7 +3722,7 @@
    "doi": "10.1016/j.cities.2024.105042",
    "citations": 5,
    "source": "openalex",
-   "impactFactor": 6
+   "impactFactor": 7
   },
   {
    "id": "W4395063525",
@@ -3710,7 +3738,7 @@
    "doi": "10.1016/j.trf.2024.04.010",
    "citations": 13,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W4394919941",
@@ -3727,7 +3755,7 @@
    "citations": 19,
    "abstract": "The current study examined 1,465 crash observations (2017–2021) from Louisiana, identifying significant variables grouped into three major categories: drivers’, crash, and road characteristics. Considering crash injury severity as a dependent variable, we employed classic Multinomial Logit (MNL) model, and several other models to address unobserved heterogeneity in crash data including Random Parameter Logit (RPL),…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4393858312",
@@ -3744,7 +3772,8 @@
    "citations": 3780,
    "oaUrl": "https://doi.org/10.1016/s0140-6736(24)00367-2",
    "abstract": "BACKGROUND: Regular, detailed reporting on population health by underlying cause of death is fundamental for public health decision making. Cause-specific estimates of mortality and the subsequent effects on life expectancy worldwide are valuable metrics to gauge progress in reducing mortality rates. These estimates are particularly important following large-scale mortality spikes, such as the COVID-19 pandemic.…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 109
   },
   {
    "id": "gs-oursBaop5wYC",
@@ -3773,7 +3802,8 @@
    "citations": 2860,
    "oaUrl": "https://www.thelancet.com/article/S1474442224000383/pdf",
    "abstract": "BACKGROUND: Disorders affecting the nervous system are diverse and include neurodevelopmental disorders, late-life neurodegeneration, and newly emergent conditions, such as cognitive impairment following COVID-19. Previous publications from the Global Burden of Disease, Injuries, and Risk Factor Study estimated the burden of 15 neurological conditions in 2015 and 2016, but these analyses did not include…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 54.6
   },
   {
    "id": "W4392619261",
@@ -3790,7 +3820,8 @@
    "citations": 264,
    "oaUrl": "https://www.nature.com/articles/s41433-024-02961-1.pdf",
    "abstract": "BACKGROUND: To estimate global and regional trends from 2000 to 2020 of the number of persons visually impaired by cataract and their proportion of the total number of vision-impaired individuals. METHODS: A systematic review and meta-analysis of published population studies and gray literature from 2000 to 2020 was carried out to estimate global and regional trends. We developed prevalence estimates based on…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 4.4
   },
   {
    "id": "W4395016133",
@@ -3823,7 +3854,7 @@
    "doi": "10.1016/j.aap.2024.107518",
    "citations": 161,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4391914191",
@@ -3840,7 +3871,7 @@
    "citations": 39,
    "oaUrl": "https://doi.org/10.2139/ssrn.4649205",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "gs-vVJNg6_NJEsC",
@@ -3853,7 +3884,8 @@
    "doi": "10.1016/j.jadohealth.2023.08.044",
    "url": "https://www.sciencedirect.com/science/article/pii/S1054139X23004573",
    "citations": 6,
-   "source": "extra"
+   "source": "extra",
+   "impactFactor": 4.2
   },
   {
    "id": "W4390671307",
@@ -3870,7 +3902,8 @@
    "citations": 490,
    "oaUrl": "https://doi.org/10.1115/1.4064449",
    "abstract": "Advancements in computing power have recently made it possible to utilize machine learning and deep learning to push scientific computing forward in a range of disciplines, such as fluid mechanics, solid mechanics, materials science, etc. The incorporation of neural networks is particularly crucial in this hybridization process. Due to their intrinsic architecture, conventional neural networks cannot be successfully…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.7
   },
   {
    "id": "W4390889563",
@@ -3886,7 +3919,7 @@
    "doi": "10.1016/j.aap.2024.107457",
    "citations": 66,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4390577064",
@@ -3966,7 +3999,7 @@
    "oaUrl": "https://figshare.com/articles/conference_contribution/Crash_Contributing_Factors_and_Patterns_Associated_with_Fatal_Truck-involved_Crashes_in_Bangladesh_Findings_from_Text_Mining_Approach/21937229",
    "abstract": "Despite extensive research on traffic injury severities, relatively little is known about the factors contributing to truck-involved crashes in developing countries, especially in the context of Bangladesh. Because of the unavailability of authentic crash data sources, this study collected data from alternative sources such as online English news media reports. The current study prepared a database of 144…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4389574595",
@@ -3983,7 +4016,8 @@
    "citations": 2244,
    "oaUrl": "https://doi.org/10.1016/j.jacc.2023.11.007",
    "abstract": "**Please note that there are multiple authors for this article therefore only the name of the first 30 including Federation University Australia affiliates “Banik Biswajit, Balasankar Ganesan and Muhammad Aziz Rahman” are provided in this record**",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 22.3
   },
   {
    "id": "W4389181502",
@@ -4001,7 +4035,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2023.11.003",
    "abstract": "Pedestrian red-light violation is one of the crucial causes of pedestrian crashes at urban intersections, which cause considerable injuries and casualties to this vulnerable road group of road users. The objective of this study is to evaluate the risk of pedestrian-vehicle collisions by clustering the pedestrians' red-light violations using surrogate safety measures. The present study utilized surveillance camera…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W4389143096",
@@ -4016,7 +4050,8 @@
    "url": "https://doi.org/10.1007/s41324-023-00564-8",
    "doi": "10.1007/s41324-023-00564-8",
    "citations": 29,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.5
   },
   {
    "id": "W4389067926",
@@ -4033,7 +4068,7 @@
    "citations": 13,
    "oaUrl": "https://doi.org/10.2139/ssrn.4379772",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4388679446",
@@ -4050,7 +4085,8 @@
    "citations": 108,
    "oaUrl": "https://www.thelancet.com/article/S2214109X23004321/pdf",
    "abstract": "BACKGROUND: Bangladesh has made substantial progress in improving socioeconomic and health indicators over the past 50 years, but data on national disease burden are scarce. We used data from the Global Burden of Diseases, Injuries, and Risk Factors Study (GBD) 2019 to estimate the burden of diseases and risk factors in Bangladesh from 1990 to 2019. METHODS: For this systematic analysis, we analysed data from vital…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 22.5
   },
   {
    "id": "W4388602674",
@@ -4066,7 +4102,7 @@
    "doi": "10.1016/j.aap.2023.107375",
    "citations": 30,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4388170245",
@@ -4082,7 +4118,7 @@
    "doi": "10.1016/j.aap.2023.107359",
    "citations": 33,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4387747839",
@@ -4099,7 +4135,8 @@
    "citations": 16,
    "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.10.005",
    "abstract": "Curved segments account for a disproportionately high proportion of fatal and serious injury crashes, with most of these crashes occurring on rural two-lane (R2L) highways. During the 10-year period from 2008 to 2017, a total of 1,234 fatal single-vehicle roadway departure (SV-RwD) crashes occurred on R2L roads in Louisiana, out of which 635 (51.5%) crashes occurred on curved segments. Therefore, it is critical to…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W4387557093",
@@ -4115,7 +4152,7 @@
    "doi": "10.1016/j.aap.2023.107333",
    "citations": 38,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4387395186",
@@ -4132,7 +4169,8 @@
    "citations": 116,
    "oaUrl": "https://www.thelancet.com/article/S2468266723001858/pdf",
    "abstract": "BACKGROUND: Unintentional carbon monoxide poisoning is a largely preventable cause of death that has received insufficient attention. We aimed to conduct a comprehensive global analysis of the demographic, temporal, and geographical patterns of fatal unintentional carbon monoxide poisoning from 2000 to 2021. METHODS: As part of the latest Global Burden of Diseases, Injuries, and Risk Factors Study (GBD),…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 26.5
   },
   {
    "id": "W4386713782",
@@ -4182,7 +4220,7 @@
    "doi": "10.1016/j.aap.2023.107270",
    "citations": 24,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4385858086",
@@ -4199,7 +4237,7 @@
    "citations": 13,
    "abstract": "Work zones are crucial for maintaining and enhancing road infrastructure, but they also pose a significant risk to traffic safety. Between 2016 and 2020, work zone-related crashes in the United States increased by 13%, highlighting the pressing need for effective safety measures. This study examines the factors that influence work zone crashes, including traffic control devices, geometric configurations, traffic…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4385798398",
@@ -4215,7 +4253,8 @@
    "doi": "10.1080/13811118.2023.2247026",
    "citations": 4,
    "abstract": "Suicide is the deliberate act of ending a person's own life due to multifarious reasons. In the U.S., suicide is the 10th major cause of death. Nearly 45,000 people died by suicide in 2016 across the nation. It is anticipated that not all traffic crashes can be considered as accidents. Traffic crash related injuries are occasionally considered a means of suicide, and some crashes occur due to the suicidal attempts.…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W4385665628",
@@ -4233,7 +4272,7 @@
    "oaUrl": "https://repository.tudelft.nl/file/File_0a644519-57c2-45a9-9f76-24aa631db377",
    "abstract": "Although signal countdown timers (SCTs) are likely to enhance efficiency at signalized intersections, there is little research on how they affect road users’ behavior. The present study explores factors associated with driver behavior through two approaches to examine how SCTs influence drivers’ actions toward pedestrians violating red lights. In the first approach, through an on-road questionnaire survey, the…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4385494449",
@@ -4250,7 +4289,7 @@
    "citations": 0,
    "abstract": "Many studies have investigated how child occupants lead to distraction-associated crashes. However, not many studies have focused on how the presence of child passengers influences drivers’ speeding behavior. This study examines how the presence of child passengers can affect driving behavior considering sociodemographic characteristics such as driver’s age, gender, ethnicity, employment, and driving aggressiveness.…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4385226153",
@@ -4267,7 +4306,7 @@
    "citations": 33,
    "abstract": "In recent years, nonmotorized transportation and micromobility have become increasingly popular in urban areas, and bike sharing and e-scooter usage are more affordable and accessible than ever before. However, users of these modes face several significant challenges, including risky riding behavior and the danger of being involved in collisions or near collisions with other motorists. Because of a lack of relevant…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4384264421",
@@ -4283,7 +4322,7 @@
    "doi": "10.1016/j.aap.2023.107217",
    "citations": 27,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4384038383",
@@ -4300,7 +4339,8 @@
    "citations": 6,
    "oaUrl": "https://www.tandfonline.com/doi/pdf/10.1080/21650020.2023.2233597?needAccess=true&role=button",
    "abstract": "Shared-use paths (SUPs) are rapidly growing in popularity worldwide as dedicated off-street paths that are shared by non-motorists. SUPS are becoming popular for pedestrians, inline skaters, roller skaters, skateboarders, wheelchair users, and electric bicycle riders, among others. SUPs can be built alongside or far from the roadway, with the former typically separated from vehicular traffic by a buffer. SUPs built…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W4382987821",
@@ -4317,7 +4357,7 @@
    "citations": 20,
    "abstract": "Highway motorcycle-barrier crashes are uncommon but are associated with severe ramifications. Little has been done to understand the factors related to these crashes, making it difficult to establish appropriate mitigation policies. This study identifies homogeneous groups of motorcycle-barrier crashes on highways and investigates cluster-specific key factor associations and the determinants of injury severity.…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4382601455",
@@ -4332,7 +4372,8 @@
    "url": "https://doi.org/10.1016/j.tbs.2023.100623",
    "doi": "10.1016/j.tbs.2023.100623",
    "citations": 12,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.8
   },
   {
    "id": "W4382449424",
@@ -4349,7 +4390,8 @@
    "citations": 8,
    "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.06.002",
    "abstract": "Automated vehicles (AVs) hold great promise for creating a safer, more efficient, equitable, and sustainable transportation system. However, the rapid adoption of AVs requires a thorough understanding of their coexistence with the human environment in the current roadway network, particularly with respect to interactions between AVs and non-motorists. Bike Pittsburgh (BikePGH) conducted a 2019 survey to examine…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W4379980885",
@@ -4395,7 +4437,7 @@
    "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10261955/pdf/10.1177_03611981231172946.pdf",
    "abstract": "Many studies have explored the impact of the COVID-19 pandemic on work-from-home (WFH) behavior from different perspectives. However, it is rare to find studies focusing on how the newly adopted WFH practices will affect commuting patterns in the post-pandemic era. This study defines two mediation factors to capture the perceptions of pandemic severity and work environment at home and further investigates their…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4376106559",
@@ -4413,7 +4455,7 @@
    "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10183334/pdf/10.1177_03611981231169283.pdf",
    "abstract": "Gaining an understanding of speed–crash relationships is a critical issue in highway safety research. Because of the ongoing pandemic (COVID-19) there has been a reduction in traffic volume, and some early studies explain that speeding in an environment with less traffic is associated with a high number of crashes, especially fatal and serious injury crashes. This study aims to quantify the impact of operating speed…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4372295757",
@@ -4430,7 +4472,7 @@
    "citations": 4,
    "abstract": "The vulnerability of pedestrians means that pedestrian and vehicle crashes often have severe consequences. Pedestrian safety related research has attracted researchers’ attention since the 1970s and has become increasingly popular in recent years. There were about 250 papers published in 2021 alone on this research domain. However, scientometric studies on a specific safety area are rarely conducted. Scientometric…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4378576459",
@@ -4446,7 +4488,7 @@
    "doi": "10.1016/j.trf.2023.05.010",
    "citations": 13,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W4367319876",
@@ -4463,7 +4505,7 @@
    "citations": 11,
    "abstract": "Animal-vehicle crashes (AVCs) are a significant issue in Louisiana that requires attention. Data on AVCs that occurred from 2015 to 2020 were obtained from the Louisiana Department of Transportation and Development (DOTD), including 14,349 crashes with major injury (KA), minor injury (BC), and no injury (O) severity groups. Aiming to find the collective association of attributes from AVC data, which are categorical…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4366814689",
@@ -4480,7 +4522,8 @@
    "citations": 55,
    "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.04.005",
    "abstract": "Motor vehicle crashes are the leading cause of the death of teenagers in the United States. Young drivers have shown their higher propensity to get involved in crashes due to using a cellphone while driving, breaking the speed limit, and reckless driving. This study analyzed motor vehicle crashes involving young drivers using New Jersey crash data. Specifically, four years of crash data (2016–2019) was gathered and…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W4366779715",
@@ -4497,8 +4540,7 @@
    "citations": 78,
    "oaUrl": "https://doi.org/10.1016/j.nlp.2023.100007",
    "abstract": "Traffic crashes are a critical safety concern. Many studies have attempted to improve traffic safety by performing a wide range of studies on safety topics with the application of diverse statistical and machine learning models. The data elements contained in police-reported crash narrative information are not routinely analyzed with coded and structured crash data. In the recent years, unstructured textual contents…",
-   "source": "openalex",
-   "impactFactor": 2.3
+   "source": "openalex"
   },
   {
    "id": "W4366758303",
@@ -4515,7 +4557,7 @@
    "citations": 24,
    "abstract": "Given the lack of protective structural barriers and advanced restraints, motorcyclists are vulnerable road users. In 2020 in the United States, motorcycle-involved fatalities occurred 28 times more frequently per vehicle mile traveled than passenger car occupant fatalities, causing 5,579 motorcycle-related fatalities—the highest number of motorcyclists killed since 1975. By identifying patterns and relationships…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4362640689",
@@ -4533,7 +4575,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2023.03.002",
    "abstract": "The pedestrian crash pattern in the dark-no-streetlight condition is a noteworthy ongoing traffic safety concern. The persistently high percentage of pedestrian fatalities at night in the U.S., as well as in the state of Louisiana, necessitates new research to supplement existing studies. This study utilized 10 years (2010–2019) of pedestrian fatal and severe injury crashes in Louisiana that occurred in the dark…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W4353110496",
@@ -4567,7 +4609,7 @@
    "citations": 17,
    "abstract": "Pedestrian deaths account for 23% of all road traffic fatalities worldwide. After declining for three decades, pedestrian fatalities in the United States have been increasing with 6,941 fatalities in 2020, the highest number for more than two decades, impeding progress toward a zero-deaths transportation system. The Pedestrian and Bicycle Crash Analysis Tool (PBCAT) was developed to describe the pre-crash actions of…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4327709586",
@@ -4583,7 +4625,7 @@
    "doi": "10.1016/j.tra.2023.103647",
    "citations": 4,
    "source": "openalex",
-   "impactFactor": 6.3
+   "impactFactor": 7.2
   },
   {
    "id": "W4353007473",
@@ -4617,7 +4659,7 @@
    "citations": 22,
    "abstract": "Pedestrians are the most vulnerable roadway user. While there is much emphasis on “green transportation,” a troubling fact emerges in the U.S.A.: pedestrian deaths are increasing significantly in comparison to motorist deaths, reaching nearly 6941 in 2020—the highest in over two decades. The Pedestrian and Bicycle Crash Analysis Tool was developed to determine motorists and non-motorists’ actions before a crash to…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4321438762",
@@ -4633,7 +4675,7 @@
    "doi": "10.1016/j.jsr.2023.02.010",
    "citations": 28,
    "source": "openalex",
-   "impactFactor": 3.9
+   "impactFactor": 4.3
   },
   {
    "id": "W4321327715",
@@ -4650,7 +4692,7 @@
    "citations": 14,
    "abstract": "Work-zone safety is one of the critical goals of transportation agencies. Vehicles are required to change travel paths and lanes over a short length of a road section at work zones. Distracted drivers, unable to see advanced warning signals and pavement markings delineating the work-zone travel paths, could increase the likelihood of a crash. Recent statistics showed that fatal collisions in work zones had increased…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4321019116",
@@ -4666,7 +4708,7 @@
    "doi": "10.1016/j.jsr.2023.02.005",
    "citations": 40,
    "source": "openalex",
-   "impactFactor": 3.9
+   "impactFactor": 4.3
   },
   {
    "id": "W4319915115",
@@ -4683,7 +4725,8 @@
    "citations": 26,
    "oaUrl": "https://doi.org/10.1016/j.ijtst.2023.02.001",
    "abstract": "Bicycling has been actively promoted as a clean and efficient mode of commute. Besides, due to the personal and societal benefits it provides, it has been adopted by many city dwellers for short-distance trips. Despite the integral role this active transport mode plays, it is unfortunately associated with a high risk of fatalities in the event of a traffic crash as they are not protected. Many studies have been…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W4318154343",
@@ -4714,7 +4757,8 @@
    "citations": 13,
    "oaUrl": "https://doi.org/10.1016/j.jtte.2021.07.006",
    "abstract": "Left-turning vehicle movement at signalized intersections with permissive left-turn phases creates safety concerns due to the higher chance of conflict with opposing-through vehicles and pedestrians. In this research, a simulation-based study was conducted to evaluate pedestrians' impact on traffic conflicts between left-turning vehicles and opposing-through vehicles (V-V conflicts) as well as traffic conflicts…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 9.6
   },
   {
    "id": "W4318614861",
@@ -4830,7 +4874,8 @@
    "citations": 42,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043022001022/pdf",
    "abstract": "Wrong-way driving (WWD) has been a long-lasting issue for transportation agencies and law enforcement, since it causes pivotal threats to road users. Notwithstanding being rare, crashes occurring due to WWD are more severe than other types of crashes. In order to analyze WWD crashes, there is a need to obtain WWD incidents or crash data. However, it is time-consuming to identify actual WWD crashes from potential WWD…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "gs-Ade32sEp0pkC",
@@ -4859,7 +4904,7 @@
    "citations": 23,
    "abstract": "This study used a pedestrian-involved near-crash database and adopted an interpretable machine learning framework using SHapley Additive exPlanations (SHAP) to understand the factors associated with critical pedestrian-involved near-crash events. The results indicate that pedestrians with a relatively higher walking speed are more likely to be involved in critical near-crash events. Furthermore, critical…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4309912778",
@@ -4876,7 +4921,7 @@
    "citations": 4,
    "abstract": "The hybrid electric vehicle (HEV) is a critical transportation disruptive technology that is expected to be widely adopted in the current and future marketplace. Many nations are promoting the success of HEVs. As the technologies and designs of these vehicles are significantly different from conventional vehicles, it is also important to understand the technical and body-related issues associated with these…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4309618451",
@@ -4893,7 +4938,7 @@
    "citations": 29,
    "abstract": "Conventional traffic crash analysis methods often use highly aggregated data, making it difficult to understand the effects of time-varying factors on crash occurrence. Although studies have used data with small aggregation intervals, they typically analyze the effect of a single factor on crash occurrence. In this study, we investigate the collaborative effect of roadway geometry, speed distribution, and weather…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4308452854",
@@ -4909,7 +4954,8 @@
    "doi": "10.1080/12265934.2022.2142650",
    "citations": 8,
    "abstract": "The emergence of automated vehicles (AV) has been occurring rapidly as these vehicles have the potential to reduce/eradicate human driving faults and related collisions. To enhance AV safety, the NHTSA recommends the continuous presence of a backup human driver that has a reasonable understanding of AV technologies to ensure disengagement when manual overtake is required. However, due to several AV-related traffic…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W4308151510",
@@ -4925,7 +4971,7 @@
    "doi": "10.1016/j.jsr.2022.10.017",
    "citations": 37,
    "source": "openalex",
-   "impactFactor": 3.9
+   "impactFactor": 4.3
   },
   {
    "id": "W4307156858",
@@ -4941,7 +4987,8 @@
    "doi": "10.1080/17457300.2022.2125532",
    "citations": 10,
    "abstract": "Animal vehicle crash is a critical yet often under-emphasized safety concern of Louisiana. During 2014-2018, over 14,000 animal-related crashes cost Louisiana more than $520 million. To identify multiple key contributing factors and their association patterns, this study applied association rules mining in the dataset of animal-related roadway crashes that occurred during 2014-2018. Since high proportions of…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.7
   },
   {
    "id": "W4296786889",
@@ -4958,7 +5005,7 @@
    "citations": 14,
    "abstract": "A wide array of literature strongly indicates a higher likelihood of roadway departure because of cellphone use; however, patterns of associative attributes in single-vehicle run-off-road (SVROR) crashes because of cellphone distraction remained unexplored. Using the association rule mining (ARM) method, this study aimed to identify the variable categories that concurrently occur in such crashes, visualize the…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4296188504",
@@ -4976,7 +5023,7 @@
    "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9482885/pdf/10.1177_03611981221121261.pdf",
    "abstract": "The COVID-19 pandemic has affected the lives of everyone from almost every perspective. Research communities from many domains have contributed to quantifying and mitigating the influence of the ongoing pandemic. The public depend on news media for reliable information. At the start of the pandemic in March 2020, many news media articles started to report on quieter roads resulting from travel restriction and work…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4296193994",
@@ -4992,7 +5039,7 @@
    "doi": "10.1016/j.aap.2022.106816",
    "citations": 35,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4295763126",
@@ -5009,7 +5056,7 @@
    "citations": 4,
    "abstract": "Frontage roads are the supporting roadways that are along freeways and fully controlled principal arterial roadway networks in the U.S. These roads are designed in a way to provide access between the freeways, principal arterials, and surrounding business entities. For Texas, these roadways are the leading design resolution for providing access along rural freeways and principal arterial roadways. These roadways are…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4287958854",
@@ -5026,7 +5073,7 @@
    "citations": 1,
    "abstract": "The number of homeless people at airports has increased in recent years. As airports are safe, transit-accessible, convenient, and climate-controlled facilities with food and amenities, these places are attractive to homeless people who need a safe and secure place to stay. The main struggle of airports in this regard is maintaining a balance between customers, who are mostly the traveling public, and dealing with…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4286495761",
@@ -5043,7 +5090,7 @@
    "citations": 28,
    "abstract": "OBJECTIVE: As novice teen drivers are uniquely susceptible to the harmful effects of secondary activities on cellphones, 38 states and Washington D.C. have banned all types of cellphone usage for drivers younger than 18 years or in the learner/intermediate phase of driving. Despite the prevalence of such cellphone prohibitions, several surveillance studies have highlighted the persistent engagement of teenagers in…",
    "source": "openalex",
-   "impactFactor": 2.3
+   "impactFactor": 2.1
   },
   {
    "id": "W4286110911",
@@ -5060,7 +5107,7 @@
    "citations": 12,
    "abstract": "Impacts of the COVID-19 pandemic in the transportation arena included less traffic, higher speeds, and higher fatal and injury crash frequencies. Many news media reported on speeding and its impact. However, the majority of these reporting are based on partial or incomplete information. The current study aims to understand the association between speed and crash on the freeways of Dallas (Texas) by collecting data…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4285730551",
@@ -5077,7 +5124,7 @@
    "citations": 27,
    "abstract": "In the United States, the probability of work zone crashes has increased due to an increase in renovation works by transportation infrastructures. The severity of work zone crashes is associated with multiple contributing factors such as the roadway’s geometric design features, temporal variables, environmental conditions, types of vehicles, and driver behaviors. For this study, we acquired and analyzed three years…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4285490875",
@@ -5094,7 +5141,7 @@
    "citations": 6,
    "abstract": "A significant association between crash severity and operating speed is known to exist. However, the findings related to the speed-crash association are inconclusive. Some studies found that higher speed is associated with a higher number of crashes, whereas other studies found the opposite result. Some of the critical issues in this research problem result from study design, the definition of operating speed…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4286632029",
@@ -5126,7 +5173,7 @@
    "citations": 23,
    "abstract": "Conventional traffic crash analysis methods often use highly aggregated data, making it difficult to understand the effects of time-varying factors on crash occurrence. In this study, the combined effect of roadway geometry, speed distribution, and weather conditions on crash occurrence and severity was investigated on short duration daily level crash data. This study collected data from four different sources on…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4281656591",
@@ -5143,7 +5190,7 @@
    "citations": 8,
    "abstract": "Studying near-crashes can help safety researchers understand the nature of crashes from different perspectives. Conventional crash data sets lack information about what occurred directly before the crash event. This study used a near-crash data set extracted from a naturalistic driving study that includes features describing the vehicles, drivers, and information on other vehicles involved before and during the…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "gs-G1UMdFYMoxkC",
@@ -5186,7 +5233,7 @@
    "citations": 19,
    "abstract": "OBJECTIVE: This study employs a data mining approach to discover hidden groups of crash-risk factors leading to each bus/minibus crash severity level on pothole-ridden/poor roads categorized under different lighting conditions namely daylight, night with streetlights turned on, and night with streetlights turned off/no streetlights. METHODS: The bus/minibus data employed contained 2,832 crashes observed on poor…",
    "source": "openalex",
-   "impactFactor": 2.3
+   "impactFactor": 2.1
   },
   {
    "id": "W4224244609",
@@ -5203,7 +5250,8 @@
    "citations": 26,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S204604302200034X/pdf",
    "abstract": "The effect of sealed or unsealed road pavements on motorist’s injury severities has not been extensively explored. This study collected a four-year crash dataset (2015–2018) from South Australia to explore this issue. The data shows 3,812 and 1,086 crashes at sealed and unsealed pavement surfaces, respectively, during those years. This study examines the consequence of sealed and unsealed pavements on driver injury…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W4223587306",
@@ -5219,7 +5267,8 @@
    "doi": "10.1016/j.cstp.2022.04.002",
    "citations": 106,
    "oaUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8985448/pdf/",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.3
   },
   {
    "id": "gs-c1e4I3QdEKYC",
@@ -5247,7 +5296,7 @@
    "citations": 34,
    "abstract": "More than 30% of cellphone-distracted fatal crashes occurred to drivers younger than 25-years-old in 2018, even though they constitute less than 12% of total licensed drivers in the U.S. Using joint correspondence analysis (JCA), this study analyzed six years (2014–2019) of cellphone-related fatal crashes involving young drivers based on the data from the Fatality Analysis Reporting System (FARS). This unsupervised…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W4220698914",
@@ -5264,7 +5313,7 @@
    "citations": 41,
    "oaUrl": "https://rosap.ntl.bts.gov/view/dot/62519/dot_62519_DS1.pdf",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W4220998487",
@@ -5281,7 +5330,7 @@
    "citations": 39,
    "abstract": "Rainy weather significantly affects traffic safety, especially in the State of Louisiana. With the aim of identifying the patterns of collective association of attributes in rainfall-involved crashes statewide, crashes that occurred during rainy weather and resulted in two injury groups, fatal and severe injury (FSI) and moderate injury (MI), were extracted from databases acquired from the Louisiana Department of…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4220655116",
@@ -5298,7 +5347,7 @@
    "citations": 35,
    "abstract": "The deck condition of bridges is one of the most important factors impacting the connectivity and efficiency of transportation networks. Bridges with quickly deteriorating deck conditions are a huge financial burden for transportation agencies and can downgrade the efficiency of the whole transportation network. This study utilizes an interpretable machine learning framework, Shapley additive explanation (SHAP), to…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W4210898049",
@@ -5315,7 +5364,7 @@
    "citations": 20,
    "abstract": "Moped and seated motor scooter (50 ccs or less) riders have a relatively high risk of becoming crash casualties. Comparison between 2015 and 2019 fatal crash data indicates that fatal moped crashes have increased by 76%, whereas fatal motorcycle crashes have decreased by 2%. This study collected moped and seated motor scooter-related fatal crash data for five years (2015–2019) from the Fatality Analysis Reporting…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W4206092052",
@@ -5401,7 +5450,7 @@
    "doi": "10.1016/j.aap.2021.106517",
    "citations": 98,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3214827557",
@@ -5431,7 +5480,7 @@
    "doi": "10.1016/j.aap.2021.106473",
    "citations": 141,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3208573989",
@@ -5448,7 +5497,7 @@
    "citations": 12,
    "abstract": "In the era of food delivery and grocery delivery startups, traffic crashes associated with light delivery vehicles have increased significantly. Since the number of these crashes is increasing, it is important to investigate light vehicle crashes to gain insights into potential contributing factors. This study collected seven years (2010-2016) of data from traffic crash narrative reports and structured traffic crash…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W3199618117",
@@ -5465,7 +5514,7 @@
    "citations": 25,
    "abstract": "Sun glare is one of the major environmental issues contributing to traffic crashes. Every year, many traffic crashes in the United States are attributed to sun glare. However, quantitative analysis of the influence of sun glare on traffic crashes has not been widely undertaken. This study used traffic crash narrative data for 7 years (2010–2016) from Louisiana to identify crash reports that provided evidence of…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3200230159",
@@ -5482,7 +5531,7 @@
    "citations": 3,
    "abstract": "The 2016 safety Final Rule requires states to have access to annual average daily traffic (AADT) for all public paved roads, including non-Federal aid-system (NFAS) roads. The latter account approximately for 75% of the total roadway mileage in the country making it difficult for agencies to collect traffic data on these roads. Many agencies use stratified sampling procedures to develop default AADT estimates for…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3199327273",
@@ -5499,7 +5548,7 @@
    "citations": 2,
    "abstract": "Twitter, among other social media platforms, has become more popular over time. Social media platforms underpin the way scholars share ideas, propagate the latest emergence of evidence, and adopt new practices, by providing a virtual platform for interacting, socializing, and sharing information from academic conferences with the outside world beyond the physical location. The Transportation Research Board Annual…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3196883798",
@@ -5517,7 +5566,7 @@
    "oaUrl": "https://journals.sagepub.com/doi/pdf/10.1177/03611981211036380",
    "abstract": "The bridge has been a crucial element of the transportation system of the U.S.A. for many years. The National Bridge Inventory (NBI) reported more than 615,000 national bridges in 2018. Maintaining and fixing bridges is a crucial task for transportation agencies to keep the road network connected. Louisiana, which has 12,899 bridges, was selected as the study site for this study. The American Road and Transportation…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3194956281",
@@ -5533,7 +5582,8 @@
    "doi": "10.1080/14659891.2021.1967483",
    "citations": 0,
    "abstract": "Background Alcohol impairment in traffic crashes is a critical safety concern. Alcohol impairment in non-motorist crashes has been rising in recent years. However, there is not much research focused on cyclist under influence (CUI). Method This study applied block cluster analysis to Louisiana traffic crash data from 2010 to 2016 to identify the key contributing attributes and association patterns of CUI crashes.…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 0.7
   },
   {
    "id": "W3194420011",
@@ -5550,7 +5600,7 @@
    "citations": 24,
    "oaUrl": "https://arxiv.org/pdf/2201.06523",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3183756746",
@@ -5566,7 +5616,7 @@
    "doi": "10.1016/j.aap.2021.106306",
    "citations": 100,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3184700968",
@@ -5608,7 +5658,7 @@
    "doi": "10.1016/j.trf.2021.04.018",
    "citations": 68,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W3172440914",
@@ -5653,7 +5703,7 @@
    "citations": 18,
    "abstract": "Traffic crashes are a major public health concern. In 2016, traffic crashes resulted in over 1.35 million deaths worldwide. In Bangladesh alone, the number of reported traffic fatalities was 2,376 in 2016. However, the World Health Organization estimated that the true number of traffic fatalities in Bangladesh ranges between 20,730 and 29,177. Editorial traffic crash reports in Bangladesh, and the number of crashes…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3162155731",
@@ -5669,7 +5719,7 @@
    "doi": "10.1016/j.aap.2021.106162",
    "citations": 25,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3168401338",
@@ -5702,7 +5752,7 @@
    "doi": "10.1016/j.aap.2021.106151",
    "citations": 41,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3198402639",
@@ -5718,7 +5768,8 @@
    "doi": "10.1080/10630732.2021.1903288",
    "citations": 18,
    "abstract": "With the expanding popularity of Web 2.0, there has been a huge surge in the use of social media, like Twitter, to express user sentiments or opinions. Delays and breakdowns in transit operations can make riders annoyed and irritated, and as a result, they express their anger and frustration via social media posts. Understanding the tipping points of public frustration will help in developing better solutions. This…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 4.2
   },
   {
    "id": "W3156361817",
@@ -5735,7 +5786,8 @@
    "citations": 31,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043021000095/pdf",
    "abstract": "Crashes at highway rail grade crossings (HRGCs) are often involved with fatalities due to the momentum of a train. This study collected nine years (2010–2018) of fatal HRGC crashes from the Fatality Analysis Reporting System (FARS) to perform the analysis. The Taxicab Correspondence Analysis (TCA) was applied to this dataset. This method identified several patterns that trigger HRGC-related fatal crashes. The…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W3155420261",
@@ -5752,7 +5804,7 @@
    "citations": 33,
    "oaUrl": "https://rosap.ntl.bts.gov/view/dot/60348/dot_60348_DS1.pdf",
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3154231014",
@@ -5768,7 +5820,7 @@
    "doi": "10.1016/j.trf.2021.03.011",
    "citations": 36,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W3141979424",
@@ -5785,7 +5837,8 @@
    "citations": 9,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2590198221000671/pdf",
    "abstract": "Cycling has become a popular transportation mode for short term trips. Due to the high exposure bicycle trips, the number of collisions and near miss events has been increasing significantly. This study explores the pattern of the bicycle-related collision or near miss events by using a unique crowdsourced dataset collected from BikeMaps.org. The dataset not only contains near miss events, which are not included in…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 4.8
   },
   {
    "id": "W3147729069",
@@ -5801,7 +5854,7 @@
    "doi": "10.1016/j.trf.2021.03.008",
    "citations": 103,
    "source": "openalex",
-   "impactFactor": 3.5
+   "impactFactor": 5
   },
   {
    "id": "W3144870335",
@@ -5818,7 +5871,7 @@
    "citations": 12,
    "abstract": "The National Cooperative Highway Research Program (NCHRP) Project 17-76 investigated factors that influence operating speed and safety through a review of the literature and an analysis of the relationships for speed, safety, and roadway characteristics on urban/suburban streets. That knowledge, along with a review of existing speed limit setting practices, was used to develop a Speed Limit Setting Procedure…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3137852649",
@@ -5835,7 +5888,7 @@
    "citations": 28,
    "abstract": "The Motorcycle Crash Causation Study (MCCS) is a matched case-control study that contains a very wide list of crash contributing factors associated with motorcycle crash occurrences. It contains information such as motorcycle information, rider information, and associated trip information. This study also provides crash narrative information that presents an in-depth narrative discussion of the crash causation.…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3135334729",
@@ -5853,7 +5906,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111221000091/pdf",
    "abstract": "The Fixing America's Surface Transportation Act (FAST Act) highlights a data-driven method to improve traffic safety on all public paved roads in the U.S. The first edition of the Highway Safety Manual (HSM) is a widely used tool that provides crash predictive models in the form of safety performance functions (SPFs). There are no specific SPFs for low-volume roadways in the HSM. It is important to know that…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W3126628739",
@@ -5869,7 +5922,7 @@
    "doi": "10.1016/j.aap.2021.106012",
    "citations": 27,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3127354892",
@@ -5886,7 +5939,7 @@
    "citations": 38,
    "abstract": "Motorcycle crash is considered as one of the critical safety issues. This study targets to examine the role of geometric design and other factors that contribute to the decision-making of motorcyclists, such as speeding, which could potentially result in a crash. This study analyzed Louisiana crash data from 2010 to 2016 to determine the patterns associated with speeding-related motorcycle crashes. The collected…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W3128326203",
@@ -5904,7 +5957,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111221000017/pdf",
    "abstract": "In spite of enormous improvements in vehicle safety, roadway design, and operations, there is still an excessive amount of traffic crashes resulting in injuries and major productivity losses. Despite the many studies on factors of crash frequency and injury severity, there is still further research to be conducted. Tree and utility pole/other pole related (TUOP) crashes present approximately 12 to 15% of all roadway…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W3128752175",
@@ -5922,7 +5975,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111221000029/pdf",
    "abstract": "Intersection safety continues to be a crucial issue throughout the United States. In 2016, 27% of the 37,461 traffic fatalities on U.S. roadways occurred at or near intersections. Nearly 70% of intersection-related fatalities occurred at unsignalized intersections. At such intersections, vehicles stopping or slowing to turn create speed differentials between vehicles traveling in the same direction. This is…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W3118983073",
@@ -5939,7 +5992,7 @@
    "citations": 8,
    "abstract": "Because of recent technological advancements, a growing number of unmanned aircraft systems (UASs) are anticipated to occupy the U.S. National Airspace System (NAS) and operate side-by-side with human pilot controlled civil aircraft. UAS technology has transitioned to broader applications, including commercial, scientific, and expanded military use. There have been significant challenges concerning the safe and…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3196925785",
@@ -6057,7 +6110,7 @@
    "url": "https://scholar.google.com/scholar?cluster=1058893406975030424&hl=en&oi=scholarr",
    "citations": 3,
    "source": "extra",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "gs-7wO8s98CvbsC",
@@ -6091,7 +6144,7 @@
    "url": "https://scholar.google.com/scholar?cluster=6822582388435341685&hl=en&oi=scholarr",
    "citations": 2,
    "source": "extra",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "gs-7Hz3ACDFbsoC",
@@ -6130,7 +6183,8 @@
    "citations": 40,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043020300800/pdf",
    "abstract": "Roadway departure (RwD) crashes are a major contributor of rural two-lane (R2L) highway crashes and fatalities. For targeted reduction of crashes and fatalities due to roadway departure, a thorough understanding of factors associated with RwD crashes is necessary. This study quantitatively assessed the available pre-crash factors that might influence the RwD crashes by developing a logit model comparing roadway,…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W3108045593",
@@ -6146,7 +6200,7 @@
    "doi": "10.1016/j.aap.2020.105896",
    "citations": 59,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3109644298",
@@ -6162,7 +6216,8 @@
    "doi": "10.1080/03081060.2020.1851452",
    "citations": 8,
    "abstract": "A significant aspect of the U.S. Department of Transportation’s Highway Safety Improvement Program (HSIP) rulemaking is the prerequisite that states must gather and utilize Model Inventory of Roadway Elements (MIRE) for all public paved roads, including low-volume roadways (LVR). States are particularly not equipped with the ability to collect traffic volumes of LVRs due to issues such as budgetary constraints. One…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.1
   },
   {
    "id": "W3108279686",
@@ -6179,7 +6234,7 @@
    "citations": 9,
    "abstract": "OBJECTIVE: A roadway departure crash is one in which a vehicle crosses an edge line, a centerline, or otherwise leaves the traveled way. These crashes that involve run-off-road and cross-median/centerline head-on collisions tend to be more severe than other crash types. According to the NHTSA Fatality Analysis Reporting System database, a total of 7,833 people perished in crashes involving fixed roadside objects in…",
    "source": "openalex",
-   "impactFactor": 2.3
+   "impactFactor": 2.1
   },
   {
    "id": "W3097501030",
@@ -6194,7 +6249,8 @@
    "url": "https://doi.org/10.1016/j.ssci.2020.105083",
    "doi": "10.1016/j.ssci.2020.105083",
    "citations": 30,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 6.2
   },
   {
    "id": "W3096065953",
@@ -6239,7 +6295,7 @@
    "citations": 61,
    "abstract": "Traffic volumes are fundamental for evaluating transportation systems, regardless of travel mode. A lack of counts for non-motorized modes poses a challenge for practitioners developing and managing multimodal transportation facilities, whether they want to evaluate transportation safety or the potential need for infrastructure changes, or to answer other questions about how and where people bicycle and walk. In…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3094438336",
@@ -6296,7 +6352,8 @@
    "citations": 17,
    "oaUrl": "https://doi.org/10.1016/j.ijtst.2020.08.001",
    "abstract": "During 2015–2017, the yearly average of fatalities caused by roadway departure (RwD) crashes was 19,233 in the U.S. Roadway departure crashes, or crashes in which a vehicle crosses an edge line, centerline, or otherwise leaves the traveled way, account for 52 percent of all traffic fatalities in the U.S. during this time. A majority of RwD crashes are run-off-road (ROR) crashes; these are crashes that result in a…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W3067253006",
@@ -6328,7 +6385,7 @@
    "citations": 24,
    "abstract": "Due to the absence of protective structural surrounding and advanced restraints like the motorists, motorcyclists are considered vulnerable roadway users like pedestrians and bicyclists. Per vehicle mile traveled in 2016, motorcyclist fatalities occurred 28 times more frequently than passenger car occupant fatalities. The identification of the patterns and associations between key contributing factors can help in…",
    "source": "openalex",
-   "impactFactor": 3.6
+   "impactFactor": 3.9
   },
   {
    "id": "W3046309689",
@@ -6359,7 +6416,7 @@
    "doi": "10.1016/j.jsr.2020.07.001",
    "citations": 34,
    "source": "openalex",
-   "impactFactor": 3.9
+   "impactFactor": 4.3
   },
   {
    "id": "W3045721995",
@@ -6375,7 +6432,8 @@
    "doi": "10.1061/jtepbs.0000422",
    "citations": 4,
    "abstract": "Although a reconfiguration to three-lane with a left turn lane remains the most prevalent cost-effective countermeasure, some four-lane undivided highway segments in Louisiana have been reconfigured to five-lane segments with a left-turn lane by utilizing the existing pavement width basically at the cost of restriping. The current study analyzes nine locations where undivided four-lane roadways were converted to…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.5
   },
   {
    "id": "W3044418086",
@@ -6392,7 +6450,7 @@
    "citations": 22,
    "abstract": "This study employs two topic models to perform trend mining on an abundance of textual data to determine trends in research topics from immense collections of unstructured documents over the years. This study collected data from the titles and abstracts of the papers published in Transportation Research Record: Journal of the Transportation Research Board, since 1974. The content of these papers was ideal for…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3043095242",
@@ -6408,7 +6466,8 @@
    "doi": "10.1080/10911359.2020.1781015",
    "citations": 81,
    "abstract": "Coronavirus 2019, or COVID-19, is a contagious disease triggered by severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2). With origins in Wuhan, China, this disease has since spread globally, resulting in the ongoing 2019–2020 coronavirus pandemic. As of May 3, 2020, the Ministry of Health and Family Welfare confirmed a total of 39,980 positive COVID-19 cases and 1,301 deaths in India (more than 3.42 million…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 1.8
   },
   {
    "id": "W3043243711",
@@ -6425,7 +6484,7 @@
    "citations": 21,
    "abstract": "Horizontal curves are a major cause of crashes that lead to fatal and serious injuries. Much research has been conducted on the safety implications of geometric and traffic characteristics of curves. Variables describing curve geometry and speed have been incorporated into safety prediction methodologies. However, relatively less research has been conducted on the effects of pavement friction and weather data on…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3040178834",
@@ -6443,7 +6502,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111220300583/pdf",
    "abstract": "The research on relationships among vehicle operating speed, roadway design elements, weather, and traffic volume on crash outcomes will greatly benefit the road safety profession in general. If these relationships are well understood and characterized, existing techniques and countermeasures for reducing crash frequencies and crash severities could potentially improve, and the opportunity for new methodologies…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W3040555399",
@@ -6460,7 +6519,7 @@
    "citations": 13,
    "abstract": "The number of fatalities and severe injuries in large truck-related crashes has significantly increased since 2009. According to the safety experts, the recent increase in large truck-related crashes can be explained by the significant growth in freight tonnage all over the U.S. over the past few years. This notable freight-haul growth has allowed continuous day–night movement of freight on roads and highways,…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3044754756",
@@ -6477,7 +6536,8 @@
    "citations": 22,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2590198220300877/pdf",
    "abstract": "Although hydroplaning is a major contributor to roadway crashes, it is not typically reported in conventional crash databases. Hence, a framework to classify various crash attributes from police reports and to identify hydroplaning crashes is strongly needed. This study applied natural language processing (NLP) tools to seven years (2010–2016) of crash data from the Louisiana traffic crash database to identify…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 4.8
   },
   {
    "id": "W3036845693",
@@ -6493,7 +6553,7 @@
    "doi": "10.1016/j.aap.2020.105620",
    "citations": 93,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W3037324494",
@@ -6510,7 +6570,8 @@
    "citations": 62,
    "oaUrl": "https://academic.oup.com/tse/article-pdf/2/2/106/34059555/tdaa010.pdf",
    "abstract": "Crash occurrence is a complex phenomenon, and crashes associated with pedestrians and bicyclists are even more complex. Furthermore, pedestrian- and bicyclist-involved crashes are typically not reported in detail in state or national crash databases. To address this issue, developers created the Pedestrian and Bicycle Crash Analysis Tool (PBCAT). However, it is labour-intensive to manually identify the types of…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.5
   },
   {
    "id": "W3026128003",
@@ -6526,7 +6587,8 @@
    "doi": "10.1080/09537325.2020.1768235",
    "citations": 45,
    "abstract": "This study investigated a less explored autonomous vehicle (AV) related topic (non-motorists and AVs) through the following two research questions: (1) Does the perception towards AVs differ in non-motorists based on stakeholder nature? and (2) Does prior interaction with AVs alter perception on AVs? The present study examined survey data collected by BikePGH in Pittsburgh, Pennsylvania. This study used multiple…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.9
   },
   {
    "id": "W3021385414",
@@ -6543,7 +6605,7 @@
    "citations": 10,
    "abstract": "Big data may offer solutions for many challenges for transportation safety, providing more data faster, with higher spatial and temporal resolution. However, researchers and practitioners identify biases in big data that need to be explored and examined before performing data-driven decision-making. Leveraging semi-structured interviews of big data experts, this study includes a quantified analysis of topic…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W3044812261",
@@ -6574,7 +6636,8 @@
    "doi": "10.1080/14659891.2020.1760381",
    "citations": 12,
    "abstract": "Background: The landscape of marijuana regulation is rapidly changing. Several countries have already legalized marijuana in some form, and marijuana for recreational purposes will soon become legal for a quarter of the U.S. population. The potential increase in traffic fatalities due to impaired drivers remains a prominent debate among policymakers and in the media. One recent report stated that the fraction of…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 0.7
   },
   {
    "id": "W3016113087",
@@ -6592,7 +6655,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111220300467/pdf",
    "abstract": "The emerging technology of automated vehicles (AV) has been rapidly advancing and is accompanied by various positive and negative potentials. The new technology is expected to affect costs mainly by reducing the number of collisions and travel time, as well as improving fuel efficiency and parking benefits. On the other hand, safety outcomes from AV deployment is a critical issue. Ensuring the safety of AVs requires…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W3113310902",
@@ -6624,7 +6687,7 @@
    "citations": 22,
    "abstract": "In the United States, flooding related crashes have exposed the vulnerability of transport networks. Without realizing the depth of a flooded roadway, some may attempt to cross. At night during heavy storms, determining if a road is flooded is especially difficult. Only 18–24 inches of moving water are needed to sweep away a truck, and only 6 inches are needed to carry away a small car. Louisiana’s geographic…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W3018258155",
@@ -6673,7 +6736,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2020.01.003",
    "abstract": "Extremely serious traffic crashes, defined as having a death toll of two and greater than two, have become a serious safety concern on urban roadways in Louisiana. This study examined the different contributing factors of these crashes to determine significant trends and patterns. We collected traffic crash data from Louisiana during the period of 2013 to 2017 and found that a total of 72 extremely serious crashes…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W7233628189",
@@ -6705,7 +6768,8 @@
    "citations": 6,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2352711019303553/pdf",
    "abstract": "The research on relationships among vehicle operating speed, roadway design elements, weather, and traffic volume on crash outcomes will greatly benefit the road safety profession in general. If these associationships are well understood and characterized, existing techniques and countermeasures for reducing crash frequencies and injuries could potentially improve, and the opportunity for new methodologies…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 1.9
   },
   {
    "id": "W7233678789",
@@ -6791,7 +6855,8 @@
    "doi": "10.1080/10911359.2019.1676360",
    "citations": 2,
    "abstract": "Interest and emphasis on non-motorized modes of transportation have been increasing in the recent years. A better understanding of factors affecting non-motorized commuting trips would enable stakeholders in non-motorized transportation to come up with relevant and cost-effective strategies to promote it. This study aims to improve the understanding on the association between non-motorized commuting trips, crime,…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 1.8
   },
   {
    "id": "gs-wE-fMHVdjMkC",
@@ -6820,7 +6885,8 @@
    "citations": 84,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043019301108/pdf",
    "abstract": "Many state and local agencies are currently facing challenges concerning the collection and estimation of traffic volumes, particularly regarding the collection of annual average daily traffic (AADT) on low-volume roads. To overcome these challenges, there is a need to develop new affordable methods to collect data and estimate traffic volume on low-volume roadways. In this study, the research team developed an…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W2972960471",
@@ -6837,7 +6903,7 @@
    "citations": 11,
    "abstract": "The Fixing America’s Surface Transportation Act (FAST Act) mandates a Highway Safety Improvement Program (HSIP) for all states that “emphasizes a data-driven, strategic approach to improving highway safety on all public roads that focuses on performance.” To determine the predicted crashes on a specific roadway facility, the most convenient and widely used tool is the first edition of Highway Safety Manual (HSM),…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2972926840",
@@ -6854,7 +6920,7 @@
    "citations": 25,
    "abstract": "The National Motor Vehicle Crash Causation Survey (NMVCCS), conducted from 2005 to 2007, showed that an estimated 44,000 crashes occurred due to vehicular defects— 2% of the NMVCCS crashes. Vehicle defects have an adverse effect upon overall roadway safety as they can increase the likelihood of traffic crashes, thus increasing the frequency of crash-related injuries and fatalities. Even though Louisiana requires a…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "gs-5ugPr518TE4C",
@@ -6895,7 +6961,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111218301596/pdf",
    "abstract": "A roadway departure (RwD) crash is defined as a crash that occurs after a vehicle crosses an edge line or a center line, or otherwise leaves the designated travel path. RwD crashes account for approximately 50% of all traffic fatalities in the U.S. Additionally, crashes related to roadside fixed objects such as trees, utility poles, or other poles (TUOP) make up 12–15% of all fatal RwD crashes in the U.S. Data…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W2963109454",
@@ -6911,7 +6977,7 @@
    "doi": "10.1016/j.jsr.2019.07.009",
    "citations": 28,
    "source": "openalex",
-   "impactFactor": 3.9
+   "impactFactor": 4.3
   },
   {
    "id": "W3118196912",
@@ -6942,7 +7008,7 @@
    "citations": 53,
    "abstract": "Hit-and-run crashes have drawn growing attention because of the severe consequence of the delaying emergency assistance to victims. However, the number of related studies is still limited due to the lack of relevant adequate data. The objectives of this research are to, (1) identify the crash and geometric features, which contribute to hit-and-run crashes, (2) discover how those measures change in the case of the…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W2944105112",
@@ -6960,7 +7026,7 @@
    "oaUrl": "https://figshare.com/articles/A_semi-automated_tool_for_identifying_agricultural_roadway_crashes_in_crash_narratives/8109134",
    "abstract": "Objective: Crash reports contain precoded structured data fields and a crash narrative that can be a source of rich information not included in the structured data. The narrative can be useful for identifying vulnerable roadway users, such as agricultural workers. However, using the narratives often requires manual reviews that are time consuming and costly. The objective of this research was to develop a simple and…",
    "source": "openalex",
-   "impactFactor": 2.3
+   "impactFactor": 2.1
   },
   {
    "id": "W2941932430",
@@ -6977,7 +7043,7 @@
    "citations": 26,
    "abstract": "Estimates from the U.S. Census Bureau indicate that the elderly (age 65 and older) people represented 12% of the total population in 2005. Bicycling is becoming popular among people of all groups. In 2016, 130 elderly bicyclists were killed (20% higher than 2014) on the U.S. roadways. The sharp rise of elderly bicyclist fatal crashes calls for a rigorous study to determine the key associated factors in elderly…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2936246288",
@@ -6994,7 +7060,7 @@
    "citations": 36,
    "abstract": "Recent statistics show that around 20% of all pedestrian fatalities (1,002 out of 5,376) in 2015 were pedestrians over the age of 65. There is a need to identify issues associated with elderly pedestrian crashes to develop effective countermeasures. This study aimed to determine the key associations between contributing factors of elderly pedestrian crashes. The authors analyzed three years (2014 to 2016) of elderly…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2936065711",
@@ -7011,7 +7077,7 @@
    "citations": 55,
    "abstract": "The automotive industry is currently experiencing a revolution with the advent and deployment of autonomous vehicles. Several countries are conducting large-scale testing of autonomous vehicles on private and even public roads. It is important to examine the attitudes and potential concerns of end users towards autonomous cars before mass deployment. To facilitate the transition to autonomous vehicles, the…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2935757432",
@@ -7028,7 +7094,7 @@
    "citations": 28,
    "abstract": "The National Highway Traffic Safety Administration’s (NHTSA) guideline on state motor vehicle inspection programs recommends that states should maintain a vehicle safety inspection program to reduce the crash outcomes from the number of vehicles with existing or potential conditions. Some states have started to terminate the vehicle safety inspection program because of insufficient effectiveness measures, budget…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2925439455",
@@ -7045,7 +7111,7 @@
    "citations": 15,
    "abstract": "A recent survey conducted by the National Committee on Uniform Traffic Control Devices Task Force explored current and potential approaches to the setting of posted speed limits. The survey was distributed in the spring of 2018 and gathered 740 responses. The survey found that many states and local agencies have their own laws or criteria for the setting of speed limits (many are very detailed). Professionals who…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2916770894",
@@ -7062,7 +7128,7 @@
    "citations": 55,
    "abstract": "Driving in rainy weather is considered as one of most hazardous conditions for driving. There is a need for appropriate countermeasures focusing on the reduction of these crashes, but measuring the key factors under such conditions is very challenging. With a humid subtropical climate, the annual precipitation in Louisiana is about 64 inches, twice above the national average. Approximately 11% of total crashes in…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W2916237470",
@@ -7078,7 +7144,8 @@
    "doi": "10.1080/12265934.2019.1585929",
    "citations": 19,
    "abstract": "Truck lane restrictions (TLRs) have become increasingly popular throughout the United States over the last 20 years due to the improvement in traffic operations and safety, pavement life, and other associated factors. This study examines the safety performance of the TLRs that have been implemented in the North Texas region. TLR prohibit semi- trucks (trucks) from using the left-most freeway lane, or inner lane,…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W3015765368",
@@ -7190,7 +7257,8 @@
    "citations": 20,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043018300716/pdf",
    "abstract": "Hit and run crash is a punishable offense. In many cases, it involves higher severity levels of the associated roadway users due to the delay of emergency help. For vulnerable road users like pedestrians and bicyclists, this issue is more gruesome. We present an analysis of the effect of crash, geometric, and environmental characteristics on the bicycle-involved hit and run crashes by using six years of Louisiana…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W2975449881",
@@ -7238,7 +7306,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S038611121730211X/pdf",
    "abstract": "Emphasis on non-motorized travel modes (for example, biking) reduces motorized trips and provides positive effects on the environment and the quality of human life. Understanding factors that influence people to biking or bike commuting can help decision makers, transportation planners, and bike commuting networks. Historically, conventional methods like surveys and crash data analyses were conducted to understand…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W2890907316",
@@ -7255,7 +7323,7 @@
    "citations": 58,
    "abstract": "Motorcyclists are vulnerable highway users. Unlike passenger vehicle occupants, motorcycle riders do not have either protective structural surrounding or the advanced restraints that are mandatory safety features in cars and light trucks. Per vehicle mile traveled, motorcyclist fatalities occurred 27 times more frequently than passenger car occupant fatalities in traffic crashes. In addition, there were 4,976…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2885783164",
@@ -7272,7 +7340,7 @@
    "citations": 42,
    "abstract": "According to 2010–2014 Fatality Analysis Reporting System (FARS) data, nearly 6.35% of fatal crashes happened as a result of vehicles’ pre-existing manufacturing defects. The National Highway Traffic Safety Administration’s (NHTSA) vehicle complaint database incorporates more than 1.37 million complaint reports (as of June 1, 2017). These reports contain extended information on vehicle-related disruptions. Around 5%…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2887222949",
@@ -7289,7 +7357,8 @@
    "citations": 8,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2095756417302520/pdf",
    "abstract": "In urban or suburban areas with a large number of access points, four-lane undivided highways are prone to crashes due to left-turning and through movements in a single lane. Many studies recommended expensive countermeasures like conversion from undivided to divided road with physical separation. One inexpensive alternative is reconfiguring the existing roadways by either increasing or decreasing the number of…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 9.6
   },
   {
    "id": "W3004165123",
@@ -7321,7 +7390,8 @@
    "citations": 87,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2046043017301028/pdf",
    "abstract": "Wrong-way driving (WWD) has been a constant traffic safety problem in certain types of roads. These crashes are mostly associated with fatal or severe injuries. This study aims to determine associations between various factors in the WWD crashes. Past studies on WWD crashes used either descriptive statistics or logistic regression to identify the impact of key contributing factors on frequency and/or severity of…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 5.1
   },
   {
    "id": "W2792900356",
@@ -7337,7 +7407,8 @@
    "doi": "10.1080/12265934.2018.1431146",
    "citations": 100,
    "abstract": "In 2011, 4,432 pedestrians were killed (14% of total traffic crash fatalities), and 69,000 pedestrians were injured in vehicle-pedestrian crashes in the United States. Particularly in Louisiana, vehicle-pedestrian crashes have become a key concern because of the high percentage of fatalities in recent years. In 2012, pedestrians were accounted for 17% of all fatalities due to traffic crashes in Louisiana. Alcohol…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 2.2
   },
   {
    "id": "W2794080410",
@@ -7473,7 +7544,7 @@
    "doi": "10.1016/j.aap.2017.11.016",
    "citations": 111,
    "source": "openalex",
-   "impactFactor": 5.7
+   "impactFactor": 7.4
   },
   {
    "id": "W2767230391",
@@ -7491,7 +7562,7 @@
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S0386111216300681/pdf",
    "abstract": "Most of the information necessary for driving a vehicle is regarded as visual information. In spite of its importance, visibility conditions at the time of a crash are often not documented at a high level of detail. Past studies have not examined the quantified values of visibility and its association with crashes. The current study merged data collected from the National Oceanic and Atmospheric Administration…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W2593098507",
@@ -7564,7 +7635,7 @@
    "citations": 52,
    "abstract": "Proceedings of journal and conference papers are good sources of big textual data to examine research trends in various branches of science. The contents, usually unstructured in nature, require fast machine-learning algorithms to be deciphered. Exploratory analysis through text mining usually provides the descriptive nature of the contents but lacks quantification of the topics and their correlations. Topic models…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2614733926",
@@ -7684,7 +7755,7 @@
    "citations": 77,
    "abstract": "The collective knowledge system has been advancing rapidly in the recent past. The digitalization of information in many online media—such as blogs, social media, articles, webpages, images, audios, and videos—provides an unprecedented opportunity for the extraction and identification of a knowledge trend. Prominent journal and conference proceedings usually contain extensive amounts of textual data that can be used…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W903695947",
@@ -7702,7 +7773,7 @@
    "oaUrl": "https://doi.org/10.1016/j.iatssr.2015.07.001",
    "abstract": "In 2013, 346 out of 616 fatal crashes in Louisiana were single vehicle crashes with Run-Off-Road (ROR) crashes being the most common type of single vehicle crash. In order to create effective countermeasures for reducing the number of fatal single vehicle ROR crashes, it is important to identify any associated key factors that can quantitatively assess the performance of roads, vehicles and humans. This research…",
    "source": "openalex",
-   "impactFactor": 2.8
+   "impactFactor": 3.4
   },
   {
    "id": "W2339676528",
@@ -7745,7 +7816,8 @@
    "citations": 63,
    "oaUrl": "https://www.sciencedirect.com/science/article/pii/S2095756415000252/pdf",
    "abstract": "At-fault crash-prone drivers are usually considered as the high risk group for possible future incidents or crashes. In Louisiana, 34% of crashes are repeatedly committed by the at-fault crash-prone drivers who represent only 5% of the total licensed drivers in the state. This research has conducted an exploratory data analysis based on the driver faultiness and proneness. The objective of this study is to develop a…",
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 9.6
   },
   {
    "id": "W4250238111",
@@ -7792,7 +7864,7 @@
    "citations": 93,
    "abstract": "In the United States, about 14% of total crash fatalities are pedestrian related. In 2012, 4,743 pedestrians were killed, and 76,000 pedestrians were injured in vehicle–pedestrian crashes in the United States. Vehicle– pedestrian crashes have become a key concern in Louisiana as a result of the high percentage of fatalities there in recent years. In 2012, pedestrians accounted for 17% of total crash fatalities in…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W2047704837",
@@ -7838,7 +7910,8 @@
    "url": "https://doi.org/10.1617/s11527-014-0328-1",
    "doi": "10.1617/s11527-014-0328-1",
    "citations": 40,
-   "source": "openalex"
+   "source": "openalex",
+   "impactFactor": 3.9
   },
   {
    "id": "W46993235",
@@ -7901,7 +7974,7 @@
    "citations": 16,
    "abstract": "Narrow, rural two-lane highways are mostly characterized by low design features, light traffic volumes with high crash rates, and particularly high fatal crash rates. About 5,000 mi of these highways are administered by the Louisiana Department of Transportation and Development. Run-off-roadway (ROR) crashes are the most common type of crashes on narrow, rural two-lane highways. Because the Manual on Uniform Traffic…",
    "source": "openalex",
-   "impactFactor": 1.6
+   "impactFactor": 2.2
   },
   {
    "id": "W137694392",
@@ -7986,7 +8059,7 @@
    "citations": 7,
    "abstract": "Undivided roadways have consistently exhibited low safety performance, particularly in urban or suburban areas where roadside development is relatively intense. Changing a four-lane undivided road to a divided roadway by either building a boulevard cross-section or installing a physical barrier is a desirable option to improve safety performance of an undivided roadway, but it requires significant resources. This…",
    "source": "openalex",
-   "impactFactor": 2.4
+   "impactFactor": 2.8
   },
   {
    "id": "W2805708518",

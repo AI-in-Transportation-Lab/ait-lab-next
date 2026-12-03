@@ -73,7 +73,7 @@ Render `markdown` or `bodyMarkdown` with `react-markdown` and `remark-gfm`. Only
 
 ### impact-factors.ts
 
-`getImpactFactors(): ImpactFactor[]` (19; `journal`, `abbr`, `impactFactor`). The JSON rows also carry `issn` (ISSN-L), which the publications script uses to join. `findImpactFactor(venue)` returns the matching entry or undefined.
+`getImpactFactors(): ImpactFactor[]` (56; `journal`, `abbr`, `impactFactor`). The JSON rows also carry `issn` (ISSN-L, or a list when OpenAlex files the journal under a second ISSN), `aliases?` (other names the journal appears under), `jif_year` (the Journal Citation Reports year, null when the publisher page does not say) and `source` (the official page the value was read from). The publications script joins by ISSN, then by name or alias. Values are the 2025 JIFs from the June 2026 release; refresh them each June. `findImpactFactor(venue)` returns the matching entry or undefined.
 
 ### publications.ts
 
