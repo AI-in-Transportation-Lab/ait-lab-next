@@ -1,62 +1,55 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { stretchedRowLinkClass } from "@/components/ui/card";
-import Image from "next/image";
-import { LogoMark } from "@/components/site/logo";
-import type { Story } from "@/lib/data/stories";
+import { storyStatus, type Story } from "@/lib/data/stories";
+import { formatStoryDate } from "./story-utils";
 
 export function storyImageAlt(story: Pick<Story, "title" | "featured_image_alt">): string {
   return story.featured_image_alt ?? `Main figure from the paper ${story.title}`;
 }
 
-function authorNames(story: Story): string {
-  return story.authors.map((a) => a.name).join(", ");
-}
-
 /**
- * One story as an editorial row: fixed-aspect figure (whole image shown), then venue and year, title, authors
- * and an abstract excerpt. The title is the only link; its ::after stretches the hit area over the row.
- * Every row has the same figure size and clamped text, so rows stay even whatever the content length.
+ * A story as an exit along the road: a dashed lane line runs down the list with a yellow post at each story,
+ * the date beside the post, the topic in sign type, then the paper title, the one-line summary and the venue.
+ * The topic name is the one link; its ::after stretches over the row.
  */
-export function StoryRow({ story }: { story: Story }) {
-  const venue = [story.category, story.year].filter(Boolean).join(", ");
+export function StoryRoadRow({ story }: { story: Story }) {
+  const date = story.publication_date ? formatStoryDate(story.publication_date) : String(story.year);
+  const status = storyStatus(story) === "published" ? "Published" : "Preprint";
   return (
-    <li className="group relative grid gap-x-10 gap-y-5 border-b border-line px-4 py-8 transition-colors duration-150 ease-road hover:bg-surface md:grid-cols-[15rem_minmax(0,1fr)] sm:px-5 md:py-10 lg:px-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-x-14 xl:grid-cols-[24rem_minmax(0,1fr)]">
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded border border-line bg-bg">
-        {story.featured_image ? (
-          <Image
-            src={story.featured_image}
-            alt={storyImageAlt(story)}
-            width={story.featuredImageSize?.width ?? 1200}
-            height={story.featuredImageSize?.height ?? 750}
-            sizes="(min-width: 1280px) 384px, (min-width: 1024px) 320px, (min-width: 768px) 240px, 100vw"
-            className="size-full object-contain p-3"
-          />
-        ) : (
-          <div aria-hidden="true" className="flex size-full items-center justify-center">
-            <LogoMark className="size-1/4 text-line-strong" />
-          </div>
-        )}
+    <li className="group relative grid grid-cols-[2rem_minmax(0,1fr)] gap-x-4 transition-colors duration-150 ease-road hover:bg-surface sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-x-6 md:grid-cols-[6.5rem_2.5rem_minmax(0,1fr)] lg:grid-cols-[7rem_2.5rem_minmax(0,1fr)]">
+      <p className="hidden pt-10 text-right font-mono text-small tabular text-ink-2 md:block md:pt-12">{date}</p>
+
+      <div aria-hidden="true" className="relative flex justify-center">
+        <span className="centerline-vertical absolute inset-y-0" />
+        <span className="relative mt-11 size-4 rounded-[3px] border-2 border-bg bg-paint transition-colors duration-150 ease-road group-hover:border-surface md:mt-13" />
       </div>
-      <div className="flex min-w-0 flex-col">
-        <p className="meta [overflow-wrap:anywhere]">{venue}</p>
-        <h3 className="type-h3 mt-3 clamp-fit-3 text-ink">
-          <Link
-            href={`/story/${story.slug}`}
-            className={stretchedRowLinkClass}
-          >
-            <span title={story.title}>{story.title}</span>
+
+      <div className="min-w-0 border-b border-line py-8 pr-4 md:py-10 lg:pr-8">
+        <p className="meta md:hidden">{date}</p>
+        <h3 className="type-h2-md mt-2 text-ink md:mt-0">
+          <Link href={`/story/${story.slug}`} className={stretchedRowLinkClass}>
+            {story.short_title ?? story.title}
           </Link>
         </h3>
-        <p className="clamp-fit-2 mt-3 text-small font-medium text-ink-2" title={authorNames(story)}>
-          {authorNames(story)}
-        </p>
-        <p className="clamp-fit-3 mt-3 max-w-[70ch] text-body text-ink-2">{story.abstract}</p>
-        <p className="mt-auto inline-flex items-center gap-2 pt-5 text-small font-semibold text-ink">
-          Read the story
-          <ArrowRight size={16} weight="bold" aria-hidden="true" className="transition-transform duration-150 ease-road group-hover:translate-x-0.5" />
+        {story.short_title ? <p className="mt-3 text-body font-medium text-ink">{story.title}</p> : null}
+        {story.tldr ? <p className="mt-3 text-body text-ink-2">{story.tldr}</p> : null}
+        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-ink-2">
+          <span className="font-medium text-ink">{status}</span>
+          <span aria-hidden="true" className="text-ink-3">/</span>
+          <span className="[overflow-wrap:anywhere]">{story.category}</span>
+          <span className="inline-flex items-center gap-1.5 font-semibold text-ink sm:ml-auto">
+            Read the story
+            <ArrowRight
+              size={16}
+              weight="bold"
+              aria-hidden="true"
+              className="transition-transform duration-150 ease-road group-hover:translate-x-0.5"
+            />
+          </span>
         </p>
       </div>
+
     </li>
   );
 }

@@ -12,7 +12,7 @@ import { NewTabNote } from "@/components/ui/new-tab-note";
 
 function StoryImage({ src, alt }: ComponentProps<"img">) {
   if (typeof src !== "string") return null;
-  return <Figure src={src} alt={alt ?? ""} sizes="(min-width: 1024px) 720px, 100vw" className="my-8" />;
+  return <Figure src={src} alt={alt ?? ""} sizes="(min-width: 1024px) 720px, 100vw" className="my-10 rounded border border-line bg-surface p-3 sm:p-5" />;
 }
 
 function StoryLink({ href = "", children }: ComponentProps<"a">) {
@@ -43,7 +43,7 @@ function StoryParagraph({ children }: { children?: ReactNode }) {
         alt={first.props.alt ?? ""}
         caption={caption || undefined}
         sizes="(min-width: 1024px) 720px, 100vw"
-        className="my-8"
+        className="my-10 rounded border border-line bg-surface p-3 sm:p-5"
       />
     );
   }
