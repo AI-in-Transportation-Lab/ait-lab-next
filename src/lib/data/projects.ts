@@ -235,7 +235,7 @@ function build(): Project[] {
       if (u && !links.some((l) => l.url === u)) links.push({ label: clean(label) || u, url: u });
     };
     if (r.link) add("Project page", r.link);
-    for (const l of r.links ?? []) add(l.label, l.url);
+    for (const l of (r.links ?? []) as { label: string; url: string }[]) add(l.label, l.url);
 
     const warnings: string[] = [];
     if (endValue < startValue) warnings.push("End date is before the start date in the source data.");
