@@ -58,7 +58,7 @@ function CitationBlock({
 
 /**
  * BibTeX and APA citation in a guide-sign panel, with copy buttons. A polite live region announces the result.
- * The panel reuses the sign frame (green fill, inset white border) from GuideSign, which cannot hold buttons.
+ * The panel reuses the sign frame (sage fill, dark inset border) from GuideSign, which cannot hold buttons.
  */
 export function CitationBox({ bibtex, apa }: { bibtex?: string; apa: string }) {
   const [copied, setCopied] = useState<Kind | null>(null);

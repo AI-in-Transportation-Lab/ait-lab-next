@@ -1,14 +1,15 @@
 import { CanvasTexture, ClampToEdgeWrapping, LinearMipmapLinearFilter, LinearFilter, SRGBColorSpace } from "three";
 
 /*
- * Guide sign faces for the hero highway, drawn on a canvas. Green panel, white inset border, the official
+ * Guide sign faces for the hero highway, drawn on a canvas. Sage panel, dark inset border, the official
  * Interstate shield (MUTCD geometry, public domain) and Overpass for the legends. Overpass descends from
  * Highway Gothic, so the letterforms read as a real freeway sign. Only facts: I-35 runs north to Austin
  * and south to San Antonio through San Marcos, and Texas State University is in San Marcos. No exit
  * numbers and no mileages.
  */
 
-export const SIGN_GREEN = "#00694A";
+const SIGN = "#798E87";
+const SIGN_INK = "#101113";
 const FAMILY = "AIT Overpass";
 const FONT = `700 SIZEpx "${FAMILY}", Overpass, "Helvetica Neue", Arial, sans-serif`;
 
@@ -75,9 +76,9 @@ function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: numb
 }
 
 function panel(ctx: Ctx, w: number, h: number) {
-  // Green to the very edge of the canvas, so filtering never pulls in anything dark. Then a faint sheen
-  // from the sign lighting and the white inset border.
-  ctx.fillStyle = SIGN_GREEN;
+  // Fill to the very edge of the canvas, so filtering never pulls in anything dark. Then a faint sheen
+  // from the sign lighting and an inset border.
+  ctx.fillStyle = SIGN;
   ctx.fillRect(0, 0, w, h);
   const g = ctx.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0, "rgba(255,255,255,0.08)");
@@ -87,7 +88,7 @@ function panel(ctx: Ctx, w: number, h: number) {
   ctx.fillRect(0, 0, w, h);
   const inset = h * 0.052;
   roundRect(ctx, inset, inset, w - inset * 2, h - inset * 2, h * 0.045);
-  ctx.strokeStyle = "#ffffff";
+  ctx.strokeStyle = SIGN_INK;
   ctx.lineWidth = h * 0.017;
   ctx.stroke();
 }
@@ -163,7 +164,7 @@ function arrow(ctx: Ctx, cx: number, cy: number, size: number, deg: number) {
   ctx.lineTo(-hw, -half + head * 1.15);
   ctx.lineTo(-size * 0.36, -half + head * 1.15);
   ctx.closePath();
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = SIGN_INK;
   ctx.fill();
   ctx.restore();
 }
@@ -190,7 +191,7 @@ export const SIGNS: Record<SignId, SignDef> = {
       const size = h * 0.6;
       const used = size + size * 0.19 + size * 0.04;
       routeMarker(ctx, w * 0.185, (h - used) / 2, size, "NORTH");
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = SIGN_INK;
       ctx.textBaseline = "alphabetic";
       fitText(ctx, "San Marcos", w * 0.36, h * 0.6, w * 0.45, h * 0.3, "left");
       arrow(ctx, w * 0.89, h * 0.5, h * 0.46, 0);
@@ -206,7 +207,7 @@ export const SIGNS: Record<SignId, SignDef> = {
       routeMarker(ctx, w * 0.3, h * 0.15, size, "NORTH");
       void used;
       arrow(ctx, w * 0.72, h * 0.15 + used / 2, h * 0.4, 0);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = SIGN_INK;
       ctx.textBaseline = "alphabetic";
       fitText(ctx, "Austin", w / 2, h * 0.85, w * 0.8, h * 0.22, "center");
     },
@@ -220,7 +221,7 @@ export const SIGNS: Record<SignId, SignDef> = {
       const used = size + size * 0.19 + size * 0.04;
       routeMarker(ctx, w * 0.3, h * 0.15, size, "SOUTH");
       arrow(ctx, w * 0.72, h * 0.15 + used / 2, h * 0.4, -90);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = SIGN_INK;
       ctx.textBaseline = "alphabetic";
       fitText(ctx, "San Antonio", w / 2, h * 0.85, w * 0.8, h * 0.22, "center");
     },
@@ -231,7 +232,7 @@ export const SIGNS: Record<SignId, SignDef> = {
     px: WIDE,
     draw(ctx, w, h) {
       panel(ctx, w, h);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = SIGN_INK;
       ctx.textBaseline = "alphabetic";
       const maxW = w * 0.56;
       fitText(ctx, "Texas State", w * 0.075, h * 0.4, maxW, h * 0.27, "left");
@@ -254,7 +255,7 @@ export const SIGNS: Record<SignId, SignDef> = {
       const tx = w * 0.075;
       const ty = h * 0.13;
       roundRect(ctx, tx, ty, tabW, tabH, tabH * 0.2);
-      ctx.fillStyle = "#003f2d";
+      ctx.fillStyle = SIGN_INK;
       ctx.fill();
       ctx.lineWidth = h * 0.011;
       ctx.strokeStyle = "#ffffff";
@@ -264,6 +265,7 @@ export const SIGNS: Record<SignId, SignDef> = {
       setSpacing(ctx, h * 0.006);
       fitText(ctx, "EXIT", tx + tabW / 2, ty + tabH * 0.74, tabW * 0.8, tabH * 0.62, "center");
       setSpacing(ctx, 0);
+      ctx.fillStyle = SIGN_INK;
       const maxW = w * 0.56;
       fitText(ctx, "Texas State", w * 0.075, h * 0.6, maxW, h * 0.27, "left");
       fitText(ctx, "University", w * 0.075, h * 0.87, maxW, h * 0.27, "left");

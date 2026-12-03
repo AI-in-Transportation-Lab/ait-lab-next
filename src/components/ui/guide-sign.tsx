@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { isExternalHref, isFileHref } from "@/lib/links";
 
-/** The white inset border of a guide sign (2px, inset 8px, 8px radius). Add to any `relative` green panel. */
+/** The inset border of a guide sign (2px, inset 8px, 8px radius). Add to any `relative` green panel. */
 export const signFrameClass =
   "before:pointer-events-none before:absolute before:inset-2 before:rounded-[8px] before:border-2 before:content-[''] before:border-sign-ink";
 
@@ -48,7 +48,7 @@ const TITLE: Record<Size, string> = {
 const ARROW_SIZE: Record<Size, number> = { sm: 28, md: 40, lg: 72 };
 
 /**
- * An interstate guide sign: green panel, 14px radius, a 2px white border inset 8px, white text and a sign arrow.
+ * An interstate guide sign: green panel, 14px radius, a 2px border inset 8px, dark text and a sign arrow.
  * With `href` the whole sign is the link (focus ring included). Use two or three per page at most, never for
  * buttons or small chrome. Sizes: sm (inline callout), md (card-sized), lg (band-sized).
  */

@@ -6,11 +6,11 @@ Reference page: `src/app/theses/page.tsx` with `src/components/theses/`.
 
 ## 1. Direction
 
-A research lab site for transportation agencies and researchers, in a cinematic "highway at night" language: asphalt darks, retroreflective sign yellow, interstate guide-sign green panels with white inset borders, big condensed sign type, and one real 3D scene on the home hero.
+A research lab site for transportation agencies and researchers, in a cinematic "highway at night" language: asphalt darks, retroreflective sign yellow, sage guide-sign panels with dark inset borders, big condensed sign type, and one real 3D scene on the home hero.
 
 - Character: bold, nocturnal, exact. Dark is the default theme. Light ("daylight concrete") must look just as finished.
 - Hierarchy comes from size contrast: huge display type against small calm body text. No uppercase tracked micro labels. At most one small mono label per three sections.
-- Signature: the route shield on every project, and the green guide sign with a bold arrow (two or three per page at most).
+- Signature: the route shield on every project, and the sage guide sign with a bold arrow (two or three per page at most).
 - Dials. Home and /research: variance 8, motion 7, density 3. Inner pages: variance 6, motion 4, density 5.
 
 ## 2. Color tokens
@@ -31,15 +31,15 @@ Raw values on `:root` (light) and `.dark` (night) in `src/styles/tokens.css`, ex
 | `paint-hover` | `#FFD75E` | `#FFD75E` | Hovered accent fill |
 | `on-paint` | `#101113` | `#101113` | Text on `paint` |
 | `paint-ink` | `#FFC72C` | `#7A5B00` | Accent as text, stroke, underline |
-| `sign` | `#00694A` | `#006B4C` | Guide-sign green fill (surface only) |
-| `sign-hover` | `#00785A` | `#007A56` | Hovered sign |
-| `sign-ink` | `#FFFFFF` | `#FFFFFF` | Text and border on `sign` |
+| `sign` | `#798E87` | `#798E87` | Guide-sign sage fill (surface only) |
+| `sign-hover` | `#899D96` | `#899D96` | Hovered sign |
+| `sign-ink` | `#101113` | `#101113` | Text and border on `sign` |
 | `ongoing` | `#6FCF8F` | `#1F6B3A` | Status text and dot, always with a label |
 | `completed` | `#B3B6BB` | `#43474D` | Status text and dot, always with a label |
 
 Rules:
 - Yellow is the one accent. Never yellow text on light backgrounds: use `paint-ink`.
-- Sign green is a surface for guide signs and `Section tone="sign"` bands only. Never for buttons or small chrome. Inside a sign band, text tokens are re-pointed (`.sign-scope`), so `text-ink`, `border-line` and `Button` all stay legible.
+- Sage is a surface for guide signs and `Section tone="sign"` bands only. Never for buttons or small chrome. Inside a sign band, text tokens are re-pointed (`.sign-scope`), so `text-ink`, `border-line` and `Button` all stay legible.
 - No gradients between hues, no glows, no colored shadows, no blur, no glass. Depth comes from surface steps and hairlines. The one shadow, `shadow-menu`, is empty in dark.
 - Sponsor colors appear only in charts and `SponsorTag`, next to a text label.
 - The site footer's asphalt and chalk colors are fixed hex values by design: the footer looks the same in both themes, so it does not use theme tokens.
@@ -63,7 +63,7 @@ Rules:
 | Light `completed` | 8.05 | 8.72 | 9.35 |
 | Light `line-strong` (UI) | 3.20 | 3.47 | 3.72 |
 
-`on-paint` on `paint`: 12.11. `sign-ink` on `sign`: 6.73 (dark) and 6.55 (light). `paint` on dark `bg`: 12.46. `sign` against dark `bg` is 2.89 (a panel, not text, with a white inner border for definition). Light `ink-3` was `#5E636B` in the direction; `#5A5F67` gives margin on `bg`.
+`on-paint` on `paint`: 12.11. `sign-ink` on `sign`: 5.43 in both themes. On `sign-hover`: 6.59. `paint` on dark `bg`: 12.46. Light `ink-3` was `#5E636B` in the direction; `#5A5F67` gives margin on `bg`.
 
 ## 3. Type
 
@@ -168,7 +168,7 @@ Props: `variant?: "primary" | "secondary" | "ghost" | "on-sign"`, `size?: "md" |
 <GuideSign title="Static sign" arrow={null}>No link</GuideSign>
 <GuideSign fill bodyClassName="max-w-[40ch]" title="Equal height">Body</GuideSign>
 ```
-Green panel, 14px radius, 2px white border inset 8px, white text, bold Phosphor arrow (`"up-right"` default with `href`, `"right"`, `"up"`, or `null`). Sizes `sm`, `md`, `lg`. With `href` the whole sign is one link with a focus ring: do not put links in its children. `titleAs` renders the title as `p` (default), `h2` or `h3`. `fill` stretches the sign to its parent's height (equal-height rows), `bodyClassName` styles the body wrapper (for example a max width). Two or three per page.
+Sage panel, 14px radius, 2px dark border inset 8px, dark text, bold Phosphor arrow (`"up-right"` default with `href`, `"right"`, `"up"`, or `null`). Sizes `sm`, `md`, `lg`. With `href` the whole sign is one link with a focus ring: do not put links in its children. `titleAs` renders the title as `p` (default), `h2` or `h3`. `fill` stretches the sign to its parent's height (equal-height rows), `bodyClassName` styles the body wrapper (for example a max width). Two or three per page.
 
 ### BigStat, Stat
 ```tsx
@@ -205,7 +205,7 @@ import { stretchedLinkClass, stretchedRowLinkClass } from "@/components/ui/card"
 - `RowLink` (`row-link.tsx`): a full-width list row with a title, optional meta line and a 28px bold trailing icon (`"right"` internal, `"up-right"` external, `"download"` files) that nudges 2px on hover. The list wrapper is a `ul` with `border-t-2 border-line-strong`. `band` says which band the list sits on (`"bg"` default, `"surface"`) so the hover is one step above it. Internal hrefs use `next/link`, external open in a new tab with `NewTabNote`, files and `mailto:` use a plain anchor.
 - `SortHead` (`sort-head.tsx`): the sortable column head button (label, 14px direction arrow, sr-only "sorted ascending" copy, presses 1px). `dir` is `"asc" | "desc" | null`; put `aria-sort` on the header cell and keep the column-to-sort mapping in the list.
 - `NewTabNote` (`new-tab-note.tsx`): the one sr-only " (opens in a new tab)" span. Button, TextLink and GuideSign add it themselves; add it by hand only inside a custom external link. Never write the phrase out.
-- `signFrameClass` (`guide-sign.tsx`): the white inset border of a guide sign (inset 8px, 2px, 8px radius). Use it on any green panel (footer signs, citation box); `signFrameShapeClass` is the same geometry without a color, for the yellow course badge.
+- `signFrameClass` (`guide-sign.tsx`): the dark inset border of a guide sign (inset 8px, 2px, 8px radius). Use it on any sage panel (footer signs, citation box); `signFrameShapeClass` is the same geometry without a color, for the yellow course badge.
 
 ### Chip, FilterBar, SearchField (client)
 ```tsx

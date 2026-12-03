@@ -5,7 +5,7 @@ type SectionProps = {
   children: ReactNode;
   /** "page" is 56 to 80px of vertical space (inner pages). "home" is 80 to 128px. "none" adds nothing. */
   spacing?: "page" | "home" | "none";
-  /** Full-bleed band. "surface" is a raised asphalt band, "sign" is a green guide-sign band (use rarely). */
+  /** Full-bleed band. "surface" is a raised asphalt band, "sign" is a sage guide-sign band (use rarely). */
   tone?: "bg" | "surface" | "sign";
   /** Draw a hairline above the section. */
   rule?: boolean;
