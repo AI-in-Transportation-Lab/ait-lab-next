@@ -136,7 +136,7 @@ export function PublicationsBrowser({
       <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div className="max-w-[60ch]">
           <h2 className="type-h2-md text-ink">All publications</h2>
-          <p className="mt-3 text-body text-ink-2">Search, filter and sort everything we have published.</p>
+          <p className="mt-3 text-body text-ink-2">Every paper, report and book we have written, newest first.</p>
         </div>
         <ViewToggle view={view} onChange={(v) => setParam("view", v, "cards")} />
       </div>
