@@ -6,6 +6,7 @@ import { AreaSection, type AreaPaper } from "@/components/research/area-section"
 import { JumpNav } from "@/components/research/jump-nav";
 import { getProjects } from "@/lib/data/projects";
 import { getTools } from "@/lib/data/tools";
+import { toToolItem } from "@/components/tools/tool-item";
 import { getPublications } from "@/lib/data/publications";
 import { getPaperKeywords, getResearchAreas } from "@/lib/research-areas";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -34,7 +35,7 @@ const SHORT: Record<string, string> = {
 export default async function ResearchPage() {
   const areas = getResearchAreas();
   const projects = new Map(getProjects().map((p) => [p.slug, p]));
-  const tools = new Map(getTools().map((t) => [t.slug, t]));
+  const tools = new Map(getTools().map((t) => [t.slug, toToolItem(t)]));
   const pubs = await getPublications();
 
   const tagged = new Set(areas.flatMap((a) => a.projectSlugs)).size;

@@ -18,8 +18,9 @@ export type ResearchArea = {
  *   description joined together.
  * - A project belongs to every area with at least one matching pattern, so one project can sit in
  *   several areas. Projects that match nothing stay out of the areas and are still on /projects.
- * - A tool belongs to an area when its linked project is in that area, or when its own title matches
- *   one of the area's patterns. Tool descriptions are not matched, because they mention SPFs, speed or
+ * - A tool belongs to an area when its linked project is in that area, when its own title matches
+ *   one of the area's patterns, or when its data entry lists the area slug in `areas` (for tools whose
+ *   title says nothing about the topic, such as "Signal or Noise"). Tool descriptions are not matched, because they mention SPFs, speed or
  *   pedestrians in passing and would pull unrelated tools into an area.
  * - Patterns are written to be specific. For example "speed" alone is not a pattern for the speed
  *   area, because many pedestrian and roadside projects mention "low speed roads" in passing.
@@ -214,6 +215,7 @@ function projectMatches(rule: AreaRule, p: Project): boolean {
 
 function toolMatches(rule: AreaRule, t: Tool, projectSlugs: Set<string>): boolean {
   if (t.projectSlug && projectSlugs.has(t.projectSlug)) return true;
+  if (t.areaTags.includes(rule.slug)) return true;
   return matches(rule.any, t.title) || matches(rule.titleOnly, t.title);
 }
 
