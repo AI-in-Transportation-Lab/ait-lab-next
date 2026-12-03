@@ -9,7 +9,7 @@ type StatusTagProps = {
 };
 
 /**
- * Ongoing (filled green square) or completed (grey check mark) with a text label.
+ * Ongoing (filled green square) or completed (yellow check mark) with a text label.
  * The shapes differ, so it reads without color.
  */
 export function StatusTag({ status, className }: StatusTagProps) {
@@ -19,7 +19,7 @@ export function StatusTag({ status, className }: StatusTagProps) {
       {ongoing ? (
         <span aria-hidden="true" className="size-3 shrink-0 rounded-[2px] bg-ongoing" />
       ) : (
-        <Check size={14} weight="bold" aria-hidden="true" className="shrink-0 text-completed" />
+        <Check size={14} weight="bold" aria-hidden="true" className="shrink-0 text-paint-ink" />
       )}
       <span>{ongoing ? "Ongoing" : "Completed"}</span>
     </span>
