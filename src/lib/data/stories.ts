@@ -18,6 +18,35 @@ export interface StoryButton {
   external?: boolean;
 }
 
+export interface StoryStat {
+  value: number | string;
+  /** What the number counts, lowercase. */
+  label: string;
+  suffix?: string;
+}
+
+export interface StoryMilestone {
+  year: number | string;
+  label: string;
+  note?: string;
+}
+
+export interface StoryTaxonomyGroup {
+  name: string;
+  summary: string;
+  items: string[];
+}
+
+export interface StoryTaxonomy {
+  title?: string;
+  groups: StoryTaxonomyGroup[];
+}
+
+export interface StoryOpenProblem {
+  title: string;
+  text: string;
+}
+
 export interface StoryFrontmatter {
   title: string;
   authors: StoryAuthor[];
@@ -36,6 +65,18 @@ export interface StoryFrontmatter {
   doi?: string;
   venue?: string;
   publication_date?: string;
+  /** Topic name for the cover art, a few words ("KAN", "From S4 to Mamba"). */
+  short_title?: string;
+  /** One sentence: the field and the main conclusion. */
+  tldr?: string;
+  /** Two to four numbers from the paper. */
+  stats: StoryStat[];
+  /** Three specific findings. */
+  takeaways: string[];
+  /** Milestones the paper discusses, oldest first. */
+  timeline: StoryMilestone[];
+  taxonomy?: StoryTaxonomy;
+  open_problems: StoryOpenProblem[];
 }
 
 export interface Story extends StoryFrontmatter {
@@ -47,6 +88,13 @@ export interface Story extends StoryFrontmatter {
 }
 
 let cache: Story[] | undefined;
+
+/** YAML turns an unquoted 2026-10-01 into a Date; keep it as YYYY-MM-DD. */
+function isoDate(v: unknown): string | undefined {
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  if (typeof v === "string" || typeof v === "number") return String(v);
+  return undefined;
+}
 
 function build(): Story[] {
   const dir = contentPath("story");
@@ -71,16 +119,29 @@ function build(): Story[] {
         bibtex: fm.bibtex,
         doi: fm.doi,
         venue: fm.venue,
-        publication_date: fm.publication_date,
+        publication_date: isoDate(fm.publication_date as unknown),
+        short_title: fm.short_title,
+        tldr: fm.tldr,
+        stats: fm.stats ?? [],
+        takeaways: fm.takeaways ?? [],
+        timeline: fm.timeline ?? [],
+        taxonomy: fm.taxonomy?.groups?.length ? fm.taxonomy : undefined,
+        open_problems: fm.open_problems ?? [],
         slug,
         source: content,
         featuredImageSize: featured ? getImageSize(featured) : undefined,
       };
     })
-    .sort((a, b) => b.year - a.year || a.slug.localeCompare(b.slug));
+    .sort(
+      // Newest first by publication date (first online); a story without one sorts by its year.
+      (a, b) =>
+        (b.publication_date ?? String(b.year)).localeCompare(a.publication_date ?? String(a.year)) ||
+        a.slug.localeCompare(b.slug),
+    );
 }
 
-const all = () => (cache ??= build());
+/** Built once in production. In development, rebuilt on every call so edits to the MDX files show on reload. */
+const all = () => (process.env.NODE_ENV === "production" ? (cache ??= build()) : build());
 
 /** All stories, newest year first. Each includes its MDX source. */
 export function getStories(): Story[] {
@@ -93,4 +154,14 @@ export function getStory(slug: string): Story | undefined {
 
 export function getStorySlugs(): string[] {
   return all().map((s) => s.slug);
+}
+
+export type StoryStatus = "published" | "preprint";
+
+/** Preprint while the version of record is arXiv, SSRN or another preprint server; published otherwise. */
+export function storyStatus(story: Pick<Story, "category" | "doi">): StoryStatus {
+  const venue = story.category.toLowerCase();
+  if (/arxiv|ssrn|preprint|working paper|researchgate|techrxiv|osf/.test(venue)) return "preprint";
+  if (story.doi && /^10\.(48550|2139)\//.test(story.doi)) return "preprint";
+  return "published";
 }
