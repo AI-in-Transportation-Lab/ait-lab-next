@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { MARK_PATH } from "@/components/site/logo";
+import teamSocialCrops from "@/data/team-social-crops.json";
 import { siteUrl } from "./site";
 import { WIDTHS } from "./og-metrics";
 
@@ -127,6 +128,7 @@ function fitSans(
 /* ---------- images ---------- */
 
 type Pic = { src: string; width: number; height: number };
+type FocalPoint = { x: number; y: number };
 const picCache = new Map<string, Pic>();
 
 /**
@@ -137,10 +139,17 @@ async function loadPic(
   publicPath: string | undefined,
   w: number,
   h: number,
-  opts: { fit?: "cover" | "inside"; position?: string; quality?: number; flatten?: string } = {},
+  opts: {
+    fit?: "cover" | "inside";
+    position?: string;
+    squareFocus?: FocalPoint;
+    quality?: number;
+    flatten?: string;
+  } = {},
 ): Promise<Pic | undefined> {
   if (!publicPath || !publicPath.startsWith("/")) return undefined;
-  const key = `${publicPath}|${w}|${h}|${opts.fit ?? "cover"}|${opts.position ?? ""}`;
+  const focus = opts.squareFocus;
+  const key = `${publicPath}|${w}|${h}|${opts.fit ?? "cover"}|${opts.position ?? ""}|${focus?.x ?? ""}|${focus?.y ?? ""}`;
   const hit = picCache.get(key);
   if (hit) return hit;
   try {
@@ -151,7 +160,16 @@ async function loadPic(
       /* keep raw */
     }
     const input = await readFile(join(process.cwd(), "public", file));
-    const { data, info } = await sharp(input)
+    const image = sharp(input);
+    if (focus) {
+      const { width, height } = await image.metadata();
+      const x = Math.round(width * focus.x);
+      const y = Math.round(height * focus.y);
+      // Keep the widest square centered on the face, with room for the circular mask.
+      const half = Math.min(x, y, width - x, height - y);
+      if (half > 0) image.extract({ left: x - half, top: y - half, width: half * 2, height: half * 2 });
+    }
+    const { data, info } = await image
       .flatten({ background: opts.flatten ?? SURFACE })
       .resize(w, h, { fit: opts.fit ?? "cover", position: opts.position ?? "attention" })
       .jpeg({ quality: opts.quality ?? 80, mozjpeg: true })
@@ -902,9 +920,15 @@ export type PersonCardInput = {
   path: string;
 };
 
+// Coordinates are normalized to the source portrait, with a little headroom above the face.
+const portraitFocus: Partial<Record<string, FocalPoint>> = teamSocialCrops;
+
 export async function renderPersonCard(p: PersonCardInput) {
   const D = 400;
-  const pic = await loadPic(p.image, D, D, { fit: "cover", position: "attention", quality: 84 });
+  const pic = await loadPic(p.image, D, D, {
+    squareFocus: p.image ? portraitFocus[p.image] : undefined,
+    quality: 84,
+  });
   const textW = 1200 - 2 * PAD - D - 72;
   const nameFit = fitTitle(p.name, { boxW: textW, boxH: 260, maxLines: 3, max: 132, min: 56, lh: 0.95, tracking: -0.005 });
   const roleSize = fitSans(p.role, { boxW: textW, maxLines: 3, max: 32, min: 22 });

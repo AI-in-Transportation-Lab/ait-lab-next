@@ -98,7 +98,7 @@ export async function getSectionCard(key: SectionKey): Promise<SectionCardInput>
       return { title: "Reports", line, path };
     }
     case "credits":
-      return { title: "Credits", line: "Who built the site, and the models, type and icons it uses", path };
+      return { title: "Credits", line: "Image, typeface and icon credits for the AIT Lab website", path };
   }
 }
 

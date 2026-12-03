@@ -15,6 +15,7 @@ export interface Person {
   name: string;
   /** Position line verbatim ("M.Sc. Student, Civil Engineering (Fall 2025 - Current)"). */
   label: string;
+  currentPosition?: string;
   /** Normalized group. "Post-Doctoral Researcher" in fellow.json becomes "Postdoctoral Researcher". */
   role: PersonRole;
   /** "director" for Dr. Das, "member" for team.json, "fellow" for fellow.json. */
@@ -79,7 +80,12 @@ function normalizeRole(g: string): PersonRole {
   return "Graduate Student";
 }
 
-type RawPerson = (typeof team)[number] & { orcid?: string; awards?: string[]; researchGate?: string };
+type RawPerson = (typeof team)[number] & {
+  currentPosition?: string;
+  orcid?: string;
+  awards?: string[];
+  researchGate?: string;
+};
 
 function nameForSlug(name: string) {
   return slugify(name.replace(/(,?\s*(Ph\.?D|P\.?E)\.?)+\s*$/i, ""));
@@ -98,6 +104,7 @@ function buildPeople(): { director: Person; members: Person[]; fellows: Person[]
       slug: slugs[i],
       name: clean(r.name),
       label: clean(r.label),
+      currentPosition: orUndef(r.currentPosition),
       role: normalizeRole(r.group),
       kind,
       bio: (r.description ?? "").trim(),

@@ -51,7 +51,11 @@
     "twitter": "",
     "websites": [],
     "description": "Sawgat Ahmed Shuvo is pursuing his PhD in Civil Engineering at Texas State University, where he works as a Doctoral Assistant at AIT Lab under the supervision of Dr. Subasish Das. He completed his Bachelor in Civil Engineering in 2011 from Bangladesh University of Engineering and Technology (BUET), with a major in Transportation Engineering and a minor in Structural Engineering. His undergraduate thesis was about Pedestrian Crossing Behavior in Dhaka City. He earned a Master of Urban Planning in 2019 with a specialization in Transportation Planning from the University of Melbourne, Australia. His graduate thesis was about Public Transport in Melbourne for Improving Bus Network Efficiency. He has around 13 years of professional experience in diverse fields of civil engineering. In 2014, he joined the Bangladesh Civil Service and began his career at the Public Works Department (PWD), where he was involved in planning and design of various public infrastructure across the country. Prior to that, he worked at the Institute of Water Modelling (IWM), where he was involved in mathematical modeling of wave dynamics and littoral drift models. He also worked at Era Construction, where he gained practical experience in construction supervision and management. He is affiliated with several professional organizations, including the Institute of Engineers, Bangladesh (IEB), Bangladesh Earthquake Society and the Bangladesh Civil Service Public Works Engineers’ Association (BCSPWEA). He has also successfully obtained Structural Engineer (SEng) registration from IEB. His research interests include public transport, active transport, structural analysis, and policy analysis.",
-    "awards": []
+    "awards": [
+      "BIAP Phase II Award (2026), $5,000. Competitive funding for Road Assessment and Performance Tracking for Operational Risk (RAPTOR).",
+      "S.T.A.R. Grant (2026), $350. Texas State University Student Government funded travel to the 2027 Transportation Research Board (TRB) Annual Meeting.",
+      "NOCoE TRB Student Contest (2027), finalist. National student competition organized by the National Operations Center of Excellence (NOCoE)."
+    ]
   },
   {
     "name": "Nixon Deb Pritom",
@@ -119,7 +123,13 @@
     "twitter": "",
     "websites": [],
     "description": "Arka Chakraborty has embarked on a new journey, joining Texas State University as a graduate student in Civil Engineering. Under the guidance of Dr. Subasish Das, he is a Graduate Research Assistant, dedicating his time to a cause he believes in deeply: making our world safer. He has pursued his Bachelor's degree in Industrial Engineering from Khulna University of Engineering and Technology. Arka's research focuses on road safety, transportation safety, pedestrian safety, crash risk assessment, and driver behavior analysis, utilizing machine learning, statistical models. He has also proficiency in R and Python programming language.  Along with academic activities, Arka loves travelling and playing cricket. He believes the world can be a better and safer one with the responsible contribution in the field of technology and science. With that motivation, he wants to contribute in transportation safety to make the world a safer one.",
-    "awards": []
+    "awards": [
+      "Best Poster Award (Graduate Level), 5th Annual TXST Analytics Showcase (CADS).",
+      "Makerspace Digital Twin Project Award, $7,000.",
+      "Graduate Merit Fellowship (2026-2027), $1,000.",
+      "ASHE Texas Graduate Fellowship Award, $1,000.",
+      "ITS Texas Graduate Scholarship Award, $1,500."
+    ]
   },
   {
     "name": "Sharif Ahmed Rafat",
@@ -138,7 +148,8 @@
     ],
     "description": "Sharif Ahmed Rafat is a Master’s student in Civil Engineering (Transportation) at Texas State University, working as a Graduate Research Assistant with the supervision of Dr. Subasish Das from Fall 2025. A BUET graduate, he has over six years of experience in the transportation field, specializing in intelligent transportation systems (ITS), transportation planning and safety, traffic microsimulation, and demand forecasting, and has contributed to major projects in Bangladesh using tools such as PTV Vissim and AutoCAD Civil 3D. He also has two years of teaching experience in civil engineering and programming. His current research focuses on transportation safety, travel behavior, and integrating artificial intelligence into ITS.",
     "awards": [
-      "BobCatalyst Innovation Accelerator Program (BIAP) Award, $5,000 (2025)"
+      "BobCatalyst Innovation Accelerator Program (BIAP) Award (2025), $5,000.",
+      "ASHE Central Texas Scholarship, $1,000. Awarded by the American Society of Highway Engineers, Central Texas Chapter."
     ]
   },
   {
@@ -156,7 +167,11 @@
     "websites": [],
     "description": "Anika Baitullah is a Master's student in Civil Engineering (Transportation) at Texas State University, working as a Graduate Research Assistant under the guidance of Dr. Subasish Das.  She joined the Artificial Intelligence in Transportation (AIT) lab in Fall 2025. Her research interests include safety assessment in shared-use paths, transportation safety, crash data analysis, driver behavior, and the application of GIS-based techniques for sustainable urban mobility. She earned her bachelor's degree in civil engineering from Rajshahi University of Engineering and Technology in 2021. Before pursuing graduate studies, she worked as a Transmission Line Engineer, utilizing GIS-based software to enhance the sustainability of electrical transmission line infrastructure. Outside of academics and research, Anika enjoys reading novels and is committed to contributing to more sustainable infrastructure development.",
     "awards": [
-      "Graduate Merit Fellowship, $1,285 (2025, 2026)"
+      "Bangladesh Association of San Antonio (BASA) Award (2026).",
+      "Graduate Merit Fellowship (2025, 2026), $1,285.",
+      "Best Poster Award (Graduate Level), 5th Annual TXST Analytics Showcase (CADS).",
+      "S.T.A.R. Grant (2026), $325. Texas State University Student Government funded travel to the 2027 Transportation Research Board (TRB) Annual Meeting.",
+      "Makerspace Digital Twin Project Award, $7,000."
     ]
   },
   {
@@ -174,8 +189,8 @@
     "websites": [],
     "description": "Salma Akter Laboni is a master’s Student in McCoy College of Business (MBA) at Texas State University, working as a Graduate Research Assistant under the guidance of Dr. Subasish Das. She joined the Artificial Intelligence in Transportation (AIT) lab in Fall 2025. Laboni has authored and co-authored several peer-reviewed journal articles, including studies on travel agency operations, export potential of Bangladesh’s flower and leather industries, the role of information technology and blockchain in logistics supply chains, and the socio-economic implications of gig work. She earned her bachelor's and master's degrees in the International Business Department from the University of Dhaka in 2019 and 2020, respectively. Before graduate school, she joined City University as a faculty member in the Department of Business Administration and Economics. Outside of academics and research, Laboni enjoys travelling and is an inquisitive person who is always willing to learn more.",
     "awards": [
-      "Graduate Merit Fellowship, $1,285 (2025, 2026)",
-      "H.C. Viven Memorial Endowment Scholarship (2026)"
+      "Graduate Merit Fellowship (2025, 2026), $1,285.",
+      "H.C. Viven Memorial Endowment Scholarship (2026)."
     ]
   },
   {
@@ -252,10 +267,14 @@
     ],
     "description": "Gaurab is currently an undergraduate student in the Computer Science Program at Texas State University. He joined the AIT Lab in Fall 2024 and works as an undergraduate research assistant for Dr. Das. Originally from Nepal, Gaurab is passionate about web development and IT operations, with a strong focus on creating responsive and user-friendly web applications. His technical expertise spans HTML, CSS, JavaScript, React, Tailwind, Node.js, Express, MongoDB, and MySQL, along with version control using Git and GitHub. Before joining Texas State, Gaurab worked as an IT Officer, where he managed domain registrations, email systems, and computer lab environments. He also has experience in digital marketing, social media management, and graphic design, providing a holistic approach to enhancing online presence for businesses. His hands-on experience extends to WordPress, PHP, SQL, and a variety of tools that streamline IT operations and web development.",
     "awards": [
-      "Best In Coding at Hackacat Nano by ACM AI @ TXST (2024)",
-      "Undergraduate Research Fellowship (URF) @ TXST, $2,000 (2025)",
-      "SerpApi Community Engagement Track Winner – RiverHacks @ ACC, Austin, TX, $3,000 (2025)",
-      "Organized AI Hackathon Winner @ Austin,TX, $500 (2025)"
+      "Best in Coding, Hackacat Nano (2024). Organized by ACM AI at Texas State University.",
+      "Undergraduate Research Fellowship (URF), Texas State University (2025), $2,000.",
+      "SerpApi Community Engagement Track Winner, RiverHacks (2025), $3,000. Held at ACC in Austin, Texas.",
+      "Organized AI Hackathon Winner (2025), $500. Held in Austin, Texas.",
+      "S.T.A.R. Grant (2026), $325. Texas State University Student Government funded travel to the 2027 Transportation Research Board (TRB) Annual Meeting.",
+      "First Generation Academic Engagement, $500. Texas State University funded travel to the 2027 Transportation Research Board (TRB) Annual Meeting.",
+      "Bold in Search and Innovation Award, RiverHacks (2026), $5,000. Awarded by SerpApi.",
+      "HSI Battle of the Brains (2026), second overall, $5,000."
     ]
   },
   {
@@ -288,7 +307,12 @@
     "twitter": "",
     "websites": [],
     "description": "Radha Kumari Yadav is an undergraduate student in the Computer Science program at Texas State University. She joined the Artificial Intelligence in Transportation (AIT) Lab in Fall 2025 and works as an undergraduate research assistant under Dr. Subasish Das. Originally from Nepal, she is passionate about machine learning, data analytics, and artificial intelligence, with interests in open-source development and continuous learning.",
-    "awards": []
+    "awards": [
+      "Merry Kone FitzPatrick Endowed Scholarship (SF5058), $3,000.",
+      "Computer Science Scholarship (SC6444), $1,100.",
+      "Jo Anne J. Trow Scholarship, $1,000. Awarded by Alpha Lambda Delta Honor Society.",
+      "Alpha Lambda Delta Chapter Scholarship (2026-2027), $1,000."
+    ]
   },
   {
     "name": "Suman Acharya",
