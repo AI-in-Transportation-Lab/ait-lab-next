@@ -112,7 +112,7 @@ export default async function PublicationsPage() {
         <Container>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
-              <SectionHead title="Publications per year" intro={`How many publications we have each year since ${first}.`} flush />
+              <SectionHead title="Publications per year" intro={`How many we published each year since ${first}.`} flush />
             </div>
             <div className="min-w-0 rounded border border-line bg-bg p-4 sm:p-8 lg:col-span-8">
               <ScrollEnd className="overflow-x-auto" label="Publications per year chart">
