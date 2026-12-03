@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
-import { RowLink } from "@/components/ui/row-link";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -11,7 +10,7 @@ import { breadcrumbList } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Credits",
-  description: "Who built the AIT Lab website, how its images were made, and the typefaces and icons it uses, with their licenses.",
+  description: "How the AIT Lab website's images were made, and the typefaces and icons it uses, with their licenses.",
   path: "/credits",
 });
 
@@ -45,19 +44,6 @@ export default function CreditsPage() {
     <>
       <JsonLd data={breadcrumbList([{ name: "Credits", path: "/credits" }])} />
       <PageHeader title="Credits" />
-
-      <Block id="website" title="The website">
-        <ul className="border-t-2 border-line-strong">
-          <li>
-            <RowLink
-              href="https://gaurabchhetri.com.np"
-              icon="up-right"
-              title="Gaurab Chhetri"
-              meta={<span className="text-body text-ink-2">Designed and built the site</span>}
-            />
-          </li>
-        </ul>
-      </Block>
 
       <Block id="images" title="Images" tone="surface">
         <div className="max-w-[65ch] space-y-4 text-body text-ink-2">
