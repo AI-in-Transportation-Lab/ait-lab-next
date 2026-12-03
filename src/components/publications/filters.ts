@@ -3,7 +3,7 @@ import type { Publication, PublicationType } from "@/lib/data/publications";
 /** The fields the list needs. Abstracts and Scholar ids stay on the server. */
 export type PublicationRow = Pick<
   Publication,
-  "id" | "title" | "authors" | "venue" | "year" | "type" | "url" | "citations" | "impactFactor"
+  "id" | "title" | "authors" | "venue" | "year" | "type" | "url" | "citations" | "impactFactor" | "oaUrl" | "areas"
 >;
 
 export const TYPE_LABEL: Record<PublicationType, string> = {
@@ -125,6 +125,10 @@ export type PublicationQuery = {
   era: string;
   category: string;
   sort: string;
+  /** Research area slug, see src/lib/research-areas.ts. */
+  area: string;
+  /** "1" keeps only papers that are free to read. */
+  free: string;
   /** Legacy params from the old site. */
   year: string;
   journal: string;
@@ -138,11 +142,14 @@ export function applyQuery(rows: PublicationRow[], q: PublicationQuery): Publica
   const types = q.category.split(",").filter((t) => t && t !== "all");
   const year = /^\d{4}$/.test(q.year) ? Number(q.year) : 0;
   const journal = q.journal.trim().toLowerCase();
+  const areas = q.area.split(",").filter(Boolean);
 
   let out = rows.filter((r) => {
     if (era && !era(r.year)) return false;
     if (year && r.year !== year) return false;
     if (types.length && !types.includes(r.type)) return false;
+    if (areas.length && !areas.some((a) => r.areas.includes(a))) return false;
+    if (q.free === "1" && !r.oaUrl) return false;
     if (journal && !r.venue.toLowerCase().includes(journal)) return false;
     if (terms.length) {
       const hay = `${r.title} ${r.authors} ${r.venue} ${r.year || ""}`.toLowerCase();

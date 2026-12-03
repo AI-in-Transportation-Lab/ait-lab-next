@@ -1,8 +1,9 @@
-import { textLinkClass } from "@/components/ui/text-link";
+import { TextLink, textLinkClass } from "@/components/ui/text-link";
 import { cn } from "@/lib/cn";
 import { stretchedRowLinkClass } from "@/components/ui/card";
 import { NewTabNote } from "@/components/ui/new-tab-note";
 import { SortHead } from "@/components/ui/sort-head";
+import { PaperGrid } from "./paper-card";
 import { COLUMN_SORTS, TYPE_LABEL, type PublicationRow, type SortColumn } from "./filters";
 
 /** One shared column template: year, paper, impact factor, citations. */
@@ -61,6 +62,13 @@ export function PublicationItem({ pub }: { pub: PublicationRow }) {
         ) : null}
         {pub.venue ? <p className="meta mt-1.5 [overflow-wrap:anywhere]">{pub.venue}</p> : null}
         <p className="meta mt-1.5 lg:hidden">{mobileFacts.join(" · ")}</p>
+        {pub.oaUrl ? (
+          <p className="mt-1.5">
+            <TextLink href={pub.oaUrl} className="relative z-10 text-small font-medium">
+              Free to read<span className="sr-only">: {pub.title}</span>
+            </TextLink>
+          </p>
+        ) : null}
       </div>
       <p className="hidden text-right lg:block">
         <Num value={pub.impactFactor} label="impact factor" />
@@ -151,18 +159,21 @@ export function PublicationList({
 }
 
 /**
- * Server fallback for the browser. The first `head` rows use the full row markup so the first paint matches
- * the client list. The rest are compact one-line rows: every paper stays in the HTML for people without
- * JavaScript and for search engines, but the page payload stays small. content-visibility lets the browser
- * skip layout for the off-screen rows, which keeps the first load light.
+ * Server fallback for the browser. The first `head` papers use the card markup so the first paint matches the
+ * client grid. The rest are compact one-line rows: every paper stays in the HTML for people without JavaScript
+ * and for search engines, but the page payload stays small. content-visibility lets the browser skip layout for
+ * the off-screen rows, which keeps the first load light.
  */
-export function PublicationFallback({ items, label, head = 30 }: { items: PublicationRow[]; label: string; head?: number }) {
+export function PublicationFallback({ items, label, head = 24 }: { items: PublicationRow[]; label: string; head?: number }) {
   const rest = items.slice(head);
   return (
     <div>
-      <PublicationList items={items.slice(0, head)} label={label} />
+      <div className="mb-8">
+        <h2 className="type-h2-md text-ink">All publications</h2>
+      </div>
+      <PaperGrid items={items.slice(0, head)} label={label} />
       {rest.length ? (
-        <ol aria-label={`${label}, more`} start={head + 1} className="m-0 list-none p-0 text-small text-ink-2">
+        <ol aria-label={`${label}, more`} start={head + 1} className="m-0 mt-8 list-none p-0 text-small text-ink-2">
           {rest.map((p) => (
             <li key={p.id} className="border-b border-line py-3 [overflow-wrap:anywhere] [content-visibility:auto] [contain-intrinsic-size:auto_3rem]">
               <a href={p.url || undefined} className={cn(textLinkClass, "font-medium text-ink")}>

@@ -1,4 +1,5 @@
 import data from "@/data/publications.json";
+import { getPaperAreas } from "@/lib/research-areas";
 
 export type PublicationType = "journal" | "conference" | "book" | "report" | "preprint" | "other";
 
@@ -21,6 +22,10 @@ export interface Publication {
   url: string;
   doi?: string;
   citations?: number;
+  /** Where anyone can read the paper for free (open access PDF or page), when there is one. */
+  oaUrl?: string;
+  /** Research area slugs whose paper keywords match the title, most specific first (src/lib/research-areas.ts). */
+  areas: string[];
   /** Journal impact factor from journal_impact_factors.json, joined by ISSN or name. */
   impactFactor?: number;
   /** "openalex" (refreshed by scripts/update-publications.mjs) or "extra" (hand-kept, fixed citation count). */
@@ -33,7 +38,7 @@ export type PublicationsResult =
 
 export const GOOGLE_SCHOLAR_PROFILE_URL = "https://scholar.google.com/citations?user=qK-YgxAAAAAJ&hl=en";
 
-const items = data.items as Publication[];
+const items: Publication[] = (data.items as Omit<Publication, "areas">[]).map((p) => ({ ...p, areas: getPaperAreas(p.title) }));
 
 /**
  * Publications from src/data/publications.json, built from OpenAlex by scripts/update-publications.mjs.

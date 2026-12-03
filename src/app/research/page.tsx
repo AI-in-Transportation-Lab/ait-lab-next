@@ -8,7 +8,7 @@ import { getProjects } from "@/lib/data/projects";
 import { getTools } from "@/lib/data/tools";
 import { toToolItem } from "@/components/tools/tool-item";
 import { getPublications } from "@/lib/data/publications";
-import { getPaperKeywords, getResearchAreas } from "@/lib/research-areas";
+import { AREA_SHORT, getPaperKeywords, getResearchAreas } from "@/lib/research-areas";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbList } from "@/lib/seo/jsonld";
 
@@ -19,18 +19,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/research",
 });
 
-/** Short pill labels for the jump row. The chapter headings use the full area names. */
-const SHORT: Record<string, string> = {
-  "crash-prediction": "Crash prediction",
-  "vulnerable-road-users": "Pedestrians and bicyclists",
-  "speed-management": "Speed management",
-  "roadway-design": "Roadway design",
-  "pavement-markings": "Pavement markings",
-  "traffic-data": "Traffic data",
-  "rail-crossings": "Rail crossings",
-  "automated-vehicles": "Automated vehicles",
-  "text-mining-ai": "Machine learning",
-};
+const SHORT = AREA_SHORT;
 
 export default async function ResearchPage() {
   const areas = getResearchAreas();

@@ -6,7 +6,11 @@ import { FilterBar, useFilterParams } from "@/components/ui/filter-bar";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { TextLink } from "@/components/ui/text-link";
+import { ListBullets, SquaresFour } from "@phosphor-icons/react/dist/ssr";
+import { cn } from "@/lib/cn";
+import { AREA_SHORT } from "@/lib/research-area-labels";
 import { PublicationList } from "./publication-item";
+import { PaperGrid } from "./paper-card";
 import {
   SORT_OPTIONS,
   TYPE_LABEL,
@@ -16,10 +20,11 @@ import {
   type PublicationRow,
 } from "./filters";
 
-const PAGE = 30;
+const PAGE = 24;
 
 /**
- * Search, era, type and sort, all in the URL. Reads the old site's params too (search, era,
+ * Search, era, type, research area, free to read and sort, all in the URL, shown as cards (default) or as a
+ * sortable list (`view=list`). Reads the old site's params too (search, era,
  * category, sort, year, journal). The full list is rendered on the server as the Suspense
  * fallback in the page, so search engines see every paper; this component shows a page of
  * results at a time to keep the DOM small.
@@ -39,9 +44,12 @@ export function PublicationsBrowser({
     era: get("era"),
     category: get("category"),
     sort: get("sort"),
+    area: get("area"),
+    free: get("free"),
     year: get("year"),
     journal: get("journal"),
   };
+  const view = get("view") === "list" ? "list" : "cards";
   const filtered = useMemo(
     () => applyQuery(rows, query),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -51,6 +59,8 @@ export function PublicationsBrowser({
       query.era,
       query.category,
       query.sort,
+      query.area,
+      query.free,
       query.year,
       query.journal,
     ],
@@ -76,14 +86,15 @@ export function PublicationsBrowser({
       ?.focus();
   }, [visible.length]);
 
-  /** Same URL param the Sort dropdown writes, so the header and the dropdown always agree. */
-  function setSort(value: string) {
+  function setParam(key: string, value: string, fallback: string) {
     const next = new URLSearchParams(window.location.search);
-    if (value === "newest") next.delete("sort");
-    else next.set("sort", value);
+    if (value === fallback) next.delete(key);
+    else next.set(key, value);
     const qs = next.toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
   }
+  /** Same URL param the Sort dropdown writes, so the header and the dropdown always agree. */
+  const setSort = (value: string) => setParam("sort", value, "newest");
   const sortValue = SORT_OPTIONS.some((o) => o.value === query.sort) ? query.sort : "newest";
 
   const typeCounts = useMemo(() => {
@@ -91,6 +102,14 @@ export function PublicationsBrowser({
     for (const r of rows) m.set(r.type, (m.get(r.type) ?? 0) + 1);
     return m;
   }, [rows]);
+  const areaCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const r of rows) for (const a of r.areas) m.set(a, (m.get(a) ?? 0) + 1);
+    return Object.keys(AREA_SHORT)
+      .filter((a) => m.has(a))
+      .map((a) => ({ value: a, label: AREA_SHORT[a], count: m.get(a) }));
+  }, [rows]);
+  const freeCount = useMemo(() => rows.filter((r) => r.oaUrl).length, [rows]);
   const eraCounts = useMemo(
     () =>
       eras.map((e) => ({
@@ -114,6 +133,10 @@ export function PublicationsBrowser({
 
   return (
     <div>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="type-h2-md text-ink">All publications</h2>
+        <ViewToggle view={view} onChange={(v) => setParam("view", v, "cards")} />
+      </div>
       {/* The bar is a direct child of the same parent as the list, so sticky holds for the whole list. */}
       <FilterBar
         className="mb-6"
@@ -125,9 +148,10 @@ export function PublicationsBrowser({
         groups={[
           {
             key: "era",
-            label: "Era",
+            label: "Years",
             allLabel: "All years",
             options: eraCounts,
+            dropdown: true,
           },
           {
             key: "category",
@@ -138,6 +162,19 @@ export function PublicationsBrowser({
               label: TYPE_LABEL[t],
               count: typeCounts.get(t),
             })),
+          },
+          {
+            key: "area",
+            label: "Research area",
+            allLabel: "All areas",
+            options: areaCounts,
+          },
+          {
+            key: "free",
+            label: "Access",
+            allLabel: "Any",
+            options: [{ value: "1", label: "Free to read", count: freeCount }],
+            dropdown: true,
           },
         ]}
         sort={{
@@ -170,7 +207,11 @@ export function PublicationsBrowser({
       ) : (
         <>
           <div ref={listRef}>
-            <PublicationList items={visible} label="Publications" sort={sortValue} onSort={setSort} />
+            {view === "list" ? (
+              <PublicationList items={visible} label="Publications" sort={sortValue} onSort={setSort} />
+            ) : (
+              <PaperGrid items={visible} label="Publications" />
+            )}
           </div>
           {filtered.length > visible.length ? (
             <div className="flex flex-wrap items-center gap-4 pt-6">
@@ -195,6 +236,8 @@ export function PublicationsBrowser({
 }
 
 const emptyQuery = {
+  area: "",
+  free: "",
   search: "",
   era: "",
   category: "",
@@ -202,3 +245,33 @@ const emptyQuery = {
   year: "",
   journal: "",
 };
+
+/** Cards or list. Same look as the filter bar's segmented control. */
+function ViewToggle({ view, onChange }: { view: "cards" | "list"; onChange: (v: "cards" | "list") => void }) {
+  const options = [
+    { value: "cards" as const, label: "Cards", icon: SquaresFour },
+    { value: "list" as const, label: "List", icon: ListBullets },
+  ];
+  return (
+    <div role="group" aria-label="Show publications as" className="inline-flex h-12 shrink-0 rounded border-2 border-line-strong p-0.5">
+      {options.map(({ value, label, icon: Icon }) => {
+        const on = view === value;
+        return (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onChange(value)}
+            className={cn(
+              "inline-flex items-center gap-2 whitespace-nowrap rounded-[2px] px-3.5 text-[15px] transition-colors duration-150 ease-road active:translate-y-px",
+              on ? "bg-paint font-semibold text-on-paint" : "font-medium text-ink hover:bg-line",
+            )}
+          >
+            <Icon size={18} weight={on ? "bold" : "regular"} aria-hidden="true" />
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
