@@ -221,20 +221,18 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
                 {p.awards.map(parseAward).map((a, i) => (
                   <li
                     key={`${a.title}-${i}`}
-                    className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 border-b border-line py-5 sm:grid-cols-[1.5rem_minmax(0,1fr)_8.5rem] sm:gap-x-5"
+                    className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 border-b border-line py-3 sm:grid-cols-[1.25rem_minmax(0,1fr)_auto] sm:gap-x-5"
                   >
-                    <Medal size={20} aria-hidden="true" className="mt-0.5 text-paint-ink" />
+                    <Medal size={18} aria-hidden="true" className="mt-0.5 text-paint-ink" />
                     <div className="min-w-0">
                       <p className="text-body font-semibold leading-snug text-ink [overflow-wrap:anywhere] [text-wrap:pretty]">{a.title}</p>
-                      {a.note ? <p className="mt-1.5 max-w-[62ch] text-small text-ink-2 [text-wrap:pretty]">{a.note}</p> : null}
+                      {a.note ? <p className="mt-0.5 text-small leading-snug text-ink-2 [text-wrap:pretty]">{a.note}</p> : null}
                     </div>
                     {a.amount || a.when ? (
-                      <div className="col-start-2 mt-2 flex items-baseline gap-x-4 sm:col-start-3 sm:mt-0 sm:flex-col sm:items-end sm:gap-y-1 sm:text-right">
-                        {a.amount ? (
-                          <span className="font-display text-[1.5rem] font-semibold leading-none tabular text-ink">{a.amount}</span>
-                        ) : null}
+                      <p className="col-start-2 mt-1 flex items-baseline gap-x-3 whitespace-nowrap sm:col-start-3 sm:mt-0 sm:justify-end">
                         {a.when ? <span className="meta">{a.when}</span> : null}
-                      </div>
+                        {a.amount ? <span className="font-mono text-body font-medium tabular text-ink">{a.amount}</span> : null}
+                      </p>
                     ) : null}
                   </li>
                 ))}
