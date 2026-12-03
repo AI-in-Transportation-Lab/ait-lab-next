@@ -8,12 +8,21 @@
 </p>
 
 <p align="center">
+  <a href="https://www.ait-lab.org"><img src="https://img.shields.io/website?url=https%3A%2F%2Fwww.ait-lab.org&label=ait-lab.org&up_message=online&down_message=offline" alt="Website status"></a>
   <a href="https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml"><img src="https://github.com/AI-in-Transportation-Lab/ait-lab-next/actions/workflows/update-publications.yml/badge.svg" alt="Update publications"></a>
+  <a href="https://github.com/AI-in-Transportation-Lab/ait-lab-next/commits/main"><img src="https://img.shields.io/github/last-commit/AI-in-Transportation-Lab/ait-lab-next/main?label=last%20update" alt="Last update"></a>
+  <a href="https://github.com/AI-in-Transportation-Lab/ait-lab-next/issues"><img src="https://img.shields.io/github/issues/AI-in-Transportation-Lab/ait-lab-next?label=open%20issues" alt="Open issues"></a>
+  <br>
+  <img src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white" alt="Deployed on Vercel">
 </p>
 
-Source code for the website of the Artificial Intelligence in Transportation (AIT) Lab at Texas State University: **[www.ait-lab.org](https://www.ait-lab.org)**.
+The **Artificial Intelligence in Transportation (AIT) Lab** at Texas State University uses AI and statistics on transportation data to make the whole transportation system safer. Directed by Dr. Subasish Das, the lab works on crash prediction, pedestrian and bicyclist safety, speed management, roadway and intersection design, automated vehicles, and machine learning for transportation, mostly through projects funded by agencies such as TxDOT, FHWA and the National Academies.
 
-The site presents the lab's research areas, funded projects, software tools, publications, paper stories, theses, team, courses and news. All content lives in this repository and every page is prerendered at build time. The publication list is refreshed weekly from [OpenAlex](https://openalex.org) by a scheduled GitHub Action.
+This repository is the source of the lab's website, **[www.ait-lab.org](https://www.ait-lab.org)**: its research areas, funded projects, software tools, publications, paper stories, theses, team, courses and news.
 
 <table>
   <tr>
