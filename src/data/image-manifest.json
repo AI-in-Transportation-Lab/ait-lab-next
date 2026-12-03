@@ -1198,5 +1198,455 @@
     "width": 1600,
     "height": 1000,
     "color": "#ced8e0"
+  },
+  "/images/projects/0-7301-high-performance-waterborne-traffic.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#8e8a8c"
+  },
+  "/images/projects/0-7289-tracking-performance-of-access.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#828485"
+  },
+  "/images/projects/telematics-informed-crash-risk-modeling-to.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#a9b0ae"
+  },
+  "/images/projects/role-of-emerging-transportation-technologies-and.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#6c7070"
+  },
+  "/images/projects/sheaf-theoretic-identifiability-in-technology-enhanced.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#47473f"
+  },
+  "/images/projects/examining-the-pre-crash-circumstances-leading.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#1a190f"
+  },
+  "/images/projects/btscrp-bts-42-guidelines-for-authorizing.webp": {
+    "width": 2000,
+    "height": 1445,
+    "color": "#5d7a98"
+  },
+  "/images/projects/0-7259-perform-assessment-of-txdot.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#5d4d31"
+  },
+  "/images/projects/0-7263-optimize-tradeoffs-between-centerline.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#828d89"
+  },
+  "/images/projects/0-7275-cost-effective-roundabouts-evaluate.webp": {
+    "width": 2000,
+    "height": 1500,
+    "color": "#6e5b47"
+  },
+  "/images/projects/btscrp-bts-39-toolkit-for-reducing.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#1b2927"
+  },
+  "/images/projects/developing-fatigue-management-decision-support-system.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#736a62"
+  },
+  "/images/projects/0-7274-synthesis-on-evaluate-effectiveness.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#6e716b"
+  },
+  "/images/projects/0-7265-evaluate-emerging-transportation-technologies.webp": {
+    "width": 2000,
+    "height": 1124,
+    "color": "#666a4e"
+  },
+  "/images/projects/nchrp-17-133-applicability-of-the.webp": {
+    "width": 2000,
+    "height": 1328,
+    "color": "#7c818b"
+  },
+  "/images/projects/refining-the-understanding-of-parking-space.webp": {
+    "width": 2000,
+    "height": 1335,
+    "color": "#5f5950"
+  },
+  "/images/projects/social-and-community-factors-contributing-to.webp": {
+    "width": 2000,
+    "height": 1334,
+    "color": "#71695c"
+  },
+  "/images/projects/nchrp-56-05-traffic-analysis-practices.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#695a4e"
+  },
+  "/images/projects/0-7215-predicting-field-performance-of.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#455b5e"
+  },
+  "/images/projects/0-7230-improve-safety-and-decrease.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#4b422f"
+  },
+  "/images/projects/0-7226-analyze-operational-and-safety.webp": {
+    "width": 2000,
+    "height": 1500,
+    "color": "#7d7965"
+  },
+  "/images/projects/0-7222-develop-crash-predictive-methods.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#5d4d31"
+  },
+  "/images/projects/identification-of-unprecedented-coastal-flooding-hotspots.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#484439"
+  },
+  "/images/projects/roadside-feature-placement-and-pedestrian-safety.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#6a6563"
+  },
+  "/images/projects/nchrp-17-113-incorporating-safe-system.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#807e79"
+  },
+  "/images/projects/increasing-equity-in-traffic-safety.webp": {
+    "width": 2000,
+    "height": 1362,
+    "color": "#565550"
+  },
+  "/images/projects/i-corps-safe-driving-routing-tool.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#6b7981"
+  },
+  "/images/projects/0-7183-develop-crash-modification-factors.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#6d706d"
+  },
+  "/images/projects/0-7187-exploring-and-developing-innovative.webp": {
+    "width": 2000,
+    "height": 832,
+    "color": "#7d895c"
+  },
+  "/images/projects/0-7189-safety-assessment-of-shared.webp": {
+    "width": 2000,
+    "height": 1500,
+    "color": "#645e50"
+  },
+  "/images/projects/0-7171-barrier-striping-for-the.webp": {
+    "width": 2000,
+    "height": 1500,
+    "color": "#9099a2"
+  },
+  "/images/projects/evaluation-of-njdot-hardened-traffic-paint.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#69787d"
+  },
+  "/images/projects/0-7144-develop-a-real-time.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#706d69"
+  },
+  "/images/projects/0-7131-leveraging-artificial-intelligence-ai.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#7e857f"
+  },
+  "/images/projects/0-7156-using-vehicle-probe-data.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#49585a"
+  },
+  "/images/projects/developing-ai-driven-safe-navigation-tool.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#303634"
+  },
+  "/images/projects/tcrp-sb-33-uses-of-social.webp": {
+    "width": 2000,
+    "height": 1334,
+    "color": "#5c5c5e"
+  },
+  "/images/projects/safety-enhancements-at-short-storage-space.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#b0b5bc"
+  },
+  "/images/projects/autonomous-delivery-vehicle-as-a-disruptive.webp": {
+    "width": 2000,
+    "height": 1500,
+    "color": "#777672"
+  },
+  "/images/projects/0-7051-develop-a-real-time.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#7f767d"
+  },
+  "/images/projects/develop-speed-crash-modification-factors-cmfs.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#3d3a39"
+  },
+  "/images/projects/use-of-disruptive-technologies-to-support.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#b49f7a"
+  },
+  "/images/projects/nchrp-20-07-384-core-competencies.webp": {
+    "width": 2000,
+    "height": 1334,
+    "color": "#676465"
+  },
+  "/images/projects/nchrp-14-40-comparison-of-cost.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#8b8a7c"
+  },
+  "/images/projects/rural-speed-safety-project-for-usdot.webp": {
+    "width": 2000,
+    "height": 1293,
+    "color": "#6f95aa"
+  },
+  "/images/projects/louisianas-alcohol-impaired-driving-problem-an.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#1f1d19"
+  },
+  "/images/projects/transportation-safety-planning-noteworthy-practices.webp": {
+    "width": 2000,
+    "height": 1499,
+    "color": "#615949"
+  },
+  "/images/projects/safety-impacts-of-reduced-visibility-in.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#52636e"
+  },
+  "/images/projects/user-sentiment-analysis-with-louisiana-social.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#2a2e33"
+  },
+  "/images/projects/nchrp-15-76-designing-for-target.webp": {
+    "width": 2000,
+    "height": 1501,
+    "color": "#707a74"
+  },
+  "/images/projects/nchrp-07-30-methods-for-assigning.webp": {
+    "width": 2000,
+    "height": 1003,
+    "color": "#64614c"
+  },
+  "/images/projects/nchrp-03-144-leveraging-existing-traffic.webp": {
+    "width": 2000,
+    "height": 1334,
+    "color": "#505c64"
+  },
+  "/images/projects/using-machine-learning-tools-to-identify.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#646364"
+  },
+  "/images/projects/proposed-aashto-highway-safety-manual-second.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#60635c"
+  },
+  "/images/projects/0-7083-develop-highway-safety-manual.webp": {
+    "width": 2000,
+    "height": 1500,
+    "color": "#74897c"
+  },
+  "/images/projects/0-7067-enhancing-freeway-safety-prediction.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#78888f"
+  },
+  "/images/projects/0-7049-improving-and-communicating-speed.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#7b938e"
+  },
+  "/images/projects/nchrp-03-134-determination-of-encroachment.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#9c9c9f"
+  },
+  "/images/projects/nchrp-17-92-developing-safety-performance.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#8a8a85"
+  },
+  "/images/projects/nchrp-14-41-permanent-vegetation-control.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#948d7f"
+  },
+  "/images/projects/tti-student-05-exploring-crowdsourced-monitoring.webp": {
+    "width": 2000,
+    "height": 1125,
+    "color": "#6c6f76"
+  },
+  "/images/projects/urban-roadway-fatality-analysis.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#635c45"
+  },
+  "/images/projects/nchrp-17-66-guidance-for-selection.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#5e4d56"
+  },
+  "/images/projects/fhwa-hrt-21-105-development-of.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#878a83"
+  },
+  "/images/projects/nchrp-06-18-guide-for-snow.webp": {
+    "width": 2000,
+    "height": 1500,
+    "color": "#717b8d"
+  },
+  "/images/projects/fhwa-sa-20-064-informational-guide.webp": {
+    "width": 2000,
+    "height": 1336,
+    "color": "#6e8f8b"
+  },
+  "/images/projects/nchrp-17-76-posted-speed-limit.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#747470"
+  },
+  "/images/projects/fhwa-hrt-21-105-crash-modification.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#6c7064"
+  },
+  "/images/projects/fhwa-tx-21-0-7035-r1.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#556f65"
+  },
+  "/images/projects/fhwa-tx-20-0-6991-r1.webp": {
+    "width": 1920,
+    "height": 1262,
+    "color": "#46492a"
+  },
+  "/images/projects/fhwa-tx-19-0-6961-r1.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#75939f"
+  },
+  "/images/projects/fhwa-tx-19-0-6927-r1.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#5d6a60"
+  },
+  "/images/projects/tti-01-04-vehicle-operating-speed.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#60605f"
+  },
+  "/images/projects/fhwa-tx-18-0-6927-p6.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#68686a"
+  },
+  "/images/projects/fhwa-tx-18-0-6932-r1.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#979fa1"
+  },
+  "/images/projects/fhwa-sa-18-032-guide-for.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#7e7f7e"
+  },
+  "/images/projects/fhwa-tx-15-0-6840-1.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#688592"
+  },
+  "/images/projects/fhwa-sa-17-041-synthesis-of.webp": {
+    "width": 2000,
+    "height": 1336,
+    "color": "#735e4e"
+  },
+  "/images/projects/0-6992-traffic-safety-improvements-at.webp": {
+    "width": 1920,
+    "height": 1080,
+    "color": "#6e706e"
+  },
+  "/images/projects/safety-performance-of-truck-lane-restrictions.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#7c755b"
+  },
+  "/images/projects/atlas-2016-14-is-age-a.webp": {
+    "width": 2000,
+    "height": 1159,
+    "color": "#636269"
+  },
+  "/images/projects/fhwa-la-14-548-developing-a.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#aa875c"
+  },
+  "/images/projects/fhwa-la-13-508-a-comprehensive.webp": {
+    "width": 1920,
+    "height": 1215,
+    "color": "#909fa3"
+  },
+  "/images/projects/fhwa-la-11-487-developing-louisiana.webp": {
+    "width": 1920,
+    "height": 1072,
+    "color": "#757775"
+  },
+  "/images/projects/fhwa-la-11-487-safety-improvement.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#628295"
+  },
+  "/images/projects/knowledge-extraction-using-natural-language-processing.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#7f8c76"
+  },
+  "/images/projects/measuring-automated-vehicle-safety.webp": {
+    "width": 2000,
+    "height": 1333,
+    "color": "#817e77"
+  },
+  "/images/projects/field-evaluation-of-at-grade-alternative.webp": {
+    "width": 1920,
+    "height": 1112,
+    "color": "#3e362d"
+  },
+  "/images/projects/technical-support-for-focus-approach-to.webp": {
+    "width": 2000,
+    "height": 1471,
+    "color": "#91856c"
+  },
+  "/images/projects/nchrp-17-134-center-line-buffer.webp": {
+    "width": 1920,
+    "height": 1280,
+    "color": "#78785b"
   }
 }
