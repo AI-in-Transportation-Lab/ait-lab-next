@@ -1,24 +1,45 @@
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { TYPE_LABEL, type PublicationRow } from "./filters";
 
-type CoverPaper = Pick<PublicationRow, "title" | "authors" | "venue" | "year" | "type" | "abstract" | "doi">;
+type CoverPaper = Pick<PublicationRow, "title" | "authors" | "venue" | "year" | "type" | "abstract" | "doi" | "areas">;
+
+/** Research area to stage tone (the `--stage-*` family the tools page uses), so papers on one theme share a colour. */
+const AREA_TONE: Record<string, number> = {
+  "crash-prediction": 3,
+  "vulnerable-road-users": 0,
+  "speed-management": 1,
+  "roadway-design": 5,
+  "pavement-markings": 1,
+  "traffic-data": 4,
+  "rail-crossings": 3,
+  "automated-vehicles": 2,
+  "text-mining-ai": 2,
+};
 
 /**
  * The top of a paper's first page, typeset from the paper's own data: venue and year over a yellow rule, the
  * title, the authors, then the start of the real abstract in two columns (from OpenAlex). Nothing is made up:
- * a paper without an abstract shows its DOI instead of filler lines. The sheet is paper white in both themes and
- * is cut off by the frame, like a page peeking out of a folder. Sizes are in container units, so the same page
- * reads the same in a small grid card and a wide featured card. Decorative (aria-hidden): the card says it all
- * in text. No hooks, so it renders on the server and in the client grid.
+ * a paper without an abstract shows its DOI instead of filler lines. The sheet is paper white in both themes, sits
+ * on a muted stage tone picked by research area (the tools page does the same behind its laptops), and is cut off
+ * by the frame, like a page peeking out of a folder. `badge` is pinned to the top-left corner of the stage. Sizes are in container units, so the same page
+ * reads the same in a small grid card and a wide featured card. The sheet is decorative (aria-hidden): the card
+ * says it all in text. No hooks, so it renders on the server and in the client grid.
  */
-export function PaperCover({ paper, className }: { paper: CoverPaper; className?: string }) {
+export function PaperCover({ paper, badge, className }: { paper: CoverPaper; badge?: ReactNode; className?: string }) {
+  const tone = paper.areas[0] !== undefined ? (AREA_TONE[paper.areas[0]] ?? 5) : 5;
   const names = paper.authors.split(", ");
   const authors = names.slice(0, 4).join(", ") + (names.length > 4 ? ", et al." : "");
   return (
-    <div aria-hidden="true" className={cn("@container relative aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-line bg-bg", className)}>
+    <div
+      className={cn("@container relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-line", className)}
+      style={{ backgroundColor: `var(--stage-${tone})` } as CSSProperties}
+    >
+      {badge ? <div className="absolute left-[3cqw] top-[3cqw] z-10">{badge}</div> : null}
       <div
+        aria-hidden="true"
         className={cn(
-          "absolute inset-x-[8%] top-[9%] -bottom-[30%] rounded-[2px] border border-line px-[5.5cqw] pt-[4.5cqw]",
+          "absolute inset-x-[10%] top-[12%] -bottom-[30%] rounded-[2px] border border-line px-[5.5cqw] pt-[4.5cqw]",
           // Paper white: the white surface in light, the near-white ink in dark with dark text.
           "bg-raised text-ink dark:border-transparent dark:bg-ink dark:text-bg",
           "origin-top transition-transform duration-500 ease-road group-hover:scale-[1.03] motion-reduce:transition-none",

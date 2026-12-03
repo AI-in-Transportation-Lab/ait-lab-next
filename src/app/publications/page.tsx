@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cn } from "@/lib/cn";
 import { Suspense } from "react";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -13,9 +14,7 @@ import { PublicationFallback } from "@/components/publications/publication-item"
 import { PaperCard } from "@/components/publications/paper-card";
 import { PublicationsBrowser } from "@/components/publications/publications-browser";
 import { ScrollEnd } from "@/components/publications/scroll-end";
-import { ImpactFactorTable } from "@/components/publications/impact-factor-table";
 import { buildEras, type PublicationRow } from "@/components/publications/filters";
-import { getImpactFactors } from "@/lib/data/impact-factors";
 import { GOOGLE_SCHOLAR_PROFILE_URL, getPublications } from "@/lib/data/publications";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbList } from "@/lib/seo/jsonld";
@@ -27,6 +26,16 @@ export const metadata: Metadata = buildMetadata({
   path: "/publications",
 });
 
+/** One heading block for every section on the page: display heading, one line of intro, the same gap below. */
+function SectionHead({ title, intro, flush }: { title: string; intro?: string; /** No gap below (side-by-side layouts). */ flush?: boolean }) {
+  return (
+    <div className={cn("max-w-[60ch]", !flush && "mb-8")}>
+      <h2 className="type-h2-md text-ink">{title}</h2>
+      {intro ? <p className="mt-3 text-body text-ink-2">{intro}</p> : null}
+    </div>
+  );
+}
+
 /** "December 3, 2026" from an ISO time, in UTC so the server and the build agree. */
 function formatDate(iso: string) {
   const d = new Date(iso);
@@ -37,7 +46,6 @@ function formatDate(iso: string) {
 
 export default async function PublicationsPage() {
   const result = await getPublications();
-  const impactFactors = getImpactFactors();
 
   let body: React.ReactNode;
   let meta: React.ReactNode = null;
@@ -87,11 +95,11 @@ export default async function PublicationsPage() {
     featured = (
       <Section spacing="page">
         <Container>
-          <div className="mb-8 max-w-[60ch]">
-            <h2 className="type-h2-md text-ink">Most cited</h2>
-            <p className="mt-3 text-body text-ink-2">The three papers other researchers cite most, not counting large consortium studies with more than 100 authors.</p>
-          </div>
-          <ol aria-label="Most cited papers" className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
+          <SectionHead
+            title="Most cited"
+            intro="The three papers other researchers cite most, not counting large consortium studies with more than 100 authors."
+          />
+          <ol aria-label="Most cited papers" className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {topCited.map((p) => (
               <PaperCard key={p.id} pub={p} />
             ))}
@@ -104,10 +112,7 @@ export default async function PublicationsPage() {
         <Container>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
-              <h2 className="type-h2-md text-ink">Papers per year</h2>
-              <p className="mt-4 max-w-[40ch] text-body text-ink-2">
-Papers and reports we have published each year since {first}.
-              </p>
+              <SectionHead title="Papers per year" intro={`Papers and reports we have published each year since ${first}.`} flush />
             </div>
             <div className="min-w-0 rounded border border-line bg-bg p-4 sm:p-8 lg:col-span-8">
               <ScrollEnd className="overflow-x-auto" label="Papers per year chart">
@@ -158,14 +163,9 @@ Papers and reports we have published each year since {first}.
         meta={meta}
       />
       {featured}
-      <Section spacing="none" rule={!!featured} className="py-16 md:py-24">
-        <Container>{body}</Container>
-      </Section>
       {chart}
-      <Section spacing="page" rule>
-        <Container>
-          <ImpactFactorTable factors={impactFactors} />
-        </Container>
+      <Section spacing="page" rule={!chart}>
+        <Container>{body}</Container>
       </Section>
     </>
   );

@@ -119,7 +119,8 @@ function kindOf(w) {
   }
   if (w.type === "report" || doi.startsWith("10.17226/")) return "report"; // National Academies Press: NCHRP, TCRP
   if (w.type === "book" || w.type === "book-chapter") return "book";
-  if (w.type === "conference-paper" || source?.type === "conference" || /\bAnnual Meeting\b/i.test(source?.display_name ?? ""))
+  // No \b after "Meeting": OpenAlex glues the publisher on ("…Annual MeetingTransportation Research Board").
+  if (w.type === "conference-paper" || source?.type === "conference" || /\bAnnual Meeting/i.test(source?.display_name ?? ""))
     return "conference";
   if (source?.type === "journal" && ["article", "review", "letter", "editorial", "software-paper"].includes(w.type)) return "journal";
   return "other";

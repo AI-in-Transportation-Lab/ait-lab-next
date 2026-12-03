@@ -168,8 +168,9 @@ export function PublicationFallback({ items, label, head = 24 }: { items: Public
   const rest = items.slice(head);
   return (
     <div>
-      <div className="mb-8">
+      <div className="mb-8 max-w-[60ch]">
         <h2 className="type-h2-md text-ink">All publications</h2>
+        <p className="mt-3 text-body text-ink-2">Search, filter and sort everything we have published.</p>
       </div>
       <PaperGrid items={items.slice(0, head)} label={label} />
       {rest.length ? (

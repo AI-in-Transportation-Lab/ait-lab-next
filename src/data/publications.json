@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:40:12.365Z",
+ "updated": "2026-12-03T17:43:29.126Z",
  "source": "OpenAlex",
  "items": [
   {
@@ -5949,7 +5949,7 @@
    "year": 2021,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1759581",
    "citations": 2,
    "source": "openalex"
@@ -5977,7 +5977,7 @@
    "year": 2021,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1759911",
    "citations": 3,
    "source": "openalex"
@@ -6051,12 +6051,13 @@
    "id": "gs-LdasjJ6CEcoC",
    "title": "Fatal Crash Reporting in Media: A Case Study on Bangladesh",
    "authors": "S Das",
-   "venue": "Transportation Research Record: Journal of Transportation Research Board",
+   "venue": "Transportation Research Record",
    "year": 2021,
    "type": "journal",
    "url": "https://scholar.google.com/scholar?cluster=1058893406975030424&hl=en&oi=scholarr",
    "citations": 3,
-   "source": "extra"
+   "source": "extra",
+   "impactFactor": 1.6
   },
   {
    "id": "gs-7wO8s98CvbsC",
@@ -6084,12 +6085,13 @@
    "id": "gs-nRpfm8aw39MC",
    "title": "Motorcycle crash causation study: Exploratory topic models from crash narrative reports",
    "authors": "S Das, A Dutta, I Tsapakis",
-   "venue": "Transportation Research Record: Journal of Transportation Research Board",
+   "venue": "Transportation Research Record",
    "year": 2021,
    "type": "journal",
    "url": "https://scholar.google.com/scholar?cluster=6822582388435341685&hl=en&oi=scholarr",
    "citations": 2,
-   "source": "extra"
+   "source": "extra",
+   "impactFactor": 1.6
   },
   {
    "id": "gs-7Hz3ACDFbsoC",
@@ -7345,7 +7347,7 @@
    "year": 2018,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1495087",
    "citations": 1,
    "source": "openalex"
@@ -7388,7 +7390,7 @@
    "year": 2018,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1495088",
    "citations": 0,
    "source": "openalex"
@@ -7401,7 +7403,7 @@
    "year": 2018,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1494623",
    "citations": 1,
    "source": "openalex"
@@ -7414,7 +7416,7 @@
    "year": 2018,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1497216",
    "citations": 1,
    "source": "openalex"
@@ -7427,7 +7429,7 @@
    "year": 2018,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1495903",
    "citations": 3,
    "source": "openalex"
@@ -7440,7 +7442,7 @@
    "year": 2018,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1495848",
    "citations": 2,
    "source": "openalex"
@@ -7514,7 +7516,7 @@
    "year": 2017,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1439264",
    "citations": 10,
    "source": "openalex"
@@ -7527,7 +7529,7 @@
    "year": 2017,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1437503",
    "citations": 5,
    "source": "openalex"
@@ -7572,7 +7574,7 @@
    "year": 2017,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1438524",
    "citations": 2,
    "source": "openalex"
@@ -7585,7 +7587,7 @@
    "year": 2017,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1438537",
    "citations": 2,
    "source": "openalex"
@@ -7661,7 +7663,7 @@
    "year": 2016,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1393168",
    "citations": 0,
    "abstract": "Annual average daily traffic (AADT) is a critical input to many key components of transportation activities. Accurate AADT data are vital to the calibration and validation of travel demand models, roadway improvement funding allocations and safety performance evaluations. Non-state roads constitute a large percentage (usually 60 to 70%) of the total mileage of a state’s roadway network. Traffic volumes on these…",
@@ -7770,7 +7772,7 @@
    "year": 2015,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view.aspx?id=1337676",
    "citations": 0,
    "source": "openalex"
@@ -7817,7 +7819,7 @@
    "year": 2015,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1337677",
    "citations": 5,
    "abstract": "This research aims to investigate the application of zero-inflated models for different severity types in rural two-lane highway crashes. These roadways carry one-third of the total vehicle miles traveled (VMT) and have experienced a considerably high percentage of fatal crashes in Louisiana. A careful analysis indicates that a wide variety of factors appear to be associated with the crash dynamic of rural two-lane…",
@@ -7878,7 +7880,7 @@
    "year": 2014,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view.aspx?id=1288303",
    "citations": 8,
    "abstract": "Approximately 60% of roadway fatalities in Louisiana involve single vehicle crashes. In 2012, 384 out of a total of 652 fatal crashes in Louisiana were single vehicle crashes. In order to reduce the number of these crashes through effective crash countermeasures, safety policies, regulations and technological advancements, it is critical that causation factors of single vehicle Run-Off-Road (ROR) crashes are…",
@@ -7909,7 +7911,7 @@
    "year": 2014,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view.aspx?id=1287867",
    "citations": 35,
    "abstract": "Rainy weather and wet roads are considered hazardous conditions for driving. Countermeasures should be taken to reduce the risks of driving in such conditions, but measuring the added risk and key crash contributing factors under such conditions is very challenging. With a humid subtropical climate, the annual precipitation in Louisiana is about 64 inches, twice above the national average. Approximately 11% of total…",
@@ -7937,7 +7939,7 @@
    "year": 2013,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "http://www.trafficrecordsforum.org/program/Presentations2013/Presentations%201013/s12_Investigating_RPM_Sun_Das.pdf",
    "citations": 4,
    "abstract": "Raised pavement markers (RPM) are intended as safety devices on roadways. Intuitively convinced by its safety benefits Louisiana Department of Transportation and Development (LADOTD) has been using RPM for many years on all freeways in the state. This paper evaluates the safety benefits of RPM along with pavement striping on freeways with nine years of data. The analysis results from three methods indicate that RPM…",
@@ -8007,7 +8009,7 @@
    "year": 2012,
    "month": 1,
    "day": 1,
-   "type": "journal",
+   "type": "conference",
    "url": "https://trid.trb.org/view/1128928",
    "citations": 1,
    "abstract": "Undivided multilane roadways have consistently exhibited low safety performance, particularly in urban or suburban areas where roadside development is relatively intense. Changing a four-lane undivided road to a divided roadway by either building a boulevard cross-section or installing a physical barrier is a desirable option to improve the safety performance, but it requires significant resources and sometimes a…",

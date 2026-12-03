@@ -133,8 +133,11 @@ export function PublicationsBrowser({
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="type-h2-md text-ink">All publications</h2>
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <div className="max-w-[60ch]">
+          <h2 className="type-h2-md text-ink">All publications</h2>
+          <p className="mt-3 text-body text-ink-2">Search, filter and sort everything we have published.</p>
+        </div>
         <ViewToggle view={view} onChange={(v) => setParam("view", v, "cards")} />
       </div>
       {/* The bar is a direct child of the same parent as the list, so sticky holds for the whole list. */}
