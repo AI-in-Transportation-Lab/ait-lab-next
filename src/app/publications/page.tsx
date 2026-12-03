@@ -84,7 +84,7 @@ export default async function PublicationsPage() {
     updated = formatDate(result.fetchedAt);
     meta = (
       <div className="grid grid-cols-[auto_max-content_auto] gap-x-8 text-left sm:gap-x-10 [&>*>p:first-child]:whitespace-nowrap">
-        <BigStat size="md" value={rows.length} label="papers and reports" />
+        <BigStat size="md" value={rows.length} label="publications" />
         <BigStat size="md" value={citations} label="citations" />
         <BigStat size="md" value={journals} label="journals" />
       </div>
@@ -112,10 +112,10 @@ export default async function PublicationsPage() {
         <Container>
           <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-4">
-              <SectionHead title="Papers per year" intro={`Papers and reports we have published each year since ${first}.`} flush />
+              <SectionHead title="Publications per year" intro={`How many publications we have each year since ${first}.`} flush />
             </div>
             <div className="min-w-0 rounded border border-line bg-bg p-4 sm:p-8 lg:col-span-8">
-              <ScrollEnd className="overflow-x-auto" label="Papers per year chart">
+              <ScrollEnd className="overflow-x-auto" label="Publications per year chart">
                 <div className="min-w-[34rem] [&_figcaption]:sticky [&_figcaption]:left-0 [&_figcaption]:max-w-[17rem] sm:[&_figcaption]:max-w-none">
                   <PublicationsPerYearChart data={perYear} highlightYear={latest} />
                 </div>
