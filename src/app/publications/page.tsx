@@ -36,6 +36,14 @@ function SectionHead({ title, intro, flush }: { title: string; intro?: string; /
   );
 }
 
+/** "December 3, 2026" from an ISO time, in UTC so the server and the build agree. */
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? ""
+    : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
 export default async function PublicationsPage() {
   const result = await getPublications();
 
@@ -72,6 +80,7 @@ export default async function PublicationsPage() {
 
     const journals = new Set(rows.filter((r) => r.type === "journal" && r.venue).map((r) => r.venue.toLowerCase())).size;
     const citations = rows.reduce((n, r) => n + (r.citations ?? 0), 0);
+    const updated = formatDate(result.fetchedAt);
     meta = (
       <div className="text-left">
         <div className="grid grid-cols-[auto_max-content_auto] gap-x-8 sm:gap-x-10 [&>*>p:first-child]:whitespace-nowrap">
@@ -81,7 +90,8 @@ export default async function PublicationsPage() {
         </div>
         {/* Where the numbers on the page come from; the details are on /credits. */}
         <p className="mt-5 text-small text-ink-3">
-          Citations from <TextLink href="https://openalex.org">OpenAlex</TextLink>. Impact factors from{" "}
+          Citations from <TextLink href="https://openalex.org">OpenAlex</TextLink>
+          {updated ? <>, updated {updated}</> : null}. Impact factors from{" "}
           <TextLink href="https://jcr.clarivate.com/">
             Clarivate JCR
           </TextLink>{" "}
