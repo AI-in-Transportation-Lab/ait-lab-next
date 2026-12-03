@@ -1,9 +1,234 @@
 [
   {
+    "title": "Last-Leg Impairment Toolkit",
+    "project": "BTSCRP BTS-39 Project",
+    "description": "A toolkit for the \"last leg\" of a multimodal trip, when a traveler who drove to a station or park-and-ride lot drives the final miles home after drinking or using drugs. It maps 59,953 potential last-leg crashes across ten states, rates strategies with evidence from practitioners and travelers, and includes a station simulator built on a choice model from 1,395 survey respondents. An action plan builder turns the results into a strategy package, partners, and performance measures, and an offline version is available.",
+    "latestProjectLink": "https://last-leg-impairment.vercel.app/",
+    "links": [],
+    "image": "/images/lab_tools/last-leg-impairment.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "date": "December 03, 2026"
+  },
+  {
+    "title": "Signal or Noise",
+    "project": "",
+    "description": "Can a county's crash data show whether a behavioral safety program worked? This tool tests that question for all 254 Texas counties using NHTSA FARS 2015 to 2024 and Census population estimates. Pick a behavior (alcohol-impaired, speeding, unrestrained, or all fatalities), a county, a baseline period, and a program length, and a map and funnel plot show which counties stand out from the Texas rate and whether a hoped-for reduction could be told apart from chance.",
+    "latestProjectLink": "https://signal-or-noise-dusky.vercel.app/",
+    "links": [],
+    "image": "/images/lab_tools/signal-or-noise.webp",
+    "type": "web",
+    "dataBranch": "Area",
+    "areas": [
+      "crash-prediction"
+    ],
+    "date": "December 03, 2026"
+  },
+  {
+    "title": "Crash Causal Explorer Lab",
+    "project": "",
+    "description": "A research workbench that turns Texas CRIS crash records and investigator narratives into causal factors, pathway summaries, co-occurrence patterns, and deidentified case evidence. It covers 525 e-scooter crashes and 70,468 pedestrian crashes, with a factor network, mental-model view, crash stories, CRIS validation, a review queue, and a crash browser. Narratives are deidentified before they reach the app.",
+    "latestProjectLink": "https://pozapas.github.io/mental-explorer-lab/",
+    "links": [],
+    "image": "/images/lab_tools/crash-causal-explorer-lab.webp",
+    "type": "web",
+    "dataBranch": "Point",
+    "areas": [
+      "vulnerable-road-users",
+      "text-mining-ai"
+    ],
+    "date": "December 03, 2026"
+  },
+  {
+    "title": "CoCorridor-AI: I-35 Connected Corridor Digital Twin",
+    "project": "",
+    "description": "An EDC-8 digital twin dashboard for collaborative operations on the I-35 corridor from Buda to Selma. Users trigger scenarios (a flash flood in Buda, an incident in San Marcos, a work zone in Kyle, or a multi-hazard cascade) and watch corridor speed, flow, work zones, and crash risk respond on a 3D map. It also shows edge camera near-miss analytics and a WZDx and NTCIP data stream linking the five corridor cities.",
+    "latestProjectLink": "https://pozapas.github.io/cocorridor-demo/",
+    "links": [],
+    "image": "/images/lab_tools/cocorridor-ai.webp",
+    "type": "web",
+    "dataBranch": "Route",
+    "date": "December 03, 2026"
+  },
+  {
+    "title": "Pedestrian Fatal Crash News Observatory",
+    "project": "",
+    "description": "A dashboard of pedestrian deaths detected in news coverage from 2016 to 2025: 13,426 people killed in 12,878 deduplicated crashes across 51 states. It separates crash events from linked articles and independent stories, and reports hit-and-run and lighting conditions where the reporting states them. Views include an overview, atlas, state comparison, coverage, intentionality, validation, and methods, filterable by state and year.",
+    "latestProjectLink": "https://pedestrian-fatal-dashboard.vercel.app/",
+    "links": [],
+    "image": "/images/lab_tools/pedestrian-fatal-crash-observatory.webp",
+    "type": "web",
+    "dataBranch": "Area",
+    "areas": [
+      "text-mining-ai"
+    ],
+    "date": "December 03, 2026"
+  },
+  {
+    "title": "TCRP B-58: Age-Friendly Transit Atlas",
+    "project": "TCRP B-58 proposal demonstration",
+    "description": "A demonstration atlas of where age-related barriers to transit concentrate in five Central Texas counties (Travis, Williamson, Hays, Caldwell, and Bastrop), home to 275,465 adults 65 and older. A tract-level map compares transit need, built from CDC PLACES functional-limitation measures, older-adult population, and zero-vehicle households, against CapMetro stop access. Users can reweight the priority index and watch the map redraw, then move on to the framework, a stop audit, and the roadmap.",
+    "latestProjectLink": "https://tcrp-b58.vercel.app/",
+    "links": [],
+    "image": "/images/lab_tools/tcrp-b-58.webp",
+    "type": "web",
+    "dataBranch": "Area",
+    "areas": [
+      "vulnerable-road-users"
+    ],
+    "date": "November 25, 2026"
+  },
+  {
+    "title": "Emphasis Area Dashboard: Texas Crashes 2020–2025",
+    "project": "",
+    "description": "An interactive dashboard of about 3.7 million Texas crashes from 2020 to 2025, built from TxDOT CRIS records and organized by Strategic Highway Safety Plan emphasis area: speeding, intersection related, roadway departure, vulnerable road users, impaired, and distracted. Filter by emphasis area, year, and severity to see a map of fatal and serious injury crashes, yearly trends, roadway and environmental conditions, driver details, ADAS vehicle technology, and top contributing factors. A group-wise view compares how emphasis areas overlap.",
+    "latestProjectLink": "https://ai-in-transportation-lab.github.io/emphasis_area_dashboard/",
+    "repo": "https://github.com/AI-in-Transportation-Lab/emphasis_area_dashboard",
+    "links": [],
+    "image": "/images/lab_tools/emphasis-area-dashboard.webp",
+    "type": "web",
+    "dataBranch": "Area",
+    "areas": [
+      "crash-prediction",
+      "speed-management"
+    ],
+    "date": "November 25, 2026"
+  },
+  {
+    "title": "TCRP A-56: Transit Safety Collaboration Observatory",
+    "project": "TCRP A-56 proposal demonstration",
+    "description": "A demonstration tool that turns FTA National Transit Database safety and security records into an evidence base for choosing and evaluating transit policing and public-safety models. It charts reported major events and assaults on transit workers by category and mode since 2014, profiles 100 reporting agencies, and offers a pilot typology of five collaboration models across 15 agencies with a rule-based navigator. Built entirely on open data.",
+    "latestProjectLink": "https://trcrp-a56.vercel.app/",
+    "links": [],
+    "image": "/images/lab_tools/tcrp-a-56.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "date": "November 24, 2026"
+  },
+  {
+    "title": "TxDOT Intersection and Driveway Atlas",
+    "project": "",
+    "description": "A statewide map of Texas intersections and driveways for 2025, built from the TxDOT Intersection Inventory, TxDOT Roadway Inventory crossings, and OpenStreetMap junctions. Points can be colored by category, class, or land use, covering 830,589 road-to-road intersections, 133,013 driveways, and 17,063 rail crossings, with filters, search, charts, and data download.",
+    "latestProjectLink": "https://txdot-intersection-atlas.vercel.app/",
+    "links": [],
+    "image": "/images/lab_tools/txdot-intersection-atlas.webp",
+    "type": "web",
+    "dataBranch": "Point",
+    "date": "November 24, 2026"
+  },
+  {
+    "title": "TxDOT Roadway Direction Atlas",
+    "project": "",
+    "description": "A statewide map of travel direction on Texas roads for 2025. It separates 109,404 directional roadbeds (right and left main lanes, frontage roads, connectors and ramps, and managed lanes) from two-way on-system highways, county roads, and city streets. Lines can be colored by roadbed, travel direction, or functional class, with filters, search, and data download.",
+    "latestProjectLink": "https://txdot-direction-atlas.vercel.app/",
+    "repo": "https://github.com/pozapas/txdot-roadway-direction",
+    "links": [],
+    "image": "/images/lab_tools/txdot-direction-atlas.webp",
+    "type": "web",
+    "dataBranch": "Segment",
+    "areas": [
+      "roadway-design",
+      "traffic-data"
+    ],
+    "date": "November 24, 2026"
+  },
+  {
+    "title": "BTS-50: Lane Filtering Policy and Evidence Navigator",
+    "project": "BTSCRP BTS-50 proposal demonstration",
+    "description": "A demonstration navigator for motorcycle lane filtering policy. It codes the law in all 50 states and DC from the primary legal text, showing that Utah, Montana, Arizona, Colorado, and Minnesota authorize filtering, each under different speed and traffic conditions, while 30 states prohibit it. It brings together a law atlas, a state comparator, an evidence review of 46 studies, speed and site analyses, and a policy checklist builder. Not legal advice.",
+    "latestProjectLink": "https://motorcycle-lane-filtering.vercel.app/",
+    "links": [],
+    "image": "/images/lab_tools/bts-50-lane-filtering.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "date": "November 23, 2026"
+  },
+  {
+    "title": "Robotaxi Discourse Atlas",
+    "project": "",
+    "description": "A companion site for the paper \"Mining Robotaxi Discussions on BlueSky.\" It follows how company news, deployment, technology, safety, and market narratives travel together across 23,717 public Bluesky posts from January 2022 to June 2026. Views cover the discourse at a glance, trends over time, the themes that appear alongside each other, a rule explorer for the 152 association rules, and the selected rule network. It ships only derived data, with no personal post-level records.",
+    "latestProjectLink": "https://robotaxi-arm.vercel.app/",
+    "repo": "https://github.com/gauravfs-14/robotaxi-arm",
+    "links": [],
+    "image": "/images/lab_tools/robotaxi-discourse-atlas.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "areas": [
+      "automated-vehicles",
+      "text-mining-ai"
+    ],
+    "date": "July 15, 2026"
+  },
+  {
+    "title": "AV-ARM: Automated Vehicle Crash Visualization Tool",
+    "project": "",
+    "description": "A Shiny app for exploring automated vehicle crash records in Texas, developed for the study \"Crash Severity in Automated Vehicle Collisions: A Texas-Based Investigation Across Automation Levels.\" Crashes appear on an interactive map and can be filtered by injury severity, automation level (assisted driving, partial automation, and conditional-through-full automation), roadway type, traffic control, lighting, and weather. Selecting a point shows the details of that crash.",
+    "latestProjectLink": "https://aitlab.shinyapps.io/av-arm/",
+    "repo": "https://github.com/AI-in-Transportation-Lab/av-arm",
+    "links": [],
+    "image": "/images/lab_tools/av-arm.webp",
+    "type": "shiny",
+    "dataBranch": "Point",
+    "date": "July 08, 2026"
+  },
+  {
+    "title": "PedBikeFatal News Media Dataset Explorer",
+    "project": "",
+    "description": "An interactive dashboard for the PedBikeFatal News Media Dataset: media mentions of pedestrian and bicyclist fatalities from news, Reddit, Bluesky, and Mastodon, 2014 to 2026. It covers about 15,000 mentions from 1,932 outlets and communities, with views for volume and platform mix, a filterable record table, keywords, geography, sources, engagement, collection lag, and data quality.",
+    "latestProjectLink": "https://ped-bike-fatal-news.vercel.app/",
+    "repo": "https://github.com/gauravfs-14/ped-bike-fatal-news",
+    "links": [],
+    "image": "/images/lab_tools/pedbikefatal-news-explorer.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "areas": [
+      "vulnerable-road-users",
+      "text-mining-ai"
+    ],
+    "date": "May 15, 2026"
+  },
+  {
+    "title": "CognitiveSky: Mental Health Narratives on Bluesky",
+    "project": "",
+    "description": "An open-source research tool for exploring mental health narratives in public Bluesky data. The dashboard covers more than 1.1 million posts with sentiment analysis, emotion detection, topic clusters, hashtags and emojis, and a post volume timeline, for researchers, analysts, and public health advocates.",
+    "latestProjectLink": "https://cognitivesky.gaurabchhetri.com.np/",
+    "repo": "https://github.com/gauravfs-14/CognitiveSky",
+    "links": [],
+    "image": "/images/lab_tools/cognitivesky.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "date": "May 03, 2026"
+  },
+  {
+    "title": "PEDEVAL: Pedestrian Element Development Evaluation and Analysis",
+    "project": "",
+    "description": "An interactive, map-based tool for exploring pedestrian-related transportation projects and pedestrian crashes across Texas side by side. Users switch between projects and crashes, filter by region, severity, and year, and click a point for details, to see where investments and crash trends line up and where gaps remain.",
+    "latestProjectLink": "https://pedsafe.vercel.app/",
+    "repo": "https://github.com/gauravfs-14/pedeval-pedsafe",
+    "links": [],
+    "image": "/images/lab_tools/pedeval.webp",
+    "type": "web",
+    "dataBranch": "Point",
+    "date": "June 03, 2025"
+  },
+  {
+    "title": "Texas Intersection Dashboard",
+    "project": "",
+    "description": "A dashboard of 902 Texas intersections across 160 cities and 48 counties, with charts and a clustered map. Filter by TxDOT district, city, county, on-system status, intersection type, status, year completed, previous control type, approaches, and lane type, and see counts by type, lane type, approach count, status, and year completed.",
+    "latestProjectLink": "https://intersection-dashboard.vercel.app/",
+    "repo": "https://github.com/gauravfs-14/intersection-dashboard",
+    "links": [],
+    "image": "/images/lab_tools/texas-intersection-dashboard.webp",
+    "type": "web",
+    "dataBranch": "Point",
+    "date": "March 08, 2025"
+  },
+  {
     "title": "Data Visualization Tool for Rural Roadways based on SPFs with speed and weather CMFs",
     "project": "USDOT Project",
     "description": "This data visualization tool for rural roadways is based on safety performance functions (SPFs) considering speed and weather crash modification factors (CMFs). The map shows the entire rural roadway networks in the National Highway System. The color of the segments is based on the number of expected crashes on the individual segment. Below the interactive map, an interactive table produces the result of the final selection. This tool has functionality with location selection from the county, district, and different AADT ranges.",
     "latestProjectLink": "https://ruralspeedsafety.shinyapps.io/rss_sdi",
+    "repo": "https://github.com/subasish/RuralSpeedSafetyX",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2024-12-02 175009.webp",
     "type": "shiny",
@@ -26,6 +251,7 @@
     "project": "FHWA Project",
     "description": "The GIS web tool provides estimates of pedestrian and bike commute trips by different Census spatial units (from tracts to block group). This tool also has the functionality of data downloading and data display in interactive data table format.",
     "latestProjectLink": "https://subasish.shinyapps.io/ScRAM/",
+    "repo": "https://github.com/subasish/subasish.github.io/tree/master/pages/ACS1",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2024-12-02 175600.webp",
     "type": "shiny",
@@ -296,6 +522,7 @@
     "project": "",
     "description": "This is searchable electronic toolkit that builds on the NCHRP Report 500 series to align with Safe System Approach (SSA) principles and AASHTO's current priorities, as well as reflect the most recent research and identify new innovations to help achieve the goal of zero deaths on the nation's roads.",
     "latestProjectLink": "https://nchrp-17-113-demo-v8.vercel.app/",
+    "repo": "https://github.com/Xatta-Trone/nchrp-17-113-demo-v8",
     "type": "web",
     "dataBranch": "Resource",
     "links": [
@@ -340,6 +567,7 @@
     "project": "",
     "description": "This project automatically scrapes publication data and metadata from an author's Google Scholar profile. The scraper is currently configured to scrape and update the data of Dr. Subhasish Das on a daily basis, saving the results to the JSON file scholar-data-qK-YgxAAAAAJ.json.",
     "latestProjectLink": "https://google-scholar-scrapper.vercel.app/",
+    "repo": "https://github.com/AI-in-Transportation-Lab/google-scholar-scrapper",
     "type": "web",
     "dataBranch": "Resource",
     "links": [],
@@ -450,6 +678,7 @@
     "project": "",
     "description": "Bluesky CLI is a command line application which can get the historical data from the bluesky social platform as well as the live posts with certain keywords.",
     "latestProjectLink": "https://www.npmjs.com/package/bluesky-cli",
+    "repo": "https://github.com/gauravfs-14/bluesky-cli",
     "type": "web",
     "dataBranch": "Resource",
     "links": [],
@@ -461,6 +690,7 @@
     "project": "",
     "description": "A comprehensive analytics dashboard for tracking and visualizing #TRBAM posts from Bluesky. The dashboard provides insights into post metrics, engagement stats, contributor analysis, and content trends.",
     "latestProjectLink": "https://trbam-bluesky-dashboard.vercel.app/",
+    "repo": "https://github.com/gauravfs-14/trbam_bluesky_dashboard",
     "type": "web",
     "dataBranch": "Resource",
     "links": [],
@@ -494,6 +724,7 @@
     "project": "",
     "description": "Evaluation of TSMO Strategies.",
     "latestProjectLink": "https://nchrp-08-189-demo-tool.vercel.app/",
+    "repo": "https://github.com/gauravfs-14/08-189-interactive-map-w-filters",
     "type": "web",
     "dataBranch": "Resource",
     "links": [],
@@ -505,22 +736,12 @@
     "project": "",
     "description": "A comprehensive dashboard application for visualizing and analyzing measles outbreak data. This project provides public health officials, researchers, and the general public with up-to-date information on measles cases, vaccination rates, and outbreak predictions.",
     "latestProjectLink": "https://measles-dashboard.vercel.app/",
+    "repo": "https://github.com/gauravfs-14/measles-dashboard",
     "type": "web",
     "dataBranch": "Area",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 164137.webp",
     "date": "March 13, 2025"
-  },
-  {
-    "title": "Last-Leg Toolkit",
-    "project": "",
-    "description": "A comprehensive digital toolkit designed to address and prevent impaired driving during the \"last leg\" of journeys. This project provides resources, tools, and implementation strategies for transportation safety organizations.",
-    "latestProjectLink": "https://last-leg-toolkit.vercel.app/",
-    "type": "web",
-    "dataBranch": "Resource",
-    "links": [],
-    "image": "/images/lab_tools/last-leg-toolkit.webp",
-    "date": "April 07, 2025"
   },
   {
     "title": "TxDOT 0-7144 Develop a Real-time Decision Support Tool for Urban Roadway Safety Improvement",
@@ -547,6 +768,7 @@
     "project": "",
     "description": "This study presents a data-driven framework combining AI, behavioral insights, and visualization tools to address railroad trespassing. It highlights the importance of multidisciplinary strategies for improving rail safety and reducing trespass-related incidents.",
     "latestProjectLink": "https://aitlab.shinyapps.io/fra-hrgc-trespass/",
+    "repo": "https://github.com/Xatta-Trone/trespass-tool",
     "type": "web",
     "dataBranch": "Resource",
     "links": [],
