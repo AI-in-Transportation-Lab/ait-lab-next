@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { PersonLinkIcons, getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
 import { WorkWithLab } from "@/components/about/work-with-lab";
+import { CareerTimeline } from "@/components/about/career-timeline";
 import { interview, ownWords, pullQuote } from "@/components/about/content";
 import { getBooks, getPublishedBooks } from "@/lib/data/books";
 import { publicFileSize } from "@/components/theses/file-size";
@@ -105,6 +106,14 @@ export default function AboutPage() {
             <h2 className="type-h2 text-ink lg:col-span-4">Biography</h2>
             <div className="min-w-0 lg:col-span-8">
               <p className="max-w-[68ch] text-body text-ink">{d.bio}</p>
+            </div>
+          </div>
+          <div className="mt-14 grid gap-x-12 gap-y-6 border-t border-line pt-14 lg:grid-cols-12">
+            <h2 id="career-h2" className="type-h2 text-ink lg:col-span-4">
+              Career
+            </h2>
+            <div className="min-w-0 lg:col-span-8">
+              <CareerTimeline />
             </div>
           </div>
         </Container>
