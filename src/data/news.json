@@ -1,13 +1,13 @@
 [
   {
     "title": "New Funding Alert",
-    "description": "High Performance Waterborne Traffic Paint: Financial, Safety, and Durability Potential as Substitutes to Thermoplastic Pavement. PI: Adam Pike (TTI). TXST Budget: $110,000.",
+    "description": "0-7301: High Performance Waterborne Traffic Paint: Financial, Safety, and Durability Potential as Substitutes to Thermoplastic Pavement. Sponsor: TxDOT. PI: Adam Pike (TTI). TXST Budget: $110,000.",
     "date": "May 27, 2026",
     "link": ""
   },
   {
     "title": "New Funding Alert",
-    "description": "Tracking Performance of Access Management Improvements. PI: Bahar Dadashova (TTI). TXST Budget: $70,000.",
+    "description": "0-7289: Tracking Performance of Access Management Improvements. Sponsor: TxDOT. PI: Bahar Dadashova (TTI). TXST Budget: $70,000.",
     "date": "May 27, 2026",
     "link": ""
   },
@@ -15,11 +15,11 @@
     "title": "New Paper Published",
     "description": "Predicting Glare-Related Traffic Outcomes with Transformer-Based Explainable Tabular Deep Learning accepted at Data Science for Transportation - Shriyank Somvanshi, Anika Baitullah, Sharif Ahmed Rafat, Subasish Das",
     "date": "May 20, 2026",
-    "link": ""
+    "link": "https://doi.org/10.1007/s42421-026-00163-7"
   },
   {
     "title": "New Funding Alert",
-    "description": "Road Assessment and Performance Tracking for Operational Risk (RAPTOR) awarded for BIAP Phase II - Sawgat Ahmed Shuvo, Amir Rafe, Gaurab Chhetri, Subasish Das",
+    "description": "Road Assessment and Performance Tracking for Operational Risk (RAPTOR). Sponsor: BobCatalyst Innovation Accelerator Program (BIAP) Phase II, Texas State University. Team: Sawgat Ahmed Shuvo, Amir Rafe, Gaurab Chhetri, Subasish Das. TXST Budget: $5,000.",
     "date": "May 14, 2026",
     "link": ""
   },
@@ -27,7 +27,7 @@
     "title": "New Paper Published",
     "description": "Benchmarking Advanced Tabular AI Models for Classifying SAE Automation Levels in Crash Data accepted at Data Science for Transportation - Shriyank Somvanshi, Anandi Dutta, Subasish Das",
     "date": "May 13, 2026",
-    "link": ""
+    "link": "https://doi.org/10.1007/s42421-026-00162-8"
   },
   {
     "title": "Student Achievement",
@@ -103,7 +103,7 @@
   },
   {
     "title": "Student Achievement",
-    "description": "Laboni Salma Akter presented her poster \"Supply Chain Optimization, Digitalization, and Performance: The Mediating Role of Integration in a Developing Economy\" at the 2026 Texas State University Graduate Research Conference.",
+    "description": "Salma Akter Laboni presented her poster \"Supply Chain Optimization, Digitalization, and Performance: The Mediating Role of Integration in a Developing Economy\" at the 2026 Texas State University Graduate Research Conference.",
     "date": "April 9, 2026",
     "link": ""
   },
@@ -116,38 +116,38 @@
   },
   {
     "title": "New Paper Published",
-    "description": "Tabular Deep Learning survey accepted at ACM Computing Surveys - Shriyank Somvanshi, Sayed Aaqib Javed, Gian Antariksa, Ahmed Hossain, Subasish Das",
-    "date": "April 01, 2026",
-    "link": "https://arxiv.org/abs/2410.12034"
+    "description": "A Survey on Tabular Data: From Tree-based Methods to Tabular Deep Learning accepted at ACM Computing Surveys - Shriyank Somvanshi, Subasish Das, Syed Aaqib Javed, Gian Antariksa, Ahmed Hossain",
+    "date": "April 1, 2026",
+    "link": "https://doi.org/10.1145/3807777"
   },
   {
     "title": "New Paper Published",
     "description": "Who Leaves, When, and How? Dissecting Evacuation Choices from a Survey of At-Risk Residents in the Western U.S. accepted at Cities - Sazzad Bin Bashar Polock, Subasish Das, Shriyank Somvanshi, Md Monzurul Islam, Abbas Sheykhfard",
     "date": "March 29, 2026",
-    "link": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5489583"
+    "link": "https://doi.org/10.1016/j.cities.2026.107038"
   },
   {
     "title": "Student Achievement",
-    "description": "Biplov Pandey has been awarded the 2026 ASCE Austin Branch Scholarship ($1,000). Congrats!",
+    "description": "Biplov Pandey received the 2026 ASCE Austin Branch Scholarship of $1,000. Congrats!",
     "date": "March 18, 2026",
     "link": ""
   },
   {
     "title": "New Paper Published",
-    "description": "On Any Sunday and Beyond: Random Parameters Analysis of Older Motorcyclist Injury Severity accepted at Transportmetrica A: Transport Science - Swastika Barua, Michael Starewich, Anannya Ghosh Tusti, Sayed Aaqib Javed, Sazzad Bin Bashar Polock, Tausif Islam Chowdhury, Subasish Das",
+    "description": "On Any Sunday and Beyond: Random Parameters Analysis of Older Motorcyclist Injury Severity accepted at Transportmetrica A: Transport Science - Michael Starewich, Swastika Barua, Anannya Ghosh Tusti, Syed Aaqib Javed, Sazzad Bin Bashar Polock, Tausif Islam Chowdhury, Subasish Das",
     "date": "March 18, 2026",
-    "link": ""
+    "link": "https://doi.org/10.1080/23249935.2026.2650137"
   },
   {
     "title": "New Paper Published",
     "description": "Temporal Dynamics in Barrier-Involved Crashes: Determining Shifts in Driving Behavior and Injury Risk Across Multi-Year Periods accepted at Scientific Reports - Swastika Barua, Monire Jafari, Michael Starewich, Reuben Tamakloe, Nawaf Alnawmasi, Subasish Das",
     "date": "March 17, 2026",
-    "link": "https://www.nature.com/articles/s41598-026-45273-y"
+    "link": "https://doi.org/10.1038/s41598-026-45273-y"
   },
   {
     "title": "New Paper Published",
     "description": "Impact Assessment of Contributing Factors in Direct-impact Work Zone Crashes Using Heterogeneity and Constrained-Based Discrete Choice Models accepted at Accident Analysis & Prevention - Tausif Islam Chowdhury, Michael Starewich, Swastika Barua, Anannya Ghosh Tusti, Subasish Das",
-    "date": "March 01, 2026",
+    "date": "March 1, 2026",
     "link": "https://doi.org/10.1016/j.aap.2026.108485"
   },
   {
@@ -170,51 +170,51 @@
   },
   {
     "title": "New Paper Published",
-    "description": "Older adults and comfort in sharing the road alongside autonomous vehicles: An examination of travel stress, labeling, and dedicated lanes published in the Journal of Transport & Health - Dr. Kalambay, Subasish Das",
+    "description": "Older adults and comfort in sharing the road alongside autonomous vehicles: An examination of travel stress, labeling, and dedicated lanes accepted at Journal of Transport & Health - Panick Kalambay, Murungi Elisabeth Mwebessa, Subasish Das, Angela Kitali",
     "date": "February 16, 2026",
     "link": "https://doi.org/10.1016/j.jth.2026.102279"
   },
   {
     "title": "New Paper Published",
     "description": "Quantum Computing in Transportation Engineering: A Survey accepted at IEEE Transactions on Intelligent Transportation Systems - Shriyank Somvanshi, Md Monzurul Islam, Sazzad Bin Bashar Polock, Darrell Anderson, Gaurab Chhetri, Subasish Das",
-    "date": "February 04, 2026",
+    "date": "February 4, 2026",
     "link": "https://doi.org/10.1109/TITS.2026.3662626"
   },
   {
     "title": "Student Achievement",
-    "description": "Anannya Ghosh Tusti received the 2026 Helena M. Overly Memorial Scholarship. Congrats!",
+    "description": "Anannya Ghosh Tusti received the 2026 Helene M. Overly Memorial Scholarship. Congrats!",
     "date": "January 16, 2026",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Md Monzurul Islam and Sharif Ahmed Rafat won the BobCatalyst Innovation Accelerator Program (BIAP) Award ($5,000). Congrats!",
+    "description": "Md Monzurul Islam and Sharif Ahmed Rafat received the BobCatalyst Innovation Accelerator Program (BIAP) Award of $5,000. Congrats!",
     "date": "December 12, 2025",
     "link": ""
   },
   {
     "title": "New Paper Published",
-    "description": "Built Environment and Injury Risk: Association Rule-Based Exploration of E-Scooter Crashes in Texas Cities - Sayed Aaqib Javed, Sazzad Bin Bashar Polock, Swastika Barua, Tausif Islam Chowdhury, Anannya Ghosh Tusti, Subasish Das",
-    "date": "December 09, 2025",
-    "link": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5387446"
+    "description": "Built Environment and Injury Risk: Association Rule-Based Exploration of E-Scooter Crashes in Texas Cities accepted at Cities - Syed Aaqib Javed, Swastika Barua, Anannya Ghosh Tusti, Sazzad Bin Bashar Polock, Tausif Islam Chowdhury, Subasish Das",
+    "date": "December 9, 2025",
+    "link": "https://doi.org/10.1016/j.cities.2025.106748"
   },
   {
     "title": "New Funding Alert",
-    "description": "Sheaf-Theoretic Identifiability in Technology-Enhanced Multi-Sensor Safety Infrastructure - Internal Funding: $12,000",
-    "date": "December 08, 2025",
+    "description": "Sheaf-Theoretic Identifiability in Technology-Enhanced Multi-Sensor Safety Infrastructure. Sponsor: Research Enhancement Program (REP), Texas State University. PI: Subasish Das. TXST Budget: $12,000.",
+    "date": "December 8, 2025",
     "link": ""
   },
   {
     "title": "New Funding Alert",
-    "description": "Role of emerging transportation technologies and safety initiatives in mitigating crashes in coastal communities - $80,000",
-    "date": "December 02, 2025",
+    "description": "Role of Emerging Transportation Technologies and Safety Initiatives in Mitigating Crashes in Coastal Communities. Sponsor: USDOT (CREATE University Transportation Center). PI: Subasish Das. TXST Budget: $80,000.",
+    "date": "December 2, 2025",
     "link": ""
   },
   {
     "title": "New Paper Published",
-    "description": "Uncovering risk patterns in single and multiple ambulance crashes with association rules mining: evidence from Texas crash data - Sayed Aaqib Javed, Rohit Chakraborty, Ahmed Hossain, Subasish Das",
+    "description": "Uncovering risk patterns in single and multiple ambulance crashes with association rules mining: evidence from Texas crash data accepted at Transportmetrica A: Transport Science - Syed Aaqib Javed, Rohit Chakraborty, Ahmed Hossain, Subasish Das",
     "date": "November 24, 2025",
-    "link": "https://www.tandfonline.com/doi/full/10.1080/23249935.2025.2592237"
+    "link": "https://doi.org/10.1080/23249935.2025.2592237"
   },
   {
     "title": "Student Achievement",
@@ -224,358 +224,357 @@
   },
   {
     "title": "New Paper Published",
-    "description": "Temporal stability analysis of crash injury severity in school zones: A mixed logit modeling approach - Monire Jafari, Michael Starewich, Subasish Das, Swastika Barua, Reuben Tamakloe",
+    "description": "Temporal stability analysis of crash injury severity in school zones: A mixed logit modeling approach accepted at IATSS Research - Monire Jafari, Michael Starewich, Subasish Das, Swastika Barua, Reuben Tamakloe",
     "date": "November 20, 2025",
-    "link": "https://www.sciencedirect.com/science/article/pii/S0386111225000470"
+    "link": "https://doi.org/10.1016/j.iatssr.2025.11.002"
   },
   {
     "title": "Student Achievement",
-    "description": "Md Monzurul Islam won the American Society of Highway Engineers (ASHE) award of $2,000. Congrats!",
+    "description": "Md Monzurul Islam received the American Society of Highway Engineers (ASHE) Award of $2,000. Congrats!",
     "date": "November 11, 2025",
     "link": ""
   },
   {
     "title": "New Paper Published",
-    "description": "From Tiny Machine Learning to Tiny Deep Learning: A Survey - Shriyank Somvanshi, Md Monzurul Islam, Gaurab Chhetri, Rohit Chakraborty, Mahmuda Sultana Mimi, Sawgat Ahmed Shuvo, Kazi Sifatul Islam, Syed Javed, Sharif Ahmed Rafat, Anandi Dutta, Subasish Das",
+    "description": "From Tiny Machine Learning to Tiny Deep Learning: A Survey accepted at ACM Computing Surveys - Shriyank Somvanshi, Md Monzurul Islam, Gaurab Chhetri, Rohit Chakraborty, Mahmuda Sultana Mimi, Sawgat Ahmed Shuvo, Kazi Sifatul Islam, Syed Aaqib Javed, Sharif Ahmed Rafat, Anandi Dutta, Subasish Das",
     "date": "October 22, 2025",
-    "link": "https://dl.acm.org/doi/abs/10.1145/3776588"
+    "link": "https://doi.org/10.1145/3776588"
   },
   {
     "title": "New Paper Published",
-    "description": "Crash Risk patterns among older bicyclists: Insights from hybrid XGBoost-Cluster Correspondence Analysis - Mahmuda Sultana Mimi, Md Monzurul Islam, Abbas Sheykhfard, Subasish Das",
+    "description": "Crash Risk patterns among older bicyclists: Insights from hybrid XGBoost-Cluster Correspondence Analysis accepted at Journal of Safety Research - Mahmuda Sultana Mimi, Md Monzurul Islam, Abbas Sheykhfard, Subasish Das",
     "date": "October 19, 2025",
-    "link": "https://www.sciencedirect.com/science/article/pii/S0022437525001549"
+    "link": "https://doi.org/10.1016/j.jsr.2025.10.009"
   },
   {
     "title": "Student Achievement",
-    "description": "Gaurab Chhetri and team won Bold Innovation in Search & AI Track @ RiverHacks, Austin, TX, $1,000. Congrats!",
-    "date": "October 05, 2025",
+    "description": "Gaurab Chhetri and team won the Bold Innovation in Search & AI Track at RiverHacks, Austin, TX, $1,000. Congrats!",
+    "date": "October 5, 2025",
     "link": "https://github.com/gauravfs-14/beyond-blue"
   },
   {
     "title": "Student Achievement",
-    "description": "Javed, Syed Aaqib crossed 200 citations in Google Scholar. Congrats!",
-    "date": "October 04, 2025",
+    "description": "Syed Aaqib Javed crossed 200 citations on Google Scholar. Congrats!",
+    "date": "October 4, 2025",
     "link": "https://scholar.google.com/citations?user=LN6RJTUAAAAJ&hl=en"
   },
   {
     "title": "Student Achievement",
-    "description": "Islam, Md Monzurul crossed 100 citations in Google Scholar. Congrats!",
-    "date": "October 04, 2025",
+    "description": "Md Monzurul Islam crossed 100 citations on Google Scholar. Congrats!",
+    "date": "October 4, 2025",
     "link": "https://scholar.google.com/citations?user=edkjFpwAAAAJ&hl=en"
   },
   {
     "title": "New Paper Published",
-    "description": "Impact of temporal, spatial, and roadway factors on driver overrides in Level 2 automation: A bivariate binary probit model analysis - Swastika Barua, Mahmuda Sultana Mimi, Syed Aaqib Javed, Reuben Tamakloe, Subasish Das",
-    "date": "September 02, 2025",
-    "link": "https://www.sciencedirect.com/science/article/pii/S1369847825003110"
+    "description": "Impact of temporal, spatial, and roadway factors on driver overrides in Level 2 automation: A bivariate binary probit model analysis accepted at Transportation Research Part F: Traffic Psychology and Behaviour - Swastika Barua, Mahmuda Sultana Mimi, Syed Aaqib Javed, Reuben Tamakloe, Subasish Das",
+    "date": "September 2, 2025",
+    "link": "https://doi.org/10.1016/j.trf.2025.103356"
   },
   {
     "title": "New Paper Published",
-    "description": "Behavioral and psychological determinants of pedestrian collisions on arterial roads with evidence from random parameter models - Ahmed Hossain, Subasish Das, Monire Jafari, Michael Starewich, Rohit Chakraborty, Boniphace Kutela ",
+    "description": "Behavioral and psychological determinants of pedestrian collisions on arterial roads with evidence from random parameter models accepted at Scientific Reports - Ahmed Hossain, Subasish Das, Monire Jafari, Michael Starewich, Rohit Chakraborty, Boniphace Kutela",
     "date": "August 28, 2025",
-    "link": "https://www.nature.com/articles/s41598-025-16762-3"
+    "link": "https://doi.org/10.1038/s41598-025-16762-3"
   },
   {
     "title": "New Paper Published",
-    "description": "A data-driven approach to child pedestrian crash analysis using dimension reduction, clustering, and explainable AI - Swastika Barua, Rohit Chakraborty, Md Monzurul Islam, Subasish Das",
+    "description": "A data-driven approach to child pedestrian crash analysis using dimension reduction, clustering, and explainable AI accepted at Accident Analysis & Prevention - Swastika Barua, Rohit Chakraborty, Md Monzurul Islam, Subasish Das",
     "date": "August 28, 2025",
-    "link": "https://www.sciencedirect.com/science/article/pii/S0001457525003173"
+    "link": "https://doi.org/10.1016/j.aap.2025.108229"
   },
   {
     "title": "Student Achievement",
-    "description": "Gaurab Chhetri and team won Organized AI Hackathon @ Austin, TX, $500. Congrats!",
+    "description": "Gaurab Chhetri and team won the Organized AI Hackathon, Austin, TX, $500. Congrats!",
     "date": "June 22, 2025",
     "link": "https://github.com/gauravfs-14/medguide-ai"
   },
   {
     "title": "New Paper Published",
-    "description": "A Survey on Kolmogorov-Arnold Network - Shriyank Somvanshi, Syed Aaqib Javed, Md Monzurul Islam, Diwas Pandit, Subasish Das",
-    "date": "June 06, 2025",
-    "link": "https://dl.acm.org/doi/10.1145/3743128"
+    "description": "A Survey on Kolmogorov-Arnold Network accepted at ACM Computing Surveys - Shriyank Somvanshi, Syed Aaqib Javed, Md Monzurul Islam, Diwas Pandit, Subasish Das",
+    "date": "June 6, 2025",
+    "link": "https://doi.org/10.1145/3743128"
   },
   {
     "title": "New Paper Published",
-    "description": "Uncovering the role of restraint usage in driver ejection: a data mining investigation of fatal and injury crashes - Rohit Chakraborty, Anannya Ghosh Tusti, Ahmed Hossain, Mohaddese Salehian, Syed Aaqib Javed, Subasish Das",
-    "date": "May 06, 2025",
-    "link": "https://www.tandfonline.com/doi/full/10.1080/15389588.2025.2491580?src=exp-la"
+    "description": "Uncovering the role of restraint usage in driver ejection: a data mining investigation of fatal and injury crashes accepted at Traffic Injury Prevention - Rohit Chakraborty, Anannya Ghosh Tusti, Ahmed Hossain, Mohaddese Salehian, Syed Aaqib Javed, Subasish Das",
+    "date": "May 6, 2025",
+    "link": "https://doi.org/10.1080/15389588.2025.2491580"
   },
   {
     "slug": "2025-mahmuda-sultana-mimi-awarded-helene-m-overly-memorial-scholarship",
     "title": "Student Achievement",
-    "description": "Mahmuda Sultana Mimi Receives Helene M. Overly Memorial Scholarship at WTS Heart of Texas Chapter’s 21st Gala. Congrats!",
+    "description": "Mahmuda Sultana Mimi received the Helene M. Overly Memorial Scholarship at the WTS Heart of Texas Chapter's 21st Gala. Congrats!",
     "date": "April 26, 2025",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Shriyank Somvanshi received the Graduate College Scholarship worth $1000. Congrats!",
+    "description": "Shriyank Somvanshi received the Graduate College Scholarship of $1,000. Congrats!",
     "date": "April 23, 2025",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Anannya Ghosh Tusti received the Graduate College Scholarship worth $1000. Congrats!",
+    "description": "Anannya Ghosh Tusti received the Graduate College Scholarship of $1,000. Congrats!",
     "date": "April 23, 2025",
     "link": ""
   },
   {
     "title": "New Paper Published",
-    "description": "Evaluating crash risk factors of farm equipment vehicles on county and non-county roads using interpretable tabular deep learning (TabNet) - Md Monzurul Islam, Jinli Liu, Rohit Chakraborty, Subasish Das",
+    "description": "Evaluating crash risk factors of farm equipment vehicles on county and non-county roads using interpretable tabular deep learning (TabNet) accepted at Accident Analysis & Prevention - Md Monzurul Islam, Jinli Liu, Rohit Chakraborty, Subasish Das",
     "date": "April 18, 2025",
-    "link": "https://www.sciencedirect.com/science/article/pii/S0001457525001344"
+    "link": "https://doi.org/10.1016/j.aap.2025.108048"
   },
   {
     "title": "New Paper Published",
-    "description": "Assessing motorcyclist injury severity on curved road segments with temporal dynamics and unobsorved heterogeneity - Monire Jafari, Michael Starewich, Ahmed Hossain, Swastika Barua, Nawaf Alnawmasi, Xinyue Ye & Subasish Das",
+    "description": "Assessing motorcyclist injury severity on curved road segments with temporal dynamics and unobserved heterogeneity accepted at Scientific Reports - Monire Jafari, Michael Starewich, Ahmed Hossain, Swastika Barua, Nawaf Alnawmasi, Xinyue Ye, Subasish Das",
     "date": "April 16, 2025",
-    "link": "https://www.nature.com/articles/s41598-025-97972-7?utm_source=rct_congratemailt&utm_medium=email&utm_campaign=oa_20250416&utm_content=10.1038/s41598-025-97972-7"
+    "link": "https://doi.org/10.1038/s41598-025-97972-7"
   },
   {
     "title": "Student Achievement",
-    "description": "Biplov Pandey has been awarded a $2,000 URF grant for a project: Enhancing Grid Resilience by Incorporating Sustainable EV Charging Networks in Texas. Congrats!",
-    "date": "April 02, 2025",
+    "description": "Biplov Pandey received an Undergraduate Research Fellowship (URF) of $2,000 for \"Enhancing Grid Resilience by Incorporating Sustainable EV Charging Networks in Texas\". Congrats!",
+    "date": "April 2, 2025",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Gaurab Chhetri has been awarded a $2,000 URF grant for a project: Integrating AI and IoT Technologies for Heat Stress Prediction in Solar Energy Facilities Using Synthetic Data. Congrats!",
-    "date": "April 02, 2025",
+    "description": "Gaurab Chhetri received an Undergraduate Research Fellowship (URF) of $2,000 for \"Integrating AI and IoT Technologies for Heat Stress Prediction in Solar Energy Facilities Using Synthetic Data\". Congrats!",
+    "date": "April 2, 2025",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Darrell Anderson has been awarded a $1,160 URF grant for a project: Case Study: Ensuring Walkability in San Marcos, TX Using Machine Learning and GIS to Assess the Feasibility of the 15-Minute City Concept. Congrats!",
+    "description": "Darrell Anderson received an Undergraduate Research Fellowship (URF) of $1,160 for \"Case Study: Ensuring Walkability in San Marcos, TX Using Machine Learning and GIS to Assess the Feasibility of the 15-Minute City Concept\". Congrats!",
     "date": "March 27, 2025",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Big congratulations to Mahmuda Sultana Mimi for being selected as a 2025 Eno Fellow — a prestigious national honor awarded to the top MS/PhD students in transportation across the U.S.! Mimi’s passion, leadership, and dedication to shaping the future of transportation have earned her a spot among an elite cohort of future leaders.",
+    "description": "Mahmuda Sultana Mimi was selected as a 2025 Eno Fellow, a national honor for top M.S. and Ph.D. students in transportation. Congrats!",
     "date": "March 21, 2025",
     "link": "https://enotrans.org/2025-leadership-awards/"
   },
   {
     "title": "New Funding Alert",
-    "description": "AIT Lab got awarded 'NCHRP 17-134: Center Line Buffer Areas for Safety: Implementation Guidelines and Tool.' Budget: $250,000. TTI will work as a sub-contractor! PI: Subasish Das, Co-PI: Srinivas Geedipally.",
+    "description": "NCHRP 17-134: Center Line Buffer Areas for Safety: Implementation Guidelines and Tool. Sponsor: National Academies of Sciences, Engineering, and Medicine, with TTI as sub-contractor. PI: Subasish Das. Co-PI: Srinivas Geedipally (TTI). TXST Budget: $250,000.",
     "date": "February 26, 2025",
     "link": "https://apps.trb.org/cmsfeed/TRBNetProjectDisplay.asp?ProjectID=5682"
   },
   {
     "title": "Student Achievement",
-    "description": "Mills A. David received the FY25 New Ventures Award of $10,000. Congrats!",
-    "date": "January 01, 2025",
+    "description": "David A. Mills received the FY25 New Ventures Award of $10,000. Congrats!",
+    "date": "January 1, 2025",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Mahmuda Sultana Mimi received the WTS Helene Overley Memorial Scholarship of $5,000. Congrats!",
-    "date": "January 01, 2025",
+    "description": "Mahmuda Sultana Mimi received the WTS Helene M. Overly Memorial Scholarship of $5,000. Congrats!",
+    "date": "January 1, 2025",
     "link": ""
   },
   {
     "title": "New Funding Alert",
-    "description": "AIT Lab got awarded a MnDOT project 'Refining the Understanding of Parking Space Requirements and Its Impact on Vehicle Miles Travelled.' TXST Budget: $50,000. TXST will work with Michigan State University (MSU) as a sub-contractor! PI: Kakan Dey, Co-PI: Subasish Das.",
+    "description": "Refining the Understanding of Parking Space Requirements and Its Impact on Vehicle Miles Travelled. Sponsor: MnDOT, with TXST as sub-contractor to Michigan State University. PI: Kakan Dey (MSU). Co-PI: Subasish Das. TXST Budget: $50,000.",
     "date": "December 20, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Syed Aaqib Javed and Rohit Chakraborty got Spring 2025 Thesis Fellowship individually. Congrats!",
+    "description": "Syed Aaqib Javed and Rohit Chakraborty each received a Spring 2025 Thesis Fellowship. Congrats!",
     "date": "December 20, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "AIT Lab's first Ph.D. student Jinli Liu became Dr. Jinli Liu with a Ph.D. in Geographic Information Science. Congrats!",
+    "description": "Jinli Liu, the AIT Lab's first Ph.D. student, earned a Ph.D. in Geographic Information Science. Congrats, Dr. Liu!",
     "date": "December 14, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Graduate research assistant Michael J Starewich got his M.S. in Mathematics. Congrats!",
+    "description": "Michael J Starewich, graduate research assistant, earned his M.S. in Mathematics. Congrats!",
     "date": "December 13, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Undergraduate research assistant Khaled Aly Abousabaa got his B.S. in Civil Engineering. Congrats!",
+    "description": "Khaled Aly Abousabaa, undergraduate research assistant, earned his B.S. in Civil Engineering. Congrats!",
     "date": "December 13, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Rohit Chakraborty received the Graduate Student Travel Fund of $1,600. Congrats!",
-    "date": "December 01, 2024",
+    "date": "December 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Rohit Chakraborty received the 2024 CASITE Scholarship (2nd Position) of $1,500. Congrats!",
-    "date": "December 01, 2024",
+    "date": "December 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Rohit Chakraborty received the Spring 2025 Research Support Fellowship of $1,899.99. Congrats!",
-    "date": "December 01, 2024",
+    "description": "Rohit Chakraborty received the Spring 2025 Research Support Fellowship of $1,900. Congrats!",
+    "date": "December 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Shriyank Somvanshi received the 2024 CASITE Scholarship (3rd Position) of $500. Congrats!",
-    "date": "December 01, 2024",
+    "date": "December 1, 2024",
     "link": ""
   },
   {
     "title": "New Paper Published",
-    "description": "Revealing Equity Gaps in Pedestrian Crash Data Through Explainable Artificial Intelligence Clustering - Jinli Liu, Gian Antariksa, Shriyank Somvanshi, Subasish Das",
+    "description": "Revealing Equity Gaps in Pedestrian Crash Data Through Explainable Artificial Intelligence Clustering accepted at Transportation Research Part D: Transport and Environment - Jinli Liu, Gian Antariksa, Shriyank Somvanshi, Subasish Das",
     "date": "November 27, 2024",
-    "link": "https://www.sciencedirect.com/science/article/abs/pii/S1361920924004954"
+    "link": "https://doi.org/10.1016/j.trd.2024.104538"
   },
   {
     "title": "New Paper Published",
-    "description": "Demographic Risk Factors and Injury Severity Scores in Substance-use Behaviour related Traffic Crashes - Mahmuda Sultana Mimi, Rohit Chakraborty, Swastika Barua, Subasish Das, Md Nasim Khan, Bahar Dadashova",
+    "description": "Demographic Risk Factors and Injury Severity Scores in Substance-use Behaviour related Traffic Crashes accepted at Transportation Research Part F: Traffic Psychology and Behaviour - Mahmuda Sultana Mimi, Rohit Chakraborty, Swastika Barua, Subasish Das, Md Nasim Khan, Bahar Dadashova",
     "date": "November 18, 2024",
-    "link": "https://www.sciencedirect.com/science/article/pii/S1369847824003206"
+    "link": "https://doi.org/10.1016/j.trf.2024.11.018"
   },
   {
     "title": "Student Achievement",
-    "description": "Mahmuda Sultana Mimi has received a scholarship from ASHE CTX. Congrats!",
+    "description": "Mahmuda Sultana Mimi received the ASHE Central Texas Scholarship. Congrats!",
     "date": "November 12, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Gaurab Chhetri, Dipesh Pandit, and Diwas Pandit won Best In Coding at Hackacat Nano by ACM AI @ TXST. Congrats!",
-    "date": "November 01, 2024",
+    "description": "Gaurab Chhetri, Dipesh Pandit, and Diwas Pandit won Best in Coding at Hackacat Nano by ACM AI at Texas State University. Congrats!",
+    "date": "November 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Shriyank Somvanshi received the Scholarly Travel Activity and Research (S.T.A.R.) Grant + Graduate Student Travel Fund of $1,595. Congrats!",
-    "date": "November 01, 2024",
+    "description": "Shriyank Somvanshi received the Scholarly Travel Activity and Research (S.T.A.R.) Grant and Graduate Student Travel Fund of $1,595. Congrats!",
+    "date": "November 1, 2024",
     "link": ""
   },
   {
     "title": "New Paper Published",
-    "description": "A Survey on Deep Tabular Learning - Shriyank Somvanshi, Subasish Das, Syed Aaqib Javed, Gian Antariksa, Ahmed Hossain",
+    "description": "A Survey on Deep Tabular Learning posted on arXiv - Shriyank Somvanshi, Subasish Das, Syed Aaqib Javed, Gian Antariksa, Ahmed Hossain",
     "date": "October 17, 2024",
     "link": "https://arxiv.org/abs/2410.12034"
   },
   {
     "title": "Student Achievement",
     "description": "Swastika Barua received the Scholarly Travel Activity and Research (S.T.A.R.) Grant of $450. Congrats!",
-    "date": "October 01, 2024",
+    "date": "October 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Rohit Chakraborty received the Scholarly Travel Activity and Research (S.T.A.R.) Grant of $450. Congrats!",
-    "date": "October 01, 2024",
+    "date": "October 1, 2024",
     "link": ""
   },
   {
     "title": "New Funding Alert",
-    "description": "AIT Lab is awarded with 'NCHRP Synthesis 20-05/Topic 56-05: Traffic Analysis Practices for Non-Motorized Modes (Vulnerable Road Users).' Budget: $55,000. PI: Subasish Das.",
+    "description": "NCHRP Synthesis 20-05/Topic 56-05: Traffic Analysis Practices for Non-Motorized Modes (Vulnerable Road Users). Sponsor: National Academies of Sciences, Engineering, and Medicine. PI: Subasish Das. TXST Budget: $55,000.",
     "date": "September 27, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Darrell M. Anderson received the Dwight D. Eisenhower Transportation Fellowship Program (DDETFP) award of $7,000. Congrats!",
-    "date": "September 01, 2024",
+    "description": "Darrell Anderson received the Dwight D. Eisenhower Transportation Fellowship Program (DDETFP) award of $7,000. Congrats!",
+    "date": "September 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Teale Robison received the Bernard W. Detlefsen Junior Academic and Leadership Scholarship of $1,500. Congrats!",
-    "date": "September 01, 2024",
+    "date": "September 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Shriyank Somvanshi received the Student Government Scholarship of $1,000. Congrats!",
-    "date": "August 01, 2024",
+    "date": "August 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Jinli Liu received the P.E.O International Peace Scholarship of $10,500. Congrats!",
-    "date": "April 01, 2024",
+    "date": "April 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Syed Aaqib Javed received the Graduate College Scholarship (Fall 2024) of $1,000.00. Congrats!",
-    "date": "April 01, 2024",
+    "description": "Syed Aaqib Javed received the Graduate College Scholarship (Fall 2024) of $1,000. Congrats!",
+    "date": "April 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Mahmuda Sultana Mimi received the Graduate College Scholarship for the academic year 2024-25 of $1,000. Congrats!",
-    "date": "April 01, 2024",
+    "date": "April 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Jinli Liu received The Mao-Geng Zhan Scholarship of $1,100. Congrats!",
-    "date": "March 01, 2024",
+    "description": "Jinli Liu received the Mao-Geng Zhan Scholarship of $1,100. Congrats!",
+    "date": "March 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Jinli Liu received The Bernard W. Detlefsen Doctoral Candidate Scholarship of $1,000. Congrats!",
-    "date": "March 01, 2024",
+    "description": "Jinli Liu received the Bernard W. Detlefsen Doctoral Candidate Scholarship of $1,000. Congrats!",
+    "date": "March 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Mills A. David received the NSF I-Corps Interior Northeast Winter 2024 Cohort award of $50,000. Congrats!",
-    "date": "January 01, 2024",
+    "description": "David A. Mills received the NSF I-Corps Interior Northeast Winter 2024 Cohort award of $50,000. Congrats!",
+    "date": "January 1, 2024",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Jinli Liu received the CASITE Scholarship (3rd Position) of $500. Congrats!",
-    "date": "December 01, 2023",
+    "date": "December 1, 2023",
     "link": ""
   },
   {
     "title": "New Funding Alert",
-    "description": "Examining the Pre-Crash Circumstances Leading to Pedestrian Fatalities - AAA Foundation (sub-contractor: TTI), Budget: $105,000",
+    "description": "Examining the Pre-Crash Circumstances Leading to Pedestrian Fatalities. Sponsor: AAA Foundation for Traffic Safety, with TTI. PI: Subasish Das. TXST Budget: $105,000.",
     "date": "September 15, 2023",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Darrell M. Anderson received the Dwight D. Eisenhower Transportation Fellowship Program (DDETFP) award of $8,500. Congrats!",
-    "date": "September 01, 2023",
+    "description": "Darrell Anderson received the Dwight D. Eisenhower Transportation Fellowship Program (DDETFP) award of $8,500. Congrats!",
+    "date": "September 1, 2023",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Mahmuda Sultana Mimi received the Graduate College Scholarship for the academic year 2023-24 of $1,000. Congrats!",
-    "date": "August 01, 2023",
+    "date": "August 1, 2023",
     "link": ""
   },
   {
     "title": "Student Achievement",
     "description": "Jinli Liu received the P.E.O International Peace Scholarship of $10,000. Congrats!",
-    "date": "April 01, 2023",
+    "date": "April 1, 2023",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Jinli Liu received the WTS Heart of Texas Chapter WTS Helene M Overly Memorial Scholarship of $5,000. Congrats!",
-    "date": "January 01, 2023",
+    "description": "Jinli Liu received the WTS Heart of Texas Chapter Helene M. Overly Memorial Scholarship of $5,000. Congrats!",
+    "date": "January 1, 2023",
     "link": ""
   },
   {
     "title": "Student Achievement",
-    "description": "Mills A. David received the 2022 Dwight D. Eisenhower Transportation Fellowship Program (DDETFP) of $7,000. Congrats!",
-    "date": "January 01, 2023",
+    "description": "David A. Mills received the 2022 Dwight D. Eisenhower Transportation Fellowship Program (DDETFP) award of $7,000. Congrats!",
+    "date": "January 1, 2023",
     "link": ""
   }
 ]
-
