@@ -7,10 +7,11 @@ import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { breadcrumbList } from "@/lib/seo/jsonld";
+import { getPublications } from "@/lib/data/publications";
 
 export const metadata: Metadata = buildMetadata({
   title: "Credits",
-  description: "How the AIT Lab website's images were made, and the typefaces and icons it uses, with their licenses.",
+  description: "How the AIT Lab website's images were made, where its publication data comes from, and the typefaces and icons it uses, with their licenses.",
   path: "/credits",
 });
 
@@ -39,7 +40,17 @@ function Block({ id, title, children, tone }: { id: string; title: string; child
   );
 }
 
-export default function CreditsPage() {
+/** "December 3, 2026" from an ISO time, in UTC so the server and the build agree. */
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime())
+    ? ""
+    : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+export default async function CreditsPage() {
+  const pubs = await getPublications();
+  const updated = pubs.ok ? formatDate(pubs.fetchedAt) : "";
   return (
     <>
       <JsonLd data={breadcrumbList([{ name: "Credits", path: "/credits" }])} />
@@ -61,7 +72,28 @@ export default function CreditsPage() {
         </div>
       </Block>
 
-      <Block id="type" title="Type and icons">
+      <Block id="data" title="Publication data">
+        <div className="max-w-[65ch] space-y-4 text-body text-ink-2">
+          <p>
+            The <TextLink href="/publications">publication list</TextLink>, citation counts, open access links and the
+            opening lines of each abstract come from <TextLink href="https://openalex.org">OpenAlex</TextLink>, an open
+            catalogue of research released under{" "}
+            <TextLink href={CC0}>CC0</TextLink>. A scheduled job refreshes them every week
+            {updated ? <>; the last update was on {updated}</> : null}. A few items OpenAlex does not index, such as some
+            TRB papers and agency reports, are kept by hand.
+          </p>
+          <p>
+            Impact factors are the Journal Impact Factors from Clarivate&rsquo;s Journal Citation Reports, as published on
+            each journal&rsquo;s own website.
+          </p>
+          <p>
+            The paper covers on the publications page are typeset from each paper&rsquo;s own title, authors and abstract. The open access symbol was
+            designed by the Public Library of Science and is in the public domain.
+          </p>
+        </div>
+      </Block>
+
+      <Block id="type" title="Type and icons" tone="surface">
         <ul className="border-t-2 border-line-strong">
           {assets.map((a) => (
             <li

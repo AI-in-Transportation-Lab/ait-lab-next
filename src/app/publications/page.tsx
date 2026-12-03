@@ -36,14 +36,6 @@ function SectionHead({ title, intro, flush }: { title: string; intro?: string; /
   );
 }
 
-/** "December 3, 2026" from an ISO time, in UTC so the server and the build agree. */
-function formatDate(iso: string) {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime())
-    ? ""
-    : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-}
-
 export default async function PublicationsPage() {
   const result = await getPublications();
 
@@ -51,7 +43,6 @@ export default async function PublicationsPage() {
   let meta: React.ReactNode = null;
   let chart: React.ReactNode = null;
   let featured: React.ReactNode = null;
-  let updated = "";
 
   if (result.ok) {
     const rows: PublicationRow[] = result.items.map((p) => ({
@@ -81,7 +72,6 @@ export default async function PublicationsPage() {
 
     const journals = new Set(rows.filter((r) => r.type === "journal" && r.venue).map((r) => r.venue.toLowerCase())).size;
     const citations = rows.reduce((n, r) => n + (r.citations ?? 0), 0);
-    updated = formatDate(result.fetchedAt);
     meta = (
       <div className="grid grid-cols-[auto_max-content_auto] gap-x-8 text-left sm:gap-x-10 [&>*>p:first-child]:whitespace-nowrap">
         <BigStat size="md" value={rows.length} label="publications" />
@@ -154,10 +144,8 @@ export default async function PublicationsPage() {
         titleSize="xl"
         intro={
           <>
-            Journal articles, conference papers and reports from the lab, each with a link to read it. The list and
-            citation counts update every week from <TextLink href="https://openalex.org">OpenAlex</TextLink>
-            {updated ? <>, last on {updated}</> : null}. Also on our{" "}
-            <TextLink href={GOOGLE_SCHOLAR_PROFILE_URL}>Google Scholar profile</TextLink>.
+            Everything we have published, each with a link to read it. Also on{" "}
+            <TextLink href={GOOGLE_SCHOLAR_PROFILE_URL}>Google Scholar</TextLink>.
           </>
         }
         meta={meta}
