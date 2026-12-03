@@ -39,7 +39,7 @@ export function PaperCard({ pub, as = "li" }: { pub: PublicationRow; as?: "li" |
         <span className="font-medium text-ink">{TYPE_LABEL[pub.type]}</span>
         {pub.year ? <span className="font-mono tabular">{pub.year}</span> : null}
       </p>
-      <h3 className="clamp-3 mt-3 text-[1.0625rem] font-semibold leading-snug text-ink">{pub.title}</h3>
+      <h3 className="clamp-fit-3 mt-3 text-[1.0625rem] font-semibold leading-snug text-ink">{pub.title}</h3>
       {pub.authors ? (
         <p title={pub.authors} className="clamp-fit-2 mt-2 text-small text-ink-2">
           {pub.authors}
