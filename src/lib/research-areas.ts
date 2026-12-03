@@ -1,5 +1,6 @@
 import { getProjects, type Project } from "@/lib/data/projects";
 import { getTools, type Tool } from "@/lib/data/tools";
+export { AREA_SHORT } from "@/lib/research-area-labels";
 
 export type ResearchArea = {
   slug: string;
@@ -150,7 +151,7 @@ const RULES: AreaRule[] = [
     description:
       "We look at safety at railroad crossings, the behavior behind pedestrian trespass on rail systems, and fatigue among train operators.",
     any: [/rail(road)? crossing/, /railroad/, /rail industry/],
-    paperKeywords: [/railroad/i, /rail crossing/i, /grade crossing/i, /\brail\b/i, /train/i],
+    paperKeywords: [/railroad/i, /rail crossing/i, /grade crossing/i, /\brail\b/i, /\btrains?\b/i],
   },
   {
     slug: "automated-vehicles",
@@ -196,6 +197,28 @@ const RULES: AreaRule[] = [
     ],
   },
 ];
+
+
+/**
+ * Most specific first: a paper on pedestrian crashes is filed under pedestrians, not under the broad crash
+ * area. The first area of a paper picks its cover drawing on /publications.
+ */
+const PAPER_AREA_ORDER = [
+  "rail-crossings",
+  "pavement-markings",
+  "automated-vehicles",
+  "traffic-data",
+  "vulnerable-road-users",
+  "speed-management",
+  "text-mining-ai",
+  "roadway-design",
+  "crash-prediction",
+];
+
+/** The research areas whose paper keywords match a title, most specific first. Empty when none match. */
+export function getPaperAreas(title: string): string[] {
+  return PAPER_AREA_ORDER.filter((slug) => matches(getPaperKeywords(slug), title));
+}
 
 /** Recent-paper keyword patterns per area slug, for /research. Kept next to the project rules. */
 export function getPaperKeywords(slug: string): RegExp[] {

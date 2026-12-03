@@ -1,0 +1,32 @@
+name: Something else on the site needs updating
+description: A team member, project, tool, news story or other page has old or wrong information.
+title: "Content: "
+labels: [content]
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: Where?
+      options:
+        - Team
+        - Projects
+        - Tools
+        - News or stories
+        - Research areas
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Copy the address from your browser.
+    validations:
+      required: false
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: What it says now and what it should say.
+    validations:
+      required: true

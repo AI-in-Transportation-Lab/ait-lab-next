@@ -20,6 +20,8 @@ export type FilterGroup = {
   allLabel?: string;
   /** Keep the inline segmented control even with more than 3 options (short labels only, like days). */
   segmented?: boolean;
+  /** Always a dropdown, even with 3 options or fewer (keeps a long toolbar on one line). */
+  dropdown?: boolean;
 };
 
 export type FilterSearch = {
@@ -356,7 +358,7 @@ function FilterBarInner({ groups = [], search, sort, summary, sticky = true, cla
   const sortValue = sort ? (params.get(sort.key) ?? sortDefault) : "";
   const sortLabel = sort?.options.find((o) => o.value === sortValue)?.label ?? "";
 
-  const inlineGroups = groups.filter((g) => (g.options.length > SEGMENTED_MAX && !g.segmented) || g.options.length === 0);
+  const inlineGroups = groups.filter((g) => g.dropdown || (g.options.length > SEGMENTED_MAX && !g.segmented) || g.options.length === 0);
   const results = summary?.match(/^\s*([\d,]+)/)?.[1];
 
   function dropdownFor(g: FilterGroup, align: "left" | "right" = "left") {

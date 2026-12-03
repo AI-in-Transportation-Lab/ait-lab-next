@@ -1,0 +1,598 @@
+[
+ {
+  "id": "gs-aU4yMueWZ3QC",
+  "title": "A Distribution-free Certification Framework For Trustworthy Crash-severity Prediction",
+  "authors": "Amir Rafe, Subasish Das",
+  "venue": "arXiv",
+  "year": 2026,
+  "type": "preprint",
+  "month": 9,
+  "url": "https://arxiv.org/abs/2609.11592"
+ },
+ {
+  "id": "gs-JdL-Xu2nR38C",
+  "title": "A Novel Cluster-based Multinomial Logit Modeling For Crash Severity Analysis In Collisions Involving Automated Ev-only Manufacturer (Aevom) Vehicles",
+  "authors": "Tausif Islam Chowdhury, Swastika Barua, Sharif Ahmed Rafat, Shriyank Somvanshi, Subasish Das",
+  "venue": "Scientific Reports",
+  "year": 2026,
+  "type": "journal",
+  "month": 7,
+  "url": "https://www.nature.com/articles/s41598-026-60266-7"
+ },
+ {
+  "id": "gs-3x-KLxxGyuUC",
+  "title": "Assessing The Role Of Intersection Proximity In Pedestrian Crashes: Insights From Data Mining Approach",
+  "authors": "Ahmed Hossain, Xiaoduan Sun, Subasish Das",
+  "venue": "arXiv",
+  "year": 2026,
+  "type": "preprint",
+  "month": 4,
+  "url": "https://arxiv.org/abs/2604.28065"
+ },
+ {
+  "id": "gs-6Zm5LS9gQ5UC",
+  "title": "Detecting Potential Crashes And Unsafe Conditions",
+  "authors": "",
+  "venue": "",
+  "year": 2026,
+  "type": "other",
+  "month": 4,
+  "url": "https://patents.google.com/patent/US20260120572A1/en"
+ },
+ {
+  "id": "gs-U3qCfcK-7lkC",
+  "title": "Impact Assessment Of Contributing Factors In Direct-impact Work Zone Crashes Using Heterogeneity And Constrained-based Discrete Choice Models",
+  "authors": "Tausif Islam Chowdhury, Michael Starewich, Swastika Barua, Anannya Ghosh Tusti, Subasish Das",
+  "venue": "Accident Analysis & Prevention",
+  "year": 2026,
+  "type": "journal",
+  "month": 6,
+  "url": "https://www.sciencedirect.com/science/article/pii/S0001457526000941",
+  "citations": 4
+ },
+ {
+  "id": "gs-s1ouQE5r0WUC",
+  "title": "Predicting Time Pressure Of Powered Two-wheeler Riders For Proactive Safety Interventions",
+  "authors": "Sumit S Shevtekar, Chandresh K Maurya, Gourab Sil, Subasish Das",
+  "venue": "arXiv",
+  "year": 2026,
+  "type": "preprint",
+  "month": 1,
+  "url": "https://arxiv.org/abs/2601.03173",
+  "citations": 1
+ },
+ {
+  "id": "gs-QtA78RmWg5MC",
+  "title": "Temporal Dynamics In Barrier-involved Crashes: Determining Shifts In Driving Behavior And Injury Risk Across Multi-year Periods",
+  "authors": "Swastika Barua, Monire Jafari, Michael Starewich, Reuben Tamakloe, Nawaf Alnawmasi, Subasish Das",
+  "venue": "Scientific Reports",
+  "year": 2026,
+  "type": "journal",
+  "month": 3,
+  "url": "https://www.nature.com/articles/s41598-026-45273-y"
+ },
+ {
+  "id": "gs-ujxm2eEBZHIC",
+  "title": "A Comprehensive Survey On Bio-inspired Algorithms: Taxonomy, Applications, And Future Directions",
+  "authors": "Shriyank Somvanshi, Md Monzurul Islam, Syed Aaqib Javed, Gaurab Chhetri, Kazi Sifatul Islam, Tausif Islam Chowdhury, Sazzad Bin Bashar Polock, Anandi Dutta, Subasish Das",
+  "venue": "arXiv",
+  "year": 2025,
+  "type": "preprint",
+  "month": 5,
+  "url": "https://arxiv.org/abs/2506.04238",
+  "citations": 9
+ },
+ {
+  "id": "gs-6IBXqrN-DEwC",
+  "title": "Advancing Intelligent Sequence Modeling: Evolution, Trade-offs, And Applications Of State-space Architectures From S4 To Mamba",
+  "authors": "",
+  "venue": "",
+  "year": 2025,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&cstart=100&pagesize=100&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:6IBXqrN-DEwC",
+  "citations": 6
+ },
+ {
+  "id": "gs-C-Rn0OCouf8C",
+  "title": "From Maneuver to Mishap: A Systematic Literature Review on U-Turn Safety Risks",
+  "authors": "Syed Aaqib Javed, Anannya Ghosh Tusti, Biplov Pandey, Subasish Das",
+  "venue": "arXiv",
+  "year": 2025,
+  "type": "preprint",
+  "month": 2,
+  "url": "https://arxiv.org/abs/2502.12556"
+ },
+ {
+  "id": "gs-iKswqCX-FLkC",
+  "title": "From S4 To Mamba: A Comprehensive Survey On Structured State Space Models",
+  "authors": "Shriyank Somvanshi, Md Monzurul Islam, Mahmuda Sultana Mimi, Sazzad Bin Bashar Polock, Gaurab Chhetri, Subasish Das",
+  "venue": "arXiv",
+  "year": 2025,
+  "type": "preprint",
+  "month": 3,
+  "url": "https://arxiv.org/abs/2503.18970",
+  "citations": 64
+ },
+ {
+  "id": "gs-onKP9CxGSkIC",
+  "title": "Generating Safest Route Based On Road Network Characteristics And Operational Measures",
+  "authors": "",
+  "venue": "",
+  "year": 2025,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&cstart=20&pagesize=80&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:onKP9CxGSkIC"
+ },
+ {
+  "id": "gs-8gBurD7jEYQC",
+  "title": "Hydrodynamic Simulation And Validation Of Coastal Flooding In Galveston County, Texas: 2008 Hurricane Ike Case Study And 100-year Flood Map Development",
+  "authors": "Md Shah Mominul Islam Momin, Eunsang Cho, Eunsaem Cho, Subasish Das",
+  "venue": "AGU25",
+  "year": 2025,
+  "type": "conference",
+  "month": 12,
+  "url": "https://scholar.google.com/scholar?cluster=17844017033586344027&hl=en&oi=scholarr"
+ },
+ {
+  "id": "gs-HKviVsUxM5wC",
+  "title": "Impact Of Temporal, Spatial, And Roadway Factors On Driver Overrides In Level 2 Automation: A Bivariate Binary Probit Model Analysis",
+  "authors": "Swastika Barua, Mahmuda Sultana Mimi, Syed Aaqib Javed, Reuben Tamakloe, Subasish Das",
+  "venue": "Transportation Research Part F: Traffic Psychology and Behaviour",
+  "year": 2025,
+  "type": "journal",
+  "month": 11,
+  "url": "https://www.sciencedirect.com/science/article/pii/S1369847825003110"
+ },
+ {
+  "id": "gs-3lUAU8Oskd0C",
+  "title": "Investigating Pedestrian-Vehicle Crashes on Interstate Highways: Applying Random Parameter Logit Model",
+  "authors": "Ahmed Hossain, Xiaoduan Sun, Subasish Das, Monire Jafari, M Ashifur Rahman",
+  "venue": "SSRN",
+  "year": 2025,
+  "type": "preprint",
+  "month": 1,
+  "doi": "10.2139/ssrn.4649205",
+  "url": "https://doi.org/10.2139/ssrn.4649205"
+ },
+ {
+  "id": "gs-tgTmbKTkO1IC",
+  "title": "Model Context Protocols In Adaptive Transport Systems: A Survey",
+  "authors": "Gaurab Chhetri, Shriyank Somvanshi, Md Monzurul Islam, Shamyo Brotee, Mahmuda Sultana Mimi, Dipti Koirala, Biplov Pandey, Subasish Das",
+  "venue": "arXiv",
+  "year": 2025,
+  "type": "preprint",
+  "month": 8,
+  "url": "https://arxiv.org/abs/2508.19239",
+  "citations": 10
+ },
+ {
+  "id": "gs-nU66GSXDKhoC",
+  "title": "Not Just Another Survey On Physics-informed Neural Networks (Pinns): Foundations, Advances, And Open Problems",
+  "authors": "ANANDI DUTTA, SUBASISH DAS",
+  "venue": "",
+  "year": 2025,
+  "type": "other",
+  "month": 5,
+  "url": "https://www.researchgate.net/profile/Shriyank-Somvanshi/publication/394624352_Not_Just_Another_Survey_on_Physics-Informed_Neural_Networks_PINNs_Foundations_Advances_and_Open_Problems/links/68a4bb5f1bee4d42a240e9a0/Not-Just-Another-Survey-on-Physics-Informed-Neural-Networks-PINNs-Foundations-Advances-and-Open-Problems.pdf",
+  "citations": 7
+ },
+ {
+  "id": "gs-pxXbYLTb8EgC",
+  "title": "Quantifying How Much Key Factors Influence Freeway Operational Speeds During Noncongested Periods",
+  "authors": "",
+  "venue": "",
+  "year": 2025,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:pxXbYLTb8EgC"
+ },
+ {
+  "id": "gs-MNNNGtAgD4EC",
+  "title": "Realism And Causality In Synthetic Data Generation: A Survey",
+  "authors": "Gaurab Chhetri, Shriyank Somvanshi, Mahmuda Sultana Mimi, Mohammed Wasim Ansari, Md Monzurul Islam, Swastika Barua, Subasish Das",
+  "venue": "SSRN",
+  "year": 2025,
+  "type": "preprint",
+  "month": 10,
+  "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5679762",
+  "citations": 3
+ },
+ {
+  "id": "gs-j7XjBeKFbTsC",
+  "title": "Unequal Paths To Nature: Mobile-phone Insights Into Park Visits In Nine Major Cities In The United States",
+  "authors": "Michaelmary Chukwu, Xiao Huang, Khadijah Audu, Huaqing Wang, Subasish Das",
+  "venue": "Urban Forestry & Urban Greening",
+  "year": 2025,
+  "type": "journal",
+  "month": 11,
+  "url": "https://www.sciencedirect.com/science/article/pii/S1618866725005308",
+  "citations": 5
+ },
+ {
+  "id": "gs-o-PowTg_VKEC",
+  "title": "Unmasking Vehicle Automation–severity Interactions Through Multimodal Association Rules Mining",
+  "authors": "",
+  "venue": "",
+  "year": 2025,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&cstart=20&pagesize=80&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:o-PowTg_VKEC"
+ },
+ {
+  "id": "gs-inmFHauC9wsC",
+  "title": "Who Should Be Responsible for Setting Standards for How Automated Vehicles are Used? Insights from the Nationwide Survey",
+  "authors": "Abdallah Kinero, Boniphace Kutela, Subasish Das, Ahmed Hossain",
+  "venue": "SSRN",
+  "year": 2025,
+  "type": "preprint",
+  "month": 1,
+  "doi": "10.2139/ssrn.4956111",
+  "url": "https://doi.org/10.2139/ssrn.4956111"
+ },
+ {
+  "id": "gs-vVJNg6_NJEsC",
+  "title": "Interpersonal violence and gender inequality in adolescents: a systematic analysis of Global Burden of Disease data from 1990 to 2019",
+  "authors": "Patricia Cullen, Amy E Peden, Kate L Francis, Karly I Cini, Peter Azzopardi, Holger Möller, Maragaret Peden, Susan M Sawyer, Sally Nathan, Rohina Joshi, George C Patton, Rebecca Q Ivers",
+  "venue": "Journal of Adolescent Health",
+  "year": 2024,
+  "type": "journal",
+  "month": 2,
+  "doi": "10.1016/j.jadohealth.2023.08.044",
+  "url": "https://www.sciencedirect.com/science/article/pii/S1054139X23004573",
+  "citations": 6
+ },
+ {
+  "id": "gs-oursBaop5wYC",
+  "title": "Speed Limits in Texas",
+  "authors": "Kay Fitzpatrick, Steven P Venglar, Subasish Das, Michael P Pratt, Eun Sug Park, Raul Avelar, Minh Le",
+  "venue": "Texas A&M Transportation Institute",
+  "year": 2024,
+  "type": "report",
+  "month": 4,
+  "url": "https://rosap.ntl.bts.gov/view/dot/74591"
+ },
+ {
+  "id": "gs-x21FZCSn4ZoC",
+  "title": "Effectiveness of Traffic Calming Zone in Crash Prone Areas: A Case Study in Iran",
+  "authors": "Shahrbanoo Kavianpour, Frashidreza Haghighi, Abbas Sheykhfard, Grigorios Fountas, Subasish Das",
+  "venue": "Transportation Research Board 102nd Annual MeetingTransportation Research Board",
+  "year": 2023,
+  "type": "conference",
+  "url": "https://trid.trb.org/View/2117797",
+  "citations": 1
+ },
+ {
+  "id": "gs-cBPnxVikjH8C",
+  "title": "TCRP Synthesis 156: How Do Transit Agencies Use Social Media?",
+  "authors": "Subasish Das",
+  "venue": "TR News",
+  "year": 2023,
+  "type": "other",
+  "month": 1,
+  "url": "https://trid.trb.org/View/2132203",
+  "citations": 1
+ },
+ {
+  "id": "gs-9DLIHnF0jcYC",
+  "title": "Develop a real-time decision support tool for rural roadway safety improvements",
+  "authors": "Subasish Das, S Geedipally, K Fitzpatrick, E Park, L Wu, Z Wei, Stephanie Paal",
+  "venue": "Texas Department of Transportation, Austin",
+  "year": 2022,
+  "type": "report",
+  "url": "https://www.researchgate.net/profile/Subasish-Das/publication/365728852_Develop_a_Real-Time_Decision_Support_Tool_for_Rural_Roadway_Safety_Improvements/links/638061d848124c2bc6699782/Develop-a-Real-Time-Decision-Support-Tool-for-Rural-Roadway-Safety-Improvements.pdf",
+  "citations": 3
+ },
+ {
+  "id": "gs-c1e4I3QdEKYC",
+  "title": "Guide for Snow and Ice Control Operations",
+  "authors": "John A Habermann, William Holik, William Hwang, Subasish Das, Emira Rista, Diana Clonch",
+  "venue": "",
+  "year": 2022,
+  "type": "report",
+  "month": 4,
+  "url": "https://subasish.github.io/ait_lab/pdfs/2022%20(R)%20NCHRP06-18FinalReport.pdf"
+ },
+ {
+  "id": "gs-G1UMdFYMoxkC",
+  "title": "Improving Pedestrian Safety at Signalized Intersections: Impacts of Corner Radius",
+  "authors": "Kay Fitzpatrick, Ann Do, R Avelar, M. Pratt, Subasish Das",
+  "venue": "ITE Journal",
+  "year": 2022,
+  "type": "journal",
+  "month": 6,
+  "url": "https://www.researchgate.net/profile/Subasish-Das/publication/361018643_Improving_Pedestrian_Safety_at_Signalized_Intersections_Impacts_of_Corner_Radius/links/6298014c416ec50bdb035809/Improving-Pedestrian-Safety-at-Signalized-Intersections-Impacts-of-Corner-Radius.pdf?origin=journalDetail&_tp=eyJwYWdlIjoiam91cm5hbERldGFpbCJ9",
+  "citations": 1
+ },
+ {
+  "id": "gs-Ade32sEp0pkC",
+  "title": "Safety and Operations of Automated Delivery Vehicles: A Scoping Review",
+  "authors": "Subasish Das, Zihang Wei, Vinesh Ravuri",
+  "venue": "",
+  "year": 2022,
+  "type": "report",
+  "month": 12,
+  "url": "https://www.researchgate.net/profile/Subasish-Das/publication/351991057_Safety_and_Operations_of_Automated_Delivery_Vehicles_A_Scoping_Review/links/60b468e8299bf1f6d5881371/Safety-and-Operations-of-Automated-Delivery-Vehicles-A-Scoping-Review.pdf",
+  "citations": 2
+ },
+ {
+  "id": "gs-IaI1MmNe2tcC",
+  "title": "American Generations and Traffic Fatalities: Exploratory Evaluation from Person Level Data",
+  "authors": "Subasish Das",
+  "venue": "Transportation Research Board 100th Annual MeetingTransportation Research BoardTransportation Research Board",
+  "year": 2021,
+  "type": "conference",
+  "url": "https://trid.trb.org/View/1758975"
+ },
+ {
+  "id": "gs-DBa1UEJaJKAC",
+  "title": "Automobile Safety Inspection",
+  "authors": "Subasish Das",
+  "venue": "International Encyclopedia of Transportation; Vickerman, R., Ed.; Elsevier: Oxford, UK",
+  "year": 2021,
+  "type": "book",
+  "month": 1,
+  "doi": "10.1016/b978-0-08-102671-7.10112-5",
+  "url": "https://subasish.github.io/ait_lab/pdfs/2021%20(BC)%20Das%20Inspection%20IET.pdf",
+  "citations": 4
+ },
+ {
+  "id": "gs-XUvXOeBm_78C",
+  "title": "Data Dive into Transportation Research Record Articles",
+  "authors": "Subasish Das",
+  "venue": "TR NEWS",
+  "year": 2021,
+  "type": "other",
+  "month": 1,
+  "url": "https://static.tti.tamu.edu/tti.tamu.edu/documents/trnews331-pp25-31.pdf",
+  "citations": 2
+ },
+ {
+  "id": "gs-LdasjJ6CEcoC",
+  "title": "Fatal Crash Reporting in Media: A Case Study on Bangladesh",
+  "authors": "S Das",
+  "venue": "Transportation Research Record",
+  "year": 2021,
+  "type": "journal",
+  "url": "https://scholar.google.com/scholar?cluster=1058893406975030424&hl=en&oi=scholarr",
+  "citations": 3
+ },
+ {
+  "id": "gs-7wO8s98CvbsC",
+  "title": "Last Forty Years of ITE Journal Articles: A Scientometric Overview",
+  "authors": "Subasish Das, Hamsa Zubaidi",
+  "venue": "ITE Journal",
+  "year": 2021,
+  "type": "journal",
+  "url": "https://subasish.github.io/ait_lab/pdfs/2021%20(A)%20Das%20ITE%20Last%20Forty%20Years.pdf",
+  "citations": 2
+ },
+ {
+  "id": "gs-j7_hQOaDUrUC",
+  "title": "Light Delivery Vehicles Crashes: Identifying Insights using Joint Dimension Reduction and Clustering",
+  "authors": "Subasish Das, Anandi Dutta",
+  "venue": "Transportation Research Board 100th Annual MeetingTransportation Research BoardTransportation Research Board",
+  "year": 2021,
+  "type": "conference",
+  "url": "https://trid.trb.org/View/1759984",
+  "citations": 1
+ },
+ {
+  "id": "gs-nRpfm8aw39MC",
+  "title": "Motorcycle crash causation study: Exploratory topic models from crash narrative reports",
+  "authors": "S Das, A Dutta, I Tsapakis",
+  "venue": "Transportation Research Record",
+  "year": 2021,
+  "type": "journal",
+  "url": "https://scholar.google.com/scholar?cluster=6822582388435341685&hl=en&oi=scholarr",
+  "citations": 2
+ },
+ {
+  "id": "gs-VN7nJs4JPk0C",
+  "title": "National Cooperative Highway Research Program (NCHRP) 20-07 (384): Core Competencies for Key Safety Analysis",
+  "authors": "Karen Dixon, Subasish Das, Ingrid Potts",
+  "venue": "",
+  "year": 2021,
+  "type": "report",
+  "month": 7,
+  "url": "https://subasish.github.io/ait_lab/pdfs/2021%20(R)%20NCHRP20-07Task384FinalReport.pdf"
+ },
+ {
+  "id": "gs-7Hz3ACDFbsoC",
+  "title": "Pandemic and Transportation Research: Bibliometric Analysis and Topic Modeling",
+  "authors": "Subasish Das, Magdalena Theel",
+  "venue": "Transportation Research Board 100th Annual MeetingTransportation Research BoardTransportation Research Board",
+  "year": 2021,
+  "type": "conference",
+  "url": "https://trid.trb.org/View/1759313",
+  "citations": 3
+ },
+ {
+  "id": "gs-7BrZ7Jt4UNcC",
+  "title": "Pattern Recognition from Rail Grade Crossing Fatal Crashes",
+  "authors": "Subasish Das, Steven M Lavrenz, Lingtao Wu, Mohammad Jalayer, Xiaoqiang Kong",
+  "venue": "Transportation Research Board 100th Annual MeetingTransportation Research BoardTransportation Research Board",
+  "year": 2021,
+  "type": "conference",
+  "url": "https://trid.trb.org/View/1759793",
+  "citations": 1
+ },
+ {
+  "id": "gs-pAkWuXOU-OoC",
+  "title": "Big data and transportation safety: connecting the dots",
+  "authors": "Subasish Das, Greg P Griffin",
+  "venue": "Proc. Transp. Res. Board Annu. Meeting",
+  "year": 2020,
+  "type": "conference",
+  "month": 1,
+  "url": "http://subasish.github.io/pages/TRBAM/2020/papers/14.pdf",
+  "citations": 4
+ },
+ {
+  "id": "gs-eGYfIraVYiQC",
+  "title": "NCHRP 14-40: Comparison of Cost, Safety, and Environmental Benefits of Routine Mowing and Managed Succession of Roadside Vegetation",
+  "authors": "Beverly Storey, Subasish Das, Jett McFalls, Raul Avelar Moran, Bahar Dadashova",
+  "venue": "",
+  "year": 2020,
+  "type": "report",
+  "month": 11,
+  "url": "https://onlinepubs.trb.org/Onlinepubs/nchrp/docs/NCHRP14-40FinalReport.pdf"
+ },
+ {
+  "id": "gs-gVv57TyPmFsC",
+  "title": "Small Community and Rural Transportation",
+  "authors": "Steven Gayle, Subasish Das, Srinivas Geedipally, Noreen C McDonald, Tabitha S Combs",
+  "venue": "",
+  "year": 2020,
+  "type": "other",
+  "month": 9,
+  "url": "https://search.proquest.com/openview/c5ded27f7ff15fbbaa6829a42f06df4f/1?pq-origsite=gscholar&cbl=42116"
+ },
+ {
+  "id": "gs-lmc2jWPfTJgC",
+  "title": "Vision zero hashtags in social media: understanding end-user needs from natural language processing",
+  "authors": "Subasish Das, Kartikeya Jha, Anandi Dutta",
+  "venue": "The Proceedings of Transportation Research Board Annual Meeting, Washington DC",
+  "year": 2020,
+  "type": "conference",
+  "month": 1,
+  "url": "https://subasish.github.io/pages/TRBAM/2020/papers/17.pdf",
+  "citations": 2
+ },
+ {
+  "id": "gs-wE-fMHVdjMkC",
+  "title": "# TRBAM: Social Media Interactions from Transportation’s Largest Conference",
+  "authors": "Subasish Das",
+  "venue": "TR News",
+  "year": 2019,
+  "type": "other",
+  "month": 11,
+  "url": "https://trid.trb.org/View/1674289",
+  "citations": 5
+ },
+ {
+  "id": "gs-5ugPr518TE4C",
+  "title": "Estimating Annual Average Daily Traffic for Low-Volume Roadways",
+  "authors": "Xiaoduan Sun, Subasish Das",
+  "venue": "12th International Conference on Low-Volume Roads",
+  "year": 2019,
+  "type": "conference",
+  "month": 9,
+  "url": "https://onlinepubs.trb.org/onlinepubs/circulars/ec248.pdf#page=202"
+ },
+ {
+  "id": "gs-2VqYfGB8ITEC",
+  "title": "Estimating Annual Average Daily Traffic for Low-Volume Roadways: A Case Study in Louisiana",
+  "authors": "Xiaoduan Sun, Subasish Das",
+  "venue": "Transportation Research Circular",
+  "year": 2019,
+  "type": "conference",
+  "month": 9,
+  "url": "https://trid.trb.org/View/1689977",
+  "citations": 2
+ },
+ {
+  "id": "gs-tS2w5q8j5-wC",
+  "title": "Louisiana Pedestrian Crash Analysis with Multinomial Logit Model and Bayesian Network",
+  "authors": "Ming Sun, Xiaoduan Sun, Donghui Shan, Destiny Armstrong, Subasish Das",
+  "venue": "Transportation Research Board 98th Annual MeetingTransportation Research Board",
+  "year": 2019,
+  "type": "conference",
+  "url": "https://trid.trb.org/View/1573239",
+  "citations": 1
+ },
+ {
+  "id": "gs-kz9GbA2Ns4gC",
+  "title": "What We Talk About When We Talk About Ped-bike Collisions In Youtube",
+  "authors": "",
+  "venue": "",
+  "year": 2019,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:kz9GbA2Ns4gC"
+ },
+ {
+  "id": "gs-65Yg0jNCQDAC",
+  "title": "Task B: MCCS Data Analysis Report and Literature Review Final Report",
+  "authors": "F Bents, S Das, C Flannagan, D Florence, L Higgins, M Manser, N Schulz, E Shipp, A Trueblood, B Wilson",
+  "venue": "Texas A&M Transportation Institute, College Station, TX",
+  "year": 2018,
+  "type": "report",
+  "month": 1,
+  "url": "http://subasish.github.io/SD_Conts/2017%20Bents%20FHWA%20Motorcycle%20Countermeasure%20MCCS.pdf",
+  "citations": 1
+ },
+ {
+  "id": "gs-3s1wT3WcHBgC",
+  "title": "Analysis of the Shoulder Widening Need on the State Highway System",
+  "authors": "K. Dixon, K Fitzpatrick, R Avelar, Subasish Das",
+  "venue": "Texas Department of Transportation",
+  "year": 2017,
+  "type": "report",
+  "url": "https://trid.trb.org/View/1474482",
+  "citations": 4
+ },
+ {
+  "id": "gs-NaGl4SEjCO4C",
+  "title": "Text mining on 100 years of Air Crash Narratives: Key Findings",
+  "authors": "Subasish Das, Anandi Dutta, Michelle Zupancich",
+  "venue": "Transportation Research Board 96th Annual Meeting",
+  "year": 2017,
+  "type": "conference",
+  "url": "https://scholar.google.com/scholar?cluster=17543574015588738753&hl=en&oi=scholarr",
+  "citations": 3
+ },
+ {
+  "id": "gs-F2UWTTQJPOcC",
+  "title": "Passing Behavior on Rural Roadways: Knowledge Extraction from SHRP-2 Data",
+  "authors": "Subasish Das, Lisa Minjares-Kyle",
+  "venue": "",
+  "year": 2016,
+  "type": "report",
+  "month": 9,
+  "url": "https://subasish.github.io/SD_Conts/2016%20Das%20TTI%20Improper%20Passing.pdf"
+ },
+ {
+  "id": "gs-tOudhMTPpwUC",
+  "title": "User Sentiment Analysis with Louisiana Social Media Data for Effective Crash Countermeasures",
+  "authors": "Xiaoduan Sun, Subasish Das",
+  "venue": "",
+  "year": 2015,
+  "type": "report",
+  "month": 6,
+  "url": "http://subasish.github.io/SD_Conts/2015%20Das%20LTRC%20TIRE%20Sentiment%20Analysis.pdf"
+ },
+ {
+  "id": "gs-Y0pCki6q_DkC",
+  "title": "Investigating the safety impact of raised pavement markers on freeways in Louisiana",
+  "authors": "Subasish Das, Xiaoduan Sun, Yulong He, Fan Wang, Charles Leboeuf",
+  "venue": "International Journal of Engineering Research and Innovation",
+  "year": 2013,
+  "type": "journal",
+  "url": "https://subasish.github.io/ait_lab/pdfs/2013%20(A)%20Das%20IJERI%20Investigating%20The%20Safety%20Imapct%20of%20Raised%20Pavement%20Markers%20on%20Freeways%20in%20Louisiana.pdf",
+  "citations": 11
+ },
+ {
+  "id": "gs-za7pDTvVV8kC",
+  "title": "Hybrid Dimension Reduction And Random Parameter Logit Models To Classify Crash Severity In Glare Induced Traffic Crashes",
+  "authors": "",
+  "venue": "",
+  "year": 0,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&cstart=400&pagesize=100&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:za7pDTvVV8kC"
+ },
+ {
+  "id": "gs-9LpHyFPp1DQC",
+  "title": "Motorcyclist Injury Severity On Curved Segments: Temporal Variations & Unobserved Heterogeneity",
+  "authors": "",
+  "venue": "",
+  "year": 0,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&cstart=300&pagesize=100&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:9LpHyFPp1DQC",
+  "citations": 2
+ },
+ {
+  "id": "gs-BCdnXsLIVDwC",
+  "title": "Proactive Fall Detection For Powered Two-wheelers Safety Interventions: A Cross-dataset Benchmark On Simulation Collision Data",
+  "authors": "",
+  "venue": "",
+  "year": 0,
+  "type": "other",
+  "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=qK-YgxAAAAAJ&cstart=400&pagesize=100&sortby=pubdate&citation_for_view=qK-YgxAAAAAJ:BCdnXsLIVDwC"
+ }
+]

@@ -1,0 +1,47 @@
+name: Something on the website is broken
+description: A page does not load, a link goes nowhere, something looks wrong or is hard to use.
+title: "Website: "
+labels: [website]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for telling us. A link and a sentence are enough.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Copy the address from your browser.
+      placeholder: https://www.ait-lab.org/publications
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Computer
+        - Phone
+        - Tablet
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome, Safari, Firefox, Edge
+    validations:
+      required: false
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Optional. Paste or drag an image here.
+    validations:
+      required: false
