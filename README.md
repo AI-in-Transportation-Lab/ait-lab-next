@@ -2,7 +2,7 @@
 
 The website of the Artificial Intelligence in Transportation (AIT) Lab at Texas State University. It shows the lab's research areas, funded projects, tools, publications, paper stories, theses, team, courses and news.
 
-Built with Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript and Tailwind CSS 4. Every page is prerendered. Only the publication list is refreshed from the lab's Google Scholar export, once a day.
+Live at https://www.ait-lab.org. Built with Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript and Tailwind CSS 4. Every page is prerendered from files in this repository. The publication list is refreshed from OpenAlex every week by a GitHub Action.
 
 ## Run it
 
@@ -30,7 +30,7 @@ The site deploys to Vercel as a standard Next.js project: import the repository 
 
 | Environment variable | When to set it |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Once the real domain is ready, for example `https://aitlab.txstate.edu`. |
+| `NEXT_PUBLIC_SITE_URL` | The production address, `https://www.ait-lab.org`. |
 | `SITE_NOINDEX=1` | On trial or preview deployments you share for feedback. It tells search engines to skip the whole site, so a trial never competes with the live one. Remove it for the real launch. |
 
 ## Update content
@@ -49,8 +49,8 @@ All content lives in this repository. There is no CMS or backend. Edit a file, r
 | Courses | `src/data/courses.json` | |
 | TRB 2026 schedule | `src/data/trbam2026.json` | |
 | Annual reports and conference schedules | `src/data/resources.json` | One entry per report or event. Put the PDF in `public/`. The footer, menu, About page and `/reports` update on their own. |
-| Journal impact factors | `src/data/journal_impact_factors.json` | Joined to publications by journal name. |
-| Publications | Remote Google Scholar export | Fetched on the server and cached for a day. If the fetch fails, the page shows a message and a link to Google Scholar. |
+| Journal impact factors | `src/data/journal_impact_factors.json` | Clarivate Journal Impact Factors, each with the publisher page it was read from. Joined to publications by ISSN, then by name. Update the values each June when the new Journal Citation Reports come out. |
+| Publications | `src/data/publications.json` | Written by `scripts/update-publications.mjs` from OpenAlex; do not edit by hand. Papers OpenAlex does not index go in `src/data/publications-extra.json`, and records to hide in `src/data/publications-exclude.json`. See below. |
 | Research areas | `src/lib/research-areas.ts` | Keyword rules that tag projects, tools and papers into areas. |
 
 Pages never read these files directly. Typed loaders in `src/lib/data/` clean and normalize them. `src/lib/data/README.md` lists every loader and cleanup rule.
@@ -67,6 +67,12 @@ node scripts/rewrite-image-paths.mjs        # points .png and .jpg references in
 ```
 
 Both scripts are safe to run again. Old `.png` and `.jpg` URLs redirect to the `.webp` files.
+
+### Publications
+
+`.github/workflows/update-publications.yml` runs every Monday (or by hand from the Actions tab). It runs `node scripts/update-publications.mjs`, which reads OpenAlex, removes duplicates, joins impact factors and writes `src/data/publications.json`, then commits the file, which redeploys the site. The script refuses to write when the result looks wrong (papers vanishing, citations dropping), so the site keeps the last good list and the run fails with an email to the repository owners. The job also keeps one issue, "Journals missing an impact factor", up to date.
+
+Run it locally with `node scripts/update-publications.mjs --check` to see the report without writing. An optional free OpenAlex key (`OPENALEX_API_KEY`, as an environment variable or a repository secret) gives it its own request budget.
 
 ## Project layout
 
@@ -107,6 +113,10 @@ Press Cmd+K (Ctrl+K on Windows and Linux) or `/`, or use the Search button in th
 
 3D model credits: vehicles, street lights, trees and rocks by Quaternius (CC0); Mitsubishi L200 by Muhammad Reyhan and Cargo Truck by J-Toastie (CC BY 3.0), via Poly Pizza. Details in public/models/LICENSE.md. Route shield geometry follows the public-domain US Interstate shield.
 
+## Report a problem
+
+Use the issue forms at https://github.com/AI-in-Transportation-Lab/ait-lab-next/issues/new/choose (also linked as "Report a problem" in the site footer).
+
 ## Old links
 
-Run `node scripts/check-legacy-urls.mjs http://localhost:3300` to check that every old page, route, public file and query param still works (add `PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs` to include the browser filter checks).
+Run `node scripts/check-legacy-urls.mjs http://localhost:3000` to check that every old page, route, public file and query param still works (add `PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs` to include the browser filter checks).

@@ -19,12 +19,11 @@ This site has one design system ("Highway at night"). Every change must look and
    - Colors: tokens only (`ink`, `ink-2`, `line`, `paint-ink`, `sign`, ...), never raw hex in components.
 3. **If nothing fits, extend an existing component** (a prop or a variant) rather than writing a one-off. A genuinely new shared component goes in `src/components/ui/` and gets a short entry in `DESIGN.md` section 8.
 4. **Hover, focus and active states follow `DESIGN.md` section 9**: change color, fill or surface only; links go solid to dashed; nothing moves or scales.
-5. **Check both themes and phone width** (390px) before reporting, with no horizontal scroll.
+5. **Check both themes and phone width** (390px) before opening a pull request, with no horizontal scroll.
 
 ## Other project rules
 
-- The dev server runs on port 3300 (`npx next dev -p 3300`); port 3000 belongs to another project.
-- Cache Components is on: no `dynamicParams`; see `DESIGN.md` section 17 for the Next 16 gotchas.
+- Cache Components is on: no `dynamicParams`; see `DESIGN.md` section 16 for the Next 16 gotchas.
 - Never read files from `public/` at runtime with a computed path: the file tracer then copies all of `public/` into every server function and the Vercel Hobby deploy fails its 12-function limit. Use build-time data (see `scripts/file-sizes.mjs`) and `outputFileTracingExcludes` in `next.config.ts`.
 - Every new page gets `buildMetadata`, breadcrumb JSON-LD, `opengraph-image.tsx` and `twitter-image.tsx` (see `src/app/reports/`), and an entry in `src/app/sitemap.ts`.
 - Run `npm run lint` before committing. Commit in small logical commits.

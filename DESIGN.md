@@ -1,6 +1,6 @@
 # DESIGN.md (v2, "Highway at night")
 
-The brief every builder agent reads before touching a page. The system (tokens, `src/components/ui/`, `src/components/site/`) is owned by the design lead. If you need a change, report it as a change request (file, what, why). Do not fork components.
+The design system of the AIT Lab website. Read it before changing a page. Tokens live in `src/styles/tokens.css`, shared components in `src/components/ui/` and `src/components/site/`. If a shared component does not fit, extend it with a prop or variant instead of copying it.
 
 Reference page: `src/app/theses/page.tsx` with `src/components/theses/`.
 
@@ -253,7 +253,7 @@ A drop-in for `CardMedia` when the image is a screenshot of software (tool cards
 See Motion. In grids give `itemClassName="h-full"` so cards stay equal height.
 
 ### Site chrome
-`SiteNav` (64px solid bar plus 1px hairline, so 65px; the sticky FilterBar sits at `top-[65px]` from md up and is not sticky on phones; on phones the search icon sits beside the menu button in the closed header and the Research dropdown also opens with ArrowDown and moves with arrows, Home and End; logo with a condensed display wordmark, Overpass 500 links, active link has a dashed yellow centerline, `SiteSearch` trigger, theme toggle), `MobileMenu` (full-screen dark dialog, big display links), `SiteFooter` (a gantry with three guide signs for Research, The lab and Reports and events; the display "Write to the lab" line over a dashed lane line with the email and an address sign that opens the map; a shoulder strip with the copyright, Texas State link, social links and "Designed and built by Gaurab Chhetri · 3D credits", all inline links via `TextLink`), `ScrollProgress`, `ThemeToggle`, `Logo`. All mounted in `src/app/layout.tsx`; never render them in pages.
+`SiteNav` (64px solid bar plus 1px hairline, so 65px; the sticky FilterBar sits at `top-[65px]` from md up and is not sticky on phones; on phones the search icon sits beside the menu button in the closed header and the Research dropdown also opens with ArrowDown and moves with arrows, Home and End; logo with a condensed display wordmark, Overpass 500 links, active link has a dashed yellow centerline, `SiteSearch` trigger, theme toggle), `MobileMenu` (full-screen dark dialog, big display links), `SiteFooter` (a gantry with three guide signs for Research, The lab and Reports and events; the display "Write to the lab" line over a dashed lane line with the email and an address sign that opens the map; a shoulder strip with the copyright, Texas State link, social links and "Designed and built by Gaurab Chhetri · Credits · Report a problem", all inline links via `TextLink`), `ScrollProgress`, `ThemeToggle`, `Logo`. All mounted in `src/app/layout.tsx`; never render them in pages.
 
 ## 9. States (every interactive element, both themes, no layout shift)
 
@@ -283,7 +283,7 @@ Gradient text, purple, neon glows or colored shadows on chrome, glass or `backdr
 
 First person plural, plain words. Headlines say what the lab does. Short labels. Numbers say what they count. Bios, descriptions, news and stories stay verbatim. Invent nothing.
 
-## 13. Checklist before you report
+## 13. Checklist before you open a pull request
 
 - `npx tsc --noEmit` and `npx eslint` clean for your files.
 - Both themes at 320, 390, 768, 1024, 1440 and 1920; no horizontal scroll; nav on one line at 1024.
@@ -291,15 +291,11 @@ First person plural, plain words. Headlines say what the lab does. Short labels.
 - Longest and shortest real data in every list; empty results; missing image or number.
 - No banned pattern.
 
-## 14. Replaced
-
-Sections of the v1 file on tokens, type, components, motion and banned patterns are superseded by the above.
-
-## 15. Data
+## 14. Data
 
 Pages never read JSON directly. Use the typed loaders in `src/lib/data/`. See [src/lib/data/README.md](src/lib/data/README.md) for the full list and types. Loaders available now: `getProjects`, `getProject`, `getProjectSlugs`, `getOngoingProjects`, `getSponsors`, `getTools`, `getTool`, `getToolsForProject`, `getDirector`, `getTeam`, `getFellows`, `getPerson`, `getPersonSlugs`, `getAlumni`, `getNews`, `getNewsItem`, `getNewsArticles`, `getNewsSlugs`, `getStories`, `getStory`, `getStorySlugs`, `getTheses`, `getThesis`, `getCourses`, `getCourse`, `getTrbamPapers`, `getTrbamDays`, `getPublications`, `getImpactFactors`, `getImageSize`.
 
-## 16. SEO
+## 15. SEO
 
 Every page, no exceptions:
 - Metadata through `buildMetadata` from `@/lib/seo/metadata`. Static pages `export const metadata = buildMetadata({ title, description, path })`. Detail pages `export async function generateMetadata({ params })` that awaits `params` and returns `buildMetadata(...)`. The title is the page's own name; the root template adds " · AIT Lab". Description is plain, unique, one or two sentences.
@@ -308,9 +304,9 @@ Every page, no exceptions:
 - Structured data builders in `@/lib/seo/jsonld`: `organization()` (already in the layout), `person()`, `researchProject()`, `softwareApplication()`, `scholarlyArticle()`, `newsArticle()`, `course()`, `breadcrumbList(items)`. Render with `JsonLd`.
 - Site constants (url, name, contact, address) in `@/lib/seo/site`. `siteUrl` comes from `NEXT_PUBLIC_SITE_URL`, fallback `https://ait-lab.vercel.app`.
 - `sitemap.ts` and `robots.ts` are done. New detail routes need their slugs from a loader; the sitemap already reads projects, stories and news.
-- Social cards: default card from the Logo agent's `opengraph-image.tsx`. Per-route cards use a route-level `opengraph-image.tsx` using `src/lib/seo/og-card.tsx`.
+- Social cards: default card from the root `src/app/opengraph-image.tsx`. Per-route cards use a route-level `opengraph-image.tsx` using `src/lib/seo/og-card.tsx`.
 
-## 17. Next 16 gotchas (Cache Components is on)
+## 16. Next 16 gotchas (Cache Components is on)
 
 - Do not call `new Date()`, `Date.now()`, `Math.random()` or read the clock in a server component or `sitemap.ts` outside `'use cache'`. The footer year is a constant, `copyrightYear` in `src/lib/seo/site.ts`.
 - `params` and `searchParams` are Promises: `const { slug } = await params`. Reading them is a runtime access; wrap the component that reads `searchParams` in `<Suspense>`. Prefer static routes with `generateStaticParams` (all slugs) so detail pages prerender.
@@ -322,14 +318,14 @@ Every page, no exceptions:
 - Custom `<script>` for JSON-LD is fine. `next-themes` handles the no-flash theme script; `<html>` has `suppressHydrationWarning`.
 - Use `next/image` through `Figure`; do not use `<img>`.
 
-## 18. Loading
+## 17. Loading
 
 No spinners, progress bars, percentages or shimmer. Loading is shown in the road language, and only when it is slow.
 - **Next exit sign** (`components/site/route-sign.tsx`, mounted once in `app/layout.tsx`). A capture-phase click listener sees an internal link click; if the new route has not rendered after 150ms, a small guide sign (green `bg-sign`, 14px radius, inset white border, "Next exit" in Overpass 600 over the destination in Barlow Condensed, bold arrow) slides up at the bottom right. It leaves when `usePathname` changes, after at least 300ms on screen, so fast navigations never show it and slow ones never flicker. The destination is the section name, or the link text for a detail page (person, project) when it is 34 characters or fewer. `role="status"` announces "Loading Projects". `pointer-events: none`, safe-area aware, one line, `max-w` truncation on phones. Reduced motion: opacity fade, no slide. Bottom right because the home hero's "Rendering" pill sits bottom left.
 - **Image placeholders**. `scripts/image-colors.mjs` (idempotent, `--force` to redo) stores each image's average colour in `src/data/image-manifest.json`; `getImageMeta(src)` returns it. `Figure` and `CardMedia` paint it as the reserved box background and `FadeImage` fades the image in over 300ms on load. The server HTML is fully visible (no opacity 0); after hydration only an image that has not finished loading is held at 0. Already-loaded images never flicker. Run the colour script after `optimize-images.mjs` when adding images.
 - **`loading.tsx`**: none. Every route is prerendered, so a Suspense fallback would only add a flash on instant navigations. Add one only to a route with real dynamic or streamed work, and then use the sign language (a green panel with the page name), not a skeleton.
 
-## 19. QA notes (shared system)
+## 18. QA notes (shared system)
 
 - FilterBar: filter changes use `router.replace`, so Back leaves the page rather than stepping through filters. The search box re-syncs when the URL changes from outside. The phone sheet locks page scroll and closes if the viewport grows to lg.
 - Search palette: the placeholder is "Search the site" so it fits at 320px. A trigger inside the mobile menu closes the menu first (the page behind a modal dialog is inert), then opens the palette.
