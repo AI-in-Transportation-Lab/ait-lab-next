@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Centerline } from "@/components/ui/centerline";
 import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Prose } from "@/components/ui/prose";
 import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/text-link";
 import { getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
@@ -172,13 +171,20 @@ async function PersonView({ params }: Pick<PageProps<"/team/[slug]">, "params">)
             </h2>
             <div className="min-w-0 lg:col-span-8">
               {paragraphs.length ? (
-                <Prose>
+                <div className="max-w-[68ch] space-y-5">
                   {paragraphs.map((para, i) => (
-                    <p key={i} className="whitespace-pre-line">
+                    <p
+                      key={i}
+                      className={
+                        i === 0 && paragraphs.length > 1
+                          ? "text-[1.1875rem] leading-[1.55] text-ink sm:text-[1.3125rem] [text-wrap:pretty]"
+                          : "text-body leading-relaxed text-ink-2 [text-wrap:pretty]"
+                      }
+                    >
                       {para}
                     </p>
                   ))}
-                </Prose>
+                </div>
               ) : (
                 <p className="text-body text-ink-2">No biography has been added yet.</p>
               )}
