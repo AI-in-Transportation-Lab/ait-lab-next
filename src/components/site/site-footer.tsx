@@ -29,7 +29,7 @@ const asphalt = "bg-[#2b2e33] dark:bg-[#060708]";
 const chalk = "text-[#f3f2ed]";
 
 const signLink =
-  "group/link -mx-3 flex min-h-11 flex-wrap items-center justify-between gap-x-3 rounded px-3 py-1 text-[15px] font-medium text-sign-ink " +
+  "group/link -mx-3 flex flex-wrap items-center justify-between gap-x-3 rounded px-3 py-[5px] text-[15px]/[1.4] font-medium text-sign-ink max-[430px]:-mx-1.5 max-[430px]:px-1.5 " +
   "underline decoration-transparent decoration-2 underline-offset-4 transition-[background-color,text-decoration-color] duration-150 ease-road " +
   "hover:bg-sign-hover hover:decoration-sign-ink hover:[text-decoration-style:dashed] active:bg-sign-hover";
 
@@ -44,7 +44,7 @@ function Sign({ title, label, children, last }: { title: string; label: string; 
       </span>
       <div
         className={cn(
-          "relative h-full rounded-sign bg-sign px-6 py-6 text-sign-ink md:px-7 md:py-7",
+          "relative h-full rounded-sign bg-sign px-[23px] pt-[22px] pb-5 text-sign-ink max-[430px]:px-[15px] max-[430px]:pt-[18px] max-[430px]:pb-[14px] md:min-h-[255px]",
           signFrameClass,
         )}
       >
@@ -53,7 +53,7 @@ function Sign({ title, label, children, last }: { title: string; label: string; 
             <h2 className="type-h3 text-sign-ink">{title}</h2>
             <ArrowRight size={32} weight="bold" aria-hidden="true" className="shrink-0" />
           </div>
-          <ul className="mt-3">{children}</ul>
+          <ul className="mt-3.5">{children}</ul>
           {last ? <ul className="mt-auto border-t-2 border-dashed border-sign-ink/50 pt-2">{last}</ul> : null}
         </div>
       </div>
@@ -110,7 +110,7 @@ export function SiteFooter() {
           style={{ backgroundImage: "repeating-linear-gradient(90deg, transparent 0 22px, rgb(0 0 0 / 0.28) 22px 24px)" }}
         />
         <div className="mx-auto w-full max-w-[1440px] px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
-          <div className="grid gap-4 md:grid-cols-3 md:gap-5 lg:gap-8">
+          <div className="grid gap-3 md:grid-cols-3">
             <Sign title="Research" label="Research">
               {research.map((l) => (
                 <SignItem key={l.href} href={l.href}>

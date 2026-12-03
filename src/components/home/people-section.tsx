@@ -52,7 +52,7 @@ export function PeopleSection() {
                     height={director.imageSize.height}
                     alt={`Portrait of ${director.name}`}
                     sizes="112px"
-                    className="size-24 shrink-0 rounded object-cover sm:size-28"
+                    className="size-24 shrink-0 rounded object-cover object-[50%_18%] sm:size-28"
                   />
                 ) : null}
                 <span className="min-w-0">
