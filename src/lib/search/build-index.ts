@@ -166,7 +166,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       items.push({
         t: "pub",
         n: p.title,
-        h: p.url || p.scholarUrl,
+        h: p.url,
         x: 1,
         s: [clip(p.venue, 50), p.year || ""].filter(Boolean).join(", "),
         k: clip(p.authors, 60),

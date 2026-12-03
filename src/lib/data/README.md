@@ -73,7 +73,7 @@ Render `markdown` or `bodyMarkdown` with `react-markdown` and `remark-gfm`. Only
 
 ### impact-factors.ts
 
-`getImpactFactors(): ImpactFactor[]` (19; `journal`, `abbr`, `impactFactor`). `findImpactFactor(venue)` returns the matching entry or undefined.
+`getImpactFactors(): ImpactFactor[]` (19; `journal`, `abbr`, `impactFactor`). The JSON rows also carry `issn` (ISSN-L), which the publications script uses to join. `findImpactFactor(venue)` returns the matching entry or undefined.
 
 ### publications.ts
 
@@ -85,7 +85,7 @@ type PublicationsResult =
   | { ok: false; error: string };
 ```
 
-It never throws. The fetch runs on the server inside a `'use cache'` function with `cacheLife('days')`. On a failed fetch it returns `{ ok: false, error }` and caches that for five minutes only (a throw inside a cached function fails the build, so the loader returns the failure). `fetchedAt` is the `last_updated_utc` of the export. `Publication`: `id`, `title`, `authors` (string), `authorList`, `venue`, `year` (0 when unknown), `month?`, `day?`, `type` (`"journal" | "conference" | "book" | "report" | "other"`), `url`, `scholarUrl`, `doi?`, `abstract?`, `citations?`, `impactFactor?`. Items are newest first. Also exported: `PUBLICATIONS_SOURCE_URL`, `GOOGLE_SCHOLAR_PROFILE_URL`, `fetchPublications()` and `normalizePublications()` (for scripts and tests).
+It always returns `ok: true` now: the list is `src/data/publications.json`, bundled at build time. `scripts/update-publications.mjs` writes that file from OpenAlex (works on Dr. Das's ORCID plus the extra same-name Texas State profiles OpenAlex has not merged yet), adds the hand-kept items in `publications-extra.json` (TRB papers, reports and preprints OpenAlex does not index; their citation counts are fixed), drops anything in `publications-exclude.json` (OpenAlex ids or DOIs), removes duplicates (a published version beats its preprint; a report's brief folds into the report) and joins impact factors by ISSN, then by name. Run it with `--check` to see the report without writing. It refuses to write if the list shrinks by more than 20%. `fetchedAt` is when the script last wrote the file. `Publication`: `id` (OpenAlex id or `gs-...`), `title`, `authors` (string), `venue`, `issn?`, `year` (0 when unknown), `month?`, `day?`, `type` (`"journal" | "conference" | "book" | "report" | "preprint" | "other"`), `url`, `doi?`, `citations?`, `impactFactor?`, `source` (`"openalex" | "extra"`). Items are newest first. Also exported: `GOOGLE_SCHOLAR_PROFILE_URL`.
 
 ### images.ts
 

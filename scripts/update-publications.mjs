@@ -1,0 +1,249 @@
+#!/usr/bin/env node
+/**
+ * Builds src/data/publications.json from OpenAlex, plus the hand-kept items in publications-extra.json.
+ *
+ *   node scripts/update-publications.mjs           write the file and print what changed
+ *   node scripts/update-publications.mjs --check   print the report only, write nothing
+ *
+ * Sources
+ * - OpenAlex works linked to Dr. Das's ORCID, plus works on the extra "Subasish Das" author profiles OpenAlex
+ *   keeps at Texas State (new papers often land on a fresh profile before OpenAlex merges it into the main one).
+ * - src/data/publications-extra.json: real lab items OpenAlex does not index (TRB papers, reports, some
+ *   preprints). Their citation counts are fixed at the value recorded there.
+ * - src/data/publications-exclude.json: OpenAlex ids or DOIs to leave out (misattributed or duplicate records).
+ *
+ * Set OPENALEX_API_KEY to use a free OpenAlex key (https://openalex.org/settings/api). Without one, requests share
+ * a small daily budget with everyone on the same IP address, which is fine locally but not on a shared CI runner.
+ *
+ * The script refuses to write when the result looks broken (fewer than 80% of the previous items, or any request
+ * failed), so a bad day at OpenAlex never empties the page.
+ */
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DATA = path.join(ROOT, "src/data");
+const OUT = path.join(DATA, "publications.json");
+const ORCID = "0000-0002-1671-2753";
+const NAME = "Subasish Das";
+const INSTITUTION = "Texas State University";
+const API = "https://api.openalex.org";
+const KEY = process.env.OPENALEX_API_KEY;
+const CHECK = process.argv.includes("--check");
+
+const readJson = (f, fallback) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : fallback);
+
+async function get(url) {
+  const u = new URL(url);
+  if (KEY) u.searchParams.set("api_key", KEY);
+  let last;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const res = await fetch(u, { headers: { "User-Agent": "ait-lab-site/1.0 (publications updater)" }, signal: AbortSignal.timeout(30000) });
+      if (res.ok) return await res.json();
+      last = new Error(`OpenAlex ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      if (res.status !== 429 && res.status < 500) break;
+    } catch (e) {
+      last = e;
+    }
+    await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+  }
+  throw last;
+}
+
+async function allWorks(filter) {
+  const out = [];
+  for (let page = 1; page <= 50; page++) {
+    const d = await get(`${API}/works?filter=${filter}&per-page=200&page=${page}`);
+    out.push(...d.results);
+    if (out.length >= d.meta.count || d.results.length === 0) break;
+  }
+  return out;
+}
+
+/** The main ORCID profile plus same-name Texas State profiles without an ORCID. */
+async function fetchOpenAlex() {
+  const byOrcid = await allWorks(`authorships.author.orcid:${ORCID}`);
+  const authors = (await get(`${API}/authors?filter=display_name.search:${encodeURIComponent(NAME)}&per-page=100`)).results;
+  const extraIds = authors
+    .filter(
+      (a) =>
+        a.display_name === NAME &&
+        !a.orcid &&
+        (a.last_known_institutions ?? []).some((i) => i.display_name === INSTITUTION),
+    )
+    .map((a) => a.id.split("/").pop());
+  const byProfile = [];
+  // Filters are OR-ed with "|"; keep each request well under the URL limit.
+  for (let i = 0; i < extraIds.length; i += 40) byProfile.push(...(await allWorks(`authorships.author.id:${extraIds.slice(i, i + 40).join("|")}`)));
+  const seen = new Set();
+  return [...byOrcid, ...byProfile].filter((w) => !seen.has(w.id) && seen.add(w.id));
+}
+
+/* ---------- normalizing ---------- */
+
+const clean = (s) => (typeof s === "string" ? s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() : "");
+/** Also folds "X [Project Summary]" and "X: Technical Report" into "X", so a report and its brief count once. */
+const normTitle = (s) =>
+  clean(s)
+    .toLowerCase()
+    .replace(/(…|\.\.\.)$/, "")
+    .replace(/\s*\[[^\]]*\]\s*$/, "")
+    .replace(/:\s*(technical|summary|final) report$/, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+const bareDoi = (d) => (d ? d.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "") : "");
+
+/** "Transportation Research Board eBooks ebook platform" -> "Transportation Research Board". */
+function venueName(source) {
+  const n = clean(source?.display_name);
+  return n
+    .replace(/\s+eBooks( ebook platform)?$/i, "")
+    .replace(/\s+ebook platform$/i, "")
+    .replace(/(Annual Meeting)(Transportation Research Board)+$/, "$1");
+}
+
+const PREPRINT_SERVERS = /arxiv|ssrn|research square|preprints|techrxiv|medrxiv|biorxiv|osf/i;
+
+const DROP_TYPES = new Set(["dataset", "software", "supplementary-materials", "erratum", "paratext", "peer-review", "retraction", "grant"]);
+
+function kindOf(w) {
+  const doi = bareDoi(w.doi);
+  const source = w.primary_location?.source;
+  if (source?.type === "repository" || w.type === "preprint") {
+    // arXiv, SSRN and Research Square hold preprints; ROSA P, VTechWorks and the like hold agency reports.
+    return PREPRINT_SERVERS.test(source?.display_name ?? "") || (w.type === "preprint" && !source) ? "preprint" : "report";
+  }
+  if (w.type === "report" || doi.startsWith("10.17226/")) return "report"; // National Academies Press: NCHRP, TCRP
+  if (w.type === "book" || w.type === "book-chapter") return "book";
+  if (w.type === "conference-paper" || source?.type === "conference" || /\bAnnual Meeting\b/i.test(source?.display_name ?? ""))
+    return "conference";
+  if (source?.type === "journal" && ["article", "review", "letter", "editorial", "software-paper"].includes(w.type)) return "journal";
+  return "other";
+}
+
+function fromOpenAlex(w) {
+  const doi = bareDoi(w.doi) || undefined;
+  const [y, m, d] = (w.publication_date ?? "").split("-").map(Number);
+  const authorList = (w.authorships ?? []).map((a) => clean(a.author?.display_name || a.raw_author_name)).filter(Boolean);
+  const landing = w.primary_location?.landing_page_url || w.best_oa_location?.landing_page_url;
+  const source = w.primary_location?.source;
+  return {
+    id: w.id.split("/").pop(),
+    title: clean(w.title),
+    authors: authorList.join(", ") + (w.is_authors_truncated ? ", et al." : ""),
+    venue: venueName(source),
+    issn: source?.issn_l ?? undefined,
+    year: w.publication_year ?? y ?? 0,
+    month: m || undefined,
+    day: d || undefined,
+    type: kindOf(w),
+    url: doi ? `https://doi.org/${doi}` : landing || w.id,
+    doi,
+    citations: w.cited_by_count ?? 0,
+    source: "openalex",
+  };
+}
+
+const RANK = { journal: 5, conference: 4, report: 4, book: 4, other: 2, preprint: 1 };
+const isBrief = (p) => /\]$/.test(p.title);
+const better = (a, b) =>
+  RANK[a.type] - RANK[b.type] ||
+  Number(isBrief(b)) - Number(isBrief(a)) ||
+  Number(!!a.doi) - Number(!!b.doi) ||
+  (a.citations ?? 0) - (b.citations ?? 0);
+
+/* ---------- main ---------- */
+
+const extras = readJson(path.join(DATA, "publications-extra.json"), []);
+const exclude = new Set(readJson(path.join(DATA, "publications-exclude.json"), []).map((s) => s.toLowerCase()));
+const impact = readJson(path.join(DATA, "journal_impact_factors.json"), []);
+const previous = readJson(OUT, { items: [] });
+
+const works = await fetchOpenAlex();
+let dropped = { type: 0, excluded: 0, chapters: 0, retracted: 0, duplicate: 0 };
+
+let items = [];
+for (const w of works) {
+  if (w.is_retracted || w.is_paratext) {
+    dropped.retracted++;
+    continue;
+  }
+  if (DROP_TYPES.has(w.type)) {
+    dropped.type++;
+    continue;
+  }
+  if (exclude.has(w.id.split("/").pop().toLowerCase()) || exclude.has(bareDoi(w.doi))) {
+    dropped.excluded++;
+    continue;
+  }
+  items.push(fromOpenAlex(w));
+}
+
+// Chapters of a book that is itself in the list ("10.1201/9781003005599-3" under "10.1201/9781003005599").
+const bookDois = new Set(items.filter((p) => p.doi && p.type === "book").map((p) => p.doi));
+items = items.filter((p) => {
+  const parent = p.doi?.replace(/-\d+$/, "");
+  if (p.doi && parent !== p.doi && bookDois.has(parent)) return dropped.chapters++, false;
+  return true;
+});
+
+for (const e of extras) items.push({ ...e, source: "extra" });
+
+// One record per title: the published version over a preprint, then the one with a DOI, then more citations.
+const byTitle = new Map();
+for (const p of items) {
+  const k = normTitle(p.title);
+  const cur = byTitle.get(k);
+  if (!cur) byTitle.set(k, p);
+  else {
+    dropped.duplicate++;
+    if (better(p, cur) > 0) byTitle.set(k, p);
+  }
+}
+items = [...byTitle.values()];
+
+// Impact factors: by ISSN when the table has one, else by journal name.
+const normName = (s) => clean(s).toLowerCase().replace(/&/g, " and ").replace(/^the /, "").replace(/[^a-z0-9]+/g, " ").trim();
+const byIssn = new Map(impact.filter((f) => f.issn).flatMap((f) => [].concat(f.issn).map((i) => [i, f])));
+const byName = new Map(impact.flatMap((f) => [f.journal, ...(f.aliases ?? [])].map((n) => [normName(n), f])));
+for (const p of items) {
+  if (p.type !== "journal") continue;
+  const f = (p.issn && byIssn.get(p.issn)) || byName.get(normName(p.venue));
+  if (f) p.impactFactor = f.impact_factor;
+}
+
+items.sort(
+  (a, b) =>
+    b.year - a.year || (b.month ?? 0) - (a.month ?? 0) || (b.day ?? 0) - (a.day ?? 0) || a.title.localeCompare(b.title),
+);
+
+/* ---------- report ---------- */
+
+const count = (arr, f) => arr.reduce((m, x) => ((m[f(x)] = (m[f(x)] ?? 0) + 1), m), {});
+const journals = items.filter((p) => p.type === "journal");
+const missingIf = Object.entries(count(journals.filter((p) => p.impactFactor === undefined), (p) => p.venue)).sort((a, b) => b[1] - a[1]);
+const prevKeys = new Set(previous.items.map((p) => normTitle(p.title)));
+const nowKeys = new Set(items.map((p) => normTitle(p.title)));
+const added = items.filter((p) => !prevKeys.has(normTitle(p.title)));
+const removed = previous.items.filter((p) => !nowKeys.has(normTitle(p.title)));
+
+console.log(`OpenAlex works fetched: ${works.length}`);
+console.log(`Dropped: ${JSON.stringify(dropped)}`);
+console.log(`Items: ${items.length} (${JSON.stringify(count(items, (p) => p.type))}), from extras: ${items.filter((p) => p.source === "extra").length}`);
+console.log(`Journal articles with an impact factor: ${journals.length - journals.filter((p) => p.impactFactor === undefined).length} of ${journals.length}`);
+console.log(`Total citations: ${items.reduce((n, p) => n + (p.citations ?? 0), 0)}`);
+if (missingIf.length) console.log(`Journals with no impact factor in the table:\n${missingIf.map(([v, n]) => `  ${n}  ${v}`).join("\n")}`);
+if (previous.items.length) {
+  console.log(`Added since last run: ${added.length}${added.length ? "\n" + added.slice(0, 40).map((p) => `  + ${p.year} ${p.title.slice(0, 100)}`).join("\n") : ""}`);
+  console.log(`Removed since last run: ${removed.length}${removed.length ? "\n" + removed.map((p) => `  - ${p.year} ${p.title.slice(0, 100)}`).join("\n") : ""}`);
+}
+
+if (CHECK) process.exit(0);
+if (previous.items.length && items.length < previous.items.length * 0.8) {
+  console.error(`Refusing to write: ${items.length} items is far fewer than the ${previous.items.length} on file.`);
+  process.exit(1);
+}
+writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), source: "OpenAlex", items }, null, 1) + "\n");
+console.log(`Wrote ${path.relative(ROOT, OUT)}`);

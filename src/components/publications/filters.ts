@@ -11,10 +11,11 @@ export const TYPE_LABEL: Record<PublicationType, string> = {
   conference: "Conference paper",
   book: "Book",
   report: "Report",
+  preprint: "Preprint",
   other: "Other",
 };
 
-export const TYPE_ORDER: PublicationType[] = ["journal", "conference", "report", "book", "other"];
+export const TYPE_ORDER: PublicationType[] = ["journal", "conference", "report", "book", "preprint", "other"];
 
 export type EraOption = { value: string; label: string };
 

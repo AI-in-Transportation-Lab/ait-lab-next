@@ -2,96 +2,115 @@
     {
         "journal": "Accident Analysis & Prevention",
         "abbr": "AAP",
-        "impact_factor": 5.7
+        "impact_factor": 5.7,
+        "issn": "0001-4575"
     },
     {
         "journal": "Journal of Safety Research",
         "abbr": "JOSR",
-        "impact_factor": 3.9
+        "impact_factor": 3.9,
+        "issn": "0022-4375"
     },
     {
         "journal": "IATSS Research",
         "abbr": "IATSS",
-        "impact_factor": 2.8
+        "impact_factor": 2.8,
+        "issn": "0386-1112"
     },
     {
         "journal": "ACM Computing Surveys",
         "abbr": "ACM CS",
-        "impact_factor": 23.8
+        "impact_factor": 23.8,
+        "issn": "0360-0300"
     },
     {
         "journal": "Transportmetrica A",
         "abbr": "Trans-A",
-        "impact_factor": 3.6
+        "impact_factor": 3.6,
+        "issn": "2324-9935"
     },
     {
         "journal": "Transportation Research Part A: Policy and Practice",
         "abbr": "TR-A",
-        "impact_factor": 6.3
+        "impact_factor": 6.3,
+        "issn": "0965-8564"
     },
     {
         "journal": "Transportation Research Part D: Transport and Environment",
         "abbr": "TR-D",
-        "impact_factor": 7.3
+        "impact_factor": 7.3,
+        "issn": "1361-9209"
     },
     {
         "journal": "Transportation Research Part F: Traffic Psychology and Behaviour",
         "abbr": "TR-F",
-        "impact_factor": 3.5
+        "impact_factor": 3.5,
+        "issn": "1369-8478"
     },
     {
         "journal": "Cities",
         "abbr": "Cities",
-        "impact_factor": 6
+        "impact_factor": 6,
+        "issn": "0264-2751"
     },
     {
         "journal": "Journal of Transportation Safety & Security",
         "abbr": "JTSS",
-        "impact_factor": 2.4
+        "impact_factor": 2.4,
+        "issn": "1943-9970"
     },
     {
         "journal": "Transportmetrica B: Transport Dynamics",
         "abbr": "Trans-B",
-        "impact_factor": 5.1
+        "impact_factor": 5.1,
+        "issn": "2168-0566"
     },
     {
         "journal": "Transportation Research Record",
         "abbr": "TRR",
-        "impact_factor": 1.6
+        "impact_factor": 1.6,
+        "issn": "0361-1981"
     },
     {
         "journal": "Traffic Injury Prevention",
         "abbr": "TIP",
-        "impact_factor": 2.3
+        "impact_factor": 2.3,
+        "issn": "1538-9588"
     },
     {
         "journal": "Transport Policy",
         "abbr": "TP",
-        "impact_factor": 6.3
+        "impact_factor": 6.3,
+        "issn": "0967-070X"
     },
     {
         "journal": "Transport Letters: The International Journal of Transportation Research",
         "abbr": "TL",
-        "impact_factor": 3.3
+        "impact_factor": 3.3,
+        "issn": "1942-7867"
     },
     {
         "journal": "Natural Language Processing-related journal",
         "abbr": "NLP",
-        "impact_factor": 2.3
+        "impact_factor": 2.3,
+        "issn": "2949-7191"
     },
     {
         "journal": "IEEE Transactions on Intelligent Transportation Systems",
         "abbr": "IEEE ITS",
-        "impact_factor": 7.9
+        "impact_factor": 7.9,
+        "issn": "1524-9050"
     },
     {
         "journal": "Scientific Reports",
         "abbr": "Sc Rep",
-        "impact_factor": 3.8
+        "impact_factor": 3.8,
+        "issn": "2045-2322"
     },
     {
         "journal": "Sustainability Futures",
         "abbr": "Sus F",
-        "impact_factor": 3.3
+        "impact_factor": 3.3,
+        "issn": "2666-1888"
     }
 ]
