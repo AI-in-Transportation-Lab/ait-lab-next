@@ -144,7 +144,7 @@ export default async function PublicationsPage() {
         titleSize="xl"
         intro={
           <>
-            Everything we have published, each with a link to read it. Also on{" "}
+            Our research in print, from journal papers to reports for transportation agencies. Also on{" "}
             <TextLink href={GOOGLE_SCHOLAR_PROFILE_URL}>Google Scholar</TextLink>.
           </>
         }
