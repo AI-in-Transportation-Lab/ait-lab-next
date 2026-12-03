@@ -16,8 +16,8 @@ const rail: CSSProperties = {
 };
 
 /**
- * Major milestones on a vertical dashed rail, oldest at the top. Each stop has a square marker, the years in
- * display type, then the role or milestone and the place. The current position has a filled yellow marker.
+ * Major milestones on a vertical dashed rail, oldest at the top, one compact row each: a square marker, the
+ * years, then the role and the place. The current position has a filled yellow marker.
  */
 export function CareerTimeline() {
   return (
@@ -26,22 +26,21 @@ export function CareerTimeline() {
       {career.map((e) => {
         const current = e.to === null;
         return (
-          <li key={`${e.from}-${e.title}`} className="relative pb-10 pl-10 last:pb-0">
+          <li key={`${e.from}-${e.title}`} className="relative grid gap-x-6 pb-5 pl-8 last:pb-0 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
             <span
               aria-hidden="true"
               className={cn(
-                "absolute left-0 top-[0.55rem] size-3 rounded-[3px] border-2",
+                "absolute left-0 top-[0.4rem] size-3 rounded-[3px] border-2",
                 current ? "border-paint bg-paint" : "border-line-strong bg-bg",
               )}
             />
-            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className={cn("font-display text-[1.75rem] font-semibold leading-none tabular", current ? "text-paint-ink" : "text-ink")}>
-                {years(e)}
-              </span>
-              <span className="text-small text-ink-3">{e.kind}</span>
+            <p className={cn("font-display text-[1.375rem] font-semibold leading-tight tabular", current ? "text-paint-ink" : "text-ink")}>
+              {years(e)}
             </p>
-            <p className="mt-2 text-body font-semibold text-ink [overflow-wrap:anywhere]">{e.title}</p>
-            <p className="mt-0.5 text-small text-ink-2 [overflow-wrap:anywhere]">{e.place}</p>
+            <p className="min-w-0 text-body text-ink [overflow-wrap:anywhere]">
+              <span className="font-semibold">{e.title}</span>
+              <span className="text-ink-2">, {e.place}</span>
+            </p>
           </li>
         );
       })}
