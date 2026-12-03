@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { BigStat } from "@/components/ui/big-stat";
 import { Container } from "@/components/ui/container";
 import { FilterBar } from "@/components/ui/filter-bar";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -35,8 +34,6 @@ export default function NewsPage() {
     hasArticle: n.hasArticle,
     category: n.category,
   }));
-  const first = all[all.length - 1].year;
-  const last = all[0].year;
 
   return (
     <>
@@ -44,7 +41,6 @@ export default function NewsPage() {
       <PageHeader
         title="News"
         intro="Awards, papers and milestones from the lab and our students, newest first."
-        meta={<BigStat size="md" value={all.length} label="news items" source={`${first} to ${last}`} />}
       />
       {articles.length ? (
         <Section spacing="page" labelledBy="news-articles-h2">
