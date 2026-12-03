@@ -1,6 +1,7 @@
 import type { TrbamDay, TrbamPaper } from "@/lib/data/trbam";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PosterActions } from "./poster-viewer";
 
 const HOME = "Texas State University";
 
@@ -69,6 +70,7 @@ function Paper({ paper }: { paper: TrbamPaper }) {
         ) : (
           <p className="meta mt-2">Paper {paper.id}</p>
         )}
+        {paper.poster ? <PosterActions poster={paper.poster} title={paper.title} id={paper.id} /> : null}
       </div>
     </li>
   );
