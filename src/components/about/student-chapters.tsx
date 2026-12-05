@@ -25,10 +25,13 @@ const chapters: Chapter[] = [
   },
 ];
 
-/** The two Texas State student chapters Dr. Das advises: a screenshot card for each, linking to its site. */
-export function StudentChapters() {
+/**
+ * The two Texas State student chapters Dr. Das advises: a screenshot card for each, linking to its site.
+ * On /about (anchor #student-chapters, linked from the footer) and /team.
+ */
+export function StudentChapters({ id, rule, tone }: { id?: string; rule?: boolean; tone?: "bg" | "surface" }) {
   return (
-    <Section spacing="page" rule labelledBy="chapters-h2">
+    <Section spacing="page" rule={rule} tone={tone} id={id} labelledBy="chapters-h2" className="scroll-mt-20">
       <Container>
         <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
           <div className="lg:col-span-4">

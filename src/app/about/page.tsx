@@ -208,7 +208,7 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      <StudentChapters />
+      <StudentChapters id="student-chapters" rule />
 
       <WorkWithLab />
     </>

@@ -23,6 +23,7 @@ const lab = [
   ...primaryLinks.filter((l) => ["/team", "/news"].includes(l.href)),
   ...researchMenu.filter((l) => ["/books", "/theses", "/courses"].includes(l.href)),
   { label: "About", href: "/about" },
+  { label: "Student chapters", href: "/about#student-chapters" },
 ];
 
 const asphalt = "bg-[#2b2e33] dark:bg-[#060708]";

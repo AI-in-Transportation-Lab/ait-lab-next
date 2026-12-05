@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
+import { StudentChapters } from "@/components/about/student-chapters";
 import { WorkWithLab } from "@/components/about/work-with-lab";
 import { AlumniList } from "@/components/team/alumni-list";
 import { PersonCard } from "@/components/team/person-card";
@@ -168,6 +169,8 @@ export default function TeamPage() {
           <AlumniList groups={alumni} />
         </Container>
       </Section>
+
+      <StudentChapters />
     </>
   );
 }
