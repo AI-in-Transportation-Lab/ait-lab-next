@@ -1618,5 +1618,15 @@
     "width": 720,
     "height": 450,
     "color": "#272625"
+  },
+  "/images/clubs/ite-txst.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#d9dfe0"
+  },
+  "/images/clubs/its-txst.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#e1dad5"
   }
 }
