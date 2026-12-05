@@ -50,6 +50,8 @@ export function toToolItem(t: Tool): ToolItem {
     description: t.description,
     kind: t.kind,
     kindLabel: t.kindLabel,
+    category: t.category,
+    categoryLabel: t.categoryLabel,
     scale: t.scale,
     url: t.url,
     repo: t.repo,
@@ -61,7 +63,7 @@ export function toToolItem(t: Tool): ToolItem {
     year: t.year,
     areas: areasOf(t.slug),
     tone: toneOf(t.slug),
-    haystack: [t.title, t.description, t.kindLabel, t.projectLabel ?? ""].join(" ").toLowerCase(),
+    haystack: [t.title, t.description, t.kindLabel, t.categoryLabel, t.projectLabel ?? ""].join(" ").toLowerCase(),
     project: p
       ? {
           slug: p.slug,

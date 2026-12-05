@@ -87,7 +87,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       n: t.title,
       h: t.url,
       x: 1,
-      s: `${t.kindLabel}, ${t.scale}`,
+      s: `${t.categoryLabel}, ${t.kindLabel}`,
       k: `${t.projectLabel ?? ""} /tools`,
     });
   }

@@ -16,6 +16,8 @@ export type ToolItem = Pick<
   | "description"
   | "kind"
   | "kindLabel"
+  | "category"
+  | "categoryLabel"
   | "scale"
   | "url"
   | "repo"
@@ -35,9 +37,9 @@ export type ToolItem = Pick<
   project: { slug: string; number: string | null; initials: string; band?: string; label: string } | null;
 };
 
-/** "Web tool · 2026". */
-function metaLine(tool: ToolItem) {
-  return `${tool.kindLabel} · ${tool.year}`;
+/** "Dashboard · 2026", with the platform when it is not the web: "Dashboard · Shiny app · 2025". */
+export function toolMetaLine(tool: ToolItem) {
+  return [tool.categoryLabel, tool.kind === "web" ? null : tool.kindLabel, tool.year].filter(Boolean).join(" · ");
 }
 
 /** The linked project as a route shield link, pinned to the top-left corner of the stage. */
@@ -98,6 +100,8 @@ function TitleLink({ tool }: { tool: ToolItem }) {
 /** "Other versions" disclosure, then "Open tool" and "Code" on one row. Sits above the stretched title link. */
 function ToolActions({ tool, className }: { tool: ToolItem; className?: string }) {
   const versions = tool.versions;
+  // Software that runs locally links to its repository; one "View code" button stands in for both.
+  const codeOnly = tool.repo === tool.url;
   return (
     <div className={cn("relative z-10 flex flex-col gap-3", className)}>
       {versions.length ? (
@@ -127,11 +131,23 @@ function ToolActions({ tool, className }: { tool: ToolItem; className?: string }
         </details>
       ) : null}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
-        <Button href={tool.url} variant="secondary" iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}>
-          Open tool
-          <span className="sr-only">: {tool.title}</span>
-        </Button>
-        {tool.repo ? (
+        {codeOnly ? (
+          <Button
+            href={tool.url}
+            variant="secondary"
+            iconStart={<GithubLogo size={20} aria-hidden="true" />}
+            iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}
+          >
+            View code
+            <span className="sr-only">: {tool.title} on GitHub</span>
+          </Button>
+        ) : (
+          <Button href={tool.url} variant="secondary" iconEnd={<ArrowUpRight size={18} weight="bold" aria-hidden="true" />}>
+            Open tool
+            <span className="sr-only">: {tool.title}</span>
+          </Button>
+        )}
+        {tool.repo && !codeOnly ? (
           <Button
             href={tool.repo}
             variant="ghost"
@@ -179,7 +195,7 @@ export function ToolCard({
         />
       }
     >
-      <p className="meta">{metaLine(tool)}</p>
+      <p className="meta">{toolMetaLine(tool)}</p>
       <h3 className="type-card clamp-2 mt-3" title={tool.title}>
         <TitleLink tool={tool} />
       </h3>

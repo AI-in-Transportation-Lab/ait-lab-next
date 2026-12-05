@@ -1588,5 +1588,45 @@
     "width": 1600,
     "height": 1114,
     "color": "#f0efee"
+  },
+  "/images/lab_tools/mh-sui-hicss.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#1b1f21"
+  },
+  "/images/lab_tools/dementia-hicss.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#393f43"
+  },
+  "/images/lab_tools/trbam-2027-authors.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#6e7072"
+  },
+  "/images/lab_tools/intelligixl.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#161718"
+  },
+  "/images/lab_tools/vidxiv.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#8c8786"
+  },
+  "/images/lab_tools/seg-mllm.webp": {
+    "width": 720,
+    "height": 450,
+    "color": "#272625"
+  },
+  "/images/clubs/ite-txst.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#d9dfe0"
+  },
+  "/images/clubs/its-txst.webp": {
+    "width": 1600,
+    "height": 1000,
+    "color": "#e1dad5"
   }
 }

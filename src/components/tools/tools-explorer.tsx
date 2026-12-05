@@ -97,13 +97,14 @@ function sortOf(value: string): SortKey {
 }
 
 /**
- * Toolbar and listing in one parent (so the bar sticks). URL state: q, area, kind, code, sort.
+ * Toolbar and listing in one parent (so the bar sticks). URL state: q, category, area, kind, code, sort.
  */
 export function ToolsExplorer({ tools, config }: { tools: ToolItem[]; config: ToolsConfig }) {
   useLegacyParams(LEGACY);
   const { get, getAll } = useFilterParams();
   const areas = getAll("area");
   const kind = get("kind");
+  const category = get("category");
   const code = get("code");
   const sort = sortOf(get("sort"));
   const terms = get("q").trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -111,6 +112,7 @@ export function ToolsExplorer({ tools, config }: { tools: ToolItem[]; config: To
     (t) =>
       (!areas.length || areas.some((a) => t.areas.includes(a))) &&
       (!kind || t.kind === kind) &&
+      (!category || t.category === category) &&
       (!code || Boolean(t.repo)) &&
       terms.every((w) => t.haystack.includes(w)),
   );

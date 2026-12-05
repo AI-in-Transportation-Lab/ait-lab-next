@@ -22,7 +22,7 @@ Every image path in the data is a public path ending in `.webp` (for example `/i
 
 `getTools(): Tool[]` (57, source order), `getTool(slug)`, `getToolsForProject(projectSlug): Tool[]`. Optional fields per tool in `lab_tools.json`: `repo` (public source URL, shows the Code button) and `areas` (research area slugs from `src/lib/research-areas.ts`, for tools whose title does not match an area rule).
 
-`Tool`: `slug`, `title`, `description`, `kind` (`"shiny" | "web"`), `kindLabel` ("Shiny app" or "Web tool"), `scale` (`"point" | "segment" | "area" | "route" | "resource"`), `url`, `versions`, `image?`, `imageSize?`, `date` (ISO), `dateLabel`, `projectLabel`, `projectSlug` (or null).
+`Tool`: `slug`, `title`, `description`, `kind` (`"shiny" | "web" | "local"`), `kindLabel` ("Shiny app", "Web tool" or "Runs locally"), `category` (`"dashboard" | "demo" | "companion" | "reference" | "software"`, from the data, "dashboard" when missing), `categoryLabel`, `scale` (`"point" | "segment" | "area" | "route" | "resource"`), `url`, `versions`, `image?`, `imageSize?`, `date` (ISO), `dateLabel`, `projectLabel`, `projectSlug` (or null).
 
 ### team.ts
 

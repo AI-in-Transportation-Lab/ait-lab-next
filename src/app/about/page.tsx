@@ -11,6 +11,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { PersonLinkIcons, getPersonLinks, getPersonWebsites } from "@/components/team/person-links";
 import { WorkWithLab } from "@/components/about/work-with-lab";
 import { CareerTimeline } from "@/components/about/career-timeline";
+import { StudentChapters } from "@/components/about/student-chapters";
 import { interview, ownWords, pullQuote } from "@/components/about/content";
 import { getBooks, getPublishedBooks } from "@/lib/data/books";
 import { publicFileSize } from "@/components/theses/file-size";
@@ -206,6 +207,8 @@ export default function AboutPage() {
           </TextLink>
         </Container>
       </Section>
+
+      <StudentChapters id="student-chapters" rule />
 
       <WorkWithLab />
     </>
