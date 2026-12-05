@@ -41,7 +41,7 @@ export default function ToolsPage() {
     groups: [
       { key: "category", label: "Category", allLabel: "All", options: categories },
       { key: "area", label: "Research area", mode: "multi", options: areas },
-      { key: "kind", label: "Platform", allLabel: "All", options: kinds },
+      { key: "kind", label: "Platform", allLabel: "All", options: kinds, dropdown: true },
       {
         key: "code",
         label: "Source code",
