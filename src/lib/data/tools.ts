@@ -11,7 +11,19 @@ function stripEmoji(text: string): string {
     .trim();
 }
 
-export type ToolKind = "shiny" | "web";
+export type ToolKind = "shiny" | "web" | "local";
+export type ToolCategory = "dashboard" | "demo" | "companion" | "reference" | "software";
+
+/** Category labels, in the order the filter lists them. */
+export const TOOL_CATEGORIES: { value: ToolCategory; label: string }[] = [
+  { value: "dashboard", label: "Dashboard" },
+  { value: "demo", label: "Project demo" },
+  { value: "companion", label: "Paper companion" },
+  { value: "reference", label: "Reference" },
+  { value: "software", label: "Software" },
+];
+
+const KIND_LABELS: Record<ToolKind, string> = { shiny: "Shiny app", web: "Web tool", local: "Runs locally" };
 export type ToolScale = "point" | "segment" | "area" | "route" | "resource";
 
 export interface Tool {
@@ -19,10 +31,13 @@ export interface Tool {
   title: string;
   description: string;
   kind: ToolKind;
-  /** "Shiny app" or "Web tool". */
+  /** "Shiny app", "Web tool" or "Runs locally". */
   kindLabel: string;
+  /** What the tool is for, from the data ("dashboard" when missing). */
+  category: ToolCategory;
+  categoryLabel: string;
   scale: ToolScale;
-  /** Live tool URL. */
+  /** Live tool URL, or the repository for software that runs locally. */
   url: string;
   /** Public source repository (GitHub), when there is one. */
   repo?: string;
@@ -44,7 +59,7 @@ export interface Tool {
   projectSlug: string | null;
 }
 
-const KINDS: Record<string, ToolKind> = { shiny: "shiny", web: "web" };
+const KINDS: Record<string, ToolKind> = { shiny: "shiny", web: "web", local: "local" };
 const SCALES: Record<string, ToolScale> = {
   point: "point",
   segment: "segment",
@@ -96,6 +111,9 @@ function build(): Tool[] {
   const slugs = uniqueSlugs(raw.map((r) => slugify(r.title, 8)));
   return raw.map((r, i) => {
     const kind = KINDS[r.type.trim().toLowerCase()] ?? "web";
+    const category =
+      TOOL_CATEGORIES.find((c) => "category" in r && c.value === clean(String(r.category)).toLowerCase()) ??
+      TOOL_CATEGORIES[0];
     const image = clean(r.image) || undefined;
     const im = img(image);
     const links: { label: string; url: string }[] = [];
@@ -105,7 +123,9 @@ function build(): Tool[] {
       title: clean(r.title),
       description: stripEmoji(r.description),
       kind,
-      kindLabel: kind === "shiny" ? "Shiny app" : "Web tool",
+      kindLabel: KIND_LABELS[kind],
+      category: category.value,
+      categoryLabel: category.label,
       scale: SCALES[r.dataBranch.trim().toLowerCase()] ?? "resource",
       url: clean(r.latestProjectLink),
       repo: ("repo" in r && r.repo ? clean(r.repo) : "") || undefined,

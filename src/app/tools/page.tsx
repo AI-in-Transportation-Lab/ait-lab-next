@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/container";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
-import { getTools } from "@/lib/data/tools";
+import { getTools, TOOL_CATEGORIES } from "@/lib/data/tools";
 import { getResearchAreas } from "@/lib/research-areas";
 import { breadcrumbList, softwareApplication } from "@/lib/seo/jsonld";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -15,14 +15,22 @@ import { buildMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildMetadata({
   title: "Tools",
   description:
-    "Interactive crash and speed analysis tools from AIT Lab projects, including Shiny apps and web tools. Open each one live and see the project behind it.",
+    "Dashboards, project demos, paper companion sites and research software from the AIT Lab, from Shiny crash data apps to tools that run on your own machine.",
   path: "/tools",
 });
 
 export default function ToolsPage() {
   const tools = getTools();
   const items = spreadTones(tools.map(toToolItem));
-  const shiny = tools.filter((t) => t.kind === "shiny").length;
+  const categories = TOOL_CATEGORIES.map((c) => ({
+    ...c,
+    count: tools.filter((t) => t.category === c.value).length,
+  })).filter((c) => c.count > 0);
+  const kinds = [
+    { value: "web", label: "Web tool" },
+    { value: "shiny", label: "Shiny app" },
+    { value: "local", label: "Runs locally" },
+  ].map((k) => ({ ...k, count: tools.filter((t) => t.kind === k.value).length }));
   const withCode = tools.filter((t) => t.repo).length;
   const areas = getResearchAreas()
     .map((a) => ({ value: a.slug, label: a.name, count: items.filter((t) => t.areas.includes(a.slug)).length }))
@@ -31,16 +39,9 @@ export default function ToolsPage() {
   const config: ToolsConfig = {
     search: { key: "q", label: "Search tools", placeholder: "Title or description" },
     groups: [
+      { key: "category", label: "Category", allLabel: "All", options: categories },
       { key: "area", label: "Research area", mode: "multi", options: areas },
-      {
-        key: "kind",
-        label: "Kind",
-        allLabel: "All",
-        options: [
-          { value: "web", label: "Web tool", count: tools.length - shiny },
-          { value: "shiny", label: "Shiny app", count: shiny },
-        ],
-      },
+      { key: "kind", label: "Platform", allLabel: "All", options: kinds },
       {
         key: "code",
         label: "Source code",
@@ -71,7 +72,7 @@ export default function ToolsPage() {
       />
       <PageHeader
         title="Tools"
-        intro="Working tools from our projects, open to anyone who wants to try them on real crash and speed data."
+        intro="Working tools from our projects and papers, from dashboards on real crash and speed data to software you can run yourself."
         meta={
           <div className="grid grid-cols-2 gap-x-6 text-left">
             <BigStat size="md" value={tools.length} label="tools" />

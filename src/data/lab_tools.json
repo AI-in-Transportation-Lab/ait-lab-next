@@ -1,5 +1,92 @@
 [
   {
+    "title": "Mental Health Benchmarks on Bluesky",
+    "project": "",
+    "description": "Companion site for the HICSS-60 paper \"Building Trustworthy Mental Health Benchmarks on Bluesky.\" It builds suicidal ideation and broader mental health disclosure benchmarks from 8,346 and 9,988 public Bluesky posts with lexicon retrieval, Llama-3-8B weak labels and human validation, then benchmarks models on them. Human review shows where the weak labels go wrong: they miss some suicidal ideation disclosures and over-identify broader mental health ones.",
+    "latestProjectLink": "https://ai-in-transportation-lab.github.io/mh-sui-hicss/",
+    "repo": "https://github.com/AI-in-Transportation-Lab/mh-sui-hicss",
+    "links": [],
+    "image": "/images/lab_tools/mh-sui-hicss.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "category": "companion",
+    "areas": [
+      "text-mining-ai"
+    ],
+    "date": "September 18, 2026"
+  },
+  {
+    "title": "Dementia-Related Crash Severity with Selective Deferral",
+    "project": "",
+    "description": "Companion site for the HICSS-60 paper \"Toward Auditable and Calibrated AI for Dementia-Related Crash Severity Prediction.\" It uses 4,781 Texas crash records from 2017 to 2025, combining structured fields with police narratives. The framework controls outcome leakage, calibrates confidence, and defers uncertain cases to human review, with attention to under-triage of fatal and severe-injury crashes. A selective-deferral gauge shows the trade-off between coverage and cost.",
+    "latestProjectLink": "https://ai-in-transportation-lab.github.io/dementia-hicss/",
+    "repo": "https://github.com/AI-in-Transportation-Lab/dementia-hicss",
+    "links": [],
+    "image": "/images/lab_tools/dementia-hicss.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "category": "companion",
+    "areas": [
+      "crash-prediction",
+      "text-mining-ai"
+    ],
+    "date": "September 18, 2026"
+  },
+  {
+    "title": "TRBAM 2027 Author Index",
+    "project": "",
+    "description": "A searchable index of every author, speaker and presiding officer in the TRB Annual Meeting 2027 program, with paper, poster, lectern and session counts for each person. A co-author network links 10,336 people through 24,341 co-author pairs and marks the largest research clusters.",
+    "latestProjectLink": "https://gauravfs-14.github.io/trb2027-authors/",
+    "links": [],
+    "image": "/images/lab_tools/trbam-2027-authors.webp",
+    "type": "web",
+    "dataBranch": "Resource",
+    "category": "reference",
+    "date": "December 05, 2026"
+  },
+  {
+    "title": "IntelligiXL",
+    "project": "",
+    "description": "A spreadsheet workbench that answers questions about each row of a dataset with AI models. Define a Smart Column (a question and its possible answers), and a model labels every row with a probability for each answer and a confidence score. Low-confidence rows go to a human review queue, and human decisions stay separate from model outputs.",
+    "latestProjectLink": "https://github.com/gauravfs-14/intelligiXL",
+    "repo": "https://github.com/gauravfs-14/intelligiXL",
+    "links": [],
+    "image": "/images/lab_tools/intelligixl.webp",
+    "type": "local",
+    "dataBranch": "Resource",
+    "category": "software",
+    "areas": [
+      "text-mining-ai"
+    ],
+    "date": "September 27, 2026"
+  },
+  {
+    "title": "vidxiv",
+    "project": "",
+    "description": "Turns an arXiv paper or a PDF into a narrated explainer video on your own machine. A coding agent writes the script from the paper, a local neural voice or your own recording narrates it, and Remotion renders vertical, landscape or square video with word-synced captions. An optional review pass checks a draft render and fixes scenes before the final cut.",
+    "latestProjectLink": "https://github.com/gauravfs-14/vidxiv",
+    "repo": "https://github.com/gauravfs-14/vidxiv",
+    "links": [],
+    "image": "/images/lab_tools/vidxiv.webp",
+    "type": "local",
+    "dataBranch": "Resource",
+    "category": "software",
+    "date": "June 24, 2025"
+  },
+  {
+    "title": "seg-mllm",
+    "project": "",
+    "description": "A chat app that pairs an Ollama vision model with Falcon-Perception for open-vocabulary detection and segmentation in images and video. Ask about a scene in plain language, and the model calls the segmentation tool on the frames that matter and returns boxes or masks. Runs on Apple Silicon with MLX.",
+    "latestProjectLink": "https://github.com/gauravfs-14/seg-mllm",
+    "repo": "https://github.com/gauravfs-14/seg-mllm",
+    "links": [],
+    "image": "/images/lab_tools/seg-mllm.webp",
+    "type": "local",
+    "dataBranch": "Resource",
+    "category": "software",
+    "date": "May 09, 2026"
+  },
+  {
     "title": "Last-Leg Impairment Toolkit",
     "project": "BTSCRP BTS-39 Project",
     "description": "A toolkit for the \"last leg\" of a multimodal trip, when a traveler who drove to a station or park-and-ride lot drives the final miles home after drinking or using drugs. It maps 59,953 potential last-leg crashes across ten states, rates strategies with evidence from practitioners and travelers, and includes a station simulator built on a choice model from 1,395 survey respondents. An action plan builder turns the results into a strategy package, partners, and performance measures, and an offline version is available.",
@@ -9,7 +96,8 @@
     "type": "web",
     "dataBranch": "Resource",
     "date": "December 03, 2026",
-    "linkedProject": "BTSCRP BTS-39"
+    "linkedProject": "BTSCRP BTS-39",
+    "category": "dashboard"
   },
   {
     "title": "Signal or Noise",
@@ -23,7 +111,8 @@
     "areas": [
       "crash-prediction"
     ],
-    "date": "December 03, 2026"
+    "date": "December 03, 2026",
+    "category": "dashboard"
   },
   {
     "title": "Crash Causal Explorer Lab",
@@ -38,7 +127,8 @@
       "vulnerable-road-users",
       "text-mining-ai"
     ],
-    "date": "December 03, 2026"
+    "date": "December 03, 2026",
+    "category": "dashboard"
   },
   {
     "title": "CoCorridor-AI: I-35 Connected Corridor Digital Twin",
@@ -49,7 +139,8 @@
     "image": "/images/lab_tools/cocorridor-ai.webp",
     "type": "web",
     "dataBranch": "Route",
-    "date": "December 03, 2026"
+    "date": "December 03, 2026",
+    "category": "dashboard"
   },
   {
     "title": "Pedestrian Fatal Crash News Observatory",
@@ -63,7 +154,8 @@
     "areas": [
       "text-mining-ai"
     ],
-    "date": "December 03, 2026"
+    "date": "December 03, 2026",
+    "category": "dashboard"
   },
   {
     "title": "TCRP B-58: Age-Friendly Transit Atlas",
@@ -77,7 +169,8 @@
     "areas": [
       "vulnerable-road-users"
     ],
-    "date": "November 25, 2026"
+    "date": "November 25, 2026",
+    "category": "demo"
   },
   {
     "title": "Emphasis Area Dashboard: Texas Crashes 2020–2025",
@@ -93,7 +186,8 @@
       "crash-prediction",
       "speed-management"
     ],
-    "date": "November 25, 2026"
+    "date": "November 25, 2026",
+    "category": "dashboard"
   },
   {
     "title": "TCRP A-56: Transit Safety Collaboration Observatory",
@@ -104,7 +198,8 @@
     "image": "/images/lab_tools/tcrp-a-56.webp",
     "type": "web",
     "dataBranch": "Resource",
-    "date": "November 24, 2026"
+    "date": "November 24, 2026",
+    "category": "demo"
   },
   {
     "title": "TxDOT Intersection and Driveway Atlas",
@@ -115,7 +210,8 @@
     "image": "/images/lab_tools/txdot-intersection-atlas.webp",
     "type": "web",
     "dataBranch": "Point",
-    "date": "November 24, 2026"
+    "date": "November 24, 2026",
+    "category": "dashboard"
   },
   {
     "title": "TxDOT Roadway Direction Atlas",
@@ -131,7 +227,8 @@
       "roadway-design",
       "traffic-data"
     ],
-    "date": "November 24, 2026"
+    "date": "November 24, 2026",
+    "category": "dashboard"
   },
   {
     "title": "BTS-50: Lane Filtering Policy and Evidence Navigator",
@@ -142,7 +239,8 @@
     "image": "/images/lab_tools/bts-50-lane-filtering.webp",
     "type": "web",
     "dataBranch": "Resource",
-    "date": "November 23, 2026"
+    "date": "November 23, 2026",
+    "category": "demo"
   },
   {
     "title": "Robotaxi Discourse Atlas",
@@ -158,7 +256,8 @@
       "automated-vehicles",
       "text-mining-ai"
     ],
-    "date": "July 15, 2026"
+    "date": "July 15, 2026",
+    "category": "companion"
   },
   {
     "title": "AV-ARM: Automated Vehicle Crash Visualization Tool",
@@ -170,7 +269,8 @@
     "image": "/images/lab_tools/av-arm.webp",
     "type": "shiny",
     "dataBranch": "Point",
-    "date": "July 08, 2026"
+    "date": "July 08, 2026",
+    "category": "dashboard"
   },
   {
     "title": "PedBikeFatal News Media Dataset Explorer",
@@ -186,7 +286,8 @@
       "vulnerable-road-users",
       "text-mining-ai"
     ],
-    "date": "May 15, 2026"
+    "date": "May 15, 2026",
+    "category": "dashboard"
   },
   {
     "title": "CognitiveSky: Mental Health Narratives on Bluesky",
@@ -198,7 +299,8 @@
     "image": "/images/lab_tools/cognitivesky.webp",
     "type": "web",
     "dataBranch": "Resource",
-    "date": "May 03, 2026"
+    "date": "May 03, 2026",
+    "category": "dashboard"
   },
   {
     "title": "PEDEVAL: Pedestrian Element Development Evaluation and Analysis",
@@ -211,7 +313,8 @@
     "type": "web",
     "dataBranch": "Point",
     "date": "June 03, 2025",
-    "linkedProject": "0-7274"
+    "linkedProject": "0-7274",
+    "category": "dashboard"
   },
   {
     "title": "Texas Intersection Dashboard",
@@ -223,7 +326,8 @@
     "image": "/images/lab_tools/texas-intersection-dashboard.webp",
     "type": "web",
     "dataBranch": "Point",
-    "date": "March 08, 2025"
+    "date": "March 08, 2025",
+    "category": "dashboard"
   },
   {
     "title": "Data Visualization Tool for Rural Roadways based on SPFs with speed and weather CMFs",
@@ -236,7 +340,8 @@
     "type": "shiny",
     "dataBranch": "Segment",
     "date": "January 15, 2024",
-    "linkedProject": "rural-speed-safety-project-for-usdot-safety"
+    "linkedProject": "rural-speed-safety-project-for-usdot-safety",
+    "category": "dashboard"
   },
   {
     "title": "Data Visualization Tool for Rural Roadways",
@@ -248,7 +353,8 @@
     "type": "shiny",
     "dataBranch": "Segment",
     "date": "February 28, 2024",
-    "linkedProject": "0-7051"
+    "linkedProject": "0-7051",
+    "category": "dashboard"
   },
   {
     "title": "Data Visualization Tool for Non-motorist Exposure Estimates",
@@ -260,7 +366,8 @@
     "image": "/images/lab_tools/Screenshot 2024-12-02 175600.webp",
     "type": "shiny",
     "dataBranch": "Area",
-    "date": "March 22, 2024"
+    "date": "March 22, 2024",
+    "category": "dashboard"
   },
   {
     "title": "Short-Duration Operation Speed Measures for Interstate Roadways",
@@ -281,7 +388,8 @@
     "type": "shiny",
     "dataBranch": "Segment",
     "date": "April 05, 2024",
-    "linkedProject": "0-7131"
+    "linkedProject": "0-7131",
+    "category": "dashboard"
   },
   {
     "title": "Granular Level Precipitation Data",
@@ -293,7 +401,8 @@
     "type": "shiny",
     "dataBranch": "Area",
     "date": "May 11, 2024",
-    "linkedProject": "0-7144"
+    "linkedProject": "0-7144",
+    "category": "dashboard"
   },
   {
     "title": "Multi-Modal Driveway Density Comparison Tool",
@@ -326,7 +435,8 @@
     "type": "shiny",
     "dataBranch": "Segment",
     "date": "June 30, 2024",
-    "linkedProject": "0-7144"
+    "linkedProject": "0-7144",
+    "category": "dashboard"
   },
   {
     "title": "Smart Location Database (SLD) Driveway Density Tool",
@@ -347,7 +457,8 @@
     "type": "shiny",
     "dataBranch": "Segment",
     "date": "July 17, 2024",
-    "linkedProject": "0-7144"
+    "linkedProject": "0-7144",
+    "category": "dashboard"
   },
   {
     "title": "Safe Route User Interface",
@@ -359,7 +470,8 @@
     "type": "shiny",
     "dataBranch": "Route",
     "date": "August 09, 2024",
-    "linkedProject": "developing-ai-driven-safe-navigation-tool"
+    "linkedProject": "developing-ai-driven-safe-navigation-tool",
+    "category": "dashboard"
   },
   {
     "title": "AI-Driven Safe Navigation Tool",
@@ -371,7 +483,8 @@
     "type": "shiny",
     "dataBranch": "Route",
     "date": "September 21, 2024",
-    "linkedProject": "i-corps-safe-driving-routing-tool"
+    "linkedProject": "i-corps-safe-driving-routing-tool",
+    "category": "dashboard"
   },
   {
     "title": "SSA Scoring Tool",
@@ -391,7 +504,8 @@
     "image": "/images/lab_tools/Screenshot 2024-12-02 180540.webp",
     "type": "shiny",
     "dataBranch": "Segment",
-    "date": "October 03, 2024"
+    "date": "October 03, 2024",
+    "category": "dashboard"
   },
   {
     "title": "CRIS Data Application",
@@ -402,7 +516,8 @@
     "image": "/images/lab_tools/Screenshot 2024-12-02 180819.webp",
     "type": "shiny",
     "dataBranch": "Point",
-    "date": "November 26, 2024"
+    "date": "November 26, 2024",
+    "category": "dashboard"
   },
   {
     "title": "FARSTool Application",
@@ -413,7 +528,8 @@
     "image": "/images/lab_tools/Screenshot 2024-12-02 180933.webp",
     "type": "shiny",
     "dataBranch": "Area",
-    "date": "December 14, 2024"
+    "date": "December 14, 2024",
+    "category": "dashboard"
   },
   {
     "title": "NCHRP 17-85 QIE Tool (Replication Approach)",
@@ -433,7 +549,8 @@
     "image": "/images/lab_tools/Screenshot 2024-12-02 181044.webp",
     "type": "shiny",
     "dataBranch": "Resource",
-    "date": "January 07, 2025"
+    "date": "January 07, 2025",
+    "category": "dashboard"
   },
   {
     "title": "Inset Street View Tool",
@@ -457,7 +574,8 @@
     "image": "/images/lab_tools/Screenshot 2024-12-02 181142.webp",
     "type": "shiny",
     "dataBranch": "Point",
-    "date": "February 19, 2025"
+    "date": "February 19, 2025",
+    "category": "dashboard"
   },
   {
     "title": "Inset Map Tool",
@@ -468,7 +586,8 @@
     "image": "/images/lab_tools/Screenshot 2024-12-02 181234.webp",
     "type": "shiny",
     "dataBranch": "Point",
-    "date": "March 15, 2024"
+    "date": "March 15, 2024",
+    "category": "dashboard"
   },
   {
     "title": "SSA Scoring Tool (Travis County)",
@@ -479,7 +598,8 @@
     "dataBranch": "Segment",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-04 235515.webp",
-    "date": "April 20, 2024"
+    "date": "April 20, 2024",
+    "category": "dashboard"
   },
   {
     "title": "Texas Crash Insights Tool",
@@ -503,7 +623,8 @@
       }
     ],
     "image": "/images/lab_tools/Screenshot 2025-03-04 235614.webp",
-    "date": "May 28, 2024"
+    "date": "May 28, 2024",
+    "category": "dashboard"
   },
   {
     "title": "Texas Shared Use Path (SUP) Tool",
@@ -515,7 +636,8 @@
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-04 235826.webp",
     "date": "June 12, 2024",
-    "linkedProject": "0-7189"
+    "linkedProject": "0-7189",
+    "category": "dashboard"
   },
   {
     "title": "Farm Equipment",
@@ -526,7 +648,8 @@
     "dataBranch": "Point",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-04 235940.webp",
-    "date": "July 30, 2024"
+    "date": "July 30, 2024",
+    "category": "dashboard"
   },
   {
     "title": "NCHRP 17-113: Safe System Approach",
@@ -572,7 +695,8 @@
     ],
     "image": "/images/lab_tools/Screenshot 2025-03-04 235104.webp",
     "date": "August 22, 2024",
-    "linkedProject": "NCHRP 17-113"
+    "linkedProject": "NCHRP 17-113",
+    "category": "demo"
   },
   {
     "title": "Google Scholar Scraper",
@@ -584,7 +708,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-04 235232.webp",
-    "date": "September 14, 2024"
+    "date": "September 14, 2024",
+    "category": "software"
   },
   {
     "title": "American Public Transportation Association",
@@ -595,7 +720,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-04 235325.webp",
-    "date": "October 29, 2024"
+    "date": "October 29, 2024",
+    "category": "demo"
   },
   {
     "title": "Texas Roundabouts",
@@ -606,7 +732,8 @@
     "dataBranch": "Point",
     "links": [],
     "image": "/images/lab_tools/screenshot-1741191946388.webp",
-    "date": "November 05, 2024"
+    "date": "November 05, 2024",
+    "category": "dashboard"
   },
   {
     "title": "TxDOT 26-021: Nature Based Solutions Demo Tool",
@@ -617,7 +744,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/nbs.webp",
-    "date": "December 18, 2024"
+    "date": "December 18, 2024",
+    "category": "demo"
   },
   {
     "title": "NCHRP 08-185: Advancing TSMO Knowledge Management with Generative AI",
@@ -628,7 +756,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/08-185.webp",
-    "date": "January 25, 2025"
+    "date": "January 25, 2025",
+    "category": "demo"
   },
   {
     "title": "Texas Innovative Intersections",
@@ -639,7 +768,8 @@
     "dataBranch": "Point",
     "links": [],
     "image": "/images/lab_tools/tx-intersections.webp",
-    "date": "February 10, 2025"
+    "date": "February 10, 2025",
+    "category": "dashboard"
   },
   {
     "title": "Near Miss and Near Crash Safety related Web Resources",
@@ -650,7 +780,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/near-miss.webp",
-    "date": "March 18, 2025"
+    "date": "March 18, 2025",
+    "category": "reference"
   },
   {
     "title": "Innovative Intersection Web Resources",
@@ -661,7 +792,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/inno-inter.webp",
-    "date": "March 18, 2025"
+    "date": "March 18, 2025",
+    "category": "reference"
   },
   {
     "title": "PM2.5 Web Resources",
@@ -672,7 +804,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/pm25.webp",
-    "date": "March 18, 2025"
+    "date": "March 18, 2025",
+    "category": "reference"
   },
   {
     "title": "FRA-RS-005: Demo Tool",
@@ -683,7 +816,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 162707.webp",
-    "date": "January 15, 2025"
+    "date": "January 15, 2025",
+    "category": "demo"
   },
   {
     "title": "Bluesky CLI Tool",
@@ -691,11 +825,12 @@
     "description": "Bluesky CLI is a command line application which can get the historical data from the bluesky social platform as well as the live posts with certain keywords.",
     "latestProjectLink": "https://www.npmjs.com/package/bluesky-cli",
     "repo": "https://github.com/gauravfs-14/bluesky-cli",
-    "type": "web",
+    "type": "local",
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 162754.webp",
-    "date": "February 13, 2025"
+    "date": "February 13, 2025",
+    "category": "software"
   },
   {
     "title": "#TRBAM Bluesky Posts Dashboard",
@@ -707,7 +842,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 163033.webp",
-    "date": "February 17, 2025"
+    "date": "February 17, 2025",
+    "category": "dashboard"
   },
   {
     "title": "NCHRP 20-07/384: Demo Tool",
@@ -719,7 +855,8 @@
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 163408.webp",
     "date": "December 31, 2024",
-    "linkedProject": "NCHRP 20-07 (384)"
+    "linkedProject": "NCHRP 20-07 (384)",
+    "category": "demo"
   },
   {
     "title": "Demo Tool NCHRP 23-46: AI Integration and Workforce Transformation for State DOTs",
@@ -730,7 +867,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 163846.webp",
-    "date": "December 31, 2024"
+    "date": "December 31, 2024",
+    "category": "demo"
   },
   {
     "title": "NCHRP 08-189 Demo Tool",
@@ -742,7 +880,8 @@
     "dataBranch": "Resource",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 163939.webp",
-    "date": "January 03, 2025"
+    "date": "January 03, 2025",
+    "category": "demo"
   },
   {
     "title": "Texas Measles Outbreak (2025) Dashboard",
@@ -754,7 +893,8 @@
     "dataBranch": "Area",
     "links": [],
     "image": "/images/lab_tools/Screenshot 2025-03-23 164137.webp",
-    "date": "March 13, 2025"
+    "date": "March 13, 2025",
+    "category": "dashboard"
   },
   {
     "title": "TxDOT 0-7144 Develop a Real-time Decision Support Tool for Urban Roadway Safety Improvement",
@@ -775,7 +915,8 @@
     ],
     "image": "/images/lab_tools/0-7144.webp",
     "date": "April 16, 2025",
-    "linkedProject": "0-7144"
+    "linkedProject": "0-7144",
+    "category": "dashboard"
   },
   {
     "title": "FRA-HF-001 Social and Community Factors Contributing to Pedestrian Trespass Behaviors on Railroad Systems",
@@ -788,7 +929,8 @@
     "links": [],
     "image": "/images/lab_tools/fra-hf-001.webp",
     "date": "June 20, 2025",
-    "linkedProject": "social-and-community-factors-contributing-to-pedestrian"
+    "linkedProject": "social-and-community-factors-contributing-to-pedestrian",
+    "category": "dashboard"
   },
   {
     "title": "BTS 39 Drug Related Crash Tool",
@@ -800,7 +942,8 @@
     "links": [],
     "image": "/images/lab_tools/bts39.webp",
     "date": "July 15, 2025",
-    "linkedProject": "BTSCRP BTS-39"
+    "linkedProject": "BTSCRP BTS-39",
+    "category": "dashboard"
   },
   {
     "title": "TxDOT 0-7274 tool",
@@ -812,6 +955,7 @@
     "links": [],
     "image": "/images/lab_tools/txdot7274.webp",
     "date": "February 16, 2026",
-    "linkedProject": "0-7274"
+    "linkedProject": "0-7274",
+    "category": "dashboard"
   }
 ]

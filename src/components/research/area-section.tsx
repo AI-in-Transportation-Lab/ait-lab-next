@@ -11,7 +11,7 @@ import { TextLink } from "@/components/ui/text-link";
 import { shortRange, sponsorInitials } from "@/components/projects/project-meta";
 import { cn } from "@/lib/cn";
 import type { Project } from "@/lib/data/projects";
-import type { ToolItem } from "@/components/tools/tool-card";
+import { toolMetaLine, type ToolItem } from "@/components/tools/tool-card";
 import { spreadTones } from "@/components/tools/tool-item";
 import type { Publication } from "@/lib/data/publications";
 import type { ResearchArea } from "@/lib/research-areas";
@@ -65,9 +65,7 @@ function ToolTile({ tool }: { tool: ToolItem }) {
         />
       }
     >
-      <p className="meta">
-        {tool.kindLabel} · {tool.year}
-      </p>
+      <p className="meta">{toolMetaLine(tool)}</p>
       <h4 className="clamp-3 mt-2 text-small font-semibold leading-snug text-ink">
         <a href={tool.url} target="_blank" rel="noopener noreferrer" title={tool.title} className={stretchedLinkClass}>
           {tool.title}
