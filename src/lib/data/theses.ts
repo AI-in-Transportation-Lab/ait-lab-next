@@ -61,7 +61,7 @@ function build(): Thesis[] {
 
 let cache: Thesis[] | undefined;
 
-/** The five theses and dissertations, newest first (Fall > Summer > Spring inside a year). */
+/** All theses and dissertations, newest first (Fall > Summer > Spring inside a year). */
 export function getTheses(): Thesis[] {
   if (!cache) {
     const order: Record<string, number> = { Fall: 3, Summer: 2, Spring: 1 };
