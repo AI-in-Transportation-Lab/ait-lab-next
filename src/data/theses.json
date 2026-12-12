@@ -1,5 +1,45 @@
 [
   {
+    "title": "From Driver Assistance to Full Automation: Examining Crash Severity Determinants in Texas",
+    "author": "Tausif Islam Chowdhury",
+    "year": 2026,
+    "term": "Fall",
+    "presentationLink": "/theses/MS_ThesisDefense_Tausif_Islam_Chowdhury.pptx",
+    "thesesLink": "/theses/MS_Thesis_Tausif_Islam_Chowdhury.pdf",
+    "image": "/images/theses/tausif_theses.webp",
+    "type": "thesis"
+  },
+  {
+    "title": "Interpretable Tabular Deep Learning and Decision Support for SAE Automation-Level Classification in Automated-Vehicle Crash Records",
+    "author": "Shriyank Somvanshi, Ph.D.",
+    "year": 2026,
+    "term": "Summer",
+    "presentationLink": "/theses/PhD_DissertationDefense_Shriyank_Somvanshi.pptx",
+    "thesesLink": "/theses/PhD_Dissertation_Shriyank_Somvanshi.pdf",
+    "image": "/images/theses/shriyank_theses.webp",
+    "type": "dissertation"
+  },
+  {
+    "title": "HERMES: Heterogeneous Edge-Relational Multi-Head SSM-Embedded Attention for Traffic Conflict Prediction at Signalized Intersections",
+    "author": "Md Monzurul Islam",
+    "year": 2026,
+    "term": "Summer",
+    "presentationLink": "/theses/MS_ThesisDefense_Md_Monzurul_Islam.pdf",
+    "thesesLink": "/theses/MS_Thesis_Md_Monzurul_Islam.pdf",
+    "image": "/images/theses/monzurul_theses.webp",
+    "type": "thesis"
+  },
+  {
+    "title": "Bike Lane-Involved Crash Severity: An Analysis of Heterogeneity, Temporal Stability, and Policy Implications",
+    "author": "Sazzad Bin Bashar Polock",
+    "year": 2026,
+    "term": "Summer",
+    "presentationLink": "/theses/MS_ThesisDefense_Sazzad_Bin_Bashar_Polock.pptx",
+    "thesesLink": "/theses/MS_Thesis_Sazzad_Bin_Bashar_Polock.pdf",
+    "image": "/images/theses/polock_theses.webp",
+    "type": "thesis"
+  },
+  {
     "title": "Evaluating Crash Characteristics and Safety Outcomes at Roundabouts: Implications for Safer Intersections",
     "author": "Rohit Chakraborty",
     "year": 2025,
