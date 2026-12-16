@@ -2,7 +2,7 @@
 
 ![Mohammad Shazidur Rahman and Samia Sahid presenting Silent Hotspots at the ISOE Shark Tank Competition 2026](/images/news/silent-hotspots/pitch.webp)
 
-Samia Sahid and Mohammad Shazidur Rahman of the ITE Student Chapter at Texas State University won first place at the ISOE Shark Tank Competition 2026. Their entry, Silent Hotspots, is an artificial intelligence tool that finds dangerous road locations before the first serious crash happens there. Dr. Subasish Das, director of the AIT Lab, is the team's faculty advisor.
+[Samia Sahid](/team/samia-sahid) and [Mohammad Shazidur Rahman](/team/mohammad-shazidur-rahman) of the [ITE Student Chapter](https://ite-txst.vercel.app/) at Texas State University won first place at the ISOE Shark Tank Competition 2026. Their entry, Silent Hotspots, is an artificial intelligence tool that finds dangerous road locations before the first serious crash happens there. [Dr. Subasish Das](/team/subasish-das), director of the AIT Lab, is the team's faculty advisor.
 
 ## Reading minor crashes as warning signs
 

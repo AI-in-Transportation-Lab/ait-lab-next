@@ -1,12 +1,5 @@
 [
   {
-    "slug": "2026-silent-hotspots-isoe-shark-tank-first-place",
-    "title": "Student Achievement",
-    "description": "Samia Sahid and Mohammad Shazidur Rahman won first place at the ISOE Shark Tank Competition 2026 with Silent Hotspots, an AI tool that flags high-risk roadways before the first serious crash. Congrats!",
-    "date": "December 16, 2026",
-    "link": ""
-  },
-  {
     "title": "New Paper Published",
     "description": "Latent Class Analysis of Older-Driver Crash Patterns by Vehicle Automation Levels accepted at Accident Analysis & Prevention - Nazmus Sadat, Sawgat Ahmed Shuvo, Tausif Islam Chowdhury, Subasish Das",
     "date": "December 10, 2026",
@@ -55,6 +48,7 @@
     "link": ""
   },
   {
+    "slug": "2026-silent-hotspots-isoe-shark-tank-first-place",
     "title": "Student Achievement",
     "description": "Samia Sahid and Mohammad Shazidur Rahman won first place in the 2026 ISOE Shark Tank Competition for Silent Hotspots. Congrats!",
     "date": "December 1, 2026",
