@@ -1999,5 +1999,145 @@
         "affiliation": "Texas State University"
       }
     ]
+  },
+  {
+    "id": "27-06259",
+    "title": "Can a Vision-Language Model Time Evacuation? Validating Automated Video Annotation of Response Behavior Against Game-Engine Ground Truth",
+    "date": "2027-01-11",
+    "dayOfWeek": "Monday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Amir Rafe",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Anush Ghazaryan",
+        "affiliation": "Lund"
+      },
+      {
+        "name": "Eliseu Amaro",
+        "affiliation": "Lund"
+      },
+      {
+        "name": "Enrico Ronchi",
+        "affiliation": "Lund"
+      }
+    ]
+  },
+  {
+    "id": "27-04959",
+    "title": "Exploring Pedestrian Crashes through the Lens of Emotional Disturbance: Insights from a Bayesian Network Analysis",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Nixon Deb Pritom",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "M. Ashifur Rahman",
+        "affiliation": "LTRC"
+      },
+      {
+        "name": "Milhan Moomen",
+        "affiliation": "UL Lafayette"
+      },
+      {
+        "name": "Elisabeta Mitran",
+        "affiliation": "UL Lafayette"
+      },
+      {
+        "name": "Julius Codjoe",
+        "affiliation": "LTRC"
+      },
+      {
+        "name": "Vijaya Gopu",
+        "affiliation": "UL Lafayette"
+      }
+    ]
+  },
+  {
+    "id": "27-04842",
+    "title": "Multi-State Assessment of State DOT Pavement Marking Practices, Material Performance, and Agency Priorities",
+    "date": "2027-01-12",
+    "dayOfWeek": "Tuesday",
+    "time": [
+      "10:30 AM",
+      "12:15 PM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A",
+    "authors": [
+      {
+        "name": "Ahmed Sajid Hasan",
+        "affiliation": "Rowan"
+      },
+      {
+        "name": "Md Sadman Islam",
+        "affiliation": "Rowan"
+      },
+      {
+        "name": "Md. Arifuzzaman Nayeem",
+        "affiliation": "STV"
+      },
+      {
+        "name": "Deep Patel",
+        "affiliation": "AtkinsRéalis"
+      },
+      {
+        "name": "Mohammad Jalayer",
+        "affiliation": "Rowan"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Adam Pike",
+        "affiliation": "TTI"
+      }
+    ]
+  },
+  {
+    "id": "P27-20955",
+    "title": "Evaluation of NJDOT Hardened Traffic Paint Markings and Stripes Performance",
+    "date": "2027-01-13",
+    "dayOfWeek": "Wednesday",
+    "time": [
+      "8:00 AM",
+      "9:45 AM"
+    ],
+    "sessionType": "Poster",
+    "location": "CC, Hall A (A129)",
+    "authors": [
+      {
+        "name": "Mohammad Jalayer",
+        "affiliation": "Rowan"
+      },
+      {
+        "name": "Subasish Das",
+        "affiliation": "Texas State University"
+      },
+      {
+        "name": "Adam Pike",
+        "affiliation": "TTI"
+      },
+      {
+        "name": "Md Sadman Islam",
+        "affiliation": "Rowan"
+      }
+    ]
   }
 ]

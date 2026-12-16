@@ -89,7 +89,7 @@ const minutes = (t: string) => {
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 /**
- * All presentations of one meeting, in schedule order (date, start time, title): 49 papers in 2026; 69 papers and
+ * All presentations of one meeting, in schedule order (date, start time, title): 49 papers in 2026; 73 papers and
  * one committee talk in 2027.
  */
 export function getTrbamPapers(year: TrbamYear = 2026): TrbamPaper[] {
