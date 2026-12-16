@@ -1,17 +1,20 @@
-# Silent Hotspots: AI-Driven Identification of High-Risk Roadways Before the First Fatality
+# Silent Hotspots Wins First Place at the ISOE Shark Tank Competition 2026
 
-![Samia Sahid and Mohammad Shazidur Rahman holding their first-place certificates at the ISOE Shark Tank Competition 2026](/images/news/silent-hotspots/award.webp)
+![Mohammad Shazidur Rahman and Samia Sahid presenting Silent Hotspots at the ISOE Shark Tank Competition 2026](/images/news/silent-hotspots/pitch.webp)
 
-**First Place, ISOE Shark Tank Competition 2026**
+Samia Sahid and Mohammad Shazidur Rahman of the ITE Student Chapter at Texas State University won first place at the ISOE Shark Tank Competition 2026. Their entry, Silent Hotspots, is an artificial intelligence tool that finds dangerous road locations before the first serious crash happens there. Dr. Subasish Das, director of the AIT Lab, is the team's faculty advisor.
 
-Samia Sahid and Mohammad Shazidur Rahman · ITE Student Chapter, Texas State University
+## Reading minor crashes as warning signs
 
-Faculty Advisor: Dr. Subasish Das
+Silent Hotspots learned from 316,241 police crash reports filed in Central Texas between 2017 and 2025. The model treats minor crashes as early warnings. It flags locations that carry a high hidden risk but have no serious crash on record, the places a review of past serious crashes would not point to.
 
-Silent Hotspots is an artificial intelligence tool that identifies dangerous road locations before a serious crash occurs. Trained on 316,241 police crash reports from Central Texas (2017–2025), the model treats minor crashes as warning signs and flags locations with high hidden risk but no serious crash on record. In validation on future data, 60% of the locations it selected later experienced a serious or fatal crash, 2.4 times the baseline rate. The team also developed an interactive map that lets engineers review each hotspot and go directly to the site.
+The team tested the model on crash data from a later period than the data it learned from. Of the locations it selected, 60% went on to have a serious or fatal crash. That is 2.4 times the baseline rate.
 
-![Mohammad Shazidur Rahman and Samia Sahid presenting Silent Hotspots to the judges](/images/news/silent-hotspots/pitch.webp)
+To put the results in engineers' hands, the team built an interactive map. Engineers can review each hotspot on the map and go straight to the site.
 
-The award will support prototype development, field validation and technology demonstrations with TxDOT. The team then plans to file an invention disclosure and pursue research funding through TxDOT and the National Science Foundation.
+![Samia Sahid and Mohammad Shazidur Rahman holding their first-place certificates](/images/news/silent-hotspots/award.webp "Samia Sahid and Mohammad Shazidur Rahman with their first-place certificates.")
+![A judge asks the team a question during the Silent Hotspots pitch](/images/news/silent-hotspots/judges.webp "A judge questions the team during the pitch.")
 
-![A judge asks the team a question during the Silent Hotspots pitch](/images/news/silent-hotspots/judges.webp)
+## What comes next
+
+The award will fund prototype development, field validation and technology demonstrations with the Texas Department of Transportation (TxDOT). After that, the team plans to file an invention disclosure and seek research funding from TxDOT and the National Science Foundation.
