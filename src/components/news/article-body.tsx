@@ -6,6 +6,7 @@ import { Prose } from "@/components/ui/prose";
 import { getImageSize } from "@/lib/data/images";
 import { altOrFallback } from "./excerpt";
 import { NewTabNote } from "@/components/ui/new-tab-note";
+import { cn } from "@/lib/cn";
 
 /** Renders an article's Markdown with next/image for pictures and next/link for site links. */
 export function ArticleBody({ markdown, headline, skipSrc }: { markdown: string; headline: string; skipSrc?: string }) {
@@ -25,8 +26,8 @@ export function ArticleBody({ markdown, headline, skipSrc }: { markdown: string;
           alt={text}
           width={size.width}
           height={size.height}
-          sizes="(min-width: 768px) 72ch, 100vw"
-          className="h-auto w-full rounded border border-line bg-surface"
+          sizes={size.height > size.width ? "(min-width: 768px) 28rem, 100vw" : "(min-width: 768px) 72ch, 100vw"}
+          className={cn("h-auto w-full rounded border border-line bg-surface", size.height > size.width && "mx-auto max-w-[28rem]")}
           loading="lazy"
         />
       );

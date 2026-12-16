@@ -1648,5 +1648,20 @@
     "width": 1600,
     "height": 1000,
     "color": "#e1dad5"
+  },
+  "/images/news/silent-hotspots/award.webp": {
+    "width": 625,
+    "height": 800,
+    "color": "#4a4440"
+  },
+  "/images/news/silent-hotspots/pitch.webp": {
+    "width": 1600,
+    "height": 1066,
+    "color": "#7b7b6f"
+  },
+  "/images/news/silent-hotspots/judges.webp": {
+    "width": 1066,
+    "height": 1600,
+    "color": "#4c463e"
   }
 }
