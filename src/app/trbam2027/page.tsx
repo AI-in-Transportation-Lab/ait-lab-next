@@ -19,7 +19,7 @@ import { absoluteUrl } from "@/lib/seo/site";
 export const metadata: Metadata = buildMetadata({
   title: "TRBAM 2027 presentation schedule",
   description:
-    "The 69 papers from the AIT Lab and its co-authors at the 106th Transportation Research Board Annual Meeting, January 10 to 14, 2027, in Washington, D.C., plus a committee talk on NCHRP Synthesis 671, by day, with time, session and room.",
+    "The 73 papers and posters from the AIT Lab and its co-authors at the 106th Transportation Research Board Annual Meeting, January 10 to 14, 2027, in Washington, D.C., plus a committee talk on NCHRP Synthesis 671, by day, with time, session and room.",
   path: "/trbam2027",
 });
 
