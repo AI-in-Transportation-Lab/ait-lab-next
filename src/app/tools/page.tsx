@@ -23,9 +23,7 @@ export const metadata: Metadata = buildMetadata({
 const FEATURED_TOOL_URLS = [
   "https://pedestrian-fatal-dashboard.vercel.app/",
   "https://cognitivesky.gaurabchhetri.com.np/",
-  "https://github.com/gauravfs-14/intelligiXL",
   "https://pozapas.github.io/mental-explorer-lab/",
-  "https://last-leg-impairment.vercel.app/",
 ];
 
 function FeaturedTools({ tools }: { tools: ToolItem[] }) {
