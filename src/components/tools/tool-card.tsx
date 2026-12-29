@@ -174,11 +174,13 @@ function ToolActions({ tool, className }: { tool: ToolItem; className?: string }
 export function ToolCard({
   tool,
   showProject = true,
+  fullDescription = false,
   priority,
   as,
 }: {
   tool: ToolItem;
   showProject?: boolean;
+  fullDescription?: boolean;
   priority?: boolean;
   as?: React.ElementType;
 }) {
@@ -199,7 +201,11 @@ export function ToolCard({
       <h3 className="type-card clamp-2 mt-3" title={tool.title}>
         <TitleLink tool={tool} />
       </h3>
-      {tool.description ? <p className="clamp-fit-3 mt-3 text-small text-ink-2">{tool.description}</p> : null}
+      {tool.description ? (
+        <p className={cn("mt-3 text-small text-ink-2", !fullDescription && "clamp-fit-3")}>
+          {tool.description}
+        </p>
+      ) : null}
       <ToolActions tool={tool} className="mt-auto pt-5" />
     </Card>
   );
