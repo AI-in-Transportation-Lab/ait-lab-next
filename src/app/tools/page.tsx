@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { ToolCard, type ToolItem } from "@/components/tools/tool-card";
 import { spreadTones, toToolItem } from "@/components/tools/tool-item";
 import { ToolsExplorer, ToolsExplorerFallback, type ToolsConfig } from "@/components/tools/tools-explorer";
 import { BigStat } from "@/components/ui/big-stat";
@@ -19,9 +20,46 @@ export const metadata: Metadata = buildMetadata({
   path: "/tools",
 });
 
+const FEATURED_TOOL_URLS = [
+  "https://pedestrian-fatal-dashboard.vercel.app/",
+  "https://cognitivesky.gaurabchhetri.com.np/",
+  "https://github.com/gauravfs-14/intelligiXL",
+  "https://pozapas.github.io/mental-explorer-lab/",
+  "https://last-leg-impairment.vercel.app/",
+];
+
+const MORE_TOOL_URLS = [
+  "https://aitlab.shinyapps.io/0_7144_V03/",
+  "https://ai-in-transportation-lab.github.io/emphasis_area_dashboard/",
+  "https://signal-or-noise-dusky.vercel.app/",
+  "https://aitlab.shinyapps.io/av-arm/",
+  "https://txdot-intersection-atlas.vercel.app/",
+  "https://txdot-direction-atlas.vercel.app/",
+];
+
+function ToolShowcase({ title, id, tools }: { title: string; id: string; tools: ToolItem[] }) {
+  return (
+    <Section labelledBy={id} rule>
+      <Container>
+        <h2 id={id} className="type-h2 mb-8 text-ink">{title}</h2>
+        <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool) => (
+            <li key={tool.slug} className="min-w-0">
+              <ToolCard tool={tool} as="div" priority={tool.url === FEATURED_TOOL_URLS[0]} />
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </Section>
+  );
+}
+
 export default function ToolsPage() {
   const tools = getTools();
   const items = spreadTones(tools.map(toToolItem));
+  const itemsByUrl = new Map(items.map((tool) => [tool.url, tool]));
+  const featured = FEATURED_TOOL_URLS.flatMap((url) => itemsByUrl.get(url) ?? []);
+  const moreTools = MORE_TOOL_URLS.flatMap((url) => itemsByUrl.get(url) ?? []);
   const categories = TOOL_CATEGORIES.map((c) => ({
     ...c,
     count: tools.filter((t) => t.category === c.value).length,
@@ -80,8 +118,11 @@ export default function ToolsPage() {
           </div>
         }
       />
-      <Section spacing="none" className="pb-16 pt-4 md:pb-24">
+      <ToolShowcase title="Featured tools" id="featured-tools" tools={featured} />
+      <ToolShowcase title="More tools" id="more-tools" tools={moreTools} />
+      <Section spacing="none" labelledBy="all-tools" className="pb-16 pt-4 md:pb-24">
         <Container>
+          <h2 id="all-tools" className="type-h2 mb-8 text-ink">All tools</h2>
           <Suspense fallback={<ToolsExplorerFallback tools={items} config={config} />}>
             <ToolsExplorer tools={items} config={config} />
           </Suspense>
