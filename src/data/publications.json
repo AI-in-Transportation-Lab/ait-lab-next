@@ -21,6 +21,22 @@
    "impactFactor": 7
   },
   {
+   "id": "doi-10.1038-s41598-026-84738-y",
+   "title": "Pedestrian crash-severity classification with CTGAN augmentation and DeepInsight-CNN models",
+   "authors": "Shriyank Somvanshi, Gian Antariksa, Subasish Das, Anika Baitullah, Gaurab Chhetri",
+   "venue": "Scientific Reports",
+   "issn": "2045-2322",
+   "year": 2026,
+   "month": 12,
+   "day": 23,
+   "type": "journal",
+   "url": "https://doi.org/10.1038/s41598-026-84738-y",
+   "doi": "10.1038/s41598-026-84738-y",
+   "oaUrl": "https://doi.org/10.1038/s41598-026-84738-y",
+   "source": "extra",
+   "impactFactor": 4.9
+  },
+  {
    "id": "W7252630484",
    "title": "Latent class analysis of older-driver crash patterns by vehicle automation levels",
    "authors": "Nazmuz Sadat, Sawgat Ahmed Shuvo, Tausif Islam Chowdhury, Subasish Das",

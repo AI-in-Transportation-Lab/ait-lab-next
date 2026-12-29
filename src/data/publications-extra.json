@@ -1,5 +1,19 @@
 [
  {
+  "id": "doi-10.1038-s41598-026-84738-y",
+  "title": "Pedestrian crash-severity classification with CTGAN augmentation and DeepInsight-CNN models",
+  "authors": "Shriyank Somvanshi, Gian Antariksa, Subasish Das, Anika Baitullah, Gaurab Chhetri",
+  "venue": "Scientific Reports",
+  "issn": "2045-2322",
+  "year": 2026,
+  "month": 12,
+  "day": 23,
+  "type": "journal",
+  "url": "https://doi.org/10.1038/s41598-026-84738-y",
+  "doi": "10.1038/s41598-026-84738-y",
+  "oaUrl": "https://doi.org/10.1038/s41598-026-84738-y"
+ },
+ {
   "id": "gs-aU4yMueWZ3QC",
   "title": "A Distribution-free Certification Framework For Trustworthy Crash-severity Prediction",
   "authors": "Amir Rafe, Subasish Das",
