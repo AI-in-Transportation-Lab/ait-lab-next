@@ -28,37 +28,18 @@ const FEATURED_TOOL_URLS = [
   "https://last-leg-impairment.vercel.app/",
 ];
 
-const MORE_TOOL_URLS = [
-  "https://aitlab.shinyapps.io/0_7144_V03/",
-  "https://ai-in-transportation-lab.github.io/emphasis_area_dashboard/",
-  "https://signal-or-noise-dusky.vercel.app/",
-  "https://aitlab.shinyapps.io/av-arm/",
-  "https://txdot-intersection-atlas.vercel.app/",
-  "https://txdot-direction-atlas.vercel.app/",
-];
-
-function ToolShowcase({
-  title,
-  id,
-  tools,
-  fullDescription = false,
-}: {
-  title: string;
-  id: string;
-  tools: ToolItem[];
-  fullDescription?: boolean;
-}) {
+function FeaturedTools({ tools }: { tools: ToolItem[] }) {
   return (
-    <Section labelledBy={id} rule>
+    <Section labelledBy="featured-tools" rule>
       <Container>
-        <h2 id={id} className="type-h2 mb-8 text-ink">{title}</h2>
+        <h2 id="featured-tools" className="type-h2 mb-8 text-ink">Featured tools</h2>
         <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => (
             <li key={tool.slug} className="min-w-0">
               <ToolCard
                 tool={tool}
                 as="div"
-                fullDescription={fullDescription}
+                fullDescription
                 priority={tool.url === FEATURED_TOOL_URLS[0]}
               />
             </li>
@@ -74,7 +55,6 @@ export default function ToolsPage() {
   const items = spreadTones(tools.map(toToolItem));
   const itemsByUrl = new Map(items.map((tool) => [tool.url, tool]));
   const featured = FEATURED_TOOL_URLS.flatMap((url) => itemsByUrl.get(url) ?? []);
-  const moreTools = MORE_TOOL_URLS.flatMap((url) => itemsByUrl.get(url) ?? []);
   const categories = TOOL_CATEGORIES.map((c) => ({
     ...c,
     count: tools.filter((t) => t.category === c.value).length,
@@ -133,8 +113,7 @@ export default function ToolsPage() {
           </div>
         }
       />
-      <ToolShowcase title="Featured tools" id="featured-tools" tools={featured} fullDescription />
-      <ToolShowcase title="More tools" id="more-tools" tools={moreTools} />
+      <FeaturedTools tools={featured} />
       <Section spacing="none" labelledBy="all-tools" className="pb-16 pt-4 md:pb-24">
         <Container>
           <h2 id="all-tools" className="type-h2 mb-8 text-ink">All tools</h2>
