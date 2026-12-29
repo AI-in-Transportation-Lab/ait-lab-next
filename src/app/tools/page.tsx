@@ -37,7 +37,17 @@ const MORE_TOOL_URLS = [
   "https://txdot-direction-atlas.vercel.app/",
 ];
 
-function ToolShowcase({ title, id, tools }: { title: string; id: string; tools: ToolItem[] }) {
+function ToolShowcase({
+  title,
+  id,
+  tools,
+  fullDescription = false,
+}: {
+  title: string;
+  id: string;
+  tools: ToolItem[];
+  fullDescription?: boolean;
+}) {
   return (
     <Section labelledBy={id} rule>
       <Container>
@@ -45,7 +55,12 @@ function ToolShowcase({ title, id, tools }: { title: string; id: string; tools: 
         <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => (
             <li key={tool.slug} className="min-w-0">
-              <ToolCard tool={tool} as="div" priority={tool.url === FEATURED_TOOL_URLS[0]} />
+              <ToolCard
+                tool={tool}
+                as="div"
+                fullDescription={fullDescription}
+                priority={tool.url === FEATURED_TOOL_URLS[0]}
+              />
             </li>
           ))}
         </ul>
@@ -118,7 +133,7 @@ export default function ToolsPage() {
           </div>
         }
       />
-      <ToolShowcase title="Featured tools" id="featured-tools" tools={featured} />
+      <ToolShowcase title="Featured tools" id="featured-tools" tools={featured} fullDescription />
       <ToolShowcase title="More tools" id="more-tools" tools={moreTools} />
       <Section spacing="none" labelledBy="all-tools" className="pb-16 pt-4 md:pb-24">
         <Container>
